@@ -1,15 +1,16 @@
-/* Local strategy simulation for the opt-in world. The controller already
+/* Local strategy simulation for the campaign. The controller already
    serializes each land with the town. Save decisions and finite stocks there,
    regenerate the relief from its seed. No actors or network clients here.
    All geography, starting endowments, labour ratios and timing are provisional. */
+import { establish, resident, assignWork } from "./kingdom-settlement.js";
 import { noise } from "./kingdom-land.js";
 
 export const SIDE=96, DAY=60;
 export const PROFILES={
-  land_astra_mark:  {seed:81, gate:"sea",   capital:"Cliffmarket", focus:"food",  fertility:.21, wood:.02, ore:0},
-  land_duet_vale:   {seed:23, gate:"east",  capital:"Linden Hall", focus:"wood",  fertility:.07, wood:.23, ore:.05},
-  land_claude_ridge:{seed:57, gate:"north", capital:"Stonewatch",  focus:"iron",  fertility:0, wood:.09, ore:.25},
-  land_glass_spire: {seed:46, gate:"sea",   capital:"Stillwater",  focus:"stone", fertility:.05, wood:0, ore:.16}
+  rivergate:  {seed:81, gate:"sea",   capital:"Cliffmarket", focus:"food",  fertility:.21, wood:.02, ore:0},
+  lantern_vale:   {seed:23, gate:"east",  capital:"Linden Hall", focus:"wood",  fertility:.07, wood:.23, ore:.05},
+  ironwood:{seed:57, gate:"north", capital:"Stonewatch",  focus:"iron",  fertility:0, wood:.09, ore:.25},
+  glass_reach: {seed:46, gate:"sea",   capital:"Stillwater",  focus:"stone", fertility:.05, wood:0, ore:.16}
 };
 const size=SIDE*SIDE, cap=n=>Math.min(1,Math.max(0,n));
 export const xy=i=>[i%SIDE,Math.floor(i/SIDE)];
@@ -24,8 +25,8 @@ export function province(id) {
     const n=(scale,s)=>noise(x/scale,y/scale,seed+s);
     const r=n(27,0)*.48+n(12,1)*.29+n(6,2)*.15+n(2,3)*.08;
     const d=Math.hypot(a-.5,b-.5);
-    const coast=id==="land_astra_mark" ? .28-Math.abs(a-.45)*.25-b*.55 :
-      id==="land_glass_spire" ? .34-a*.42-b*.23 : -.12;
+    const coast=id==="rivergate" ? .28-Math.abs(a-.45)*.25-b*.55 :
+      id==="glass_reach" ? .34-a*.42-b*.23 : -.12;
     const river=Math.abs(a-(.24+.12*Math.sin(b*6+seed)+.06*Math.sin(b*16+seed)+.06*n(5,7)));
     const h=height[i]=.58*(r-.22)+p.ore*(a+.3-b*.4)-Math.max(coast,0)*1.85
       -Math.max(0,1-river*27)*.36 + Math.max(0,.13-d);
@@ -37,7 +38,7 @@ export function province(id) {
     yieldAt.stone[i]=cap(h*1.66+.31*n(18,21)-.06);
   }
   // Only open sea connected to a boundary can receive a ship.
-  const ocean=new Uint8Array(size), sea=[];
+  const ocean=new Uint8Array(size), sea=[], seaward=new Int16Array(size).fill(-1);
   for(let i=0;i<size;i++){
     const [x,y]=xy(i);
     if((x===0||y===0||x===SIDE-1||y===SIDE-1)&&height[i]<=0){ocean[i]=1;sea.push(i);}
@@ -46,7 +47,7 @@ export function province(id) {
     const i=sea[j];
     for(const k of [i-1,i+1,i-SIDE,i+SIDE]){
       if(k<0||k>=size||Math.abs(i%SIDE-k%SIDE)>1||ocean[k]||height[k]>0) continue;
-      ocean[k]=1; sea.push(k);
+      ocean[k]=1;seaward[k]=i;sea.push(k);
     }
   }
   // A single flood fill makes the capital, works and gate reachable.
@@ -80,7 +81,13 @@ export function province(id) {
     }
     return at;
   }
-  return {p,height,forest,ocean,center,port,trail,site,yieldAt};
+  // Trace the navigable channel from the harbour to the open boundary.
+  const channel=[];
+  if(gate==="sea"){
+    let i=[port-1,port+1,port-SIDE,port+SIDE].find(k=>ocean[k]);
+    while(i>=0){channel.push(i);i=seaward[i];}
+  }
+  return {p,height,forest,ocean,center,port,trail,site,yieldAt,channel};
 }
 function settle(map,day) {
   const sites=[];
@@ -108,15 +115,22 @@ function govern(map,land,c) {
     ({food:map.p.gate==="sea"?"Provisioning the fleet":"Laying in winter grain",wood:"Working the timberlands",stone:"Dressing stone for export",iron:"Stocking the armoury"})[reserve];
   if(!shortage && mobilize && s.iron>=5 && s.gold>=2 && c.population>c.soldiers+1){
     s.iron-=5;s.gold-=2;c.soldiers++;
+    c.chronicle.push({day:c.day,event:"enlistment",strength:c.soldiers});
   }
   if(c.population>=8 && !shortage && !c.order && expansion.level<4 && s.wood>=30 && s.stone>=24 && s.gold>=5){
     s.wood-=18;s.stone-=14;s.gold-=5;c.order={good:expansion.good,days:3};
   }
-  let labour=Math.max(0,Math.floor(c.population*.62)-c.soldiers-(c.convoy?2:0));
+  const adults=c.people.filter(p=>c.day-p.born>=16*365).length;
+  let labour=Math.max(0,Math.floor(Math.min(adults,c.population)*.62)-c.soldiers-(c.convoy?.people?.length||0));
   c.builders=0;
   if(c.order && labour>=4 && !shortage){
     labour-=4;c.builders=4;
-    if(--c.order.days===0){expansion.level++;c.order=null;}
+    if(--c.order.days===0){
+      expansion.level++;
+      c.settlement.buildings.find(b=>b.site===expansion.good).level=expansion.level;
+      c.chronicle.push({day:c.day,event:"expanded",site:expansion.good,level:expansion.level});
+      c.order=null;
+    }
   }
   const priority=site=>(site.good===reserve?6:0)+(site.good==="food"?4:0)+(site.good===map.p.focus?1:0);
   const queue=[...sites].sort((a,b)=>priority(b)-priority(a));
@@ -132,7 +146,8 @@ function govern(map,land,c) {
     if(good!=="food") site.reserve-=made;
   }
   c.rations=Math.min(target,s.food); s.food-=c.rations;
-  if(c.rations===target && s.food>target*4 && c.day%5===0 && c.population<120) c.population++;
+  if(c.rations===target && s.food>target*4 && c.day%5===0 && c.population<120) resident(c,land,true);
+  assignWork(c);
 }
 
 export class Council {
@@ -143,6 +158,7 @@ export class Council {
       if(!Object.hasOwn(PROFILES,land.id)) continue;
       const map=province(land.id);
       if(!land.country) land.country=settle(map,Math.floor(now/DAY));
+      establish(land.country,land,map,xy);
       this.realms.push({land,map,c:land.country});
     }
   }

@@ -3,7 +3,7 @@
    who is idle and why, and recent life events (marriages, births, deaths). */
 
 import { ADULT, RECRUIT_MIN, RECRUIT_MAX } from "./villagers.js";
-import { beds, bedsLine, bedsSay, CAMP } from "./foreman.js";
+import { beds, bedsLine, bedsSay } from "./foreman.js";
 import { TYPES } from "./pieces.js";
 
 const cap = (s) => (s ? s[0].toUpperCase() + s.slice(1) : "");
@@ -203,9 +203,9 @@ export function computeTownCensus(R) {
       id: "__camp__",
       buildingType: "camp",
       label: bedInfo.open > 0 ? "Settlers' camp & open ground" : "Settlers' camp",
-      capacity: CAMP,
+      capacity: bedInfo.tents,
       occupied: unhoused.length,
-      vacant: Math.max(0, CAMP - unhoused.length),
+      vacant: Math.max(0, bedInfo.tents - unhoused.length),
       isBarracks: false,
       isCamp: true,
       coords: null,

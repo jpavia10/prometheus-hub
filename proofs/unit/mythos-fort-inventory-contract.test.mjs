@@ -132,7 +132,7 @@ test("storage capacity, beds, carts, and depots are granted ONLY after construct
   assert.equal(isBuildingActive(r, hs), false);
   assert.equal(r.cap.wood, 900 * FINE, "unfinished warehouse grants zero wood cap");
   assert.equal(r.cap.food, 700, "unfinished granary grants zero food cap");
-  assert.equal(r.beds, 6, "unfinished house grants zero beds");
+  assert.equal(r.beds, 9, "unfinished house grants zero beds; the nine camp beds remain");
   assert.equal(haul.carts(), 1, "unfinished warehouse grants zero extra carts");
   assert.equal(depots(r).length, 0, "unfinished warehouse excluded from depots");
   assert.equal(allocateStorage(r).warehouses.length, 0);

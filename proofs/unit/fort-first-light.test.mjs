@@ -20,23 +20,29 @@ test('A new town owns only what came off its wagons, including after a reload', 
   assert.equal(r.goal(), null);
   assert.equal(r.res.wood + r.res.gold + r.res.food, 0);
   until(r, 'site_selection');
-  assert.deepEqual(r.opening.wagons[0].pos, [2495,2500]);
+  /* he chooses first, and only then do they come (Joseph, 31 Dec 2026, 20:37) */
+  assert.ok(r.opening.refugees.every(p => p.state === 'riding_convoy'));
   assert.ok(r.opening.confirmCampSite(2499,2494).ok);
   until(r, 'unloading_and_building');
-  r.advance(1.5); r.advance(1.5);
+  for(let i=0;i<5;i++)r.advance(1);
   const yard = {kind:'yard', id:'temp_staging'};
   const staged = r.opening.ledger.locationQty(yard,'logs');
   assert.ok(staged > 0 && staged < 164);
   assert.equal(r.opening.campBuildProgressSec,0);
   r = resume(r);
   assert.equal(r.opening.ledger.locationQty(yard,'logs'), staged);
+  /* as many trips as hands need: the tents go up while they still unload */
   for(let i=0;i<160;i++)r.step(.1);
   assert.ok(r.opening.campBuildProgressSec > 0);
+  for(let i=0;i<1100&&!r.opening.wagons.every(w=>w.state==='parked_empty');i++)r.step(.1);
+  assert.equal(r.opening.phase,'unloading_and_building');
   assert.ok(r.opening.wagons.every(w=>w.state==='parked_empty'));
   assert.ok(Object.values(r.res).every(n=>n===0));
   until(r,'camp_complete');
   assert.equal(r.folk,9);
-  assert.deepEqual(r.w.camp,[2502,2494]);
+  /* the carriers' depot is the middle of the stockpile, and that lies in the camp */
+  assert.deepEqual(r.w.camp,r.opening.depot());
+  assert.ok(Math.hypot(r.w.camp[0]-2499.5,r.w.camp[1]-2494.5)<1.5);
   assert.equal(r.goal().id,'wood');
   assert.equal(r.res.food,120);
   assert.equal(r.res.firewood,20);
@@ -57,10 +63,19 @@ test('A new town owns only what came off its wagons, including after a reload', 
 test('The chosen clearing protects the yard, boundary and wagon route',()=>{
   const world=land(),r=new Realm(world);
   until(r,'site_selection');
-  for(const [x,y] of [[2503,2500],[2496,2501]]) {
+  /* where the wagons stand, and where the stacks lie */
+  for(const [x,y] of [[2501,2503],[2499,2501]]) {
     world.wet=(a,b)=>a===x&&b===y;
     assert.equal(r.opening.confirmCampSite(2500,2500).ok,false);
   }
+  /* a puddle on the way is gone round; water on every side is not */
+  world.wet=(a,b)=>a===2496&&b===2501;
+  const round=r.opening.previewCampSite(2500,2500);
+  assert.equal(round.valid,true);
+  assert.ok(round.track.P.every(([x,y])=>!(Math.floor(x)===2496&&Math.floor(y)===2501)));
+  world.wet=(a,b)=>Math.max(Math.abs(a-2500),Math.abs(b-2500))===6;
+  assert.equal(r.opening.confirmCampSite(2500,2500).ok,false);
+  world.wet=empty;
   assert.equal(r.opening.confirmCampSite(2100,2490).ok,false);
   assert.equal(r.opening.phase,'site_selection');
 });

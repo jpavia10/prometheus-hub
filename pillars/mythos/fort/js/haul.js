@@ -6,18 +6,12 @@ import { cropShares, addCrops } from "./fields.js";
    a building that comes down lies in a heap and is carried home the same way. No drawing here: sites.js shows each of them where this says they are.
    A town without this (a test, an old page) builds as before. */
 import { sequence } from "./raising.js";
+import { HAND_CAP, handCap, needsCart } from "./carry-caps.js";
+export { HAND_CAP, handCap, needsCart };
 import { effectiveBuilding, returnCargo, storeGoods } from "./inventory.js";
 import { ALL, WOOD, WARE, USE, sum } from "./goods.js"; import { ASFOOD } from "./trades.js"; import { HOLDS, MAKES } from "./realm.js"; import { yardOf, bare } from "./plan.js"; import { footFor, homely, plainPlan } from "./pieces.js";
 export const MAN = 20, BACK = 40, CART = 160, LIE = 560, HEAVY_CART = 12, HEAVY_HAND = 10; /* what a man and a cart can take, and how much may lie at one site before they wait with the rest */
 export const HEAVY = new Set(["stone", "logs", "beams", "planks", "iron", "barrels"]);
-/* Joseph hand-carry caps (fort117): literal per-good maximum a foot porter can carry; 0 = cart-only; carts haul the rest */
-export const HAND_CAP = Object.freeze({
-  stone: 2, beams: 0, logs: 0, planks: 4, gold: 200,
-  firewood: 6, iron: 2, food: 10, bread: 10, grain: 10, flour: 10,
-  tools: 2, cloth: 2, clothes: 2, barrels: 0, water: 2, blankets: 2,
-});
-export const handCap = (g) => (Object.prototype.hasOwnProperty.call(HAND_CAP, g) ? HAND_CAP[g] : MAN);
-export const needsCart = (left) => { for (const k in left) if (left[k] > .01 && left[k] > handCap(k)) return true; return false; };
 const PACE = 1.15, WHEEL = 1.05, TOW = .62, hyp = Math.hypot, res = (g) => (WOOD.includes(g) ? "wood" : g);
 // Used by both the carrier and the estimate on the selected building.
 // Only the current leg and surface are known, so never quote an entire tour.

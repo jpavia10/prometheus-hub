@@ -397,8 +397,8 @@ export function installFortLiveUI({
         : "Find open ground inside your land.";
       action = '<button type="button" data-op-act="confirm"' + (ps?.valid ? "" : " disabled") + '>Make camp</button>';
     } else if (phase === "wagons_pathing") {
-      title = "To the clearing";
-      note = "The wagons are bringing the supplies.";
+      title = "Into the valley";
+      note = "Nine people fled the king. Three wagons carry all they have.";
     } else {
       const p = op.campBuildProgressSec / Math.max(1,op.campBuildRequiredSec);
       const unloaded = op.wagons.reduce((n,w)=>n+w.unloadProgress,0)/op.wagons.length;
@@ -628,7 +628,7 @@ export function installFortLiveUI({
     sheet(
       "other-lands-influence",
       "Other Lands & Influence",
-      el("p", { class: "fine" }, `Computer-AI rulers · lazy-instantiated maps (${PROVISIONAL_STATUS}).`),
+      el("p", { class: "fine" }, `Trade envoys carry gold to a neighbouring ruler and return by the same route.`),
       ...rows,
       el("h3", {}, "Non-Lethal Population Outlets"),
       el("p", { class: "fine" }, outletList),

@@ -4,12 +4,16 @@
      people already standing at a camp with supplies on the ground).
    - Starting population = exact capacity of 3 starting houses without expansions (9).
    - Named founding settlers with explicit origin ("refugee_convoy") and live assignment.
-   - Hybrid founding: player chooses camp site constrained to validated clearings,
-     with suggested default site, footprint + temporary staging area + wagon bays
-     preview, and rough site advantages.
-   - On confirm: wagons path to bays, physically unload every unit of their cargo
-     into temporary staging (tracked in OriginLedger, zero pop-in), and build the
-     camp over real time (opening.camp_build_seconds).
+   - Hybrid founding: a fresh town opens on an empty valley (site_selection) and the
+     player chooses the clearing first, constrained to validated ones, with a
+     suggested default, footprint + staging area + wagon bays preview, and rough
+     advantages (Joseph, 31 Dec 2026 20:37: "it has you select where you want your camp
+     to be, and then ... the animation of the people walking in").
+   - On confirm (wagons_pathing): nine people walk in beside three wagons, out of the
+     woods and all the way to that clearing, in one move (camp-walkin.js).
+   - unloading_and_building: they carry every unit of their cargo to the stockpile and
+     set the camp up by hand. Who does what and when is one plan (camp-raising.js);
+     every take and every set-down of it is booked here in the OriginLedger.
    - Living camp idle behavior: idle refugees perform visible non-producing camp
      routines rather than standing as frozen statues.
    - Strict post-camp sequence: found_camp -> place_lumber_camp -> place_sawmill
@@ -17,6 +21,8 @@
 
 import { getProvisional, PROVISIONAL_STATUS } from "./provisional-config.js";
 import { OriginLedger } from "./origin-ledger.js";
+import { PARK, ROW, raisingPlan } from "./camp-raising.js";
+import { trek, wagonAt, findTrack } from "./camp-walkin.js";
 
 export const OPENING_SCHEMA_VERSION = 2;
 
@@ -117,7 +123,7 @@ export function evaluateCampSite(world, cx, cy, { minRadius = getProvisional("op
       const occ = nameAt(tx, ty);
       if (isWet || isSteep || occ) {
         blockedTiles++;
-        if ((Math.abs(dx) <= 2 && Math.abs(dy) <= 2) || (dx === 3 && dy >= -1 && dy <= 0)) {
+        if (Math.abs(dx) <= 2 && dy >= -2 && dy <= 3) {
           if (isWet) reasons.push(`Water tile inside core camp footprint at (${tx}, ${ty}).`);
           else if (isSteep) reasons.push(`Steep terrain inside core camp footprint at (${tx}, ${ty}).`);
           else reasons.push(`Occupied tile (${occ}) inside core camp footprint at (${tx}, ${ty}).`);
@@ -171,14 +177,14 @@ export function evaluateCampSite(world, cx, cy, { minRadius = getProvisional("op
     minClearRequired,
     advantages,
     footprint: { x0: cx - 1, y0: cy - 1, w: 3, h: 3 },
-    stagingArea: { id: "temp_staging", x0: cx + 2, y0: cy - 1, w: 2, h: 2 },
-    wagonBays: [
-      { id: "bay_0", x: cx + 2, y: cy + 2 },
-      { id: "bay_1", x: cx, y: cy + 2 },
-      { id: "bay_2", x: cx - 2, y: cy + 2 },
-    ],
+    ...campGround(cx, cy),
   };
 }
+/* where the stockpile lies and the wagons stop, round the middle of a camp (camp-raising.js has the plan of it) */
+export const campGround = (cx, cy) => ({
+  stagingArea: { id: "temp_staging", x0: cx + .5 + ROW.x0, y0: cy + .5 + ROW.y - .32, w: ROW.x1 - ROW.x0, h: .64 },
+  wagonBays: PARK.map((p, i) => ({ id: `bay_${i}`, x: cx + .5 + p.x, y: cy + .5 + p.y, yaw: p.yaw })),
+});
 
 export function suggestDefaultCampSite(world, center = [2500, 2500], { searchRadius = 12, step = 4 } = {}) {
   const [cx0, cy0] = center;
@@ -196,13 +202,6 @@ export function suggestDefaultCampSite(world, center = [2500, 2500], { searchRad
     alternatives: candidates.filter((c) => c.valid && c !== best).slice(0, 3),
     allEvaluated: candidates.length,
   };
-}
-
-export function unloadTrip(journey, wagon) {
-  const t = Math.max(0, Math.min(3, journey.unloadTime / journey.unload * 3 - wagon * .085));
-  const leg = t % 1;
-  return { drops: Math.floor(t + .5), trip: Math.min(2, Math.floor(t)), going: leg < .5,
-    fraction: leg <= .5 ? 2 * leg : 2 - 2 * leg };
 }
 
 function defaultSettlerName(i) {
@@ -230,13 +229,14 @@ export class OpeningFoundingController {
     // Only a fresh playable settlement starts with the manifest economy.
     // Legacy mid-founding saves already own their purse. Never grant or erase it.
     this.journey = world?.refugeeStart && !established
-      ? { ...getProvisional("opening.journey"), unloadTime: 0 } : null;
+      ? { ...getProvisional("opening.journey"), order: 2, unloadTime: 0 } : null;
 
-    /* Phase sequence: convoy_arriving -> site_selection -> wagons_pathing -> unloading_and_building -> camp_complete */
-    this.phase = this.established ? "camp_complete" : "convoy_arriving";
+    /* Phase sequence: site_selection -> wagons_pathing -> unloading_and_building -> camp_complete.
+       (convoy_arriving was the first until 31 Dec 2026: they came before he had chosen. A save from then goes on as site_selection.) */
+    this.phase = this.established ? "camp_complete" : "site_selection";
     this.elapsedSec = 0;
     this.campBuildProgressSec = this.established ? getProvisional("opening.camp_build_seconds") : 0;
-    this.campBuildRequiredSec = getProvisional("opening.camp_build_seconds");
+    this.campBuildRequiredSec = this.journey ? this.plan.T - this.plan.first : getProvisional("opening.camp_build_seconds");
     this.selectedSite = null;
     this.previewSite = null;
     this.campMaterialsConsumed = this.established;
@@ -261,11 +261,12 @@ export class OpeningFoundingController {
     /* Create physical starting wagons and record their cargo in OriginLedger */
     const wagonCount = Math.max(1, getProvisional("opening.starting_wagons"));
     this.wagons = [];
+    const shared = this.journey ? this.journey.loads : null;
     for (let i = 0; i < wagonCount; i++) {
       const templates = getProvisional("opening.wagon_templates");
       const tpl = templates[i % templates.length];
       const wagonId = `wagon_${i + 1}`;
-      const manifest = this.established ? {} : { ...tpl.manifest };
+      const manifest = this.established ? {} : { ...(shared?.[i] || tpl.manifest) };
       this.wagons.push({
         id: wagonId,
         kind: tpl.kind,
@@ -314,6 +315,18 @@ export class OpeningFoundingController {
     }
   }
 
+  /* The minute after the wagons have stopped, worked out from what they brought, and the walk before it. Neither is saved: both follow from what is */
+  get plan() {
+    const J = this.journey; if (!J) return null;
+    J.loads ||= getProvisional("opening.wagon_templates").slice(0, 3).map((q) => ({ ...q.manifest }));
+    return (this._plan ||= raisingPlan(J.loads));
+  }
+  get walk() {
+    const J = this.journey, s = this.selectedSite; if (!J || !s) return null;
+    const at = [s.x + .5, s.y + .5]; s.track ||= findTrack(this.world, at) || findTrack(null, at); /* (a town from before tonight has none yet) */
+    return (this._walk ||= trek(s.track, at, { speed: J.speed }));
+  }
+
   campCenter() {
     if (this.selectedSite) {
       return [this.selectedSite.x + 0.5, this.selectedSite.y + 0.5];
@@ -323,7 +336,7 @@ export class OpeningFoundingController {
 
   depot() {
     const area = this.selectedSite?.stagingArea;
-    return this.journey && area ? [area.x0 + 1, area.y0 + 1] : null;
+    return this.journey && area ? [area.x0 + area.w / 2, area.y0 + area.h / 2] : null;
   }
 
   // The route and the clearing must both be usable. No teleporting across rivers.
@@ -331,26 +344,15 @@ export class OpeningFoundingController {
     const site = evaluateCampSite(this.world, Math.round(cx), Math.round(cy));
     if (!site.valid || !this.journey) return site;
     const trees = this.world?.trees?.(site.x+.5,site.y+.5,9) || [];
-    if (trees.some(t => Math.abs(t.y-site.y-.5)<2.9 && t.x>site.x-2.45 && t.x<site.x+4)) {
+    if (trees.some(t => t.y-site.y>-2.6 && t.y-site.y<4 && Math.abs(t.x-site.x-.5)<2.6)) {
       site.valid=false;
       site.reasons.push("Trees stand in the camp.");
       return site;
     }
     if(trees.length) site.advantages.push("Timber nearby");
-    for (let i = 0; i < this.wagons.length; i++) {
-      const [x, y] = this.wagons[i].pos;
-      const bay = site.wagonBays[i % site.wagonBays.length];
-      const dx = bay.x + .5 - x, dy = bay.y + .5 - y;
-      const samples = Math.ceil(Math.hypot(dx, dy) * 2);
-      for (let j = 1; j <= samples; j++) {
-        const a = Math.floor(x + dx * j / samples), b = Math.floor(y + dy * j / samples);
-        if (this.world?.wet?.(a,b) || this.world?.steep?.(a,b) || this.world?.name?.(a,b)) {
-          site.valid = false;
-          site.reasons.push("The wagons need a clear path.");
-          return site;
-        }
-      }
-    }
+    /* The way in, as they will walk it: dry, not steep, nothing built on it, and between the trees (camp-walkin.js) */
+    site.track = findTrack(this.world, [site.x+.5, site.y+.5]);
+    if (!site.track) { site.valid = false; site.reasons.push("The wagons need a clear path."); }
     return site;
   }
 
@@ -371,23 +373,17 @@ export class OpeningFoundingController {
     }
   }
 
-  /* Advance convoy arrival to site selection */
+  /* A town from before 31 Dec 2026 whose people had come and were waiting: he chooses first now, and they set off when he has */
   arriveAtClearingEdge() {
     if (this.phase !== "convoy_arriving") return false;
     this.phase = "site_selection";
-    for (const w of this.wagons) w.state = "awaiting_site";
-    for (let i = 0; i < this.refugees.length; i++) {
-      this.refugees[i].state = "camp_idle";
-      this.refugees[i].routine = LIVING_CAMP_ROUTINES[i % LIVING_CAMP_ROUTINES.length];
-      this.refugees[i].assignment = `scouting_clearing:${this.refugees[i].routine}`;
-      this.refugees[i].routineTimerSec = 5 + (i % 4) * 2;
-    }
-    if (!this.previewSite) {
-      const center = [Math.round(this.entryPoint[0] + 12), Math.round(this.entryPoint[1])];
-      const options = suggestDefaultCampSite(this.world, center);
-      this.previewSite = [options.suggested, ...options.alternatives]
-        .map(s => this.checkSite(s.x, s.y)).find(s => s.valid) || this.checkSite(...center);
-    }
+    return this.survey();
+  }
+  /* The valley is looked over for him: a good clearing not far from where the lane comes out of the woods */
+  survey() {
+    if (this.phase !== "site_selection" || this.previewSite) return false;
+    const center = [Math.round(this.entryPoint[0] + 12), Math.round(this.entryPoint[1])], options = suggestDefaultCampSite(this.world, center);
+    this.previewSite = [options.suggested, ...options.alternatives].map(s => this.checkSite(s.x, s.y)).find(s => s.valid) || this.checkSite(...center);
     return true;
   }
 
@@ -404,13 +400,16 @@ export class OpeningFoundingController {
     }
     this.selectedSite = evaluation;
     this.pathStart = this.elapsedSec;
+    this._walk = null;
+    if (this.journey) this.journey.unloadTime = 0;
     this.phase = "wagons_pathing";
     for (let i = 0; i < this.wagons.length; i++) {
       const bay = evaluation.wagonBays[i % evaluation.wagonBays.length];
       const w = this.wagons[i];
-      w.targetBay = this.journey ? { ...bay, x: bay.x + .5, y: bay.y + .5 } : { ...bay };
-      w.heading = Math.atan2(w.targetBay.x - w.pos[0], w.targetBay.y - w.pos[1]);
+      w.targetBay = { ...bay };
+      w.heading = bay.yaw;
       this.wagons[i].state = "pathing_to_site";
+      if (this.journey) { const q = wagonAt(this.walk, i, 0); w.pos = [q.x, q.y]; }
     }
     for (let i = 0; i < this.refugees.length; i++) {
       this.refugees[i].state = "riding_convoy";
@@ -493,26 +492,13 @@ export class OpeningFoundingController {
       }
     }
 
-    if (this.phase === "convoy_arriving") {
-      if (this.journey) {
-        const { approach, distance } = this.journey;
-        const u = Math.min(1, this.elapsedSec / approach);
-        for (const [i, w] of this.wagons.entries()) {
-          w.pos[0] = this.entryPoint[0] - i * 2.2 + distance * u;
-        }
-        if (u >= 1) this.arriveAtClearingEdge();
-        return;
-      }
-      const approachSpeed = 2.4;
-      for (let i = 0; i < this.wagons.length; i++) {
-        this.wagons[i].pos = [this.wagons[i].pos[0] + approachSpeed * dt, this.wagons[i].pos[1]];
-      }
-      if (this.elapsedSec >= 2) this.arriveAtClearingEdge();
-      return;
-    }
+    if (this.phase === "convoy_arriving") this.arriveAtClearingEdge();
+    if (this.phase === "site_selection") { if (this.world) this.survey(); return; }
+    if (this.journey) { this.live(); return; }
 
+    /* A founding without the play (simulations and the old tests): the same order, without anybody to watch it */
     if (this.phase === "wagons_pathing") {
-      const speed = this.journey?.speed ?? 4; // tiles/sec
+      const speed = 4; // tiles/sec
       let allParked = true;
       for (const w of this.wagons) {
         if (!w.targetBay) continue;
@@ -540,29 +526,16 @@ export class OpeningFoundingController {
     if (this.phase === "unloading_and_building") {
       /* Physically transfer every unit from wagons -> yard:temp_staging in OriginLedger */
       let anyRemainingOnWagons = false;
-      if (this.journey) this.journey.unloadTime += dt;
       for (let wi = 0; wi < this.wagons.length; wi++) {
         const w = this.wagons[wi];
-        // Three trips per wagon. The render and ledger share the same clock.
-        // Each lot arrives at the yard when its bearer reaches it, even on reload.
-        if (this.journey) {
-          w.drops ??= 0;
-          const due = unloadTrip(this.journey, wi).drops;
-          if (due <= w.drops) {
-            if (w.state !== "parked_empty") anyRemainingOnWagons = true;
-            continue;
-          }
-          w.drops = due;
-        }
         let wagonLeft = 0;
         let wagonTotal = 0;
         for (const [commodity, qty] of Object.entries(w.manifest)) {
           wagonTotal += qty;
           if (qty > 0) {
-            const batch = this.journey ? Math.ceil(qty / (4 - w.drops))
-              : Math.min(qty, Math.max(1, Math.ceil(qty * Math.min(1, dt / 5))));
+            const batch = Math.min(qty, Math.max(1, Math.ceil(qty * Math.min(1, dt / 5))));
             w.manifest[commodity] = qty - batch;
-            const carrier = this.refugees[(wi + ((w.drops || 1) - 1) * this.wagons.length) % this.refugees.length]?.id || "refugee_01";
+            const carrier = this.refugees[wi % this.refugees.length]?.id || "refugee_01";
             this.ledger.recordTransfer({
               commodity,
               qty: batch,
@@ -579,7 +552,6 @@ export class OpeningFoundingController {
         if (wagonLeft === 0) w.state = "parked_empty";
       }
 
-      if (this.journey && (anyRemainingOnWagons || this.journey.unloadTime < this.journey.unload)) return;
       /* Once staging has camp materials, consume them into construction sink once */
       if (!this.campMaterialsConsumed) {
         const hasAll = Object.entries(getProvisional("opening.camp_build_cost")).every(
@@ -605,16 +577,60 @@ export class OpeningFoundingController {
         this.campBuildProgressSec = Math.min(this.campBuildRequiredSec, this.campBuildProgressSec + dt);
       }
 
-      if (!anyRemainingOnWagons && this.campMaterialsConsumed && this.campBuildProgressSec >= this.campBuildRequiredSec) {
-        this.phase = "camp_complete";
-        for (let i = 0; i < this.refugees.length; i++) {
-          this.refugees[i].state = "camp_idle";
-          this.refugees[i].routine = LIVING_CAMP_ROUTINES[i % LIVING_CAMP_ROUTINES.length];
-          this.refugees[i].assignment = `camp_routine:${this.refugees[i].routine}`;
-          this.refugees[i].routineTimerSec = 6;
-        }
-      }
+      if (!anyRemainingOnWagons && this.campMaterialsConsumed && this.campBuildProgressSec >= this.campBuildRequiredSec) this.settle();
     }
+  }
+  /* everything stands, and they sit down */
+  /* every remaining unit on the wagons goes into the stockpile in the ledger, so nothing is stranded invisible */
+  emptyWagonsToYard() {
+    const yard = { kind: "yard", id: "temp_staging" };
+    this.wagons.forEach((w, i) => {
+      for (const [g, qty] of Object.entries(w.manifest || {})) {
+        if (!(qty > 0)) continue;
+        const n = Math.min(qty, this.ledger.locationQty({ kind: "cart", id: w.id }, g));
+        if (n > 0) this.ledger.recordTransfer({ commodity: g, qty: n, fromLocation: { kind: "cart", id: w.id }, toLocation: yard, carrierId: this.refugees[i]?.id, tick: Math.round(this.elapsedSec) });
+        w.manifest[g] = qty - n;
+      }
+      if (!Object.values(w.manifest || {}).some((q) => q > 0)) { w.state = "parked_empty"; w.unloadProgress = 1; const bay = this.selectedSite?.wagonBays?.[i]; if (bay) w.pos = [bay.x, bay.y]; }
+    });
+  }
+  settle() {
+    if (this.wagons.some((w) => Object.values(w.manifest || {}).some((q) => q > 0))) return;
+    this.phase = "camp_complete";
+    this.campBuildProgressSec = this.campBuildRequiredSec;
+    for (let i = 0; i < this.refugees.length; i++) {
+      this.refugees[i].state = "camp_idle";
+      this.refugees[i].routine = LIVING_CAMP_ROUTINES[i % LIVING_CAMP_ROUTINES.length];
+      this.refugees[i].assignment = `camp_routine:${this.refugees[i].routine}`;
+      this.refugees[i].routineTimerSec = 6;
+    }
+  }
+
+  /* The walk in and the minute after it. Both are read off one clock, elapsedSec: a long step and many short ones come to the same, and so does a town that was closed in the middle */
+  live() {
+    const t = this.elapsedSec - this.pathStart, K = this.walk;
+    if (this.phase === "wagons_pathing") {
+      for (const [i, w] of this.wagons.entries()) { const q = wagonAt(K, i, t); w.pos = [q.x, q.y]; w.state = t < K.T[i] ? "pathing_to_site" : "unloading"; }
+      if (t < K.total) return;
+      this.phase = "unloading_and_building";
+      for (const [i, r] of this.refugees.entries()) { r.state = "unloading_and_building"; r.assignment = i < 4 ? "unloading_staging" : "camp_builder"; }
+    }
+    if (this.phase !== "unloading_and_building") return;
+    const P = this.plan; this.journey.unloadTime = t - K.total; this.book(P, this.journey.unloadTime);
+    this.campBuildProgressSec = Math.max(0, Math.min(this.campBuildRequiredSec, this.journey.unloadTime - P.first));
+    if (this.journey.unloadTime >= P.T) this.settle();
+  }
+  /* Every piece that has been taken or set down by now goes into the ledger, once: off the wagon into his hands, out of them onto the stack, and into what is built of it */
+  book(P, until) {
+    const J = this.journey, yard = { kind: "yard", id: "temp_staging" }; J.booked ??= 0;
+    for (; J.booked < P.events.length && P.events[J.booked].t <= until + 1e-9; J.booked++) {
+      const e = P.events[J.booked], id = this.refugees[e.by % this.refugees.length]?.id || "refugee_01", hands = { kind: "carrier", id }, q = { commodity: e.g, qty: Math.abs(e.n), tick: Math.round(this.pathStart + this.walk.total + e.t) };
+      if (e.what === "use") { this.ledger.recordConsumption({ ...q, fromLocation: hands, sink: "construction", sinkRef: { buildingId: "camp_main" } }); continue; }
+      const w = this.wagons[e.at], from = e.what === "take" ? { kind: "cart", id: w.id } : e.what === "draw" ? yard : hands;
+      this.ledger.recordTransfer({ ...q, fromLocation: from, toLocation: e.what === "put" ? yard : hands, carrierId: id });
+      if (e.what === "take") { w.manifest[e.g] -= q.qty; const l = P.loads[e.at], sum = (o) => Object.values(o).reduce((a, b) => a + b, 0); w.unloadProgress = 1 - sum(w.manifest) / Math.max(1, sum(l)); if (w.unloadProgress >= 1) w.state = "parked_empty"; }
+    }
+    this.campMaterialsConsumed = !P.events.slice(J.booked).some((e) => e.what === "use");
   }
 
   summary() {
@@ -669,7 +685,7 @@ export class OpeningFoundingController {
   toJSON() {
     return {
       schemaVersion: this.schemaVersion,
-      journey: this.journey && { ...this.journey },
+      journey: this.journey && structuredClone(this.journey),
       established: this.established,
       bedsPerStartingHouse: this.bedsPerStartingHouse,
       startingPopulation: this.startingPopulation,
@@ -698,7 +714,8 @@ export class OpeningFoundingController {
       skipInitLedger: true,
       established: Boolean(raw.established),
     });
-    ctrl.journey = raw.journey ? { ...raw.journey } : null;
+    ctrl.journey = raw.journey ? { ...getProvisional("opening.journey"), ...structuredClone(raw.journey) } : null;
+    ctrl._plan = null;
     ctrl.phase = raw.phase || (ctrl.established ? "camp_complete" : "convoy_arriving");
     ctrl.elapsedSec = Number(raw.elapsedSec) || 0;
     ctrl.campBuildProgressSec = Number(raw.campBuildProgressSec) || 0;
@@ -715,6 +732,18 @@ export class OpeningFoundingController {
       assignment: r.assignment || (r.routine ? `camp_routine:${r.routine}` : "camp_settler"),
     }));
     ctrl.wagons = structuredClone(raw.wagons || []);
+    if (ctrl.phase === "convoy_arriving") ctrl.phase = "site_selection";
+    if (ctrl.journey && ctrl.journey.order !== 2) ctrl.reorder();
     return ctrl;
+  }
+
+  /* A founding that was begun before 31 Dec 2026. Nothing of it is lost: what has been chosen stays chosen, and whoever was under way or unloading sets off once more with everything on the wagons */
+  reorder() {
+    const J = this.journey, yard = { kind: "yard", id: "temp_staging" }, s = this.selectedSite, templates = getProvisional("opening.wagon_templates"); J.order = 2; J.unloadTime = 0; J.booked = 0; delete J.approach; delete J.distance; delete J.unload;
+    Object.assign(J, { speed: getProvisional("opening.journey").speed }); if (s) Object.assign(s, campGround(s.x, s.y)); this.previewSite = null;
+    if (this.phase === "camp_complete") { this.emptyWagonsToYard(); this.wagons.forEach((w, i) => { const q = s?.wagonBays[i]; if (q) w.pos = [q.x, q.y]; }); return; }
+    if (this.phase === "unloading_and_building" && this.campMaterialsConsumed) { /* camp cost already consumed from the stockpile: what is still on the wagons joins it there, never stranded, and the cost is not taken twice */ this.emptyWagonsToYard(); J.unloadTime = this.plan.T; J.booked = this.plan.events.length; this.settle(); return; }
+    for (const [i, w] of this.wagons.entries()) { delete w.drops; w.unloadProgress = 0; for (const [commodity, all] of Object.entries(templates[i]?.manifest || {})) { const back = Math.min(all - (w.manifest[commodity] || 0), this.ledger.locationQty(yard, commodity)); if (back > 0) { this.ledger.recordTransfer({ commodity, qty: back, fromLocation: yard, toLocation: { kind: "cart", id: w.id }, carrierId: this.refugees[i]?.id, tick: Math.round(this.elapsedSec) }); w.manifest[commodity] = (w.manifest[commodity] || 0) + back; } } }
+    J.loads = this.wagons.map((w) => ({ ...w.manifest })); this._plan = null; this.campBuildRequiredSec = this.plan.T - this.plan.first; this.campBuildProgressSec = 0; if (this.phase !== "site_selection") { this.phase = "wagons_pathing"; this.pathStart = this.elapsedSec; }
   }
 }

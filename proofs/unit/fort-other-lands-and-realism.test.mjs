@@ -27,22 +27,22 @@ test("Section 10: Neighboring lands carry a lazy-spawn flag (no map), apply pers
   for (const land of ctrl.lands.values()) {
     assert.equal(land.spawned, false);
   }
-  const visit1 = ctrl.visitLand("land_astra_mark", { day: 5 });
+  const visit1 = ctrl.visitLand("rivergate", { day: 5 });
   assert.equal(visit1.ok, true);
   assert.equal(visit1.firstSpawn, true);
-  const visit2 = ctrl.visitLand("land_astra_mark", { day: 6 });
+  const visit2 = ctrl.visitLand("rivergate", { day: 6 });
   assert.equal(visit2.firstSpawn, false);
-  assert.equal(ctrl.lands.get("land_duet_vale").spawned, false);
+  assert.equal(ctrl.lands.get("lantern_vale").spawned, false);
 
   /* Trade-loving personality amplifies trade_dependence and climbs influence stages */
-  const inf1 = ctrl.applyInfluenceAction("land_astra_mark", "trade_dependence", 50, { day: 10 });
+  const inf1 = ctrl.applyInfluenceAction("rivergate", "trade_dependence", 50, { day: 10 });
   assert.equal(inf1.ok, true);
   assert.equal(inf1.influence, 75);
   assert.equal(inf1.stage, "alliance");
   assert.equal(ctrl.countAlliedOrHigher(), 1);
 
   /* Coercion grows influence fast on fearful/military rulers but adds resentment, rebellion risk, and king spillover */
-  const coerce = ctrl.applyInfluenceAction("land_claude_ridge", "military_coercion", 30, { day: 12 });
+  const coerce = ctrl.applyInfluenceAction("ironwood", "military_coercion", 30, { day: 12 });
   assert.ok(coerce.influence > 30);
   assert.ok(coerce.resentment > 0);
   assert.ok(coerce.rebellionRisk > 0);
@@ -50,7 +50,7 @@ test("Section 10: Neighboring lands carry a lazy-spawn flag (no map), apply pers
 
   const restored = OtherLandsController.fromJSON(ctrl.toJSON());
   assert.equal(restored.countAlliedOrHigher(), 1);
-  assert.equal(restored.lands.get("land_astra_mark").spawned, true);
+  assert.equal(restored.lands.get("rivergate").spawned, true);
 });
 
 test("Section 10: Ledger-backed transfer records and named population outlets log edge events (event-only, not rendered)", () => {
@@ -60,7 +60,7 @@ test("Section 10: Ledger-backed transfer records and named population outlets lo
   const store = { wood: 100, gold: 50 };
 
   const caravan = ctrl.dispatchResourceTransfer({
-    landId: "land_astra_mark",
+    landId: "rivergate",
     kind: "trade_caravan",
     cargo: { wood: 40 },
     store,
@@ -69,7 +69,7 @@ test("Section 10: Ledger-backed transfer records and named population outlets lo
   });
   assert.equal(caravan.ok, true);
   assert.equal(store.wood, 60);
-  assert.equal(ledger.locationQty({ kind: "offmap_transit", id: "land_astra_mark" }, "wood"), 40);
+  assert.equal(ledger.locationQty({ kind: "offmap_transit", id: "rivergate" }, "wood"), 40);
   assert.equal(ledger.checkConservation().ok, true);
 
   /* Non-lethal population outlet: named identities depart at map edge, vacate jobs, and return when scheduled */
@@ -77,7 +77,7 @@ test("Section 10: Ledger-backed transfer records and named population outlets lo
   reg.assign("university_1", "npc_001");
   const exp = ctrl.dispatchPopulationOutlet({
     outletType: "research_expedition",
-    landId: "land_glass_spire",
+    landId: "glass_reach",
     people: [{ id: "npc_001", name: "Maren the Scribe" }],
     assignmentRegistry: reg,
     day: 10,
@@ -153,12 +153,12 @@ test("Section 11: 1300 Realism scales forgivingly early, applies 14/16/18 age th
 test("audit: unknown influence channel / invalid amount rejected; per-channel contributions tracked", () => {
   const ctrl = new OtherLandsController();
   assert.equal(INFLUENCE_CHANNELS.length, 6);
-  assert.equal(ctrl.applyInfluenceAction("land_astra_mark", "bribe_everyone", 1000).ok, false);
-  assert.equal(ctrl.applyInfluenceAction("land_astra_mark", "prestige", 0).ok, false);
-  assert.equal(ctrl.applyInfluenceAction("land_astra_mark", "prestige", -5).ok, false);
-  assert.equal(ctrl.applyInfluenceAction("land_astra_mark", "prestige", NaN).ok, false);
-  assert.equal(ctrl.lands.get("land_astra_mark").influence, 0, "rejected actions change nothing");
-  const ok = ctrl.applyInfluenceAction("land_astra_mark", "prestige", 10, { day: 1 });
+  assert.equal(ctrl.applyInfluenceAction("rivergate", "bribe_everyone", 1000).ok, false);
+  assert.equal(ctrl.applyInfluenceAction("rivergate", "prestige", 0).ok, false);
+  assert.equal(ctrl.applyInfluenceAction("rivergate", "prestige", -5).ok, false);
+  assert.equal(ctrl.applyInfluenceAction("rivergate", "prestige", NaN).ok, false);
+  assert.equal(ctrl.lands.get("rivergate").influence, 0, "rejected actions change nothing");
+  const ok = ctrl.applyInfluenceAction("rivergate", "prestige", 10, { day: 1 });
   assert.equal(ok.influenceByChannel.prestige, ok.delta);
   /* Provisional tables are flagged, not silently Joseph-approved. */
   for (const a of Object.values(RULER_PERSONALITY_ARCHETYPES)) {
@@ -171,16 +171,16 @@ test("audit: unknown influence channel / invalid amount rejected; per-channel co
 
 test("audit: transfer validation is atomic — empty/negative cargo, missing store, ledger mismatch move nothing", () => {
   const ctrl = new OtherLandsController();
-  assert.equal(ctrl.dispatchResourceTransfer({ landId: "land_astra_mark", cargo: {}, store: {} }).reason, "empty_cargo");
+  assert.equal(ctrl.dispatchResourceTransfer({ landId: "rivergate", cargo: {}, store: {} }).reason, "empty_cargo");
   assert.equal(
-    ctrl.dispatchResourceTransfer({ landId: "land_astra_mark", cargo: { wood: -50 }, store: { wood: 10 } }).ok,
+    ctrl.dispatchResourceTransfer({ landId: "rivergate", cargo: { wood: -50 }, store: { wood: 10 } }).ok,
     false,
   );
-  assert.equal(ctrl.dispatchResourceTransfer({ landId: "land_astra_mark", cargo: { wood: 5 } }).reason, "missing_store");
+  assert.equal(ctrl.dispatchResourceTransfer({ landId: "rivergate", cargo: { wood: 5 } }).reason, "missing_store");
   const ledger = new OriginLedger();
   const store = { wood: 100 };
   const res = ctrl.dispatchResourceTransfer({
-    landId: "land_astra_mark", cargo: { wood: 40 }, store, originLedger: ledger, day: 1,
+    landId: "rivergate", cargo: { wood: 40 }, store, originLedger: ledger, day: 1,
   });
   assert.equal(res.ok, false);
   assert.equal(res.reason, "ledger_insufficient_resource");
@@ -194,20 +194,20 @@ test("audit: outlet identity checks — unnamed, duplicate, already-away rejecte
   const reg = new AssignmentRegistry();
   reg.assign("university_1", "npc_001");
   assert.equal(ctrl.dispatchPopulationOutlet({
-    outletType: "emigration", landId: "land_astra_mark", people: [{}], assignmentRegistry: reg, day: 1,
+    outletType: "emigration", landId: "rivergate", people: [{}], assignmentRegistry: reg, day: 1,
   }).reason, "unnamed_person");
   assert.equal(ctrl.dispatchPopulationOutlet({
-    outletType: "emigration", landId: "land_astra_mark",
+    outletType: "emigration", landId: "rivergate",
     people: [{ id: "npc_001", name: "Maren" }, { id: "npc_001", name: "Maren" }],
     assignmentRegistry: reg, day: 1,
   }).reason, "duplicate_person");
   assert.equal(reg.byPerson.has("npc_001"), true, "rejected dispatch vacates nothing");
   assert.equal(ctrl.dispatchPopulationOutlet({
-    outletType: "emigration", landId: "land_astra_mark",
+    outletType: "emigration", landId: "rivergate",
     people: [{ id: "npc_001", name: "Maren" }], assignmentRegistry: reg, day: 1,
   }).ok, true);
   assert.equal(ctrl.dispatchPopulationOutlet({
-    outletType: "pilgrimage", landId: "land_astra_mark",
+    outletType: "pilgrimage", landId: "rivergate",
     people: [{ id: "npc_001", name: "Maren" }], day: 2,
   }).reason, "person_already_away");
   /* Non-returnable emigrants arrive at the destination (travelDays=3). */
@@ -219,13 +219,13 @@ test("audit: outlet identity checks — unnamed, duplicate, already-away rejecte
 
 test("audit: restore recomputes stage from influence and deep-copies state", () => {
   const ctrl = new OtherLandsController();
-  ctrl.applyInfluenceAction("land_astra_mark", "trade_dependence", 50, { day: 1 });
+  ctrl.applyInfluenceAction("rivergate", "trade_dependence", 50, { day: 1 });
   const snap = ctrl.toJSON();
   snap.lands[0][1].stage = "contact"; // corrupt stored stage
   snap.lands[0][1].influenceByChannel.trade_dependence = 999;
   const restored = OtherLandsController.fromJSON(snap);
-  assert.equal(restored.lands.get("land_astra_mark").stage, "alliance");
-  assert.equal(ctrl.lands.get("land_astra_mark").influenceByChannel.trade_dependence, 75);
+  assert.equal(restored.lands.get("rivergate").stage, "alliance");
+  assert.equal(ctrl.lands.get("rivergate").influenceByChannel.trade_dependence, 75);
 });
 
 test("audit: realism guardrails — ethnic/religious attribution blocked in disease/crime/burial/obligation text", () => {

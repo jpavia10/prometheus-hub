@@ -36,16 +36,17 @@ export const LOCATIONS = [
 // Noise is evaluated once on load, never per frame. The two lowland
 // channels share a floodplain. The last few metres of the harbour are
 // deliberately sheltered from coast noise, to preserve a deep approach.
-function paint(land) {
+function paint(land, radius=HN/2) {
   const H = land.H = new Float32Array(HN*HN), F = land.F = new Uint8Array(HN*HN);
   const banks = Float32Array.from({length:HN}, (_,i) => shore((i+.5)*CELL));
   const woods = land.grove = groves([2500,2500]);
-  for(let j=0, k=0;j<HN;j++){
+  for(let j=HN/2-radius;j<HN/2+radius;j++){
     const y=(j+.5)*CELL;
     const river=2290+148*Math.sin(y/201)+57*Math.sin(y/73)+17*Math.sin(y/26);
     const fork=river-1.18*(1900-y)+105*Math.sin((y-1900)/115);
     const brook=3510+158*Math.sin(y/342)+40*Math.sin(y/71)+16*Math.sin(y/26);
-    for(let i=0;i<HN;i++,k++){
+    for(let i=HN/2-radius;i<HN/2+radius;i++){
+      const k=j*HN+i;
       const x=(i+.5)*CELL, d=banks[i]-y;
       if(d < -115){ H[k]=WATER-13; continue; }
       const home=Math.hypot(x-2500,y-2500), quay=Math.hypot(x-2500,y-2720);
@@ -74,12 +75,14 @@ function paint(land) {
     }
   }
 }
-export function homeland() {
+export function homeland({simulationOnly=false}={}) {
   const index={v:1,version:"kingdoms-1",hash:"hearthvale-1",map:MAP,
     plots:[{owner:"joseph",center:[2500,2500],radius:PLOT/2,name:"Hearthvale",color:"#cfab60",count:0}],
     landforms:[],roads:[],highways:PASSES,kingdoms:true};
   const land=new Land(index);
-  paint(land);
+  // Inactive simulation needs collision samples for the settlement and
+  // patrol margin only. No textures, vegetation batches or render graph.
+  paint(land,simulationOnly?128:HN/2);
   const world=new World(index,land,{joseph:[]});
   world.sharedJoseph=[];
   return world;

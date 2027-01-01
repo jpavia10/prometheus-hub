@@ -1,5 +1,22 @@
 # FLEET CONTEXT — 2026-12-31 — read me
 
+## ADOPTION RECORD — 2027-01-01 02:53 PST — PR #473 INTEGRATION
+
+**J-DIRECT adoption act; J-ADOPTED:ChatGPT content.** Joseph said
+"Adopt PR473 integration recommendation and proceed". Adopted: integrate
+the single-active-world architectural foundation now after focused checks,
+make it the default, stop developing the obsolete six-town/AI-territory
+map, do not approve current terrain quality, begin masterpiece
+handcrafted-map redevelopment immediately after integration, and do not
+declare world redevelopment complete. Sebastian owns integration and
+reconciles Claude #470-472 preserving housing, architectural variety and
+refugee arrival; Astra's resources are reserved for complete terrain
+redevelopment from the clean integrated foundation. Rollback: fort211
+`fa8856f3`. Integrated fort212-215 (PR #473, Claude #472/#470/#471 with
+Sebastian cart-only logs/beams, legacy wagon recovery, and plain/carrying
+fixes). Provisional camp-cart constants are registered, not Joseph-approved.
+Joseph device acceptance owed; terrain not approved.
+
 ## ADOPTION RECORD — 2026-12-31 21:28 PST — READ WITH LATEST OWNER CORRECTION
 
 **J-DIRECT adoption act; J-ADOPTED:ChatGPT content.** Joseph tapped

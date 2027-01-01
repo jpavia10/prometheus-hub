@@ -23,9 +23,9 @@ import {
   createUnlockSplashController,
 } from "../../pillars/mythos/fort/js/fort-live-ui.js";
 
-test("PR #9 Audit: provisional registry has 41 flagged entries and satire_explicitness defaults to subtle_archetype", () => {
+test("PR #9 Audit: provisional registry has 43 flagged entries and satire_explicitness defaults to subtle_archetype", () => {
   const audit = auditProvisionalRegistry();
-  assert.equal(audit.count, 41, `Expected 41 provisional constants, got ${audit.count}`);
+  assert.equal(audit.count, 43, `Expected 43 provisional constants, got ${audit.count}`);
   assert.equal(audit.unflaggedCount, 0);
   assert.equal(getProvisional("oppressor.satire_explicitness"), "subtle_archetype");
   assert.equal(new OppressorRegimeController().explicitness, "subtle_archetype");
@@ -165,7 +165,7 @@ test("PR #14 Priority 1: three populations reconciled to 9 named settlers with z
   assert.equal(r.baseCampBeds, 9);
   assert.equal(r.opening.startingPopulation, 9);
   assert.equal(r.opening.established, false);
-  assert.equal(r.opening.phase, "convoy_arriving");
+  assert.equal(r.opening.phase, "site_selection", "he chooses the clearing first (Joseph, 31 Dec 2026, 20:37)");
   /* Zero phantom working beds or production before camp is founded */
   assert.equal(r.beds, 0);
   assert.equal(r.folk, 0);
@@ -199,7 +199,7 @@ test("PR #14 Priority 1: playable real-time founding via Realm.step(dt), establi
   };
   const r = new Realm(flatWorld);
 
-  /* Real-time convoy arrival -> site_selection */
+  /* time passes while he chooses, and nothing happens without him */
   for (let i = 0; i < 30; i++) r.step(0.1);
   assert.equal(r.opening.phase, "site_selection");
 
@@ -251,10 +251,22 @@ test("PR #14 Priority 1: playable real-time founding via Realm.step(dt), establi
     S: { project: () => [100, 100] },
     L: { heightAt: () => 0 },
   };
-  const drew = drawOpeningConvoy(fakeCrowd, fakeT, 1, 1, 1.5, () => { pushed.folk++; }, () => true);
-  assert.equal(drew, true);
-  assert.deepEqual(pushed.kit.filter(n=>!n.startsWith("s_")), ["bolster","wagon","tipper"], "three distinct wagons");
-  assert.equal(pushed.kit.filter(n=>n.startsWith("s_")).length,6,"timber and stone loaded on wagons");
+  /* a town on the map, with the play in it: nobody there while he chooses, all of them once they come */
+  const played = { ...flatWorld, refugeeStart: true, entryPoint: [2473, 2483] };
+  const walk = new Realm(played);
+  fakeCrowd.realm = walk;
+  const draw = () => { Object.assign(pushed, { kit: [], crew: 0, under: 0, folk: 0 }); return drawOpeningConvoy(fakeCrowd, fakeT, 1, 1, 1.5, () => { pushed.folk++; }, () => true); };
+  walk.step(0.1);
+  assert.equal(draw(), true);
+  assert.equal(pushed.kit.length + pushed.crew + pushed.folk, 0, "an empty valley while he chooses");
+  assert.equal(walk.opening.confirmCampSite(walk.opening.previewSite.x, walk.opening.previewSite.y).ok, true);
+  for (let i = 0; i < 50; i++) walk.step(0.1);
+  assert.equal(draw(), true);
+  assert.deepEqual(pushed.kit.filter(n=>/^camp_(wain|cover|tumbril)$/.test(n)), ["camp_wain","camp_cover","camp_tumbril"], "three distinct wagons");
+  assert.equal(pushed.kit.filter(n=>n==="millSpinCampWheel").length, 12, "twelve wheels, turning by themselves");
+  /* what is seen on the wagons is what they carry, one by one */
+  for (const [kit, n] of [["ys_log", 164], ["ys_beam", 39], ["ys_plank", 49], ["p_stone", 74], ["p_iron", 12], ["ys_billet", 20], ["camp_sack", 12], ["p_coffer", 1]])
+    assert.equal(pushed.kit.filter(k=>k===kit).length, n, kit);
   assert.equal(pushed.crew, 6, "6 pulling horses drawn in 3D");
   assert.equal(pushed.folk, 9, "all 9 named founding refugees drawn in 3D");
 

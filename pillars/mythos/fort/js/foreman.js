@@ -85,10 +85,10 @@ export function worksLine(R) {
 }
 
 /* ---------- beds ---------- */
-export const CAMP = 6; /* the settlers' camp hold six (realm.js: beds starts at six) */
+export const CAMP = 6; /* what the settlers' camp holds when nobody says. The town itself says (realm.js: campBeds): nine at first, and one less for every bed at home */
 /* how many people there are and how many beds, and where those sleep who have no home */
 export function beds(R) {
-  const V = R.people, n = V && V.L.length ? V.L.length : (R.folk || 0) + (R.army || 0), all = R.beds || 0, homes = Math.max(0, all - CAMP), out = V && V.L.length ? V.L.filter((p) => !p.h).length : Math.max(0, n - homes); return { n, all, homes, out, camp: Math.min(CAMP, out), open: Math.max(0, out - CAMP) };
+  const V = R.people, n = V && V.L.length ? V.L.length : (R.folk || 0) + (R.army || 0), all = R.beds || 0, tents = R.campBeds ?? CAMP, homes = Math.max(0, all - tents), out = V && V.L.length ? V.L.filter((p) => !p.h).length : Math.max(0, n - homes); return { n, all, homes, tents, out, camp: Math.min(tents, out), open: Math.max(0, out - tents) };
 }
 export const bedsLine = (R) => { const b = beds(R); return b.n > b.all ? `${big(b.all)} beds for ${big(b.n)} people` : b.out > 0 ? `${big(b.homes)} home ${b.homes === 1 ? "bed" : "beds"} for ${big(b.n)} people (${b.open ? `${big(b.out)} without a home` : `${big(b.camp)} in camp`})` : `Beds ${big(b.n)} of ${big(b.all)}`; };
 /* one sentence when somebody has no home, and what would help. per: how many a small house takes in */

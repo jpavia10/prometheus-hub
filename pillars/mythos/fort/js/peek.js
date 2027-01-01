@@ -2,14 +2,14 @@
 import { coreKey } from "./estate.js";
 import { drawStones, foodOrigin } from "./grist.js";
 import { furnish } from "./stores.js";
-import { RIGS } from "./traffic.js"; import { model } from "./draw.js"; import { insideOf, HEAD } from "./inside.js"; import { SIZED } from "./plan.js"; import { Mesh } from "./build.js";
+import { RIGS } from "./traffic.js"; import { model } from "./draw.js"; import { insideOf, HEAD } from "./inside.js"; import { SIZED } from "./plan.js"; import { lookName } from "./homes.js"; import { Mesh } from "./build.js";
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v, ease = (t) => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); }, fr = (v) => v - Math.floor(v), LIFT = 1.0, YARD = new Set(["winery", "lumber", "watermill"]);
 export class Peek {
   constructor(S, R) { this.S = S; this.R = R; this.on = null; this.uses = new Map(); this.can = new Map(); }
   /* the pieces a building is drawn as, where they stand: [key, x, y, z, yaw] */
   pieces(b) { const f = b.foot || [0, 0, 1, 1], x0 = b.x - f[0], y0 = b.y - f[1], o = []; for (const [k, q] of this.S.batches) { const key = k.slice(0, k.lastIndexOf("|")); if (!(/^(home|rest)_/.test(key) || key.startsWith("big_") || key.startsWith("core_") || key.startsWith(b.type + ":")) || !key.includes(b.type)) continue; const A = q.list.A, B = q.list.B; for (let i = 0; i < q.list.n; i++) { const x = A[i * 4], y = A[i * 4 + 1], z = A[i * 4 + 2]; if (x > x0 && x < x0 + f[2] && z > y0 && z < y0 + f[3] && !o.some((p) => p[0] === key)) o.push([key, x, y, z, A[i * 4 + 3], B[i * 4 + 3] || 1]); } } return o; }
   /* whether there is anything to see: asked by the card before it offers it */
-  look(b) { if (b.type === "mine") return this.R.deep && this.R.works && !this.R.free ? this.R.deep.inside(b) : null; const plan = b.foot && b.foot[5], key = (plan && SIZED.has(b.type) ? `home_${plan}_${b.foot[4]}_${b.foot[0]}.${b.foot[1]}_${b.type}:${b.level || 1}` : SIZED.has(b.type) ? `home_${SIZED.get(b.type)}_${b.rotation || 0}_0.0_${b.type}:${b.level || 1}` : (b.foot ? "big_" : "") + b.type + ":" + (b.level || 1)); if (!this.can.has(key)) this.can.set(key, insideOf(key, b.type, model, 1 + (b.x * 7 + b.y * 13) % 89)); return this.can.get(key); }
+  look(b) { if (b.type === "mine") return this.R.deep && this.R.works && !this.R.free ? this.R.deep.inside(b) : null; const plan = b.foot && b.foot[5], key = (plan && SIZED.has(b.type) ? `home_${plan}_${b.foot[4]}_${b.foot[0]}.${b.foot[1]}_${lookName(b.type, b.x, b.y)}:${b.level || 1}` : SIZED.has(b.type) ? `home_${SIZED.get(b.type)}_${b.rotation || 0}_0.0_${lookName(b.type, b.x, b.y)}:${b.level || 1}` : (b.foot ? "big_" : "") + b.type + ":" + (b.level || 1)); if (!this.can.has(key)) this.can.set(key, insideOf(key, b.type, model, 1 + (b.x * 7 + b.y * 13) % 89)); return this.can.get(key); }
   open(b, floor = 0) {
     const L = this.pieces(b);
     // With the mesh worker the plot can be selectable one frame before it

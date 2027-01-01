@@ -14,6 +14,12 @@ export const here = (storage) => ({ v: 1, fort: read(storage, KEY), realm: read(
 export async function take(o, storage, vault, keep = true) {
   const was = here(storage); let rev = was.fort ? +was.fort.rev || 0 : 0; if (vault) try { const t = await vault.get("joseph"); if (t) rev = Math.max(rev, +JSON.parse(t).rev || 0); } catch (_) { /* no second copy */ }
   if (keep && (sum(was).pieces || sum(was).men)) storage.setItem(BEFORE, JSON.stringify({ ...was, at: new Date().toISOString() }));
-  const s = o.fort ? decode(JSON.stringify(o.fort)) : { up: new Map(), del: new Set(), seq: 0, at: null, sent: null }; s.rev = Math.max(rev, s.rev || 0) + 1; s.dev = Math.random().toString(36).slice(2, 6); const t = encode(s); storage.setItem(KEY, t); if (storage.getItem(KEY) !== t) throw new Error("this browser didn't keep it"); if (vault) try { await vault.put("joseph", t); } catch (_) { /* the main save stands */ } /* the realm goes last, in one step: the game auto-saves it while the vault write waits, and an earlier removal would be undone by that save (restart kept the old stores, goal and soldiers) */ if (o.realm) storage.setItem(SAVE, JSON.stringify(o.realm)); else storage.removeItem(SAVE);
+  const s = o.fort ? decode(JSON.stringify(o.fort)) : { up: new Map(), del: new Set(), seq: 0, at: null, sent: null }; s.rev = Math.max(rev, s.rev || 0) + 1; s.dev = Math.random().toString(36).slice(2, 6); const t = encode(s);
+  if(storage.replaceTown) {
+    storage.replaceTown(t,o.realm);
+    if(vault)try{await vault.put("joseph",t);}catch(_){/* the atomic campaign stands */}
+    return;
+  }
+  storage.setItem(KEY, t); if (storage.getItem(KEY) !== t) throw new Error("this browser didn't keep it"); if (vault) try { await vault.put("joseph", t); } catch (_) { /* the main save stands */ } /* the realm goes last, in one step: the game auto-saves it while the vault write waits, and an earlier removal would be undone by that save (restart kept the old stores, goal and soldiers) */ if (o.realm) storage.setItem(SAVE, JSON.stringify(o.realm)); else storage.removeItem(SAVE);
 }
 export const before = (storage) => { const o = read(storage, BEFORE); return o && o.v === 1 ? o : null; };

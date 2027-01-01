@@ -6,6 +6,8 @@ import { MAT } from "./build.js";
 import { coreOf } from "./plan.js";
 import { KINDS, sortAt } from "./timber.js";
 import { effectiveBuilding, allocateStorage } from "./inventory.js";
+import { campYard, mark } from "./camp-stock.js";
+import { emptying } from "./camp-moving.js";
 
 const outdoor=5;
 const racks = [
@@ -161,9 +163,13 @@ function paintGranary(sites,q,floor) {
 export function paintStock(sites,floor,delta={}) {
   const {R,S,L}=sites;
   if(R.free)return;
-  const plan=townStores(R,delta,L);
+  let plan=townStores(R,delta,L);
+  /* what the refugees brought lies where they put it, and is carried from there into the first store that stands (camp-stock.js, camp-moving.js) */
+  const own=R.opening?.journey, seen=own&&emptying(R,plan,delta,d=>townStores(R,d,L)); if(seen)plan=seen.plan;
   for(const q of plan.granaries)paintGranary(sites,q,floor);
+  if(own)seen.camp?campYard(sites,seen.camp):mark(S,false);
   for(const {x,z,b,yaw,up,bays} of plan.yards){
+    if(own&&!b)continue;
     const [u,v]=S.project(x,L.heightAt(x,z),z), margin=Math.max(200,2.2*S.cam.z);
     if(u < -margin||v < -margin||u>S.w+margin||v>S.h+margin)continue;
     const c=Math.cos(yaw),s=Math.sin(yaw), f=b?.foot;

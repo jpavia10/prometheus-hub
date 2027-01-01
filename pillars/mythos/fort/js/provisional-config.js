@@ -3,7 +3,7 @@
    Every invented rate, threshold, weight, cost, capacity, probability, or
    duration MUST live here, marked PROVISIONAL — NOT JOSEPH-APPROVED, with the
    exact Joseph decision it awaits. Nothing here alters any Joseph-locked
-   constant (base food cap 700; hand caps stone 2 / beams never / planks 4 /
+   constant (base food cap 700; hand caps stone 2 / beams never / logs never / planks 4 /
    gold 200; carrying capacities). */
 
 export const PROVISIONAL_STATUS = "PROVISIONAL — NOT JOSEPH-APPROVED";
@@ -18,14 +18,16 @@ const REGISTRY = Object.freeze({
     awaitsDecision: "Joseph approval on starting wagon count and capacities after playable opening slice",
   },
   "opening.journey": {
-    value: Object.freeze({ approach: 9, distance: 7, speed: 1.55, unload: 13.5 }),
-    unit: "seconds, tiles, tiles per second, seconds",
+    /* speed: of the first wagon, a horse at a walk beside people (they walk 1.1). How far they are seen coming is as far as their track through the woods is long (camp-walkin.js).
+       How long unloading and setting up take follows from what is on the wagons and how fast people walk (camp-raising.js): the pace follows from the cart lots below */
+    value: Object.freeze({ speed: .85 }),
+    unit: "tiles per second",
     section: "Section 3",
     status: PROVISIONAL_STATUS,
     awaitsDecision: "Joseph playtest of the woodland approach and unloading pace",
   },
   "opening.camp_build_seconds": {
-    value: 45,
+    value: 45, /* only where nobody watches (simulations). In the game it takes as long as the nine of them need, camp-raising.js */
     unit: "seconds",
     section: "Section 3",
     status: PROVISIONAL_STATUS,
@@ -49,6 +51,22 @@ const REGISTRY = Object.freeze({
     section: "Section 3",
     status: PROVISIONAL_STATUS,
     awaitsDecision: "First timber load covers camp + actual level-one lumber bill. Stone covers camp, lumber and sawmill. Joseph to playtest these loads and capacities.",
+  },
+  "opening.camp_cart": {
+    /* Logs and beams are cart-only (Joseph hand caps). One handcart, slid on and off, never shouldered.
+       capacity: units on the cart for the stockpile-to-store move. */
+    value: Object.freeze({ carts: 2, lotLogs: 32, lotBeams: 32, capacity: 90, slideSecPerPiece: .06, pushSpeed: .75 }),
+    unit: "cart_lots",
+    section: "Section 3",
+    status: PROVISIONAL_STATUS,
+    awaitsDecision: "Joseph playtest of camp handcart lot size, capacity and pace (handcart capacity was not previously authorized)",
+  },
+  "opening.camp_pace": {
+    value: Object.freeze({ walk: 1.1, laden: 1.05 }),
+    unit: "tiles per second",
+    section: "Section 3",
+    status: PROVISIONAL_STATUS,
+    awaitsDecision: "Joseph playtest of camp walking pace",
   },
   "opening.camp_build_cost": {
     value: Object.freeze({ logs: 10, planks: 16, beams: 6, stone: 8 }),
@@ -239,7 +257,7 @@ const REGISTRY = Object.freeze({
     status: PROVISIONAL_STATUS,
     awaitsDecision: "Joseph lock on inter-land influence progression stages",
   },
-  /* PR #404 — Independent kingdoms (opt-in ?kingdoms=1 only) */
+  /* PR #404 — Independent kingdoms (provisional campaign tuning) */
   "kingdoms.trade_prices": { value: Object.freeze({ food: 5, wood: 4, iron: 12, stone: 6 }), unit: "gold_per_lot", section: "PR404", status: PROVISIONAL_STATUS, awaitsDecision: "Joseph approval on foreign merchant prices after playing opt-in kingdoms" },
   "kingdoms.trade_lot_units": { value: 10, unit: "units_per_lot", section: "PR404", status: PROVISIONAL_STATUS, awaitsDecision: "Joseph approval on merchant lot size" },
   "kingdoms.trade_stay_days": { value: 1, unit: "game_days", section: "PR404", status: PROVISIONAL_STATUS, awaitsDecision: "Joseph approval on merchant offer stay duration" },

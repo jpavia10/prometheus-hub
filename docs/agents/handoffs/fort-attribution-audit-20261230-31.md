@@ -6,6 +6,18 @@ obvious Joseph-typed/voice material differentiated from pasted material.
 This audit does that at substantive-claim level. It does **not** infer Joseph
 adoption from a paste alone.
 
+## Addendum — 2027-01-01 PR #473 adoption
+
+- Adoption act "Adopt PR473 integration recommendation and proceed":
+  **J-DIRECT**. Recommendation content: **J-ADOPTED:ChatGPT**, not Joseph
+  wording. Scope: foundation integration/default, obsolete map stopped,
+  terrain not approved, masterpiece map next, redevelopment not complete,
+  Sebastian integration owner, Astra terrain from clean foundation.
+- Claude order #472 then #470 then #471 and leave sawyers/stores:
+  relayed Claude instruction, Joseph-authorized by proceed direction.
+- Sebastian fixes (SEB): cart-only logs/beams, legacy wagon recovery,
+  plain/carrying split, provisional cart constants (not Joseph-approved).
+
 ## Classification key
 
 - **J-DIRECT** — Joseph typed, spoke, tapped an option, or sent a screenshot

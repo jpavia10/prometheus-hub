@@ -8,6 +8,19 @@ are preserved — not sanitized into vague suggestions, nothing silently omitted
 Status per item: outstanding / assigned / implemented / verified / owner-accepted.
 Implementation alone is NOT owner acceptance.
 
+## 2027-01-01 · Joseph adoption + integration status (fort212-215)
+
+- J-DIRECT: Joseph adopted PR #473 integration recommendation and directed
+  proceed; content J-ADOPTED:ChatGPT. Single-active-world default;
+  obsolete AI-town map stopped; terrain NOT approved; masterpiece
+  handcrafted map next (Astra); world redevelopment not complete.
+- Implemented (not owner-accepted): fort212 foundation, fort213 walk-in
+  camp/unloading/stockpile/tents with cart-only logs/beams + legacy wagon
+  recovery, fort214 payday/beds/null, fort215 house variation.
+- Joseph Galaxy acceptance owed: arrival/camp, Atlas road/sea visit/return,
+  payday/beds, house variation far view. Provisional camp-cart values
+  await his playtest.
+
 ## Joseph — Direct feedback
 
 ### 2026-12-29 · Internal storage and physical collection (direct)
@@ -2741,3 +2754,25 @@ Looked at and already right in the current build: the Opening Goals panel goes w
   Batch 005 rendered status preserved.
 - Sequence: Batch 006 fort211 lands before Claude #472/#470/#471.
   Implementation is not owner acceptance.
+
+## Claude — small fixes from Sebastian's Batches 2 and 3 (2026-12-31 22:00 PST, claude/fort-gold-beds)
+
+Done under Joseph's words of 20:24 ("any low-effort glitches or improvements left by me or Muse on the feedback file"). None of this is accepted by Joseph, and nothing here was tried on his phone.
+
+- **Gold drains silently (Batches 2 and 3): cause found.** It is payday. Every seven minutes everyone with work gets 4 gold out of the treasury. The town announced it, and nothing on the page listened. Now there is a notice ("Payday: 36 gold in wages for 9 people, 5 back in rent and tax."), the treasury has a line for wages and when they are next due, its forecast counts them (it said "Steady" while the chest emptied), and the book of the stores calls it "wages on payday". **The wages themselves are unchanged and wait for Joseph:** a camp of nine that earns no gold pays about 31 every seven minutes, so 150 gold last about half an hour.
+- **Train takes gold and gives no soldier (Batch 2):** training refuses with its reason before it takes anything, and a soldier does come, but only a drum said so. When the last one he paid for is trained, a notice says so and "Show me" goes to him.
+- **Floor dialog "null" (Batch 2): fixed.** The card printed the word while the floors were open. Every other place that puts something on the page was checked for the same mistake; there is no second one.
+- **Beds (Batches 2 and 3): the words were wrong, the count was right.** The camp was always taken for six beds. Now: "0 home beds for 9 people (9 in camp)" before a house stands, and with three cottages "6 home beds for 9 people (3 in camp)". The total stays 9 until homes hold more than nine, because each bed at home replaces one in the tents. The tents still vanish with the first home; that is mended with the camp (claude/fort-camp).
+- **Already on main with fort209:** "waits for beams" with beams in store, notices that stack and flash, and the version number (on the save sheet).
+- **Not done, and not small:** gates, walls and stairs are excused from needing builders by rule (realm.js, needsCrew), so they stand at once. They need a building order of their own, like the houses. Claude's, after the camp, the lumber camp and the sawmill.
+- **Left to others:** how true the raid's time of arrival is, and how a raid ends (Astra's raid and journey work); haze over the town at night.
+
+## Claude — houses in a row no longer look alike (2026-12-31 22:35 PST, claude/fort-rows)
+
+From the direction Joseph adopted at 21:28, number 29 (**J-DIRECT** there): "ten houses in a row must not look cookie-cutter identical; logical randomized roof/building variation within coherent architectural styles", kept across reloads, with working geometry and paths.
+
+- Every cottage, house and townhouse has one of five looks: new, old or mossy straw (red, brown or ochre tiles and slate from level 3), a roof 7 % flatter to 17 % steeper, thin or deep thatch, five washes on the walls, younger or older oak, other shutters. Three of the five have a second form of roof: the top of the gable leans in at one end or at both.
+- Which one follows from the tile the house stands on. Neighbours up to four tiles apart along or across a street always differ, and it is the same house after every reload and when it is made bigger. A house that is moved takes the look of its new place.
+- The same in all five: price, floor plan, doors, where he can walk, and the goods on the staging ground. A leaning roof has its own rafters and laths while it goes up.
+- Status: **in a pull request; not accepted by Joseph, not tried on his phone.** 18 houses in one picture take 33 draw calls instead of 21; the triangles are the same.
+- Not done: other buildings (the inn, the smithy and so on) still look alike, and he can't choose a look himself yet.

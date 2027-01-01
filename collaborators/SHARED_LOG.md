@@ -1,3 +1,9 @@
+## 2027-01-01 · Sebastian · PR #473 + Claude #472/#470/#471 integration (fort212-215)
+
+Joseph adopted the PR #473 integration recommendation (J-DIRECT adoption act; recommendation content J-ADOPTED:ChatGPT): integrate the single-active-world foundation now as the default, stop developing the obsolete six-town/AI-territory map, do not approve current terrain quality, begin masterpiece handcrafted-map redevelopment immediately after integration, do not declare world redevelopment complete. Sebastian owns integration; Astra returns to a clean integrated foundation for terrain. Rollback point: fort211 fa8856f3.
+
+fort212 PR #473: one home territory default, four provisional persistent kingdoms, Atlas travel by road/sea, home headless during visit, earlier saves separate. fort213 Claude #472 reconciled preserving arrival: nine walk in, wagons unloaded piece by piece, stockpile depletes, tents from parts; Sebastian fixes: logs/beams cart-only per Joseph hand caps (two handcarts, provisional constants registered opening.camp_cart/camp_pace, NOT Joseph-approved), legacy half-built camp wagon goods recovered into stockpile with camp cost not taken twice. Camp tests 20/20. fort214 Claude #470 payday/beds/null. fort215 Claude #471 house variation with plain/carrying split so far view keeps variation and ghost does not clobber shadow LOD. Audit fixes: cloud sync key passthrough, invalid-site save refused before write, legacy convoy migration, raid alert on said, siege/forced/raiders persist across save/travel. Rows/payday/beds/campaign tests 17/17. Claude sawyers/stores branches left for Claude. Joseph Galaxy acceptance owed for all; terrain not approved.
+
 ## 2027-01-01 · Sebastian · Neon PR26 Batch006 portraits (fort211)
 
 Joseph approved Batch006 merge and start Batch007, and explicitly approved processing reconciled tree despite execution-risk check. 200 portraits npc_0201-0240, 29 magical/11 core, avg 34.5KB max 43.4KB, cumulative 1200/2500. Shipped .webp.b64; test adapted to b64 decode. Audit PASS 9/10, tests 12/12. Lands before Claude #472/#470/#471. Joseph acceptance owed.
@@ -9,6 +15,12 @@ Joseph exact-reel directive. Cratered Moon slides over glowing Sun, eclipse vort
 ## 2026-12-31 · Sebastian · Claude PR #462/#463 flashing + title page (fort209)
 
 Joseph directed title page and authorized low-effort glitch fixes. Notices stop flashing (root-cause perch measurement), site waits truth, Train soldiers drill, version readout; loading → Load/Start/Settings → film every time with Skip → town/camp choice. Merged onto fort208; targeted tests 58/58 rerun. Stamp/cache fort209. Joseph Galaxy acceptance owed; arrival/camp/stockpile still fix round.
+
+## 2026-12-31 · Claude · The Fort, where the gold goes, and the beds (claude/fort-gold-beds)
+Gold that vanished was payday, and nothing said so: now a notice, a line and a true forecast in the treasury. Beds in the camp are counted as the town counts them, the floors card no longer prints "null", and a trained soldier is announced. No price, wage or rule changed.
+
+## 2026-12-31 · Claude · The Fort, a street of different houses (claude/fort-rows)
+Cottages, houses and townhouses have five looks (straw, tiles, pitch, walls, oak) and a second form of roof with ends that lean in, by the tile they stand on, so neighbours always differ. Price, floor plan and paths unchanged.
 
 ## 2026-12-31 · Sebastian · Claude PR #457 cottage footings (fort208)
 
