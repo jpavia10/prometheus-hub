@@ -17,6 +17,19 @@ function framing(S) {
 /* stands so that (x, y) is in the middle of what the words leave free */
 function over(S, x, y, z, yaw, f) { const d = (S.h-f.room)/2*.86/(z*f.sin); return { x: x+Math.sin(yaw)*d, y: y+Math.cos(yaw)*d, z, yaw }; }
 
+/* the corners of the camp, and so where its middle is on the screen and how wide it is when it is seen from yaw: what the shots below are measured for is the view from the front */
+const EDGE = [[-1.5, -.9], [-.1, -1.75], [1.5, -1], [-1.5, 1.3], [1.6, 1.3], ...PARK.flatMap(q => [-1, 1].map(e => [q.x+Math.sin(q.yaw)*e*(e > 0 ? q.len+.6 : q.len), q.y+Math.cos(q.yaw)*e*(e > 0 ? q.len+.6 : q.len)]))];
+function seen(yaw) { const s = Math.sin(yaw), c = Math.cos(yaw), X = EDGE.map(([x,y]) => x*c-y*s), D = EDGE.map(([x,y]) => x*s+y*c), a = (Math.min(...X)+Math.max(...X))/2, d = (Math.min(...D)+Math.max(...D))/2; return { x: a*c+d*s, y: -a*s+d*c, w: Math.max(...X)-Math.min(...X) }; }
+const FROM = seen(.10), fit = (yaw) => { const q = seen(yaw); return { x: q.x-FROM.x, y: q.y-FROM.y, k: Math.min(1, FROM.w/q.w) }; };
+
+/* From which side the camp is looked at: from the south, where its wagons stand, unless trees stand between it and whoever looks; then from a little to one side */
+const facing = new WeakMap();
+function front(op, cx, cy) {
+  const key = op.selectedSite, was = key && facing.get(key); if (was !== undefined && key) return was; const near = op.world?.trees?.(cx, cy, 6.5) || []; let best = .10, least = 1e9;
+  for (const yaw of [.10, .55, -.40, .95, -.85]) { let n = Math.abs(yaw-.10)*1.6; for (const t of near) { if (t.k === "shrub") continue; const u = t.x-cx, v = t.y-cy, out = u*Math.sin(yaw)+v*Math.cos(yaw), side = u*Math.cos(yaw)-v*Math.sin(yaw); if (out > 1.6 && Math.abs(side) < 2.5) n += out < 5.2 ? 1 : .25; } if (n < least) { least = n; best = yaw; } }
+  if (key) facing.set(key, best); return best;
+}
+
 /* ahead: how far the picture is before the game's own tenth of a second */
 export function trackOpening(S, op, still = false, ahead = 0) {
   if (!op || op.established || op.phase === "camp_complete" || op.phase === "convoy_arriving") return;
@@ -32,14 +45,16 @@ export function trackOpening(S, op, still = false, ahead = 0) {
     const K = op.walk; if (!K) return;
     const t = op.elapsedSec-op.pathStart+ahead, walking = op.phase === "wagons_pathing";
     /* they come down the screen towards us, out of the wood at its top; as they near the clearing the view comes round to the front of it */
-    const W = K.W[0], from = onWay(W, Math.max(W.L-13.6, K.s0[0]+1)), yaw0 = Math.atan2(cx-from[0], cy-from[1]), yawA = yaw0-(f.tall ? .16 : .85), FRONT = .50, near = f.camp, far = Math.min(near*1.36, f.room/(5.2*f.sin));
+    const W = K.W[0], from = onWay(W, Math.max(W.L-13.6, K.s0[0]+1)), face = front(op, cx, cy), raw = Math.atan2(cx-from[0], cy-from[1]), yaw0 = raw+Math.round((face-raw)/(2*Math.PI))*2*Math.PI, yawA = yaw0+Math.sign(face-yaw0)*(f.tall ? .16 : .85), FRONT = face+(yaw0-face)*.27, near = f.camp, far = Math.min(near*1.36, f.room/(5.2*f.sin));
     if (walking) {
       if (S.lastArrival === "site_selection") S.chooseAt = {...c}; if (t < DARK && S.chooseAt) { S.lastArrival = op.phase; return; }
-      const r = Math.min(1, t/K.total), u = still ? .5 : .5*r+.5*ease(r), k = still ? .5 : u*(.86+.14*r); target = over(S, mix(from[0], cx, k), mix(from[1], cy+.9, k), still ? Math.min(far, f.room/(11*f.sin)) : mix(far, near, u), mix(yawA, FRONT, still ? .3 : u*u), f);
+      const r = Math.min(1, t/K.total), u = still ? .5 : .5*r+.5*ease(r), k = still ? .5 : u*(.86+.14*r), yaw = mix(yawA, FRONT, still ? .3 : u*u), q = fit(yaw);
+      target = over(S, mix(from[0], cx+q.x, k), mix(from[1], cy+.9+q.y, k), still ? Math.min(far, f.room/(11*f.sin)) : mix(far, near*q.k, u), yaw, f);
     } else {
       /* first the wagons and the stacks, then over to the tents, and back for the whole of it when the fire is lit */
       const P = op.plan, v = Math.min(1, (t-K.total)/P.T), close = still ? 0 : ease(v/.12)*(1-ease((v-.80)/.18)), tents = still ? 0 : ease((v-.20)/.24)*(1-ease((v-.80)/.18));
-      target = over(S, cx+close*mix(.10, -.02, tents), cy+mix(.9, .45, ease(v/.3))+close*mix(.45, -.70, tents), near*(1+.12*close), still ? .10 : mix(FRONT, .10, ease(v/.34)), f);
+      const yaw = still ? face : mix(FRONT, face, ease(v/.34)), q = fit(yaw);
+      target = over(S, cx+q.x+close*mix(.10, -.02, tents), cy+q.y+mix(.9, .45, ease(v/.3))+close*mix(.45, -.70, tents), near*q.k*(1+.10*close), yaw, f);
     }
   }
   Object.assign(c,target); S.lastArrival=op.phase; S.view();
