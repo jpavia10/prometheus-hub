@@ -2488,3 +2488,52 @@ Attribution: **J-DIRECT** (typed in Claude's chat). Claude had asked: "Do you wa
 
 - **Approved by this:** longer building times for all buildings. A cottage about a minute, the largest a quarter of an hour. Nothing else in the economy.
 - Status: **built, in a pull request (`claude/fort-hands`, on top of #415 and #427); not merged, not live, not accepted by Joseph.** To watch in play: early goals, raids and hunger go by the clock, and the clock did not slow down with the builders.
+
+## Joseph direct — arrival raced in; camp grew instead of being built; unload to a temporary stockpile (2026-12-31 20:04 PST)
+
+Attribution: **J-DIRECT** (Joseph playing the game himself; separate from Sebastian's playtest findings). Status: **outstanding / assigned — implementation, merging, or filing is not owner acceptance.**
+
+Joseph verbatim:
+
+> I'm playing the game my immediate feedback is it'll probably be better once the trailer is in and then also the the they like literally raced in. They they went so fast it was a terrible transition animation um basically the buildings in camp like grew instead of being built the tents grew instead of there was no animations of setting up camp. I wanted like a detailed animation of them unloading all of the caravans and setting up their stock temporary stockpile and then once the temporary stockpile is depleted then it goes away or alternatively once you build a warehouse everything automatically will be transported with animations of course from the temporary stockpile to the warehouse.
+
+What Joseph is directing, without softening it:
+
+- **Arrival speed / transition:** the settlers/caravans "literally raced in" and "went so fast it was a terrible transition animation." Slow the arrival to a readable, physical pace and make the transition into camp feel continuous. Joseph expects this to improve once the trailer intro cinematic is in, but the playable arrival itself still has to work.
+- **Camp must be built, not grown:** camp buildings and tents currently grow into place. Joseph wants actual setting-up-camp animation: people raising tents and assembling camp structures piece by piece, with the work visible.
+- **Detailed caravan unloading:** show settlers unloading all of the caravans in detail — goods physically carried from wagons/caravans to where they belong, not numbers appearing in stores.
+- **Temporary stockpile:** unloading establishes a visible temporary stockpile. It is a real physical store with visible contents/quantities, and as it is depleted it visibly shrinks and then goes away.
+- **Warehouse/granary transfer (Joseph addendum, same evening):** alternatively, once a warehouse is built, everything remaining in the temporary stockpile is automatically transported — with animations, of course — from the temporary stockpile to the warehouse; likewise food/appropriate goods go to the granary as appropriate, not only the warehouse. No teleporting inventory: carriers/carts visibly move it until the temporary stockpile is empty and removed.
+- **Acceptance:** Joseph fresh-start play on his Galaxy: trailer-to-arrival transition, caravan pace readable, detailed unloading, tents/camp visibly set up by people, temporary stockpile forms/depletes/disappears, and warehouse/granary transfer animated. Screenshots/recording of each stage for the fleet. Implementation alone is not owner acceptance.
+
+## Joseph direct — progression not implemented; all buildings available now (2026-12-31 evening)
+
+Attribution: **J-DIRECT addendum** (Joseph playing the game himself; separate from Sebastian's playtest findings). Status: **outstanding / assigned — implementation, merging, or filing is not owner acceptance.**
+
+- Joseph reports progression has not been implemented yet in the build he is playing: he can see all buildings available now, instead of buildings unlocking over time through town size, prerequisite buildings/levels (especially Town Hall), and supply chains, with locked content concealed or shown only as a non-revealing placeholder in normal play (developer sandbox excepted).
+- **Acceptance:** Joseph fresh-start/normal play on his Galaxy shows only the opening-appropriate buildings, later buildings unlock through progression with the first-build reveal, and the full catalog remains available only in the separate developer sandbox. Implementation alone is not owner acceptance.
+
+## Joseph direct — "nine people moved in" UI flashing all over screen (2026-12-31 evening)
+
+Attribution: **J-DIRECT** (Joseph playing the game himself; separate from Sebastian's playtest findings). Status: **outstanding / assigned, severe UI — implementation, merging, or filing is not owner acceptance.**
+
+- Joseph reports the UI said nine people moved in and kept flashing all over the screen. A population-arrival notice must appear once, in one stable place, with who arrived and why, then dismiss cleanly; it must not repeatedly flash, jump around the screen, or obscure play. Reproduce on a fresh start where the nine settlers arrive/move in, capture recording/screenshots of the flashing notice, and fix the notice queue/rendering so the same event cannot re-fire or repaint across the HUD.
+- **Acceptance:** Joseph fresh-start play on his Galaxy sees one stable nine-people-moved-in notice (or a clearer arrival summary), no repeated flashing anywhere on screen, and no blocked controls. Implementation alone is not owner acceptance.
+
+## Joseph direct screenshots — Raising tents; lumber waits stone; temp storage nonexistent (2026-12-31 20:02–20:05 PST)
+
+Attribution: **J-DIRECT screenshots** (Joseph playing on his Galaxy; separate from Sebastian's playtest findings). Status: **outstanding / assigned — implementation, merging, or filing is not owner acceptance.**
+
+- **"Raising the tents / A place to sleep before nightfall"** — camp tents, wagons/caravans, animals, and small stockpiles visible during the raising-tents stage. Drive: https://drive.google.com/file/d/1JwosYSmjvXKi6xztghLOoTbHI48skg5d/view?usp=drivesdk (ID `1JwosYSmjvXKi6xztghLOoTbHI48skg5d`, 312878 bytes, MD5 `2320f56dbc8442ded58f3c351053a6d9`).
+- **Lumber camp waits for stone despite 1,116 stone** — HUD wood 1672 / stone 1116 / food 459 / iron 172 / gold 215 / pop 9; "Next: Check the lumber camp"; "The lumber camp waits for stone"; Materials catalog shows Lumber Camp (Next), Quarry, Mine, Sawmill, Forester, Charcoal Burner and more available; grid overlay across the camp; wagons/tent/campfire visible. This is screenshot evidence for both the progression complaint (all buildings available) and the misleading waits-for-stone/carrier state. Drive: https://drive.google.com/file/d/1H_W1o3CWFFrJoVNnFqAmvZ9thtsI3X0w/view?usp=drivesdk (ID `1H_W1o3CWFFrJoVNnFqAmvZ9thtsI3X0w`, 302062 bytes, MD5 `53bc82468a1433b5636c37dd4cb5fbfb`).
+- **Temp storage nonexistent** — Joseph direct: temporary storage is nonexistent in play. Screenshot: lumber-camp ghost/site, HUD wood 1678 / stone 1119 / food 458 / iron 172 / gold 215 / pop 9; "Next: Check the lumber camp"; "The lumber camp waits for stone" despite 1,119 stone; no visible temporary stockpile and no carriers bringing stone to the ghost. The starting goods exist as HUD numbers without the physical temporary stockpile Joseph directed above, so construction waits on an invisible store/carrier chain. Drive: https://drive.google.com/file/d/11WZNP87ESW5B6JfBIl7mrypNJI4yCw7A/view?usp=drivesdk (ID `11WZNP87ESW5B6JfBIl7mrypNJI4yCw7A`, 249921 bytes, MD5 `58be5288368618575c025e5863eca28b`).
+- **Acceptance:** Joseph fresh-start Galaxy play with visible temporary stockpile, carriers hauling from it to sites/warehouse/granary, truthful waits-for-carriers labeling with counts/ETA, progression-gated catalog, and no grid-dominated camp view. Implementation alone is not owner acceptance.
+
+## Joseph direct screenshot — stuff is not near the camp I set; camera/spawn/stockpile placement (2026-12-31 20:06 PST)
+
+Attribution: **J-DIRECT screenshot** (Joseph playing on his Galaxy; separate from Sebastian's playtest findings). Status: **outstanding / assigned — implementation, merging, or filing is not owner acceptance.**
+
+- Joseph direct: the stuff is not near the camp he set. Screenshot evidence: HUD wood 1686 / stone 1123 / food 456 / iron 172 / gold 215 / pop 9; "Next: Check the lumber camp"; "The lumber camp, 30%"; camera is stranded over mostly empty terrain with a "Lord Joseph" label and a "Your town" arrow pointing away, while distant striped tents/crates and tiny figures sit far below/right. The chosen camp, Lord Joseph spawn/camera focus, wagons, and temporary stockpile are not co-located/readable as one founding site.
+- **Fix direction:** founding-site selection must anchor camp, wagon parking, temporary stockpile, Lord Joseph, and camera/Home focus together at the site Joseph set; unloading/stockpile placement happens beside that camp, carriers visibly work from it, and Home/Your town returns to the camp/town focus without stranding the camera on empty terrain or a lone Lord label.
+- **Screenshot:** https://drive.google.com/file/d/19Cey7X3Ee75Afs6bpwagY1FJxO67_u6i/view?usp=drivesdk (ID `19Cey7X3Ee75Afs6bpwagY1FJxO67_u6i`, 174518 bytes, MD5 `0b757f23cf0bce74ecbb793664aa0805`).
+- **Acceptance:** Joseph fresh-start Galaxy play: camp he sets, wagons, temporary stockpile, settlers, Lord Joseph, and camera all read as the same place; lumber camp progress/carriers visible from that stockpile. Implementation alone is not owner acceptance.

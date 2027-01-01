@@ -794,3 +794,23 @@ wear decision, Arena calls, Odyssey coordinates, PR #132 keep/revert.
 
 - **J-DIRECT, outstanding/assigned:** Joseph directed a full-quality upload so somebody can put the cinematic into the game properly. Asset: `Mythos Fort intro cinematic full quality.mp4` in the Sebastian folder on Google Drive — ID `14ynfencrSxaxCJe3pEbXIrW_7NR62Bih`, link https://drive.google.com/file/d/14ynfencrSxaxCJe3pEbXIrW_7NR62Bih/view?usp=drivesdk, size 50543880 bytes, MD5 `15c4bc23e9da1b67e3d4fd170bf3c9c7` (verify after download, before encoding/integrating).
 - **Use:** full-quality source for the Fort intro cinematic above; derive the compressed phone streaming encode from it (on-demand, skip/replay, offline fallback, seamless playable-arrival handoff, established saves never forced) — do not ship/precache the full-quality file as-is. Implementation is not owner acceptance; Joseph Galaxy fresh-start acceptance unchanged. Full detail in feedback ledger.
+
+## Joseph direct — arrival raced in; camp grew; unload caravans to temporary stockpile (2026-12-31 20:04 PST)
+
+- **J-DIRECT, outstanding/assigned, separate from Sebastian findings:** Joseph playing himself: "they like literally raced in. They they went so fast it was a terrible transition animation"; camp buildings/tents "grew instead of being built" with "no animations of setting up camp." He wants "a detailed animation of them unloading all of the caravans and setting up their stock temporary stockpile," the stockpile visibly depleting and then going away, or, once a warehouse is built, everything automatically transported "with animations of course" from the temporary stockpile to the warehouse. Addendum: granary too — temporary-stockpile goods move with transport animations to warehouse and granary as appropriate. He expects it to be better once the trailer intro is in, but playable arrival/camp setup must itself be physical and readable. Full verbatim quote and acceptance in feedback ledger. Implementation is not owner acceptance; Joseph Galaxy fresh-start play gates.
+
+## Joseph direct — progression not implemented; all buildings available (2026-12-31 evening)
+
+- **J-DIRECT, outstanding/assigned, separate from Sebastian findings:** Joseph reports progression has not been implemented yet and he sees all buildings available now in normal play. Locked buildings must stay concealed/non-revealing placeholders until progression unlocks them (town size, prerequisite buildings/levels especially Town Hall, supply chains); full catalog only in developer sandbox. Implementation is not owner acceptance; Joseph Galaxy normal-play acceptance gates. Full detail in feedback ledger.
+
+## Joseph direct — "nine people moved in" UI flashing all over screen (2026-12-31 evening)
+
+- **J-DIRECT, outstanding/assigned, severe UI, separate from Sebastian findings:** Joseph reports the UI said nine people moved in and kept flashing all over the screen. Arrival/population notices must fire once in one stable place and dismiss cleanly, never repeatedly flash/jump around/obscure play. Reproduce fresh-start nine-settler arrival with recording/screenshots; Joseph Galaxy acceptance gates. Full detail in feedback ledger.
+
+## Joseph direct screenshots — tents, lumber waits stone, temp storage nonexistent (2026-12-31 20:02–20:05 PST)
+
+- **J-DIRECT screenshots, outstanding/assigned, separate from Sebastian findings:** (1) "Raising the tents" camp/wagons/stockpiles https://drive.google.com/file/d/1JwosYSmjvXKi6xztghLOoTbHI48skg5d/view?usp=drivesdk; (2) lumber camp "waits for stone" despite 1,116 stone, Next check lumber, Materials all buildings, grid overlay, pop 9 https://drive.google.com/file/d/1H_W1o3CWFFrJoVNnFqAmvZ9thtsI3X0w/view?usp=drivesdk; (3) Joseph: temp storage nonexistent — lumber ghost waits stone at 1,119 stone, no visible temporary stockpile/carriers https://drive.google.com/file/d/11WZNP87ESW5B6JfBIl7mrypNJI4yCw7A/view?usp=drivesdk. Full labels/checksums/acceptance in feedback ledger. Implementation is not owner acceptance.
+
+## Joseph direct screenshot — stuff not near camp I set (2026-12-31 20:06 PST)
+
+- **J-DIRECT, outstanding/assigned, separate from Sebastian findings:** Joseph: stuff is not near the camp he set. Screenshot shows Lord Joseph label over empty terrain, "Your town" arrow away, distant striped tents/crates, lumber camp 30%, pop 9. Founding camp/wagon parking/temporary stockpile/Lord spawn/camera-Home focus must anchor together at Joseph's chosen site, with carriers visibly working from that stockpile. Screenshot https://drive.google.com/file/d/19Cey7X3Ee75Afs6bpwagY1FJxO67_u6i/view?usp=drivesdk. Full detail in feedback ledger; implementation is not owner acceptance.
