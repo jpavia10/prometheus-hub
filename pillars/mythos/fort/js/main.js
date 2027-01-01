@@ -136,8 +136,9 @@ async function open() {
     };
     C.T.draw(C.R, 0);
   }
-  wire(); mini(); S.view(); S.frame(0); miniView(); panel(); mine.onChange(panel); syncing(); if (caught && caught !== cloud.device) toast(`Caught up with your ${caught}.`, 3500); arrivals(); opened(); liveUI = installFortLiveUI({ C, W, S, me, el, $, sheet, toast, setMode, pickPiece, newTown, goTo, wake, watchFilm, onOpeningChange: () => { panel(); wake(2000); } }); addEventListener("hashchange", arrivals); if (!straight) { const bt = $("#boot"); body.dataset.door = "1"; await door.enter({ el, boot: bt, here: CARRY.here(store), vault: mine.vault, fresh, film: () => first, settings: doorSettings, anew: newTown, back: (o) => arrive(o, true), begin: () => { delete body.dataset.door; last = 0; } }); delete body.dataset.door; } requestAnimationFrame(loop); { const bt = $("#boot"), bl = $("#bootline"); if (bl) bl.textContent = ""; if (bt) { bt.setAttribute("aria-hidden", "true"); bt.classList.add("off"); setTimeout(() => bt.remove(), 700); } } if (!arriving && !at && !q.get("town")) { /* it opens on Lord Joseph, wherever he is */ if (W.campaign.passage && W.campaign.state.home.camera) { Object.assign(S.cam,W.campaign.state.home.camera);S.view(); } else if (S.camp && op?.selectedSite) goHome(); else if (!TEST && C.R.hero) { const H = C.R.hero, z = W.towns.joseph.length ? NEARBY() : 84; Object.assign(S.cam, { x: H.x, y: H.y, z: Math.max(S.cam.z, 9) }); S.view(); toLord(z, 3.4); } else S.camp && !W.towns.joseph.length ? goTo(2504.7, 2502.9, 60, 3.4) : goTo(me.heart[0], me.heart[1], 24, 3);  } if (mine.note) toast(mine.note, 6000); if (mine.caught) toast(`${plural(mine.caught, "change")} of yours ${mine.caught === 1 ? "is" : "are"} now part of the shared world.`, 5000);
-  /* the furniture layer, to look at: nobody sees it without asking for it (furnish.js) */ if (q.get("furniture") === "1") { const [I, m] = await Promise.all([import("./inside.js"), import("./furnish.js")]); I.layered(m); }
+  wire(); mini(); S.view(); S.frame(0); miniView(); panel(); mine.onChange(panel); syncing(); if (caught && caught !== cloud.device) toast(`Caught up with your ${caught}.`, 3500); arrivals(); opened(); liveUI = installFortLiveUI({ C, W, S, me, el, $, sheet, toast, setMode, pickPiece, newTown, goTo, wake, watchFilm, onOpeningChange: () => { panel(); wake(2000); } }); addEventListener("hashchange", arrivals); if (!straight) { const bt = $("#boot"); body.dataset.door = "1"; await door.enter({ el, boot: bt, here: CARRY.here(store), vault: mine.vault, fresh, film: () => first, settings: doorSettings, anew: newTown, back: (o) => arrive(o, true), begin: () => { delete body.dataset.door; last = 0; } }); delete body.dataset.door; }
+  // During a return trip this frame needs a working travel clock. Keep
+  // the loading screen and its retry button until the Atlas has loaded.
   {
     const {installAtlas} = await import("./kingdom-atlas.js");
     W.advanceKingdoms = installAtlas({W,C,mine,toast,liveUI,goTo,townSheet,setMode,choose,lookout:()=>{
@@ -148,6 +149,8 @@ async function open() {
       return ()=>{Object.assign(prefs,old);S.hour=previous;hourAim=aim;S.view();wake(900);};
     }});
   }
+  nextFrame=requestAnimationFrame(loop); { const bt = $("#boot"), bl = $("#bootline"); if (bl) bl.textContent = ""; if (bt) { bt.setAttribute("aria-hidden", "true"); bt.classList.add("off"); setTimeout(() => bt.remove(), 700); } } if (!arriving && !at && !q.get("town")) { /* it opens on Lord Joseph, wherever he is */ if (W.campaign.passage && W.campaign.state.home.camera) { Object.assign(S.cam,W.campaign.state.home.camera);S.view(); } else if (S.camp && op?.selectedSite) goHome(); else if (!TEST && C.R.hero) { const H = C.R.hero, z = W.towns.joseph.length ? NEARBY() : 84; Object.assign(S.cam, { x: H.x, y: H.y, z: Math.max(S.cam.z, 9) }); S.view(); toLord(z, 3.4); } else S.camp && !W.towns.joseph.length ? goTo(2504.7, 2502.9, 60, 3.4) : goTo(me.heart[0], me.heart[1], 24, 3);  } if (mine.note) toast(mine.note, 6000); if (mine.caught) toast(`${plural(mine.caught, "change")} of yours ${mine.caught === 1 ? "is" : "are"} now part of the shared world.`, 5000);
+  /* the furniture layer, to look at: nobody sees it without asking for it (furnish.js) */ if (q.get("furniture") === "1") { const [I, m] = await Promise.all([import("./inside.js"), import("./furnish.js")]); I.layered(m); }
   if (q.has("bench")) bench();
 }
 /* put his blocks on the land; rebuilds the tile list */
@@ -682,7 +685,7 @@ function wire() {
   addEventListener("keydown", (e) => { if (W.campaign?.passage || body.dataset.arrival || timberWatch || $("#plate-view")?.open || $("#sheet").open || e.target.closest && e.target.closest("input,textarea")) return; const k = e.key.toLowerCase(); if ((e.ctrlKey || e.metaKey) && k === "z") { e.preventDefault(); undo(e.shiftKey); } else if (k === "r") { if (plan || mode === "build") spin(); else if (chosen && stackOf(chosen.x, chosen.y).some((b) => isBuilding(b.type))) toast("A building can't be turned once it stands. Take it down and build it again."); } else if (k === "enter" && (plan ? !(e.target.closest && e.target.closest("#card")) : mode === "build" && (e.target === body || e.target === cv || e.target.closest && e.target.closest("#pieces [aria-pressed=true]")))) { /* once to see it on the land, once more to build it. Held down, it does neither again */ e.preventDefault(); if (!e.repeat) { if (plan) buildPlan(); else putHere(); } } else if (k === "/" && mode === "build" && menu && !plan) { e.preventDefault(); menu.look(true); } else if (k === "escape") { if (plan) unplan(); else if (menu && menu.seek) menu.look(false); else { choose(null); setMode("look"); } } else if (k === "q" || k === "e") turnView(k === "q" ? 1 : -1); else if (k === "+" || k === "=") $("#zin").click(); else if (k === "-") $("#zout").click(); else if (e.altKey && e.shiftKey && k === "d" && isDevMode(location, mine && mine.storage)) { e.preventDefault(); defenseRatingSheet(); } else if (WAY[k] && !e.ctrlKey && !e.metaKey && !e.altKey && !(e.target.closest && e.target.closest("#tray,#card,#army,select,[role=tablist]") && k.startsWith("arrow"))) { e.preventDefault(); steer(k); } });
   /* the arrows and W A S D move the picture for as long as they are held, and the building he is placing by one tile */ addEventListener("keyup", (e) => { keysDown.delete(e.key.toLowerCase()); }); addEventListener("blur", () => keysDown.clear());
   $("#mapwrap").onclick = mapSheet; $("#way").onclick = goHome;
-  addEventListener("storage", (e) => { if (e.key && e.key.startsWith("prometheus.mythos.fort.v1") && mine.adopt()) { mine.merge(W.sharedJoseph); takeMine(true); S.renew(); L.paint(me, 0, 0, PLOT, PLOT, false); L.tTiles.needsUpdate = L.tField.needsUpdate = L.tFar.needsUpdate = true; S.dirty = true; panel(); toast("Your fort changed in another window. This one now shows it."); } }); document.addEventListener("visibilitychange", () => { sound.hush(document.hidden); if (!document.hidden) { last = 0; wake(); requestAnimationFrame(loop); } });
+  addEventListener("storage", (e) => { if (e.key && e.key.startsWith("prometheus.mythos.fort.v1") && mine.adopt()) { mine.merge(W.sharedJoseph); takeMine(true); S.renew(); L.paint(me, 0, 0, PLOT, PLOT, false); L.tTiles.needsUpdate = L.tField.needsUpdate = L.tFar.needsUpdate = true; S.dirty = true; panel(); toast("Your fort changed in another window. This one now shows it."); } }); document.addEventListener("visibilitychange", () => { sound.hush(document.hidden); if (!document.hidden) { last = 0; wake(); queueFrame(); } });
 }
 /* a tap looks for the piece whose picture is under the finger, not only its foot */
 /* his town, filmed by itself (show.js). One tap starts it with the current sound setting, and a tap anywhere stops it */
@@ -701,7 +704,7 @@ function caravanCard(owner){
   choose(null);voice.hush();
   const card=$("#card"),on=trail===owner;
   card.replaceChildren(el("div",{class:"r"},
-    detailArtNode(el,{entity:"trade_caravan",label:row.name,manifest:getLoadedManifest()}),
+    detailArtNode(el,{entity: "trade_caravan",label:row.name,manifest:getLoadedManifest()}),
     el("div",{},el("h3",{},row.name,el("small",{},row.subtitle)),el("p",{},row.statusLabel)),
     closeX(()=>{trail=null;choose(null);})),
     el("div",{class:"acts"},act(on?"Stop following":"Follow",()=>{
@@ -736,8 +739,14 @@ function size() { const vv = window.visualViewport, w = Math.max(1, Math.round((
 /* ---------- the clock ---------- */
 const hourNow = () => { if (prefs.clock === "real") { const d = new Date(); return d.getHours() + d.getMinutes() / 60; } return prefs.hour; };
 let last = 0, rested = true, frames = [], hourAim = null, tick = 0, reel = null; /* reel: the film, while he watches it again */
+let nextFrame = null;
+function queueFrame(){
+  if (TEST || document.hidden || !W?.advanceKingdoms || nextFrame !== null) return;
+  nextFrame=requestAnimationFrame(loop);
+}
 function loop(now) {
-  if (document.hidden || TEST) return; requestAnimationFrame(loop); if (reel) { last = 0; return; } const idle = now > busyUntil && !fly && !C?.stir; if (last && now - last < (idle ? 30 : GAP)) return; flight = flight || new Underway(S.renderer.getContext()); if (!flight.free(due || (S.eye ? D.street : D).behind ? 1 : 2, now)) return; if (due) { due = false; S.detail(LEVELS[level()]); size(); } const dt = last ? Math.min(.1, (now - last) / 1000) : .016; const raw = last ? now - last : 16; last = now;
+  nextFrame=null;
+  if (document.hidden || TEST) return; queueFrame(); if (reel) { last = 0; return; } const idle = now > busyUntil && !fly && !C?.stir; if (last && now - last < (idle ? 30 : GAP)) return; flight = flight || new Underway(S.renderer.getContext()); if (!flight.free(due || (S.eye ? D.street : D).behind ? 1 : 2, now)) return; if (due) { due = false; S.detail(LEVELS[level()]); size(); } const dt = last ? Math.min(.1, (now - last) / 1000) : .016; const raw = last ? now - last : 16; last = now;
   if (timberWatch) {timberWatch.frame(dt); wake(500);}
   if (W.advanceKingdoms?.()) return;
   if(W.campaign.passage){fly=null;trail=null;withHim=false;vel=[0,0];keysDown.clear();wake(300);}
