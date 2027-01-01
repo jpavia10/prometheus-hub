@@ -396,8 +396,8 @@ export function installFortLiveUI({
         : "Find open ground inside your land.";
       action = '<button type="button" data-op-act="confirm"' + (ps?.valid ? "" : " disabled") + '>Make camp</button>';
     } else if (phase === "wagons_pathing") {
-      title = "To the clearing";
-      note = "The wagons are bringing the supplies.";
+      title = "Into the valley";
+      note = "Nine people fled the king. Three wagons carry all they have.";
     } else {
       const p = op.campBuildProgressSec / Math.max(1,op.campBuildRequiredSec);
       const unloaded = op.wagons.reduce((n,w)=>n+w.unloadProgress,0)/op.wagons.length;
