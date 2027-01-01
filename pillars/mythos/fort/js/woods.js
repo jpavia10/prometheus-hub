@@ -12,7 +12,7 @@ export function groves(at) { const G = Array.from({ length: 9 }, (_, k) => { con
 export const treeSink = (land, x, y, s = 1) => { const r = Math.min(.22, .05 * s); const dh = Math.max(Math.abs(land.heightAt(x + r, y) - land.heightAt(x - r, y)), Math.abs(land.heightAt(x, y + r) - land.heightAt(x, y - r))) * .5; return .04 + Math.min(.18, dh); };
 export function treesIn(land, cx, cy, roadAt) {
   const x0 = cx * WILD, y0 = cy * WILD, trees = [], rocks = []; for (let j = 0; j < ROWS; j++) for (let i = 0; i < ROWS; i++) {
-    const gx = cx * ROWS + i, gy = cy * ROWS + j, x = x0 + (i + hash2(gx, gy, 1)) * STEP, y = y0 + (j + hash2(gx, gy, 2)) * STEP, f = land.forestAt(x, y), lone = hash2(gx, gy, 9) < .009, edge = f + (hash2(gx >> 1, gy >> 1, 5) - .5) * .5; if (edge < .30 && !lone) continue; const h = land.heightAt(x, y); if (h < -.75 || h > 112 || roadAt(x, y) < 3.4) continue;
+    const gx = cx * ROWS + i, gy = cy * ROWS + j, x = x0 + (i + hash2(gx, gy, 1)) * STEP, y = y0 + (j + hash2(gx, gy, 2)) * STEP, f = land.forestAt(x, y), lone = hash2(gx, gy, 9) < .009, edge = f + (hash2(gx >> 1, gy >> 1, 5) - .5) * .5; if ((edge < .30 && !lone) || land.campMeadow?.(x,y)) continue; const h = land.heightAt(x, y); if (h < -.75 || h > 112 || roadAt(x, y) < 3.4) continue;
     const tx = Math.floor(x), ty = Math.floor(y), own = land.grove && land.grove(x, y) > .05, m = own ? 2 : 1; if (land.plotAt(tx, ty)) { let busy = false; for (let v = -m; v <= m && !busy; v++) for (let u = -m; u <= m; u++) if (land.tile(tx + u, ty + v)) { busy = true; break; } if (busy) continue; }
     if (lone && edge < .30 && hash2(gx, gy, 14) < .3) { rocks.push([x, h - .02, y, hash2(gx, gy, 15) * 6.28, .5 + .8 * hash2(gx, gy, 16), 1 + Math.floor(hash2(gx, gy, 17) * 5)]); continue; }
     const sp = hash2(gx, gy, 3), zone = hash2(Math.floor(x / 110), Math.floor(y / 110), 6) * .5 + hash2(Math.floor(x / 37), Math.floor(y / 37), 7) * .3; let k = h > 34 + sp * 26 || zone > .55 ? (sp < .9 ? "pine" : "birch") : sp < .60 ? "oak" : sp < .75 ? "birch" : sp < .86 ? "pine" : sp < .93 ? "poplar" : "shrub"; if (lone && edge < .30 && sp > .45) k = "shrub"; if (h < .1 && sp > .5) k = "willow"; /* ash among the birches and poplars and on damp ground, and here and there a yew under the oaks (homework FD-16). An old giant now and then, and a tree with bees in it: nobody takes an axe to those */ { const u = hash2(gx, gy, 18); if ((k === "birch" || k === "poplar") && u < .52 || k === "willow" && u > .80) k = "ash"; else if (k === "oak" && u < .06) k = "yew"; else if (k === "oak" && u < .24) k = "beech"; else if (k === "pine" && u < .26) k = "cedar"; } const old = k === "oak" && hash2(gx, gy, 19) < .018, bees = !old && k === "oak" && hash2(gx, gy, 20) < .014;
@@ -95,7 +95,7 @@ export class Woods {
       const dist = 2.1 + hash2(Math.round(parent.y * 10), Math.round(parent.x * 10), 90 + this.expSeq) * 2.1;
       const nx = +(parent.x + Math.cos(ang) * dist).toFixed(1), ny = +(parent.y + Math.sin(ang) * dist).toFixed(1);
       const h = this.land.heightAt(nx, ny);
-      if (h < -.75 || h > 112 || this.roadAt(nx, ny) < 3.6) continue;
+      if (h < -.75 || h > 112 || this.roadAt(nx, ny) < 3.6 || this.land.campMeadow?.(nx,ny)) continue;
       const tx = Math.floor(nx), ty = Math.floor(ny);
       if (this.land.plotAt(tx, ty)) {
         let busy = false;

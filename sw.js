@@ -247,6 +247,7 @@ var SHELL = [
   "./pillars/mythos/fort/js/kingdom-council.js",
   "./pillars/mythos/fort/js/kingdom-trade.js",
   "./pillars/mythos/fort/js/kingdom-land.js",
+  "./pillars/mythos/fort/js/hearthvale.js",
   "./pillars/mythos/fort/js/health-view.js",
   "./pillars/mythos/fort/js/morale-view.js",
   "./pillars/mythos/fort/js/roads-view.js", "./pillars/mythos/fort/js/talk.js", "./pillars/mythos/fort/book.css",

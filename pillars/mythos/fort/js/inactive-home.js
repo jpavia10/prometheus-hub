@@ -25,7 +25,7 @@ export function roadDistance(x,y){
   return (Math.floor(Math.sqrt(d/80)*255)/255)**2*80;
 }
 export async function inactiveHome(storage,vault,{season,turns,TEST}){
-  const W=homeland({simulationOnly:true}), L=W.land, me=L.plots[0];
+  const W=homeland({simulationOnly:true,geography:storage.geography}), L=W.land, me=L.plots[0];
   const mine=await Mine.open({storage,vault,plot:{...me}});
   mine.merge([]);
   const stacks=new Map(),stackAt=(x,y)=>stacks.get(y*5000+x)||[];

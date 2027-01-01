@@ -4,6 +4,7 @@
 import { Land, MAP, PLOT, HN, CELL, WATER, hash2 } from "./land.js";
 import { World } from "./world.js";
 import { groves } from "./woods.js";
+import { HEARTHVALE, ORIGINAL, survey } from "./hearthvale.js";
 
 const clamp = n => Math.min(1, Math.max(0, n));
 const ease = n => (n = clamp(n), n * n * (3 - 2 * n));
@@ -75,14 +76,17 @@ function paint(land, radius=HN/2) {
     }
   }
 }
-export function homeland({simulationOnly=false}={}) {
-  const index={v:1,version:"kingdoms-1",hash:"hearthvale-1",map:MAP,
+export function homeland({simulationOnly=false,geography=HEARTHVALE}={}) {
+  if(geography!==HEARTHVALE&&geography!==ORIGINAL)throw new Error("Unrecognized home landscape");
+  const index={v:1,version:"kingdoms-1",hash:geography,map:MAP,
     plots:[{owner:"joseph",center:[2500,2500],radius:PLOT/2,name:"Hearthvale",color:"#cfab60",count:0}],
     landforms:[],roads:[],highways:PASSES,kingdoms:true};
   const land=new Land(index);
   // Inactive simulation needs collision samples for the settlement and
   // patrol margin only. No textures, vegetation batches or render graph.
-  paint(land,simulationOnly?128:HN/2);
+  const radius=simulationOnly?128:HN/2;
+  if(geography===ORIGINAL)paint(land,radius);
+  else survey(land,radius,noise);
   const world=new World(index,land,{joseph:[]});
   world.sharedJoseph=[];
   return world;

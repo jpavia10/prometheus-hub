@@ -3,6 +3,7 @@
    No cloud credentials, prototype keys or six-town saves are modified. */
 import { KEY, decode } from "./store.js";
 import { SAVE } from "./realm.js";
+import { HEARTHVALE, ORIGINAL } from "./hearthvale.js";
 import { DEFAULT_NEIGHBOR_LANDS } from "./other-lands-influence.js";
 
 export const VERSION=1, HOME="joseph";
@@ -21,6 +22,9 @@ function validateFort(fort){
   for(const b of data.up.values()) if(![b.x,b.y].every(v=>Number.isInteger(v)&&v>=2125&&v<2875))
     fail("contains an invalid site");
 }
+function checkLand(id){
+  if(id!==undefined&&id!==ORIGINAL&&id!==HEARTHVALE)fail("requires a different home landscape");
+}
 function validateRealm(realm,slot) {
   if(!realm)return;
   if(realm.v!==1 || !Number.isFinite(realm.t) || realm.t<0 || !realm.res ||
@@ -29,6 +33,7 @@ function validateRealm(realm,slot) {
   if(!state||state.version!==VERSION)fail("requires another version");
   if(Boolean(state.sandbox)!==(slot==="sandbox"))fail("belongs to a different game mode");
   if(state.active!==HOME && !known.has(state.active))fail("has an unknown destination");
+  checkLand(state.home?.geography);
   if(!state.home||state.home.id!==HOME||!state.visits||typeof state.visits!=="object"||
      !Object.values(realm.res).every(Number.isFinite))fail("has an invalid home record");
   if(!Array.isArray(state.chronicle) || !Array.isArray(state.blueprints))fail("is incomplete");
@@ -88,9 +93,9 @@ function validateRealm(realm,slot) {
       !Number.isFinite(j.at)||!(j.duration>0)||!Number.isFinite(j.duration)))fail("has an invalid journey");
   if(state.active!==HOME&&j&&state.active!==j.landId)fail("has an inconsistent route");
 }
-export function newState(sandbox=false){
+export function newState(sandbox=false,geography=HEARTHVALE){
   return {version:VERSION,active:HOME,sandbox,journey:null,chronicle:[],blueprints:[],
-    home:{id:HOME,geography:"hearthvale-1",culture:"Refugees",ruler:"lord",camera:null},
+    home:{id:HOME,geography,culture:"Refugees",ruler:"lord",camera:null},
     visits:{},migratedFrom:null};
 }
 // Explicit import only. Preserve the source, refuse to strand a caravan or
@@ -103,7 +108,7 @@ export function migrateCampaign(source,slot){
   if(r&&!r.campaign){
     if(slot==="sandbox")fail("cannot import a normal town into the sandbox");
     if(Object.keys(r.ventures?.runs||{}).length)fail("has a caravan on an old road");
-    r.campaign={...newState(),migratedFrom:"pre-campaign"};
+    r.campaign={...newState(false,ORIGINAL),migratedFrom:"pre-campaign"};
     delete r.tribute;delete r.ventures;delete r.envoys;
     const diplomacy=r.liveSystems?.otherLands;
     if(diplomacy){
@@ -135,9 +140,15 @@ export function campaignStore(storage,guest=false,slot="home"){
   const data=raw===null?{version:VERSION,revision:0,fort:null,realm:null}:JSON.parse(raw);
   if(data?.version!==VERSION||!Number.isSafeInteger(data.revision))fail("requires another version");
   validateFort(data.fort);validateRealm(data.realm,slot);
-  function replace(fort,realm){
+  // Only a tile-only draft needs the top-level fallback. Once the
+  // simulation exists its home record always decides, including imports.
+  checkLand(data.geography);
+  const geography=()=>data.realm
+    ? data.realm.campaign.home.geography??ORIGINAL
+    : data.geography??(data.fort?.up?.length?ORIGINAL:HEARTHVALE);
+  function replace(fort,realm,land=geography()){
     if(storage.getItem(key)!==raw)fail("has changed in another tab");
-    const next={...data,revision:data.revision+1,fort,realm};
+    const next={...data,revision:data.revision+1,fort,realm,geography:realm?undefined:land};
     const text=JSON.stringify(next);
     storage.setItem(key,text);
     if(storage.getItem(key)!==text)fail("could not be verified");
@@ -145,6 +156,7 @@ export function campaignStore(storage,guest=false,slot="home"){
   }
   return {
     slot,syncEnabled,temporary:!!storage.temporary, vaultName:prefix+"backups",
+    get geography(){return geography();},
     get travelling(){return !!data.realm?.campaign?.journey;},
     get active(){return data.realm?.campaign?.active||HOME;},
     get revision(){return data.revision;},
@@ -159,7 +171,7 @@ export function campaignStore(storage,guest=false,slot="home"){
       if(syncKey(k)){if(!syncEnabled)fail("cannot sync this slot");storage.setItem(k,v);return;}
       if(k===KEY){const fort=JSON.parse(v);validateFort(fort);replace(fort,data.realm);}
       else if(k===SAVE){
-        const realm=JSON.parse(v);realm.campaign??=newState(slot==="sandbox");
+        const realm=JSON.parse(v);realm.campaign??=newState(slot==="sandbox",geography());
         validateRealm(realm,slot);replace(data.fort,realm);
       }else storage.setItem(prefix+k,v);
     },
@@ -171,7 +183,7 @@ export function campaignStore(storage,guest=false,slot="home"){
     },
     replaceTown(map,realm){
       const fort=JSON.parse(map);validateFort(fort);validateRealm(realm,slot);
-      replace(fort,realm?structuredClone(realm):null);
+      replace(fort,realm?structuredClone(realm):null,fort?.up?.length?ORIGINAL:HEARTHVALE);
     },
   };
 }

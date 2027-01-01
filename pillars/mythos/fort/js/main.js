@@ -84,7 +84,7 @@ async function open() {
     return openVisit({store,vault,maker,prefs,cv,el,say,TEST,season:seasonNow(),turns:turning(),
       bind:active=>{W=active.W;S=active.S;C=active.C;L=W.land;}});
   }
-  W=homeland();
+  W=homeland({geography:store.geography});
   say("Charting the passes…",.5);
   /* the film plays before the town every time he comes in, and it begins to come in now, while the land is made (overture.js, front-door.js) */
   let fresh = false; try { fresh = !!sessionStorage.getItem(VIEW+"-anew"); } catch (_) { /* no matter */ } let back = null; try { back = sessionStorage.getItem(VIEW+"-view"); } catch (_) { /* no matter */ }
@@ -95,7 +95,7 @@ async function open() {
   let caught = ""; if (cloud.on && !store.travelling) { say("Checking your other device…"); try { const c = await cloud.compare(5000); if (c.who === "theirs") { caught = c.up.fort.by || ""; await cloud.pull(c.up); } } catch (_) { /* the first round after opening says what is wrong */ } }
   // A pull may have changed the active destination since boot. Route
   // through startup again before building home or registering autosave.
-  if(store.active!==HOME){location.reload();return false;}
+  if(store.active!==HOME||(store.geography&&store.geography!==W.index.hash)){location.reload();return false;}
   mine = await Mine.open({ storage: store, vault, plot: { ...me } }); mine.merge(W.sharedJoseph); takeMine(true); /* while the land is made ready, what stands in his town and who lives there is put together beside it */ if (maker) { const near = TEST || q.has("x") ? 0 : 2; for (const l of [near, 2 - near, 1]) for (const b of W.towns.joseph) if (l < 2 || !TEST) for (const key of drawnWith(b, L)) maker.ask("piece", key, l, l === near); for (const n of Object.keys(NEIGHBORS)) maker.ask("crew", n); } say("Growing the woods…", .6); await new Promise((r) => setTimeout(r, 20));
   L.buildTextures(); D = new Detail(prefs.detail); /* in the street everything is drawn afresh in every picture, so it finds a level of its own there, and going down or up again costs no stutter */ D.street = new Detail(prefs.street || { level: Math.max(0, D.level - 2) }); const lv = LEVELS[level()]; S = new Scene(cv, L, { keep: q.has("keep"), shadow: lv.shadow, quality: lv.grass }); S.detail(lv); S.spans = W.spans(); S.wx = TEST ? "dry" : prefs.wx || "auto"; S.heard = (e) => sound.thunder(e.k); S.budget = TEST ? 0 : 9; S.hire(maker); S.warm(); size(); S.setSeason(seasonNow(), true); S.hour = hourNow(); S.weatherOn = prefs.falling; say("Laying out grass and stone…", .74); if (q.get("look") !== "old") await S.scans(new URL("../", import.meta.url).href, level() < 2 ? 256 : 512);
   say("Calling the people in…", .92); let kept = null; try { kept = JSON.parse(sessionStorage.getItem(VIEW+"-view")); sessionStorage.removeItem(VIEW+"-view"); } catch (_) { /* no matter */ } const at = Array.isArray(kept) && kept.every(Number.isFinite) ? kept : q.has("x") && q.has("y") ? [+q.get("x"), +q.get("y"), +(q.get("z") || 30)] : null; if (at) Object.assign(S.cam, { x: at[0], y: at[1], z: clamp(at[2], Z.min, Z.max) }); else if (q.get("town")) { const p = L.plots.find((p) => p.owner === q.get("town")) || me; Object.assign(S.cam, { x: p.heart[0], y: p.heart[1], z: 26 }); } else Object.assign(S.cam, { x: 2500, y: 2500, z: fitZoom() * 1.25 });
@@ -890,7 +890,15 @@ const clock = (t) => new Date(t).toLocaleString("en-US", { month: "short", day: 
 const coarse = matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) < 600;
 /* build stamp in the HUD, so a fresh-save report can name its build without
    digging into the save sheet (Joseph fresh play: no stamp visible) */
-let buildStamp = ""; fetch("../../../DEPLOY_STAMP.txt", { cache: "no-store" }).then((r) => r.text()).then((v) => { const n = Math.max(0, ...(v.match(/fort(\d+)/g) || []).map((t) => +t.slice(4))); if (n) { buildStamp = ` · fort${n}`; panel(); } }, () => {});
+let buildStamp = "";
+fetch("../../../DEPLOY_STAMP.txt", {cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{
+  const n=Math.max(0,...(v.match(/fort(\d+)/g)||[]).map(t=>+t.slice(4)));
+  if(!n)return;
+  buildStamp=" · fort"+n;
+  // A fast stamp can beat claimTown and a slow one can arrive abroad.
+  // The normal startup panel renders the stored label in the former case.
+  if(W?.towns?.joseph && S && C && mine)panel();
+},()=>{});
 function panel() { const t = C && C.R.called || NAMELESS, B = $("#saved b"), sh = $("#show"); if (B.textContent !== t) B.textContent = t; if (sh) { const sl = C && C.R.called ? `Tour ${C.R.called}` : "Tour this town"; if (sh.getAttribute("aria-label") !== sl) sh.setAttribute("aria-label", sl); } const c = camped(W.towns.joseph, C?.R?.opening, C?.R?.campBeds); const cat = campOrigin(C?.R?.opening); if (!S.campAt || S.campAt[0] !== cat[0] || S.campAt[1] !== cat[1]) { S.campAt = cat; S.campOut = null; S.dirty = true; } if (S.camp !== c) { S.camp = c; S.dirty = true; } const p = mine.pending(), s = $("#saveline"), n = Math.max(W.towns.joseph.length, mine.blocks().length); $("#undo").disabled = !mine.undoStack.length; const failed = mine.problem || C?.bad || mine.storage.temporary; s.className = failed ? "bad" : p.n ? "good" : ""; s.textContent = failed ? "Not saved. Tap here." : !n && !p.n ? (c ? "Camped — no buildings yet" : "Your land is empty") : cloud.on ? { ok: "Saved on all your devices", busy: "Syncing…", idle: "Syncing…", offline: "Saved here, not synced yet", error: "Sync needs you. Tap here.", ask: "Two different forts. Tap here." }[cloud.state] : `Saved on this ${coarse ? "phone" : "computer"}`; if(C?.R.raidTrial)s.textContent="Raid trial · tab copy"; if(buildStamp && !s.textContent.includes(buildStamp))s.textContent+=buildStamp; if (cloud.on && ["error", "ask"].includes(cloud.state)) s.className = "bad"; /* never rebuild the open save sheet under his finger: panel() runs on every town commit (mine.onChange), and replacing the button node between pointerdown and pointerup ate the click — "Start a new town" looked dead in fort88 play. The sheet refreshes on open and on its own actions. */ }
 function sheet(k, title, ...nodes) { const d = $("#sheet"); $("#sheet-t").textContent = title; $("#sheet-b").replaceChildren(...nodes.flat().filter(Boolean)); if(k==="town-news" || d.dataset.k==="town-news")d.scrollTop=0; d.dataset.k = k; if (!d.open) { d.showModal(); d.scrollTop = 0; } }
 const where = (cls, b, t) => [el("i", { class: cls }), el("div", {}, el("b", {}, b), el("span", {}, t))];

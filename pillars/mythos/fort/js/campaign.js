@@ -10,7 +10,7 @@ export class Campaign {
   constructor(R,storage){
     this.R=R;
     R.onDamage=(reason,{x,y,b})=>this.remember(b?[b]:R.w.get(x,y).filter(b=>b.type==="gate"),reason);
-    this.state=R.campaign??=newState(storage.slot==="sandbox");
+    this.state=R.campaign??=newState(storage.slot==="sandbox",storage.geography);
     this.council=new Council(R.otherLands,R.t);
     this.trade=makeTrade(this.council,R);
     this.foreign=new Map(this.council.realms.map(r=>[r.land.id,r]));
