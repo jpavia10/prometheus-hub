@@ -3,30 +3,32 @@
    All of it is worked out once, from nothing but what the wagons carry: the same load gives the same minute, whether the game counts it in tenths of a second or jumps, and a reload goes on where it was.
    Nothing here draws (opening-arrival-gl.js, camp-gl.js) and nothing here owns goods (opening-founding.js books every event of this plan in its ledger).
    Places are in tiles from the middle of the camp, x to the east and y to the south; a yaw of 0 looks south. */
+import { PERSON } from "./ruler.js";
 const hyp = Math.hypot, PI = Math.PI, clamp = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
-export const WALK = 1.1, LADEN = 1; /* tiles a second, empty-handed and with a load */
+export const WALK = 1.1, LADEN = 1.05; /* tiles a second, empty-handed and with a load */
 
 /* ---------- the plan of the ground ---------- */
-export const RING = .158, BANNER = [.56, -.90], TORCHES = [[-.60, -.56], [1.02, -.20]];
+export const RING = .158, BANNER = [.52, -.70], TORCHES = [[-.56, -.50], [.80, -.10]];
 /* side: where its canvas is laid out before it is drawn over the ridge */
-/* The middle one is the founder's: a little larger and better made than the others, with the banner by its door (Joseph, 31 Dec 2026, 21:28). w, l, h: how wide, how long and how high */
-export const TENTS = [{ x: -1.27, y: -.92, yaw: .66, side: 1, w: .66, l: .84, h: .400 }, { x: -.02, y: -1.74, yaw: .03, side: 1, w: .86, l: .91, h: .432, own: 1 }, { x: 1.30, y: -.98, yaw: -.60, side: -1, w: .66, l: .84, h: .400 }];
+/* Everything is measured by a grown person (ruler.js). A tent is for three sleepers, its ridge not quite one and a half times as high as they are; the middle one is the founder's, a little larger and better made than the others, with the
+   banner by its door (Joseph, 31 Dec 2026, 21:28). w, l, h: how wide, how long and how high */
+export const TENTS = [{ x: -1.14, y: -.66, yaw: .72, side: 1, w: .58, l: .68, h: 1.40 * PERSON }, { x: -.02, y: -1.28, yaw: .03, side: 1, w: .74, l: .84, h: 1.68 * PERSON, own: 1 }, { x: 1.13, y: -.72, yaw: -.66, side: -1, w: .58, l: .68, h: 1.40 * PERSON }];
 /* where the wagons stop: turned away from the camp, so that their tails are to the stacks. len: half of it */
-export const PARK = [{ x: 1.06, y: 2.60, yaw: .74, len: .49 }, { x: -.20, y: 2.55, yaw: .80, len: .35 }, { x: -1.42, y: 2.50, yaw: .84, len: .35 }];
+export const PARK = [{ x: 1.04, y: 2.36, yaw: .74, len: .49 }, { x: -.14, y: 2.24, yaw: .80, len: .35 }, { x: -1.18, y: 2.20, yaw: .84, len: .35 }];
 /* The stockpile, a row of staked places on trodden earth. x: the middle of each; c, r: how many lie side by side and how many behind one another; u, v, h: how much room one takes, and how high. one: how many units a thing that is seen stands for */
-export const ROW = { y: 1.02, d: .25, x0: -1.50, x1: 1.58, pass: [-1.02, -.74] };
+export const ROW = { y: 1.02, d: .25, x0: -1.50, x1: 1.60, pass: [-1.02, -.74] };
 export const BAYS = {
-  logs: { x: 1.32, c: 20, r: 1, u: .0215, v: .45, h: .0205, kit: "ys_log" }, beams: { x: .93, c: 11, r: 1, u: .0215, v: .45, h: .0206, kit: "ys_beam" },
-  planks: { x: .66, c: 6, r: 1, u: .0325, v: .45, h: .0148, kit: "ys_plank" }, firewood: { x: .43, c: 5, r: 2, u: .0305, v: .215, h: .0262, kit: "ys_billet" },
+  logs: { x: 1.045, c: 20, r: 1, u: .0215, v: .45, h: .0205, kit: "ys_log" }, beams: { x: 1.435, c: 11, r: 1, u: .0215, v: .45, h: .0206, kit: "ys_beam" },
+  planks: { x: .675, c: 6, r: 1, u: .0325, v: .45, h: .0148, kit: "ys_plank" }, firewood: { x: .43, c: 5, r: 2, u: .0305, v: .215, h: .0262, kit: "ys_billet" },
   food: { x: .075, c: 4, r: 3, u: .108, v: .125, h: .078, kit: "camp_sack", one: 10 }, gold: { x: -.235, y: 1.10, c: 1, r: 2, u: .09, v: .14, h: .052, kit: "p_coffer", one: 25 },
   iron: { x: -.375, y: 1.10, c: 4, r: 3, u: .037, v: .078, h: .021, kit: "p_iron" }, stone: { x: -1.26, c: 5, r: 5, u: .070, v: .088, h: .046, kit: "p_stone" },
   /* nobody brought any, but a town without a warehouse may come to have some */
   brick: { x: -1.64, c: 4, r: 8, u: .037, v: .055, h: .0176, kit: "ys_brick" }, ashlar: { x: -1.86, c: 4, r: 6, u: .052, v: .078, h: .029, kit: "yard_ashlar" },
 };
 /* the boards on edge between them, two high: sixteen of the planks they brought */
-export const KERBS = [1.56, 1.075, .785, .535, .325, -.72, -1.045, -1.475];
+export const KERBS = [1.58, 1.288, .800, .548, .325, -.72, -1.045, -1.475];
 /* the sheet over the food and the tools: front posts and back posts */
-export const SHED = { x0: -.66, x1: .30, y0: .755, y1: 1.275, back: .285, front: .42 };
+export const SHED = { x0: -.66, x1: .30, y0: .755, y1: 1.275, back: 1.03 * PERSON, front: 1.24 * PERSON };
 /* where everybody is once it is done: x, y, which way he looks, what he does, and who the figure is */
 const sit = (a, who, act = 10) => [Math.sin(a) * .47, Math.cos(a) * .47, a + PI, act, who];
 export const SEATS = [sit(.5, "man"), sit(1.35, "bearded"), sit(2.5, "woman"), sit(-1.9, "farmer"), sit(-.6, "woman", 0), [.02, 1.56, PI, 0, "man"], [-.72, 2.36, 2.2, 11, "bearded"], [.50, -.50, -2.2, 0, "woman"], [.84, .42, -1.9, 11, "farmer"]];
@@ -95,11 +97,11 @@ export const along = (P, s) => { for (let i = 1; i < P.length; i++) { const l = 
 export const PAIRS = [[0, 4], [1, 5], [2, 6], [3, 7]], LONE = 8;
 /* what he does, as the figures know it (army-gl.js) */
 const STAND = 0, CALL = 11, PULL = 30, KNEEL = 20, TAP = 29, STRIKE = 32, TAKE = 55, PUT = 57, HAND = 58, PUSH = 19, DIG = 5, CARRY = 6, GO = 1;
-const FLY = .34; /* how long a piece is on its way from where it lay into his hands, and out of them */
+const FLY = .22; /* how long a piece is on its way from where it lay into his hands, and out of them */
 
 class Day {
   constructor(loads) {
-    Object.assign(this, { loads, L: Array.from({ length: 9 }, () => []), t: Array(9).fill(0), p: [], f: [], E: [], C: [], P: {}, tail: [0, 0, 0] });
+    Object.assign(this, { loads, L: Array.from({ length: 9 }, () => []), t: Array(9).fill(0), p: [], f: [], E: [], C: [], P: {}, tail: [0, 0, 0], turn: [0, 0, 0], trips: 0 });
     /* they stand where they walked */
     MARCH.forEach((m, i) => { this.p.push(m.way ? LEADER : atWagon(m.w, m.ride ? .30 : m.u, m.v)); this.f[i] = m.way ? -2.2 : PARK[m.w].yaw; });
   }
@@ -123,35 +125,38 @@ class Day {
   turnAt(w, a, T) { const t = Math.max(this.tail[w], ...a.map((i) => this.t[i])); this.tail[w] = t + T; for (const i of a) this.till(i, t); return t; }
   /* He (or the two of them) takes n of a good off a wagon or a stack. Returns what they carry */
   take(a, src, g, n, how, o = {}) {
-    const T = o.T || (a.length > 1 ? 1 : .85), t = typeof src === "number" ? this.turnAt(src, a, T * .5) : this.meet(a);
+    const T = o.T || (a.length > 1 ? .72 : .50), t = typeof src === "number" ? this.turnAt(src, a, .16) : this.meet(a);
     for (const i of a) this.act(i, T, TAKE, { once: 1, face: o.face }); this.ev(t + T * .34, src, g, -n, a[0], src === "yard" ? "draw" : "take"); return this.load(a, how, src, t + T * .34, { g, n });
   }
   /* and lets it down. to: "yard", or a list of places [x, y, height, yaw] where the pieces are built in */
-  put(a, c, to, o = {}) { const T = o.T || .78, t = this.meet(a), at = this.lands(c, t + T * .56, to); for (const i of a) this.act(i, T, PUT, { once: 1, face: o.face }); this.ev(at, to === "yard" ? "yard" : "use", c.g, c.n, a[0], to === "yard" ? "put" : "use"); return at; }
+  put(a, c, to, o = {}) { const T = o.T || .46, t = this.meet(a), at = this.lands(c, t + T * .56, to); for (const i of a) this.act(i, T, PUT, { once: 1, face: o.face }); this.ev(at, to === "yard" ? "yard" : "use", c.g, c.n, a[0], to === "yard" ? "put" : "use"); return at; }
 
   /* ---- unloading ---- */
   behind(w, k = 0) { return atWagon(w, k * .105, -PARK[w].len - .12); }
   front(g, k = 0) { return [BAYS[g].x + k * .12, ROW.y + .40]; }
+  /* four can be at one tail: two behind it and one at each corner */
+  spot(w) { const k = this.turn[w] = (this.turn[w] + 1) % 4, e = k % 2 ? 1 : -1; return k < 2 ? [this.behind(w, e * .9), PARK[w].yaw] : [atWagon(w, e * (w ? .27 : .31), -PARK[w].len + .07), PARK[w].yaw - e * PI / 2]; }
   /* one man and as much as he can hold */
-  trip(i, w, g, n, how) { this.go(i, this.behind(w, i % 2 ? .8 : -.8)); const c = this.take([i], w, g, n, how, { face: PARK[w].yaw }); this.go(i, this.front(g, i % 2 ? .5 : -.5), { v: LADEN, act: CARRY }); this.put([i], c, "yard", { face: PI }); }
+  trip(i, w, g, n, how) { const [at, f] = this.spot(w); this.go(i, at); const c = this.take([i], w, g, n, how, { face: f }); this.go(i, this.front(g, [-.8, .5, -.2, .9][this.trips++ % 4] * Math.min(1, BAYS[g].c * BAYS[g].u / .24)), { v: LADEN, act: CARRY }); this.put([i], c, "yard", { face: PI }); }
   /* two men and a bundle between them: the first goes ahead, the other follows at the length of it */
-  both([a, b], w, g, n, how) {
-    const bier = how === "barrow", act = bier ? PUSH : CARRY; this.go(a, this.behind(w, -1)); this.go(b, this.behind(w, 1)); const c = this.take([a, b], w, g, n, how, { face: PARK[w].yaw, T: bier ? 1.5 : 1.05 });
-    this.go(a, this.front(g, -1), { v: LADEN, act }); this.act(b, .34, STAND, { rate: 2 }); this.go(b, this.front(g, 1), { v: LADEN, act }); this.put([a, b], c, "yard", { face: PI, T: bier ? 1.15 : .85 });
-  }
+both(who, w, g, n, how) { this.lift(who, w, g, n, how); this.bring(who, (k) => this.front(g, k)); this.put(who, this.C[this.C.length - 1], "yard", { face: PI, T: .6 }); }
+  lift([a, b], src, g, n, how) { const yard = src === "yard", at = (k) => (yard ? this.front(g, k) : this.behind(src, k)); this.go(a, at(-1)); this.go(b, at(1)); return this.take([a, b], src, g, n, how, { face: yard ? PI : PARK[src].yaw }); }
+  bring([a, b], to) { this.go(a, to(-1), { v: LADEN, act: CARRY }); this.act(b, .36, STAND, { rate: 2 }); this.go(b, to(1), { v: LADEN, act: CARRY }); }
 }
 
-/* how much is taken at a time, and how it is held. Nothing is taken from under something else */
-const LOTS = { logs: 20, beams: 10, planks: 4, stone: 15, food: 1, firewood: 10, iron: 6, gold: 1 }, HOW = { logs: "bundle", beams: "bundle", stone: "barrow", planks: "shoulder", food: "sack", firewood: "arms", iron: "arms", gold: "arms" };
-const UNIT = (g) => BAYS[g].one || 1;
+/* How much is taken at a time, and how it is held: what Joseph set for a pair of hands (HAND_CAP, haul.js) holds here too. Two stones, four boards, a sack; a pole or two on a shoulder; and a beam never by one person alone.
+   Nothing is taken from under something else */
+export const LOTS = { logs: 2, beams: 3, planks: 4, stone: 2, food: 1, firewood: 6, iron: 2, gold: 1 }; const HOW = { logs: "shoulder", beams: "bundle", stone: "arms", planks: "shoulder", food: "sack", firewood: "arms", iron: "arms", gold: "arms" };
+const UNIT = (g) => BAYS[g].one || 1, EACH = [[0, "logs"], [0, "planks"], [1, "food"], [1, "firewood"], [2, "stone"], [2, "iron"], [2, "gold"]];
 
 export function raisingPlan(loads) {
   const D = new Day(loads), t = D.t, left = loads.map((l) => ({ ...l })), held = {}; /* left: nobody has been sent for it yet; held: kept back on the stacks for somebody */
   const open = (w, g) => left[w]?.[g] > 0 && !(w === 0 && g === "logs" && loads[0].logs - left[0].logs >= TOPS && (left[0].beams > 0 || left[0].planks > 0));
   const grab = (w, g) => { const n = Math.min(left[w][g], LOTS[g] * UNIT(g)); left[w][g] -= n; return n; };
   const lies = (g, n, at) => D.count("yard", g, at) - (held[g] || 0) >= n, keep = (g, n) => { held[g] = (held[g] || 0) + n; }, fetched = (g, n) => { held[g] -= n; };
-  const pairs = (who, list) => { for (const [w, g] of list) if (open(w, g)) { D.both(who, w, g, grab(w, g), HOW[g]); return true; } return false; };
-  const single = (i, list) => { for (const [w, g] of list) if (open(w, g)) { D.trip(i, w, g, grab(w, g), HOW[g]); return true; } return false; };
+  const beams = (who) => { if (!open(0, "beams")) return false; D.both(who, 0, "beams", grab(0, "beams"), HOW.beams); return true; };
+  /* each goes where most is left to carry, so that the three wagons are empty at about the same time */
+  const single = (i, list = EACH) => { const L = list.filter(([w, g]) => open(w, g)).sort((a, b) => left[b[0]][b[1]] / LOTS[b[1]] / UNIT(b[1]) - left[a[0]][a[1]] / LOTS[a[1]] / UNIT(a[1])); if (!L.length) return false; const [w, g] = L[0]; D.trip(i, w, g, grab(w, g), HOW[g]); return true; };
   const [A, B, C, E] = PAIRS;
 
   /* ---- a tent, by two of them. First its canvas, off the wagon ---- */
@@ -159,13 +164,15 @@ export function raisingPlan(loads) {
     const s = TENTS[k].side, u = s * (TENTS[k].w / 2 + .27); D.go(m, D.behind(1, m % 2 ? .8 : -.8)); const at = D.turnAt(1, [m], .7), c = D.load([m], "roll", 1, at + .3, { roll: k }); D.act(m, .9, TAKE, { once: 1, face: PARK[1].yaw }); D.part("rolls", k, c.t0);
     D.go(m, atTent(k, u, -TENTS[k].l / 2 - .16), { v: LADEN, act: CARRY }); D.part("tent" + k, "roll", D.lands(c, t[m] + .45, [[...atTent(k, u, -TENTS[k].l / 2), .03, TENTS[k].yaw]])); D.act(m, .8, PUT, { once: 1, face: TENTS[k].yaw });
   };
+  const FOOT = (q) => 2 * q.h - .45; /* where the middle of a post lies: its head at the ridge, the rest of it beyond the hole */
   const tent = ([a, b], k) => {
     const q = TENTS[k], s = q.side, w = q.w / 2, l = q.l / 2, at = (u, v) => atTent(k, u, v), yaw = (u, v) => q.yaw + Math.atan2(u, v), P = (n, t0, t1) => D.part("tent" + k, n, t0, t1);
     /* two beams for the posts and two poles for the ridge, off the stack */
-    for (const [m, g, e] of [[a, "beams", -1], [b, "logs", 1]]) {
-      D.go(m, D.front(g)); const c = D.take([m], "yard", g, 2, "shoulder", { face: PI }); fetched(g, 2); D.go(m, at(-s * .52, e * l * .5), { v: LADEN, act: CARRY });
-      P(g, D.put([m], c, g === "beams" ? [-1, 1].map((z) => [...at(-s * .225, z * (l - .02)), .011, q.yaw + PI / 2]) : [-1, 1].map((z) => [...at(-s * .425, z * .205), .022, q.yaw]), { face: yaw(s, 0) }));
-    }
+    { const c = D.lift([a, b], "yard", "beams", 2, "bundle"); fetched("beams", 2); D.bring([a, b], (e) => at(-s * .54, e * .16)); P("beams", D.put([a, b], c, [-1, 1].map((z) => [...at(-s * (FOOT(q) / 2), z * (l - .02)), .011, q.yaw + PI / 2]), { face: yaw(s, 0), T: .7 })); }
+    { D.go(b, D.front("logs")); const c = D.take([b], "yard", "logs", 2, "shoulder", { face: PI }); fetched("logs", 2);
+      /* meanwhile the other digs the two holes for their feet */
+      for (const z of [-1, 1]) { D.go(a, at(-s * .17, z * (l + .02))); const t0 = t[a]; D.act(a, 1.05, DIG, { rate: 6, face: yaw(s, 0), gear: ["hoe"] }); P(z < 0 ? "hole0" : "hole1", t0 + .2, t[a]); }
+      D.go(b, at(-s * .56, 0), { v: LADEN, act: CARRY }); P("logs", D.put([b], c, [-1, 1].map((z) => [...at(-s * (q.h - .006), z * (l - .205)), .022, q.yaw]), { face: yaw(s, 0) })); }
     /* they are lashed together as they lie */
     D.go(a, at(-s * .53, -l + .02)); D.go(b, at(-s * .53, l - .02)); let T0 = D.meet([a, b]); for (const m of [a, b]) D.act(m, 1.5, KNEEL, { once: 1, face: yaw(s, 0) }); P("lash", T0 + .3, T0 + 1.2);
     /* and stood up: a man at each post, who walks in under it */
@@ -227,15 +234,14 @@ export function raisingPlan(loads) {
 
   /* ---- who does what, in which order. While a job has to wait for something, they unload ---- */
   const frame = (w, at) => lies("beams", 2, at) && lies("logs", 2, at), book = () => { keep("beams", 2); keep("logs", 2); };
-  const stone = [[2, "stone"]], timber = [[0, "beams"], [0, "logs"]], odd = [[0, "planks"], [1, "food"], [2, "iron"], [2, "gold"], [1, "firewood"]];
-  const pool = (who) => who.length > 1 && pairs(who, who === B ? [...stone, ...timber] : [...timber, ...stone]) || who.map((i) => single(i, odd)).some(Boolean);
+  const pool = (who) => who === A && beams(who) || who.map((i) => single(i)).some(Boolean) || who.length > 1 && beams(who);
   const job = (fn, when, pre) => ({ fn, when, pre }), Q = new Map([
-    [A, [job(() => pairs(A, [[0, "logs"]])), job(() => pairs(A, [[0, "beams"]])), job(() => boards(A, 0)), job(() => boards(A, 1))]],
-    [B, []],
+    [A, [job(() => beams(A)), job(() => boards(A, 0)), job(() => beams(A)), job(() => boards(A, 1)), job(() => beams(A))]],
+    [B, [job(() => { for (const i of B) single(i, [[0, "logs"]]); }), job(() => { for (const i of B) single(i, [[2, "stone"]]); }), job(() => { for (const i of B) single(i, [[0, "logs"]]); })]],
     [C, [job(() => hood(C)), job(() => { roll(C[0], 0); roll(C[1], 1); }), job(() => tent(C, 0), frame, book), job(() => tent(C, 2), frame, book)]],
     [[E[0], E[1], LONE], [job(() => { banner(LONE, E[0]); roll(E[1], 2); })]],
   ]), rest = new Map([
-    [E, [job(() => tent(E, 1), frame, book), job(() => shed(E), (w, at) => lies("logs", 4, at), () => keep("logs", 4)), job(() => { torch(E[0], 0); torch(E[1], 1); }, (w, at) => at > 50)]],
+    [E, [job(() => tent(E, 1), frame, book), job(() => shed(E), (w, at) => lies("logs", 4, at), () => keep("logs", 4)), job(() => { torch(E[0], 0); torch(E[1], 1); }, (w, at) => at > 62)]],
     [[LONE], [...[0, 1, 2, 3].map((k) => job(() => ring(LONE, k), (w, at) => lies("stone", 2, at), () => keep("stone", 2))), job(() => sticks(LONE))]],
   ]);
   const live = new Set(Q.keys()); let guard = 0;

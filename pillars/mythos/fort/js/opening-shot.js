@@ -12,7 +12,7 @@ export const veil = (op, ahead = 0) => { const t = op?.walk && op.phase === "wag
 /* how near it may be: the whole camp across the screen, and above the words at the foot of it */
 function framing(S) {
   const tall = S.w < S.h, sin = S.sp || .62, room = S.h*(tall ? .66 : .72);
-  return { tall, sin, room, camp: Math.min(S.w/(tall ? 4.35 : 5.4), room/(5.6*sin), 190) };
+  return { tall, sin, room, camp: Math.min(S.w/(tall ? 3.95 : 5.2), room/(5.6*sin), 190) };
 }
 /* stands so that (x, y) is in the middle of what the words leave free */
 function over(S, x, y, z, yaw, f) { const d = (S.h-f.room)/2*.86/(z*f.sin); return { x: x+Math.sin(yaw)*d, y: y+Math.cos(yaw)*d, z, yaw }; }

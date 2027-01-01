@@ -3,7 +3,7 @@
 import * as THREE from "../../../../kit/vendor/three/build/three.module.min.js";
 import { Mesh } from "./build.js";
 import { stage } from "./camp-raising.js";
-import { drawTent, drawTrodden, drawKerbs, drawShed, drawFire, drawBanner, drawTorches, drawHood, drawRuts } from "./camp-parts.js";
+import { drawTent, drawTrodden, drawKerbs, drawShed, drawFire, drawBanner, drawTorches, drawHood, rutsOf, RUT_VERT, RUT_FRAG } from "./camp-parts.js";
 import { PARK, TENTS, ROW } from "./camp-raising.js";
 import { onWay } from "./camp-walkin.js";
 import { hash2 } from "./land.js";
@@ -42,15 +42,22 @@ export class CampView {
   }
   /* what the wheels have left in the grass, as far as each wagon has come. s: how far along its way each is */
   ruts(at, H, walk, s) {
-    this.settle(at, H); walk.W.slice(0, 3).forEach((w, i) => {
-      const id = "ruts" + i; let p = this.L.get(id); if (!p || p.walk !== walk) { const from = Math.max(0, walk.s0[i] - 1), P = []; for (let d = from; d <= w.L - PARK[i].len * .6; d += .22) { const q = onWay(w, d); P.push([q[0] - at[0], q[1] - at[1]]); } let L = []; p = this.part(id, "w" + (this.turns = (this.turns || 0) + 1), (B) => { L = drawRuts(B, this.g, P, i ? .158 : .176); }, false); p.ruts = L.map((d) => d + from); p.walk = walk; }
-      let n = 0; const rear = s[i] - PARK[i].len * .6; while (n < p.ruts.length && p.ruts[n] <= rear) n++; p.geo?.setDrawRange(0, n * 12); this.see(p, n > 0);
+    this.settle(at, H); const S = this.S; if (!S.limeMat) return; this.rutMat ||= (() => { const m = S.limeMat(RUT_VERT, RUT_FRAG); m.uniforms.uAt = { value: new THREE.Vector3() }; return m; })(); this.rutMat.uniforms.uAt.value.set(...this.place.slice(0, 3));
+    walk.W.slice(0, 3).forEach((w, i) => {
+      const id = "ruts" + i; let p = this.L.get(id);
+      if (!p || p.walk !== walk) { /* none under the trees, where the ground is roots and old leaves: they begin as the wagons come out, and only the last one, which all but stuck, has cut in deep */
+        const from = Math.max(0, walk.s0[i] - 1), to = w.L - PARK[i].len * .6, P = [], soft = i === 2 ? [walk.at(2, walk.mire.t0), walk.at(2, walk.mire.t1)] : null; for (let d = from; d <= to; d += .2) { const q = onWay(w, d); P.push([q[0] - at[0], q[1] - at[1]]); }
+        const deep = (d) => { d += from; const begin = Math.max(0, Math.min(1, (d - walk.s0[0] - 1.5) / 3.5)), mud = soft ? Math.max(0, 1 - Math.abs(d + .1 - (soft[0] + soft[1]) / 2) / ((soft[1] - soft[0]) / 2 + .5)) : 0; return begin * (.30 + .70 * Math.min(1, mud * 1.6)); };
+        const R = rutsOf(this.g, P, i ? .158 : .176, deep), g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(R.P, 3)); g.setAttribute("aR", new THREE.Float32BufferAttribute(R.R, 3)); g.setIndex(R.I); g.boundingSphere = BALL;
+        if (p) for (const m of p.meshes) m.parent?.remove(m); const m = new THREE.Mesh(g, this.rutMat); m.frustumCulled = false; m.matrixAutoUpdate = false; m.renderOrder = 6; S.main.add(m); this.L.set(id, p = { id, meshes: [m], geo: g, n: R.I.length, ruts: R.at.map((d) => d + from), walk });
+      }
+      let n = 0; const rear = s[i] - PARK[i].len * .6; while (n < p.ruts.length - 1 && p.ruts[n + 1] <= rear) n++; p.geo.setDrawRange(0, n * 12); this.see(p, n > 0);
     });
   }
   /* lamps, flames and smoke go with the scene's own. They are set out when the picture is, so it is made again when one is lit */
   burn() {
     const o = { lamp: [], flame: [], smoke: [] }, [x, y, z] = this.place || [0, 0, 0]; let sig = ""; for (const id of ["fire", "torches"]) { const p = this.L.get(id); if (!p || !p.used) continue; const q = p.B; sig += id + q.lights.length + "/" + q.flames.length + "/" + q.smokes.length + "/" + (q.smokes[0]?.[3] || 0);
-      q.lights.forEach((a) => o.lamp.push([x + a[0], y + a[1], z + a[2], a[3], a[4], a[5], 0, 0])); q.flames.forEach((a, i) => { const sd = hash2(i, id.length, 3); o.flame.push([x + a[0], y + a[1], z + a[2], .26 * a[3], 0, sd, 0, 0], [x + a[0], y + a[1] + .05, z + a[2], .95 * a[3], 1, sd, 0, 0]); }); q.smokes.forEach((a) => { for (let i = 0; i < 6; i++) o.smoke.push([x + a[0], y + a[1], z + a[2], 1, a[3], hash2(i, 9, 4), i / 6 + .37, 0]); }); }
+      q.lights.forEach((a) => o.lamp.push([x + a[0], y + a[1], z + a[2], a[3], a[4], a[5], 0, 0])); q.flames.forEach((a, i) => { const sd = hash2(i, id.length, 3); /* the flame itself, knee to hip high, and the shine about it */ o.flame.push([x + a[0], y + a[1], z + a[2], .26 * a[3], 0, sd, 0, 0], [x + a[0], y + a[1] + .03, z + a[2], .95 * Math.min(1, a[3] * 1.9), 1, sd, 0, 0]); }); q.smokes.forEach((a) => { for (let i = 0; i < 6; i++) o.smoke.push([x + a[0], y + a[1], z + a[2], 1, a[3], hash2(i, 9, 4), i / 6 + .37, 0]); }); }
     if (sig === this.lit) return; this.lit = sig; this.glow = sig ? o : null; this.S.dirty = this.S.lampDirty = true;
   }
   /* called when the scene is set out (scene.js, gather). live: the founding itself is on the screen and says what is to be seen */

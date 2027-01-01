@@ -44,9 +44,9 @@ const PI = Math.PI, fr = (x) => x - Math.floor(x), clamp = (v, a = 0, b = 1) => 
 const near = (a, b, k) => { let d = (b - a) % (2 * PI); if (d > PI) d -= 2 * PI; if (d < -PI) d += 2 * PI; return a + d * k; };
 const BODIES = ["camp_wain", "camp_cover", "camp_tumbril"], MAN = .262;
 /* one bundle as it is carried: how many side by side */
-const WIDE = { logs: 5, beams: 4, planks: 2, stone: 3, firewood: 4, iron: 3, food: 1, gold: 1 };
+const WIDE = { logs: 2, beams: 3, planks: 2, stone: 2, firewood: 3, iron: 2, food: 1, gold: 1 };
 /* the models this needs, so that they can be made while the loading picture is up */
-export const KITS = [...BODIES, "millSpinCampWheel", "camp_hood", "camp_fold", "camp_roll0", "camp_roll1", "camp_roll2", "camp_rollhood", "camp_sack", "camp_bier", "camp_torch", "camp_standard", "camp_stick", "hawkfly0", "hawkfly1", "hawkfly2", "hawkfly3", ...new Set(Object.values(BAYS).map((b) => b.kit))];
+export const KITS = [...BODIES, "millSpinCampWheel", "camp_hood", "camp_fold", "camp_roll0", "camp_roll1", "camp_roll2", "camp_rollhood", "camp_sack", "camp_torch", "camp_standard", "camp_stick", "hawkfly0", "hawkfly1", "hawkfly2", "hawkfly3", ...new Set(Object.values(BAYS).map((b) => b.kit))];
 export const FIGURES = ["woman", "man", "farmer", "bearded", "horse", "hammer", "hoe"];
 
 /* one wagon, its wheels and its horses. s: how far it has rolled */
@@ -70,22 +70,21 @@ function carried(T, H, view, plan, t, P, at) {
     if (c.t0 > t) break; if (t >= c.t3) continue; const A = P(c.a[0]), B = c.a[1] !== undefined ? P(c.a[1]) : null, b = BAYS[c.g], one = b?.one || 1, all = Math.ceil(c.n / one - 1e-6), gone = c.drops ? c.drops.filter((d) => d <= t).length : 0, s = A.k * MAN, take = soft((t - c.t0) / (c.t1 - c.t0)), drop = soft((t - c.t2) / (c.t3 - c.t2 || 1));
     /* where it is held: in the arms, on a shoulder, or between the two of them */
     let x, y, h, yaw, f = [Math.sin(A.a), Math.cos(A.a)], r = [Math.cos(A.a), -Math.sin(A.a)];
-    if (B) { const d = [A.x - B.x, A.y - B.y], L = Math.hypot(...d), apart = soft((L - .26) / .10); x = (A.x + B.x) / 2; y = (A.y + B.y) / 2; yaw = near(A.a, Math.atan2(d[0], d[1]), apart); /* side by side they hold it before them */ const q = (1 - apart) * .17; x += f[0] * q; y += f[1] * q; h = G(x, y) + (c.how === "barrow" ? .105 : .160) * (s / MAN); }
+    if (B) { const d = [A.x - B.x, A.y - B.y], L = Math.hypot(...d), apart = soft((L - .26) / .10); x = (A.x + B.x) / 2; y = (A.y + B.y) / 2; yaw = near(A.a, Math.atan2(d[0], d[1]), apart); /* side by side they hold it before them */ const q = (1 - apart) * .17; x += f[0] * q; y += f[1] * q; h = G(x, y) + .160 * (s / MAN); }
     else { const on = { shoulder: [.045, .01, .775], arms: [0, .085, .56], sack: [-.01, -.032, .735], roll: [.05, .0, .80], torch: [.05, .05, .60], sticks: [0, .085, .55] }[c.how] || [0, .08, .6]; x = A.x + r[0] * on[0] * s / MAN + f[0] * on[1] * s / MAN; y = A.y + r[1] * on[0] * s / MAN + f[1] * on[1] * s / MAN; h = A.h + on[2] * s + (A.go ? .004 * Math.abs(Math.sin(A.ph)) : 0); yaw = A.a + (c.how === "arms" || c.how === "sticks" ? PI / 2 : c.how === "sack" ? .4 : 0); }
     /* on its way from where it lay, or to where it goes: at the height of the hands that hold it, and never through the air by itself */
     const fly = (X, Y, Z, a, from, to) => { if (take < 1 && from) { const k = take; X = mix(from[0], X, k); Y = mix(from[1], Y, k); Z = mix(from[2], Z, k) + .03 * Math.sin(k * PI); a = near(from[3], a, k); } else if (drop > 0 && to) { const k = drop; X = mix(X, to[0], k); Y = mix(Y, to[1], k); Z = mix(Z, to[2], k) + .02 * Math.sin(k * PI); a = near(a, to[3], k); } return [X, Y, Z, a]; };
     if (!c.g) {
       const on = (w, u, v, e) => { const [X, Y] = atWagon(w, u, v); return [X, Y, G(PARK[w].x, PARK[w].y) + e, PARK[w].yaw]; }, to = Array.isArray(c.to) ? c.to[0] : null, land = to && [to[0], to[1], G(to[0], to[1]) + to[2], to[3]];
       if (c.how === "roll") { const from = c.roll === "hood" ? on(1, 0, .165, .21) : on(1, ...ROLLS[c.roll]); const q = fly(x, y, h, yaw, from, land && [land[0], land[1], land[2], land[3] + (c.roll === "hood" ? 0 : PI / 2)]); put("camp_roll" + c.roll, q[0], q[1], q[2], q[3]); }
-      else if (c.how === "torch") { const q = fly(x, y, h, 0, null, land && [land[0], land[1], land[2] + .20, 0]); put("camp_torch", q[0], q[1], q[2], 0); }
+      else if (c.how === "torch") { const q = fly(x, y, h, 0, null, land && [land[0], land[1], land[2] + .15, 0]); put("camp_torch", q[0], q[1], q[2], 0); }
       else if (c.how === "sticks") { const m = c.parts.filter((p) => p <= t).length * 3 - gone * 3; for (let j = 0; j < m; j++) put("camp_stick", x + .004 * (j % 3), y, h + (j % 3) * .018 + (j / 3 | 0) * .020, yaw + (fr(j * .37) - .5) * .25, fr(j * .6)); }
       continue;
     }
-    const wide = WIDE[c.g], lc = Math.cos(yaw), ls = Math.sin(yaw); if (c.how === "barrow") put("camp_bier", x, y, h, yaw, .4);
+    const wide = WIDE[c.g], lc = Math.cos(yaw), ls = Math.sin(yaw);
     for (let j = gone; j < all; j++) {
       const m = j - gone, row = Math.ceil((all - gone) / wide), col = m % wide, lay = Math.floor(m / wide), cols = Math.min(wide, all - gone - lay * wide); let u = (col - (cols - 1) / 2) * b.u, v = 0, w = lay * b.h; void row;
-      if (c.how === "barrow") { u = (m % 2 - .5) * .078; v = (Math.floor(m / 2) % 4 - 1.5) * .082; w = .026 + Math.floor(m / 8) * b.h; }
-      else if (c.g === "stone") { u = 0; v = (m - (all - gone - 1) / 2) * .070; w = 0; } else if (c.g === "iron") { u = (m % 3 - 1) * .036; w = Math.floor(m / 3) * b.h; }
+      if (c.g === "stone") { u = 0; v = (m - (all - gone - 1) / 2) * .070; w = 0; } else if (c.g === "iron") { u = (m % 3 - 1) * .036; w = Math.floor(m / 3) * b.h; }
       const X = x + lc * u + ls * v, Y = y - ls * u + lc * v, lie = c.was - c.n + j * one, back = c.from === "yard" ? [...onStack(c.g, Math.floor(lie / one)), 0] : typeof c.from === "number" ? (() => { const [a, d, e] = onWagon(c.from, c.g, Math.floor(lie / one), plan.loads[c.from]); return [...atWagon(c.from, a, d), G(PARK[c.from].x, PARK[c.from].y) + e, PARK[c.from].yaw]; })() : null;
       if (c.from === "yard") back[2] += G(back[0], back[1]); const to = c.to === "yard" ? [...onStack(c.g, Math.floor(c.lands / one) + j), PI] : Array.isArray(c.to) && c.to[j] ? [...c.to[j]] : null; if (to) to[2] += G(to[0], to[1]);
       const q = fly(X, Y, h + w - (c.how === "shoulder" ? .004 : 0), yaw, back, to); put(b.kit, q[0], q[1], q[2], q[3], fr(j * .618));
@@ -137,7 +136,7 @@ export function drawOpeningConvoy(crowd,T,size,big,t,put,shown) {
   /* ---- the walk in ---- */
   if (walking) {
     op.refugees.forEach((_,i)=>{ if(i>8)return; const q=walkerAt(K,i,ahead), kk=kOf(i), g=H(q.x,q.y)+(q.h?q.h-.235*MAN*kk+.03:0); person(i,q.x,q.y,g,q.yaw,q.act,q.walked!==undefined&&q.act!==30&&q.act!==0?q.walked*stride(i,q.step):q.ph,null,kk);
-      if (MARCH[i].way) { const X=q.x+Math.cos(q.yaw)*.035,Y=q.y-Math.sin(q.yaw)*.035; T.push(T.kit("camp_standard"),[X,H(X,Y)+.045+.006*Math.sin(q.act?q.walked*26:0),Y,-.35],[0,.3,0,1]); } });
+      if (MARCH[i].way) { const X=q.x+Math.cos(q.yaw)*.035,Y=q.y-Math.sin(q.yaw)*.035; T.push(T.kit("camp_standard"),[X,H(X,Y)+.030+.006*Math.sin(q.act?q.walked*26:0),Y,-.35],[0,.3,0,1]); } });
     rooks(T,H,op,ahead,K); return true;
   }
   /* ---- the minute after it, and the camp they live in ---- */
@@ -150,7 +149,7 @@ export function drawOpeningConvoy(crowd,T,size,big,t,put,shown) {
   carried(T,H,view,plan,clock,(i)=>P[i],at);
   stacks(now.yard,(kit,x,y,h,a,seed)=>T.push(T.kit(kit),[at[0]+x,H(at[0]+x,at[1]+y)+h,at[1]+y,a],[0,seed,0,1]));
   /* the banner, until its foot is in the ground */
-  if (stage(plan,"banner","set",clock)<=0) { const q=P[8], X=at[0]+q.x+Math.cos(q.a)*.035, Y=at[1]+q.y-Math.sin(q.a)*.035; T.push(T.kit("camp_standard"),[X,H(X,Y)+.045,Y,-.35],[0,.3,0,1]); }
+  if (stage(plan,"banner","set",clock)<=0) { const q=P[8], X=at[0]+q.x+Math.cos(q.a)*.035, Y=at[1]+q.y-Math.sin(q.a)*.035; T.push(T.kit("camp_standard"),[X,H(X,Y)+.030,Y,-.35],[0,.3,0,1]); }
   if (view) view.frame(at,H,plan,clock,{ worn:clamp((clock-3)/32), hood:stage(plan,"hood","back",clock)>0&&stage(plan,"hood","back",clock)<1 });
   /* chips and dust where somebody strikes */
   P.forEach((q,i)=>{ if(q.act!==32&&q.act!==29&&q.act!==5)return; const c=fr(t*1.1+i*.3), X=at[0]+q.x+Math.sin(q.a)*.15, Y=at[1]+q.y+Math.cos(q.a)*.15; T.push(T.under,[X,H(X,Y)+.02+c*.06,Y,.04+.09*c],[0,-.32*(1-c)*Math.min(1,c*6),0,0]); });
