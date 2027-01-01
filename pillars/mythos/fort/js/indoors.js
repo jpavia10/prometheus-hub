@@ -581,7 +581,7 @@ export class Floor {
   turning() {
     const B = this.mesh, { y, H } = this, hole = (F, a, b) => { const [x0, x1, z0, z1] = plot(F, -F.L / 2, F.L / 2); return [x0, x1, a, b, z0, z1]; }, dark = { m: M.PLANK, c: DARK, ao: 1, bottom: 1 }; Object.assign(B, pierce(B, [...this.ups.map((F) => hole(F, y + H - .07, y + H + .02)), ...this.downs.map((F) => hole(F, y - .02, y + .006))])); B.deep = 1; B.plain++;
     for (const F of this.ups) { const { L, w, rise } = F, lo = H - .038, hi = rise - .014 - lo; inStair(B, F, y, () => { stairUp(B, F); /* the edge of the floor above, seen from below */ for (const s of [-1, 1]) { B.box(0, lo, s * (w / 2 + .006), L + .024, hi, .012, dark); B.box(s * (L / 2 + .006), lo, 0, .012, hi, w, dark); } }); /* until that floor is there it is dark up there */ this.lid.at(F.x, y, F.z, F.a, (Q) => { Q.box(0, rise + .004, 0, L + .02, .004, w + .02, { m: 0, c: "#0b0806", ao: 1, bottom: 1 }); }); }
-    for (const F of this.downs) inStair(B, F, y, () => railRound(B, F, F.rail)); B.plain--; B.deep = 0;
+    for (const F of this.downs) inStair(B, F, y, () => railRound(B, F, F.rail)); /* what is walled up behind them */ for (const F of [...this.ups, ...this.downs]) for (const [x0, z0, x1, z1] of F.fills[this.ups.includes(F) ? 0 : 1]) B.box((x0 + x1) / 2, y, (z0 + z1) / 2, x1 - x0, H, z1 - z0, { ...this.rooms[0].wall, ao: 1 }); B.plain--; B.deep = 0;
   }
   /* The walls of the model aren't always where the rooms end (a cottage's stand a hand further in). A wall fills what lies between the
      two, or its windows would hang behind it: from: how far in from the room's edge it begins; to: where the room begins */
