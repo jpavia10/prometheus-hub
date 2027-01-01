@@ -706,3 +706,8 @@ wear decision, Arena calls, Odyssey coordinates, PR #132 keep/revert.
 
 - **SEB negatives, outstanding:** wall stuck at 29/30 with north arc built, south open, and gate unresolved — enclosure counting/missing-segment/gate seating still opaque; night too long and time-speed controls never taught; supplies deficits appear with no guidance on cause or fix; minimap blank (recurrence from fresh start/reload).
 - **SEB positives:** replacement soldier trained through the barracks flow after the defender loss; completed north wall arc looks great as a real fortification; resources compounding as production chains come online. Full detail in feedback ledger, Batch 9 section. Implementation is not owner acceptance.
+
+## Playtest Batch 10 logged (2026-12-31)
+
+- **SEB negatives, outstanding:** camera lost in fog and go-back/home control fails to return to town (no reliable recovery; compounds blank minimap); wall still 29/30 after building south segments — count does not move and missing segment is never highlighted; time-speed controls buried in dev cheats instead of labelled main-HUD player controls; clothes/tools supply chains unguided (deficit with no Next-objective path to the producing building/worker). Batch 9 was already filed in PR #422 — this section adds only Batch 10, no duplication.
+- **SEB positives:** build search fast/reliable (confirmed again); hour/time panel clear once found; dawn productive — work resumes and town reads alive, so the day phase payoff works. Full detail in feedback ledger, Batch 10 section. Implementation is not owner acceptance.
