@@ -1,3 +1,7 @@
+## 2026-12-31 · Sebastian · Neon PR25 Batch005 portraits (fort207)
+
+Joseph approved Batch005 merge queue and start Batch006, and explicitly approved processing reconciled tree despite execution-risk check. 200 portraits npc_0161-0200, 27 magical/13 core, avg 32.7KB max 43.2KB, cumulative 1000/2500. Shipped .webp.b64; test adapted to b64 decode, passes. Female dwarf still reads braided human at thumbnail — push harder Batch006; ashkin must not read pale human.
+
 ## 2026-12-31 · Sebastian · Duet PR #456 opening film (fort206)
 
 Joseph's trailer plays before a new town, Skip/sound, upright + wide cuts streamed not precached, saved towns never load it, offline fallback begins town, replay from town page/Realm. Merged 65f6c21; stamp/cache fort206. Joseph Galaxy acceptance owed (sound start, fade feel). Arrival/camp/stockpile still Joseph 0/10 fix round.

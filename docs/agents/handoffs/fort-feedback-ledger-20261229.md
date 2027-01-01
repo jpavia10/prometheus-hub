@@ -2639,3 +2639,19 @@ Positives to preserve:
 
 - **Screenshot:** https://drive.google.com/file/d/1WLL-Z38xSygYCkdUlLgWBGE7U7K9btzZ/view?usp=drivesdk (267346 bytes, MD5 `d9c54859403198d8a0ece85c1aca89ef`).
 - **Acceptance:** Sebastian fresh playtest after fix round plus Joseph Galaxy retry/rating. Implementation alone is not owner acceptance.
+
+
+## Batch 005 approval and merge — 2026-12-31 night (fort207)
+
+- **J-DIRECT:** Joseph approved Batch 005 merge queue and start Batch 006
+  (npc_0201-0240), then explicitly approved processing the reconciled
+  Batch 005 tree despite the execution-risk check.
+- Sebastian audit PASS 9/10: 200 portraits npc_0161-0200, 27 magical /
+  13 core, total 6,541,688 B, avg 32,708 B, max 43,164 B, manifest/hash
+  exact, locked Batches 001-004 untouched. Cumulative 1,000/2,500.
+- Weakness carried to Batch 006: female dwarf distinction much harder at
+  thumbnail; ashkin must not read pale human. Keep 512x512 borderless
+  WebP <=45,000 B, avg ~35 KB, five-stage aging/greying.
+- Sequence landed: Beacon #428 fort205, trailer #456 fort206,
+  Batch 005 fort207. Claude cottage #457 reconciliation separate.
+  Implementation is not owner acceptance.
