@@ -1,24 +1,113 @@
-/* Section 12 — NPC Identity Library Foundation & Portrait Resolver.
-   - Durable schema for the 500-identity x 5-age-stage (2,500-portrait) library.
-   - 5 canonical age stages: child, teenager, young_adult, adult, old_age.
-   - Mixed-peoples refugees fleeing a regime; every bio & trait passes Section 7
-     binding guardrails (zero ethnic/religious targeting or caricature tropes).
-   - Provides building-panel portrait lookup & Argus-compatible slot resolution
-     without modifying any of the 512 existing Argus plates. */
+/* Section 12 — NPC Identity Library Foundation, Schema v2 Validator & Lazy Portrait Resolver.
+   - Durable schema (v2) for the 500-identity x 5-age-stage (2,500-portrait) library.
+   - 5 canonical age stages: child (0-12), teenager (13-17), young_adult (18-30), adult (31-54), old_age (55-120).
+   - Framing ruling (Sebastian recommendation, Joseph delegated 2026-12-31): borderless_square_crop (512x512 WebP).
+   - Mixed-peoples refugees fleeing a regime; every bio, trait, name, and promptAnchor passes:
+       * Section 7 binding guardrails (zero ethnic/religious targeting or caricature tropes)
+       * Expanded IP blocklist (Tolkien / Silmarillion / Hobbit / D&D PHB tokens)
+       * Name / gender / voice-pitch alignment validation
+       * Honest .webp assetPath & assetMeta validation (strict dims/size/sha256/cropBox on rendered/approved slots)
+       * Child/teen modest & age-appropriate prompt rules (no adult trades on child anchors)
+       * Species-proportion silhouette cues per identity
+       * Tombstone / never-reuse ID enforcement
+   - Supports lazy per-batch loading (ensureBatchLoaded / resolvePortraitLazy) alongside Argus-compatible
+     slot resolution without modifying any of the 512 existing Argus plates. */
 
 import { validateRegimeText } from "./oppressor-regime.js";
 
-export const NPC_IDENTITY_SCHEMA_VERSION = 1;
+export const NPC_IDENTITY_SCHEMA_VERSION = 2;
 
 export const NPC_AGE_STAGES = Object.freeze([
-  Object.freeze({ id: "child", label: "Child", minAge: 0, maxAge: 12 }),
-  Object.freeze({ id: "teenager", label: "Teenager", minAge: 13, maxAge: 17 }),
-  Object.freeze({ id: "young_adult", label: "Young Adult", minAge: 18, maxAge: 30 }),
-  Object.freeze({ id: "adult", label: "Adult", minAge: 31, maxAge: 54 }),
-  Object.freeze({ id: "old_age", label: "Old Age", minAge: 55, maxAge: 120 }),
+  Object.freeze({ id: "child", label: "Child", minAge: 0, maxAge: 12, ageRange: "0-12" }),
+  Object.freeze({ id: "teenager", label: "Teenager", minAge: 13, maxAge: 17, ageRange: "13-17" }),
+  Object.freeze({ id: "young_adult", label: "Young Adult", minAge: 18, maxAge: 30, ageRange: "18-30" }),
+  Object.freeze({ id: "adult", label: "Adult", minAge: 31, maxAge: 54, ageRange: "31-54" }),
+  Object.freeze({ id: "old_age", label: "Old Age", minAge: 55, maxAge: 120, ageRange: "55-120" }),
 ]);
 
 export const NPC_STAGE_IDS = Object.freeze(NPC_AGE_STAGES.map((s) => s.id));
+export const NPC_STAGE_BY_ID = Object.freeze(Object.fromEntries(NPC_AGE_STAGES.map((s) => [s.id, s])));
+
+export const PORTRAIT_BUDGET = Object.freeze({
+  format: "webp",
+  widthPx: 512,
+  heightPx: 512,
+  framingRule: "borderless_square_crop",
+  framingRuling: "borderless_square_crop (Sebastian recommendation, Joseph delegated 2026-12-31)",
+  targetMaxBytesPerPortrait: 45000,
+  totalPortraitSlots: 2500,
+  maxTotalBytes: 2500 * 45000,
+});
+
+/* Expanded blocklist of third-party fantasy IP tokens (Tolkien, Silmarillion, Hobbit, D&D PHB) */
+export const IP_BLOCKLIST_TOKENS = Object.freeze([
+  "gimli", "thranduil", "oakenshield", "goodbody", "underhill", "legolas", "aragorn", "gandalf",
+  "frodo", "bilbo", "samwise", "pippin", "merry", "boromir", "faramir", "elrond", "galadriel",
+  "arwen", "eowyn", "theoden", "saruman", "sauron", "gollum", "thorin", "balin", "dwalin",
+  "fili", "kili", "ori", "nori", "dori", "oin", "gloin", "bifur", "bofur", "bombur", "nain",
+  "dain", "thrain", "thror", "durin", "baggins", "took", "brandybuck", "gamgee", "proudfoot",
+  "sackville", "rivendell", "moria", "gondor", "rohan", "shire", "mordor", "lothlorien",
+  "mirkwood", "erebor", "isengard", "fangorn", "strider", "stormcrow", "ironfoot", "greenleaf",
+  "evenstar", "haldir", "celeborn", "celebrimbor", "feanor", "smaug", "radagast", "treebeard",
+  /* Silmarillion & Legendarium names */
+  "beren", "luthien", "daeron", "earendil", "elenwe", "finduilas", "fingon", "fingolfin",
+  "finrod", "gwindor", "idril", "indis", "maedhros", "miriel", "nienna", "nimrodel", "orodreth",
+  "orophin", "silmarien", "tauriel", "vaire", "varda", "yavanna", "turgon", "glorfindel",
+  "cirdan", "thingol", "melian", "beleg", "mablung", "gildor", "elwing", "tuor", "hurin",
+  "turin", "ecthelion", "denethor", "eomer", "grima", "bree", "elrohir", "elladan",
+  /* D&D PHB halfling/fantasy preset names */
+  "tealeaf", "goodbarrel", "greenbottle", "thorngage", "brushgather", "hilltopple", "leagallow",
+  "tosscobble", "underbough", "lidda", "merric", "wellby", "alton", "corrin", "lyle", "eldon",
+  "osborn", "cade", "garret",
+]);
+
+export const IP_BLOCKLIST_RE = new RegExp("\\b(" + IP_BLOCKLIST_TOKENS.join("|") + ")\\b", "i");
+
+export const MALE_VOICE_PITCHES = Object.freeze(["deep bass", "warm baritone", "steady baritone", "soft tenor", "medium-low", "medium"]);
+export const FEMALE_VOICE_PITCHES = Object.freeze(["warm contralto", "clear alto", "steady alto", "bright mezzo", "clear soprano", "medium-high", "medium"]);
+const MALE_ONLY_PITCH_RE = /\b(bass|baritone|tenor)\b/i;
+const FEMALE_ONLY_PITCH_RE = /\b(alto|contralto|mezzo|soprano)\b/i;
+
+/* Known gendered first-name checks to catch accidental male/female tagging regressions */
+const KNOWN_FEMALE_FIRST = new Set([
+  "maren", "seraia", "katarina", "elowen", "clara", "miriam", "helena", "sabine", "zofia",
+  "leila", "hana", "britta", "ulrike", "nora", "beatrix", "farah", "zainab", "salma", "flora",
+  "thea", "ilona", "tove", "astrid", "freya", "ingrid", "signe", "brynja", "dagny", "helga",
+  "seren", "niamh", "tamsin", "ariadne", "orlaith", "sera", "carys", "cora", "posy", "bess",
+  "mabel", "nell", "hattie", "clover", "tilly", "orla", "greta", "elsa", "anna", "marta",
+  "agnes", "edith", "alice", "emma", "rosa", "linnea", "sylvie", "nadia", "amina", "yasmin",
+  "soraya", "esther", "ruth", "hannah", "judith", "martha", "lydia", "evelyn", "isolde", "fiona",
+  "maeve", "brigid", "rachel", "naomi", "claire", "celine", "margot", "elena", "vera", "katja",
+  "anja", "petra", "monika", "lena", "frieda", "heidi", "lotte", "beatrice", "daria", "dina",
+  "euphemia", "faye", "frida", "hanna", "hilda", "jillian", "johanna", "klara", "lavinia",
+  "merla", "nedda", "olga", "pippa", "poppy", "ragna", "rosie", "rumina", "runa", "seraphina",
+  "sylvi", "una", "ursa", "verna", "vespera", "wanda", "yael", "zinnia", "callie", "daisy",
+]);
+
+const KNOWN_MALE_FIRST = new Set([
+  "alden", "theron", "bramwell", "dorian", "gareth", "hugh", "oswald", "edmund", "walter",
+  "conrad", "lukas", "nikolai", "tariq", "farid", "mateo", "tomas", "gerhard", "anselm",
+  "martin", "gideon", "alaric", "stefan", "branok", "torvald", "harald", "bram", "krag",
+  "orin", "sigurd", "halvar", "rurik", "hakon", "soren", "viggo", "caelen", "sylvar", "aelric",
+  "thalor", "vaelen", "ronan", "faelan", "kael", "evander", "milo", "perrin", "toby", "giles",
+  "ned", "willem", "otis", "barnaby", "ivar", "bjorn", "leif", "erik", "henrik", "pieter",
+  "jan", "hans", "karl", "franz", "otto", "wilhelm", "heinrich", "dietrich", "bernhard",
+  "kaspar", "jakob", "matthias", "sebastian", "jonas", "david", "samuel", "isaac", "hassan",
+  "omar", "karim", "rashid", "samir", "amir", "yusuf", "ibrahim", "marco", "luca", "paolo",
+  "giovanni", "lorenzo", "carlos", "diego", "pablo", "miguel", "javier", "andres", "cedric",
+  "clement", "elias", "finnan", "galen", "garrick", "idris", "ike", "ingvar", "jacek",
+  "matteo", "pavel", "radek", "rami", "tobias", "tomasz", "torin", "umar", "viktor",
+]);
+
+const SPECIES_CUE_RE = Object.freeze({
+  human: /\bhuman\b/i,
+  dwarf: /\b(dwarf|dwarven)\b.*\b(broad|sturdy|compact|stature|stocky)\b|\b(broad|sturdy|compact|stocky)\b.*\b(dwarf|dwarven)\b/i,
+  elf: /\b(elf|elven)\b.*\b(pointed ears|slender|high cheekbones)\b|\b(pointed ears|slender)\b.*\b(elf|elven)\b/i,
+  halfling: /\bhalfling\b.*\b(compact|small stature|rounded|proportions)\b|\b(compact|small stature)\b.*\bhalfling\b/i,
+});
+
+const IMMODEST_MINOR_RE = /\b(seductive|sensual|cleavage|revealing|bikini|lingerie|nude|shirtless|provocative|sultry)\b/i;
+const SHA256_RE = /^[0-9a-f]{64}$/;
 
 /* Map a villager's numeric age in years to one of the 5 canonical portrait stages */
 export function resolveAgeStage(ageYears) {
@@ -29,14 +118,17 @@ export function resolveAgeStage(ageYears) {
   return "old_age";
 }
 
-/* Validate a single NPC identity record + all 5 age-stage portrait slots */
-export function validateNpcIdentity(record) {
+/* Validate a single NPC identity record + all 5 age-stage portrait slots (Schema v2) */
+export function validateNpcIdentity(record, { tombstones = null } = {}) {
   const errors = [];
   if (!record || typeof record !== "object") {
-    return { ok: false, errors: ["Record must be an object."] };
+    return { ok: false, errors: ["Record must be an object."], borderlineWarnings: [] };
   }
   if (!/^npc_\d{4}$/.test(String(record.id || ""))) {
     errors.push(`Invalid NPC id "${record.id}" (expected npc_XXXX).`);
+  }
+  if (tombstones && tombstones.has(record.id)) {
+    errors.push(`NPC id "${record.id}" is tombstoned and must never be reused.`);
   }
   if (!record.name || typeof record.name !== "string") {
     errors.push(`NPC "${record.id}" missing name.`);
@@ -44,37 +136,159 @@ export function validateNpcIdentity(record) {
   if (!record.peopleGroup || !record.originRegion || !record.tradeArchetype) {
     errors.push(`NPC "${record.id}" missing peopleGroup, originRegion, or tradeArchetype.`);
   }
-  if (!record.stages || typeof record.stages !== "object") {
-    errors.push(`NPC "${record.id}" missing stages map.`);
+
+  /* Schema v2 required structured metadata + real name/gender/voice-pitch alignment */
+  if (record.gender !== "male" && record.gender !== "female") {
+    errors.push(`NPC "${record.id}" invalid gender "${record.gender}" (expected "male" or "female").`);
+  } else if (record.name) {
+    const first = String(record.name).trim().split(/\s+/)[0].toLowerCase();
+    if (record.gender === "male" && KNOWN_FEMALE_FIRST.has(first)) {
+      errors.push(`NPC "${record.id}" name/gender mismatch: female first name "${first}" tagged as male.`);
+    } else if (record.gender === "female" && KNOWN_MALE_FIRST.has(first)) {
+      errors.push(`NPC "${record.id}" name/gender mismatch: male first name "${first}" tagged as female.`);
+    }
+  }
+  if (!record.role || typeof record.role !== "string") errors.push(`NPC "${record.id}" missing role.`);
+  if (!record.family || typeof record.family !== "object" || !record.family.householdRole) {
+    errors.push(`NPC "${record.id}" missing family metadata.`);
+  }
+  if (!Array.isArray(record.skills) || record.skills.length === 0) errors.push(`NPC "${record.id}" missing skills.`);
+  if (!Array.isArray(record.fears) || record.fears.length === 0) errors.push(`NPC "${record.id}" missing fears.`);
+  if (!Array.isArray(record.desires) || record.desires.length === 0) errors.push(`NPC "${record.id}" missing desires.`);
+  if (!Array.isArray(record.relationships)) errors.push(`NPC "${record.id}" missing relationships array.`);
+  if (!record.voice || typeof record.voice !== "object" || !record.voice.pitch) {
+    errors.push(`NPC "${record.id}" missing reserved voice metadata.`);
   } else {
-    for (const stageId of NPC_STAGE_IDS) {
-      const slot = record.stages[stageId];
-      if (!slot) {
-        errors.push(`NPC "${record.id}" missing age stage "${stageId}".`);
-        continue;
-      }
-      if (!slot.assetPath || !slot.promptAnchor) {
-        errors.push(`NPC "${record.id}" stage "${stageId}" missing assetPath or promptAnchor.`);
-      }
+    const pitch = String(record.voice.pitch);
+    if (record.gender === "female" && MALE_ONLY_PITCH_RE.test(pitch)) {
+      errors.push(`NPC "${record.id}" gender/voice-pitch mismatch: female tagged with "${pitch}".`);
+    } else if (record.gender === "male" && FEMALE_ONLY_PITCH_RE.test(pitch)) {
+      errors.push(`NPC "${record.id}" gender/voice-pitch mismatch: male tagged with "${pitch}".`);
     }
   }
 
-  /* Section 7 binding guardrail check on bio + distinctive traits */
-  const textToAudit = [record.name, record.shortBio, ...(record.distinctiveTraits || [])]
+  const app = record.appearance;
+  if (!app || typeof app !== "object" || !app.heightCm || !app.build || !app.hair || !app.eyes || !app.skin || !app.marks) {
+    errors.push(`NPC "${record.id}" missing structured appearance fields (heightCm/build/hair/eyes/skin/marks).`);
+  }
+  if (!record.clothing || !record.background) {
+    errors.push(`NPC "${record.id}" missing clothing or background descriptors.`);
+  }
+  if (record.neverReuseId !== true) {
+    errors.push(`NPC "${record.id}" must enforce neverReuseId: true.`);
+  }
+
+  /* Expanded IP blocklist check on core identity text */
+  const coreText = [record.name, record.originRegion, record.shortBio, ...(record.distinctiveTraits || [])]
     .filter(Boolean)
     .join(" ");
-  const guard = validateRegimeText(textToAudit, {
+  const coreIp = coreText.match(IP_BLOCKLIST_RE);
+  if (coreIp) {
+    errors.push(`NPC "${record.id}" contains prohibited IP token "${coreIp[0]}".`);
+  }
+
+  /* Section 7 binding guardrail check on bio + distinctive traits */
+  const guard = validateRegimeText(coreText, {
     id: record.id || "npc_unknown",
     targetScope: "ruler_and_regime",
   });
   if (!guard.ok) {
     for (const v of guard.violations) errors.push(v.message);
   }
+  const borderlineWarnings = [...guard.borderlineWarnings];
+
+  /* Validate all 5 stage slots including .webp path, honest assetMeta, and promptAnchor audit */
+  if (!record.stages || typeof record.stages !== "object") {
+    errors.push(`NPC "${record.id}" missing stages map.`);
+  } else {
+    const speciesRe = SPECIES_CUE_RE[record.peopleGroup];
+    const tradeRe = record.tradeArchetype
+      ? new RegExp(`\\b${record.peopleGroup}\\s+${record.tradeArchetype.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i")
+      : null;
+
+    for (const stageId of NPC_STAGE_IDS) {
+      const slot = record.stages[stageId];
+      const canonical = NPC_STAGE_BY_ID[stageId];
+      if (!slot) {
+        errors.push(`NPC "${record.id}" missing age stage "${stageId}".`);
+        continue;
+      }
+      if (!slot.assetPath || !slot.promptAnchor) {
+        errors.push(`NPC "${record.id}" stage "${stageId}" missing assetPath or promptAnchor.`);
+        continue;
+      }
+      if (!String(slot.assetPath).endsWith(".webp")) {
+        errors.push(`NPC "${record.id}" stage "${stageId}" assetPath "${slot.assetPath}" must use .webp format.`);
+      }
+      if (slot.ageRange !== canonical.ageRange) {
+        errors.push(`NPC "${record.id}" stage "${stageId}" ageRange "${slot.ageRange}" conflicts with canonical "${canonical.ageRange}".`);
+      }
+      if (slot.framingRule !== PORTRAIT_BUDGET.framingRule) {
+        errors.push(`NPC "${record.id}" stage "${stageId}" framingRule must be "${PORTRAIT_BUDGET.framingRule}".`);
+      }
+
+      /* Honest assetMeta validation */
+      const meta = slot.assetMeta;
+      if (!meta || typeof meta !== "object" || !meta.qaStatus || !meta.provenance) {
+        errors.push(`NPC "${record.id}" stage "${stageId}" missing assetMeta (format/targetMaxBytes/qaStatus/provenance).`);
+      } else {
+        if (meta.format !== PORTRAIT_BUDGET.format) {
+          errors.push(`NPC "${record.id}" stage "${stageId}" assetMeta.format "${meta.format}" must be "${PORTRAIT_BUDGET.format}".`);
+        }
+        if (!Number.isInteger(meta.targetMaxBytes) || meta.targetMaxBytes <= 0 || meta.targetMaxBytes > PORTRAIT_BUDGET.targetMaxBytesPerPortrait) {
+          errors.push(`NPC "${record.id}" stage "${stageId}" assetMeta.targetMaxBytes out of budget.`);
+        }
+        const isRendered = slot.renderStatus === "rendered" || slot.renderStatus === "approved" || meta.qaStatus === "passed";
+        if (isRendered) {
+          if (meta.widthPx !== PORTRAIT_BUDGET.widthPx || meta.heightPx !== PORTRAIT_BUDGET.heightPx) {
+            errors.push(`NPC "${record.id}" stage "${stageId}" rendered assetMeta dimensions must be ${PORTRAIT_BUDGET.widthPx}x${PORTRAIT_BUDGET.heightPx}.`);
+          }
+          if (!Number.isInteger(meta.fileSizeBytes) || meta.fileSizeBytes <= 0 || meta.fileSizeBytes > meta.targetMaxBytes) {
+            errors.push(`NPC "${record.id}" stage "${stageId}" rendered assetMeta.fileSizeBytes missing or exceeds budget.`);
+          }
+          if (!SHA256_RE.test(String(meta.sha256 || ""))) {
+            errors.push(`NPC "${record.id}" stage "${stageId}" rendered assetMeta.sha256 must be a valid 64-char hex digest.`);
+          }
+          if (!Array.isArray(meta.cropBox) || meta.cropBox.length !== 4 || meta.cropBox[2] <= 0 || meta.cropBox[3] <= 0) {
+            errors.push(`NPC "${record.id}" stage "${stageId}" rendered assetMeta.cropBox must be [x,y,w,h] with w,h>0.`);
+          }
+        }
+      }
+
+      /* Audit every promptAnchor for IP tokens, Section 7 guardrails, species proportions, and child/teen rules */
+      const anchor = String(slot.promptAnchor);
+      const anchorIp = anchor.match(IP_BLOCKLIST_RE);
+      if (anchorIp) {
+        errors.push(`NPC "${record.id}" stage "${stageId}" promptAnchor contains prohibited IP token "${anchorIp[0]}".`);
+      }
+      const anchorGuard = validateRegimeText(anchor, {
+        id: `${record.id}_${stageId}`,
+        targetScope: "ruler_and_regime",
+      });
+      if (!anchorGuard.ok) {
+        for (const v of anchorGuard.violations) errors.push(v.message);
+      }
+      if (speciesRe && !speciesRe.test(anchor)) {
+        errors.push(`NPC "${record.id}" stage "${stageId}" promptAnchor missing species-proportion cues for "${record.peopleGroup}".`);
+      }
+      if (stageId === "child" || stageId === "teenager") {
+        if (!/\bmodest\b/i.test(anchor)) {
+          errors.push(`NPC "${record.id}" stage "${stageId}" promptAnchor missing explicit modest attire guardrail.`);
+        }
+        if (IMMODEST_MINOR_RE.test(anchor)) {
+          errors.push(`NPC "${record.id}" stage "${stageId}" promptAnchor contains disallowed minor descriptor.`);
+        }
+        if (stageId === "child" && tradeRe && tradeRe.test(anchor)) {
+          errors.push(`NPC "${record.id}" child promptAnchor applies adult trade title directly to child.`);
+        }
+      }
+    }
+  }
 
   return {
     ok: errors.length === 0,
     errors,
-    borderlineWarnings: guard.borderlineWarnings,
+    borderlineWarnings,
   };
 }
 
@@ -82,22 +296,97 @@ export class NpcIdentityRegistry {
   constructor(manifest = null) {
     this.identities = new Map();
     this.batches = [];
+    this.loadedBatchIds = new Set();
+    this.tombstones = new Set();
+    this.index = null;
+    this.batchFetcher = null;
     if (manifest) this.loadManifest(manifest);
+  }
+
+  registerTombstones(ids = []) {
+    for (const id of ids) {
+      if (id) this.tombstones.add(String(id));
+    }
+  }
+
+  /* Register lightweight library index + async fetcher for lazy per-batch loading */
+  loadIndex(indexData, fetcher = null) {
+    if (!indexData || !Array.isArray(indexData.batches)) {
+      throw new Error("Invalid NPC library index: missing batches array.");
+    }
+    this.index = indexData;
+    this.batchFetcher = fetcher;
+    if (Array.isArray(indexData.tombstones)) {
+      this.registerTombstones(indexData.tombstones);
+    }
+    return indexData.batches.length;
+  }
+
+  /* Determine which batch contains a given npc_XXXX ID without loading all 13 manifests */
+  batchIdForNpc(npcId) {
+    const m = /^npc_(\d{4})$/.exec(String(npcId || ""));
+    if (!m) return null;
+    const num = Number(m[1]);
+    if (this.index && Array.isArray(this.index.batches)) {
+      for (const b of this.index.batches) {
+        const range = Array.isArray(b.idRange) ? b.idRange : null;
+        if (range && range.length === 2) {
+          const lo = Number(String(range[0]).replace("npc_", ""));
+          const hi = Number(String(range[1]).replace("npc_", ""));
+          if (num >= lo && num <= hi) return b.batchId;
+        }
+      }
+    }
+    const batchNum = Math.ceil(num / 40);
+    return `batch-${String(batchNum).padStart(3, "0")}`;
+  }
+
+  async ensureBatchLoaded(batchId) {
+    if (!batchId) return false;
+    if (this.loadedBatchIds.has(batchId)) return true;
+    if (!this.index || typeof this.batchFetcher !== "function") return false;
+    const entry = this.index.batches.find((b) => b.batchId === batchId);
+    if (!entry) return false;
+    const manifest = await this.batchFetcher(entry.manifestFile, entry);
+    if (!manifest) return false;
+    this.loadManifest(manifest);
+    return true;
+  }
+
+  async resolvePortraitLazy(npcOrId, ageYears = 25) {
+    const id = typeof npcOrId === "string" ? npcOrId : npcOrId?.identityId || npcOrId?.id;
+    if (id && !this.identities.has(id) && this.index && this.batchFetcher) {
+      const batchId = this.batchIdForNpc(id);
+      if (batchId) await this.ensureBatchLoaded(batchId);
+    }
+    return this.resolvePortrait(npcOrId, ageYears);
   }
 
   loadManifest(manifest) {
     if (!manifest || !Array.isArray(manifest.identities)) {
       throw new Error("Invalid NPC manifest: missing identities array.");
     }
-    this.batches.push({
-      batchId: manifest.batchId || "unknown",
-      styleBibleVersion: manifest.styleBibleVersion || "1.0",
-      count: manifest.identities.length,
-    });
+    if (Array.isArray(manifest.tombstones)) {
+      this.registerTombstones(manifest.tombstones);
+    }
+    const batchId = manifest.batchId || "unknown";
+    if (this.loadedBatchIds.has(batchId)) return this.identities.size;
+
     for (const rec of manifest.identities) {
+      if (this.tombstones.has(rec.id)) {
+        throw new Error(`Tombstoned NPC identity id cannot be loaded or reused: ${rec.id}`);
+      }
       if (this.identities.has(rec.id)) {
         throw new Error(`Duplicate NPC identity id: ${rec.id}`);
       }
+    }
+    this.batches.push({
+      batchId,
+      styleBibleVersion: manifest.styleBibleVersion || "2.0",
+      count: manifest.identities.length,
+    });
+    this.loadedBatchIds.add(batchId);
+    for (const rec of manifest.identities) {
       this.identities.set(rec.id, rec);
     }
     return this.identities.size;
@@ -146,21 +435,24 @@ export class NpcIdentityRegistry {
       assetPath: slot.assetPath,
       renderStatus: slot.renderStatus || "queued",
       promptAnchor: slot.promptAnchor,
+      framingRule: slot.framingRule || PORTRAIT_BUDGET.framingRule,
       fallbackLabel: rec.name,
     };
   }
 
-  /* Audit full registry for schema completeness, unique paths, mixed peoples, and Section 7 compliance */
+  /* Audit full registry for Schema v2 completeness, unique paths/names/bios, mixed peoples, IP blocklist & Section 7 compliance */
   audit() {
     const errors = [];
     const borderlineWarnings = [];
     const seenPaths = new Set();
     const seenNames = new Set();
+    const seenBios = new Set();
     const peopleCounts = {};
+    const regionsByPeople = {};
     let totalSlots = 0;
 
     for (const rec of this.identities.values()) {
-      const check = validateNpcIdentity(rec);
+      const check = validateNpcIdentity(rec, { tombstones: this.tombstones });
       errors.push(...check.errors);
       borderlineWarnings.push(...check.borderlineWarnings);
 
@@ -169,7 +461,16 @@ export class NpcIdentityRegistry {
       }
       seenNames.add(rec.name);
 
+      if (rec.shortBio) {
+        if (seenBios.has(rec.shortBio)) {
+          errors.push(`Duplicate NPC shortBio on "${rec.id}".`);
+        }
+        seenBios.add(rec.shortBio);
+      }
+
       peopleCounts[rec.peopleGroup] = (peopleCounts[rec.peopleGroup] || 0) + 1;
+      if (!regionsByPeople[rec.peopleGroup]) regionsByPeople[rec.peopleGroup] = new Set();
+      regionsByPeople[rec.peopleGroup].add(rec.originRegion);
 
       for (const stageId of NPC_STAGE_IDS) {
         const slot = rec.stages?.[stageId];
@@ -187,7 +488,11 @@ export class NpcIdentityRegistry {
       identityCount: this.identities.size,
       totalSlots,
       expectedSlots: this.identities.size * NPC_STAGE_IDS.length,
+      uniqueBios: seenBios.size,
       peopleCounts,
+      regionDiversityByPeople: Object.fromEntries(
+        Object.entries(regionsByPeople).map(([k, v]) => [k, v.size])
+      ),
       errors,
       borderlineWarnings,
     };
