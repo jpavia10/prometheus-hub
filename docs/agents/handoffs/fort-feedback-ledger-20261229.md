@@ -1919,6 +1919,17 @@ Status: **outstanding / assigned opening fix — implementation is not owner acc
 
 Hide all chrome (resources, Army/Remove/Towns/right rail, toasts queued) until camp founded; start on truly empty clearing (no piles/wagons/stores), camera on woods/path, refugees+wagons travel in with supplies, one-tap clearing confirm, unload visibly builds one temporary stockpile, tents/camp raise progressively, stores stay 0 until camp_complete then equal unloaded totals, HUD fades in after with one objective (lumber camp). Established saves unchanged. Acceptance: phone-viewport click-path screenshots/video fresh start → camp founded, then Joseph Galaxy acceptance. Merged/tests do not count.
 
+## Joseph direct feedback — the stairs, and the building site next (2026-12-31 16:08 PST, to Claude)
+
+Attribution: **J-DIRECT** (typed in Claude's chat, with a picture of #396's small house).
+
+> These stairs are not logical
+
+> Do the staging site is ok that seems like a good use of resources next
+
+- **Stairs.** What was wrong: one straight flight, as steep as a ladder (54 degrees), that ended in a corner and rose above the cut walls into the air. Now: up along one wall, a landing in the corner, on along the other, at 39 degrees, in every house, in the view from above and in the walk. Status: **rebuilt, in a pull request (#415). fort196 (#396, #397, #399, #400) went in before it with the straight stairs, so the game has those until #415 is merged. Not accepted by Joseph.**
+- **Building site.** His go-ahead for the staging ground and the builders who use it (`claude/fort-builders`). Status: **in a pull request (`claude/fort-staging`, #427, on top of the stairs); not merged, not live, not accepted by Joseph.** It also answers part of "waits invisible" (Batches 2 to 5): when a load is missing, the builders walk to its empty place and wait there.
+
 ## Sebastian playtest findings — Batches 2–5, continued play (2026-12-31)
 
 Attribution: **SEB** (continued browser playtest after intro batch, per Joseph direction to keep playing and continuously update this document with negative and positive findings).

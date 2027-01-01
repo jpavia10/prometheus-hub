@@ -143,7 +143,7 @@ export function matchBill(parts,ST,box,finish){
 
 // Tag one long wall plate on each storey, facing the receiving yard. Lift
 // the real member with travelling slings. Never substitute a proxy timber.
-export function platesFor(N,up,secs){
+export function platesFor(N,up,secs,busy=()=>false){
   if(!N?.q.carried||!N.q.yard||secs<12)return [];
   const {x,y}=N.q.yard, tiers=new Map();
   for(const t of up){
@@ -162,7 +162,12 @@ export function platesFor(N,up,secs){
     const a=dx>dz?0:cell(-1,0)?1:-1, b=dx>dz?(cell(0,-1)?1:-1):0;
     if(cell(a,b)||!cell(-a,-b))continue;
     const tier=Math.round(t.lo/.33);
-    const score=Math.hypot(t.x+a*.35-x,t.z+b*.35-y)-.22*len;
+    // The legs need clear ground. A wall behind the stacks is only
+    // chosen when every other one is worse.
+    const reach=Math.min(.47,len*.39);
+    const blocked=[-1,1].some(s=>[.06,.33,.39].some(d=>
+      busy(t.x+a*d+b*s*reach,t.z+b*d-a*s*reach)));
+    const score=Math.hypot(t.x+a*.35-x,t.z+b*.35-y)-.22*len+(blocked?2.2:0);
     if(tiers.has(tier)&&tiers.get(tier).score<=score)continue;
     tiers.set(tier,{t,score,a,b,len});
   }
