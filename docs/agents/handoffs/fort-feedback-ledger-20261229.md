@@ -2617,3 +2617,25 @@ Positives to preserve:
 
 - **Screenshots:** https://drive.google.com/file/d/1t2eIg34UresTM3jahi8n1Fa3M7YQgOdM/view?usp=drivesdk (843744 bytes, MD5 `5ca08c87ab59f9adcf489113fad21b17`), https://drive.google.com/file/d/1AT8BbtVJC7JCpjYQWV0G6Ugn8tEv0RKF/view?usp=drivesdk (994053 bytes, MD5 `4fb05cabd373716a542c3764501a7b26`), https://drive.google.com/file/d/1BOrBXnAlraUDZ7TAcwwwGlN8evwxB-XK/view?usp=drivesdk (1382776 bytes, MD5 `f5c1413b74259d754e008dff3b017892`).
 - **Acceptance:** Sebastian fresh playtest after fix round plus Joseph Galaxy retry/rating. Implementation alone is not owner acceptance.
+
+## Sebastian fresh playtest Batch 3 — raid unresolved, gold/traders, market beams, beds, costs, UI stack, wall/gate (2026-12-31 evening)
+
+Attribution: **SEB independent playtest findings** (separate from Joseph direct feedback above). Status: **outstanding / assigned — implementation, merging, screenshots, or filing is not owner acceptance. Joseph Galaxy retry after the fix round remains the acceptance gate.**
+
+Severe findings:
+
+- **Raid unresolved:** the early raid still does not resolve into a readable outcome — no clear fight, result, casualties, loot, or report the player can act on. Combined with Batch 1 (raid about 8 minutes in at pop 9, no defense taught) and Batch 2 (ETA lies), raids need honest warning/ETA, visible approach and fight, and a truthful outcome report; no invisible resolution.
+- **Gold / traders drain:** gold keeps draining through trader/market activity with no visible physical cause the player can audit — no stall trade, caravan arrival, payday, or ledger entry explaining the movement. Every gold change needs a visible event and a ledger line; traders must physically arrive, trade at a stall, and depart.
+- **Market waits for beams (202):** market construction stalls "waits for beams" with 202 beams in stores — the waits-for label again contradicts stored inventory, with no carrier count, source, or ETA shown. Waits-for labels must name the real blocker (carrier, staging capacity, component subtype) with delivered/needed and who is fetching.
+- **Beds 9 with 3 homes:** after three homes stand, beds still read 9 — new houses are not registering beds/housing capacity, so housing pressure and migrant readiness cannot be judged. House completion must add its beds immediately and census/HUD/house cards must reconcile (continuation of Batch 2 beds accounting).
+- **Cost inflation:** building costs inflate/escalate beyond the card price during the opening, so the player cannot plan the camp → lumber → sawmill → homes chain against shown prices. Card price must equal charged price, or any escalation must be shown on the card before placement with its reason.
+- **UI stack / stamp absent:** notification and objective UI stacks/overlaps on phone width, and no build stamp (DEPLOY_STAMP) is visible anywhere in the UI, so neither player nor tester can confirm which build is live. One stable notification queue, no stacking over HUD/objectives, and a visible build stamp in help/about or HUD.
+- **Wall/gate proportion, enclosure cosmetic:** wall and gate proportions read wrong against houses/people (gate/wall scale and thickness do not match the settlement), and enclosure reads cosmetic — closing a ring does not visibly change safety/defense state or get credited truthfully. Wall/gate must match unified scale, and enclosure must be a real, legible state (counted, credited in defense, shown to the player).
+
+Positives to preserve:
+
+- **Treasury goal chain:** the treasury/objective chain guides the opening sequence clearly when it updates truthfully — keep the chain, fix its inputs.
+- **Market ghost:** market placement ghost reads clearly as a market footprint/silhouette — good placement exemplar; the stall is in delivery truth, not the ghost.
+
+- **Screenshot:** https://drive.google.com/file/d/1WLL-Z38xSygYCkdUlLgWBGE7U7K9btzZ/view?usp=drivesdk (267346 bytes, MD5 `d9c54859403198d8a0ece85c1aca89ef`).
+- **Acceptance:** Sebastian fresh playtest after fix round plus Joseph Galaxy retry/rating. Implementation alone is not owner acceptance.
