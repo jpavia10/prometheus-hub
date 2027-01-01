@@ -3,7 +3,7 @@
    Pictures, fonts, sounds and models (2026-11-25, c9, the phone pass): from their own cache at once, refreshed behind for next time.
    That cache outlives builds (its name does not start "prometheus-hub-"), so a new build no longer re-downloads every painting, and on a
    phone a page no longer waits on the network for its font and its painting (the late font was reflowing the text). */
-var CACHE = "prometheus-hub-deck-d194-atlas3-camera1-parallax1-worlds1-finder1-market1-r5fix1-boot-resource1-sharedworld1-swguard1-r9finder1-aether1-return-clock1-living5-v42a-table33-motion1-workspaces1-sky1-vaultstock1-full8k1-journeys1-kinload1-archive1-calliope1-desk1-iris1-academia1-archimedes1-elysium1-dionysia1-orpheus1-aesthetica1-daedalus1-ambrosia1-demeter1-artemis1-chronicle1-roomback1-savedata1-tasks1-privacyhonesty1-splash2-lag1-lights2-ptx1-athenaeum2-sky1-ptxroom1-astra4live1-astra4public2-sharpdoor1-film2-roomlights1-tiles1-roomentry1-flightguard1-fort181-places9-highwater3-arguscatalog1-argustitan1-entrance1-fort209";
+var CACHE = "prometheus-hub-deck-d194-atlas3-camera1-parallax1-worlds1-finder1-market1-r5fix1-boot-resource1-sharedworld1-swguard1-r9finder1-aether1-return-clock1-living5-v42a-table33-motion1-workspaces1-sky1-vaultstock1-full8k1-journeys1-kinload1-archive1-calliope1-desk1-iris1-academia1-archimedes1-elysium1-dionysia1-orpheus1-aesthetica1-daedalus1-ambrosia1-demeter1-artemis1-chronicle1-roomback1-savedata1-tasks1-privacyhonesty1-splash2-lag1-lights2-ptx1-athenaeum2-sky1-ptxroom1-astra4live1-astra4public2-sharpdoor1-film2-roomlights1-tiles1-roomentry1-flightguard1-fort181-places9-highwater3-arguscatalog1-argustitan1-entrance1-fort210";
 var MEDIA = "prometheus-media-v1", MEDIA_RE = /\.(webp|png|jpe?g|gif|svg|woff2?|webm|m4a|mp3|glb)$/i;
 /* D5 precache safety. CRITICAL is the smallest shell that can boot the city
    and the classic deck offline; every entry is also in SHELL below and the
@@ -232,7 +232,7 @@ var SHELL = [
   "./pillars/mythos/fort/js/homestores.js", "./pillars/mythos/fort/js/inspect.js", "./pillars/mythos/fort/js/ironwork.js",
   "./pillars/mythos/fort/js/manor.js", "./pillars/mythos/fort/js/minework.js", "./pillars/mythos/fort/js/plates.js",
   "./pillars/mythos/fort/js/raising.js", "./pillars/mythos/fort/js/roundhouse.js",
-  "./pillars/mythos/fort/js/stockyard.js", "./pillars/mythos/fort/js/stores.js",
+  "./pillars/mythos/fort/js/stockyard.js", "./pillars/mythos/fort/js/stores.js", "./pillars/mythos/fort/js/daynight.js", "./pillars/mythos/fort/js/eclipse.js", "./pillars/mythos/fort/js/nightwatch.js", "./pillars/mythos/fort/art/moon.webp",
   "./pillars/mythos/fort/js/winding.js",
   "./pillars/mythos/fort/js/kingdom-atlas.js",
   "./pillars/mythos/fort/js/kingdom-chart.js",

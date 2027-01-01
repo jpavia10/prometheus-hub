@@ -1,3 +1,7 @@
+## 2026-12-31 · Sebastian · Duet PR #464 sun/moon eclipse (fort210)
+
+Joseph exact-reel directive. Cratered Moon slides over glowing Sun, eclipse vortex/stars, reverse to morning, drag Moon, reduced-motion slide, natural dusk/dawn sync, guard lanterns, clearer night fog. Merged onto fort209; daynight tests 14/14 rerun. Stamp/cache fort210. Joseph Galaxy visual/sound/smoothness acceptance owed.
+
 ## 2026-12-31 · Sebastian · Claude PR #462/#463 flashing + title page (fort209)
 
 Joseph directed title page and authorized low-effort glitch fixes. Notices stop flashing (root-cause perch measurement), site waits truth, Train soldiers drill, version readout; loading → Load/Start/Settings → film every time with Skip → town/camp choice. Merged onto fort208; targeted tests 58/58 rerun. Stamp/cache fort209. Joseph Galaxy acceptance owed; arrival/camp/stockpile still fix round.
@@ -48,6 +52,10 @@ His trailer plays once before a new town and fades into First Light; Skip and so
 ## 2026-12-31 · Sebastian · Neon PR23 magical catalog (fort203)
 
 Joseph approved 6-species roster 56/44. Integrated PR #450 onto fort202 main, restamped fort203 (428 Beacon held for Duet refit). Locked 600 untouched. Batch004 cleared for Neon.
+
+## 2026-12-31 · Duet · The Fort, the sun and moon switch
+
+One tap under the hour turns day into night through an eclipse and back, after Joseph's reel ("pretty much exact"). `js/eclipse.js` the picture, `js/daynight.js` the switch, `js/nightwatch.js` lanterns for the watch, `art/moon.webp` 29 kB. It sets the hour as the slider does; clock, speed and everything else are left alone. 14 tests. Handoff `docs/agents/handoffs/duet-sun-moon.md`. Not accepted by Joseph, not tried on his phone.
 
 ## 2026-12-31 · Sebastian · Claude PR #444 building times (fort202)
 
