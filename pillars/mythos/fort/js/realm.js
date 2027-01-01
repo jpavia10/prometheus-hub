@@ -114,7 +114,7 @@ export const GOALS = [
   { id: "barracks", say: "Build a barracks", ok: (h) => h.barracks, gift: c(0, 0, 35, 20, 35), visibleArrival: true, arrivalKind: "envoy_wagon" },
   { id: "four", say: "Train four soldiers", n: 4, count: (h, R) => R.mine().length, gift: c(35, 35, 35), visibleArrival: true, arrivalKind: "envoy_wagon" },
   { id: "market", say: "Open a market", ok: (h) => h.market, gift: c(0, 0, 0, 0, 70), visibleArrival: true, arrivalKind: "envoy_wagon" },
-  { id: "wall", say: "Raise thirty lengths of wall enclosing the town", n: 30, count: (h, R) => (R && typeof R.wallDefense === "function" ? (R.wallDefense().enclosed ? (h.wall || 0) : Math.min(29, h.wall || 0)) : (h.wall || 0)), gift: c(0, 160), visibleArrival: true, arrivalKind: "envoy_wagon" },
+  { id: "wall", say: "Raise thirty lengths of wall enclosing the town", n: 30, count: h => h.wall || 0, gift: c(0, 160), visibleArrival: true, arrivalKind: "envoy_wagon" },
   { id: "gate", say: "Give the enclosing wall a working gate", ok: (h, R) => (R && typeof R.wallDefense === "function" ? R.wallDefense().functionalGate : !!h.gate), gift: c(35, 35, 0, 10), visibleArrival: true, arrivalKind: "envoy_wagon" },
   { id: "range", say: "Build an archery range", ok: (h) => h.range, gift: c(60, 0, 25), visibleArrival: true, arrivalKind: "envoy_wagon" },
   { id: "bows", say: "Train four archers", n: 4, count: (h, R) => R.mine().filter((m) => m.u === "bow").length, gift: c(50, 0, 35, 0, 25), visibleArrival: true, arrivalKind: "envoy_wagon" },
@@ -532,26 +532,26 @@ export class Realm {
           enclosed = interiorTiles.size > 0;
         }
         if (!enclosed) {
-          const seenGap = new Set();
+          // A missing block between opposing segments is a better lead than
+          // an arbitrary empty tile beside a wall. For an open arc, look along
+          // the line of each free end. These are suggestions, never a gap count.
+          const candidates = new Map();
+          const dirs = [[1,0],[-1,0],[0,1],[0,-1]];
           for (const wk of solid) {
-            const sep = wk.indexOf(",");
-            const wx = +wk.slice(0, sep), wy = +wk.slice(sep + 1);
-            let solidNeighbors = 0;
-            for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
-              if (solid.has(key(wx + dx, wy + dy))) solidNeighbors++;
+            const [wx, wy] = wk.split(",").map(Number);
+            const tip = dirs.filter(([dx,dy]) => solid.has(key(wx+dx,wy+dy))).length <= 1;
+            for (const [dx,dy] of dirs) {
+              const x=wx+dx, y=wy+dy, k=key(x,y);
+              if (x<minX || x>maxX || y<minY || y>maxY || solid.has(k)) continue;
+              const opposite=solid.has(key(x+dx,y+dy));
+              if (!tip && !opposite) continue;
+              const straight=solid.has(key(wx-dx,wy-dy));
+              const rank=opposite ? 3 : straight ? 2 : 1;
+              if ((candidates.get(k)?.rank || 0)<rank) candidates.set(k,{x,y,rank});
             }
-            if (solidNeighbors <= 1) {
-              for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
-                const gx = wx + dx, gy = wy + dy, gk = key(gx, gy);
-                if (gx >= minX && gx <= maxX && gy >= minY && gy <= maxY && !solid.has(gk) && !seenGap.has(gk)) {
-                  seenGap.add(gk);
-                  gapTiles.push([gx, gy]);
-                  if (gapTiles.length >= 16) break;
-                }
-              }
-            }
-            if (gapTiles.length >= 16) break;
           }
+          const ranked = [...candidates.values()].sort((a,b)=>b.rank-a.rank || a.y-b.y || a.x-b.x);
+          for (const {x,y} of ranked.slice(0,16)) gapTiles.push([x,y]);
         }
         if (enclosed && gateInWall) {
           for (const g of intactGates) {
@@ -573,8 +573,8 @@ export class Realm {
       : "";
     const feedback = breachedGates.length
       ? `${breachedGates.length === 1 ? "A gate was" : `${breachedGates.length} gates were`} forced by raiders and ${breachedGates.length === 1 ? "is" : "are"} being mended (${mendingIn}s left).`
-      : wallCount < 30 && !enclosed ? `Build ${Math.max(0, 30 - wallCount)} more wall tiles and close the perimeter around your town${gapTiles.length ? ` (${gapTiles.length} open gap${gapTiles.length === 1 ? "" : "s"} found)` : ""}.`
-      : !enclosed ? `Walls do not yet enclose the town — close ${gapTiles.length ? `${gapTiles.length} open gap tile${gapTiles.length === 1 ? "" : "s"}` : "the open gap"} in your perimeter.`
+      : wallCount < 30 && !enclosed ? `Build ${30-wallCount} more wall lengths${enclosed ? "." : " and close the perimeter around your town."}`
+      : !enclosed ? `${wallCount} lengths built. Enclose a home or town building.${gapTiles.length ? " Check the highlighted section first." : ""}`
       : !allGates.length ? "Add a gate along the enclosing wall (placing a gate on a wall tile replaces it automatically)."
       : !gateInWall ? "Place the gate inside the wall line (touching walls on both sides), not standing alone."
       : !functionalGate ? "Ensure the gate connects the enclosed interior to the outside."
@@ -701,7 +701,23 @@ export class Realm {
     if (blocked) return blocked;
     return g ? this.goalNow(g) : null;
   }
-  goalNow(g) { const n = g.count ? Math.min(g.n, g.count(this.has, this)) : 0, done = g.count ? n >= g.n : !!g.ok(this.has, this); const hint = !done && (g.id === "wall" || g.id === "gate") ? this.wallDefense().feedback : undefined; return { ...g, now: n, done, ...(hint ? { hint } : {}) }; }
+  goalNow(g) {
+    if (g.id === "wall" || g.id === "gate") {
+      const d = this.wallDefense();
+      const gate = g.id === "gate", now = gate ? 0 : g.count(this.has,this);
+      const done = gate ? d.functionalGate : now >= g.n && d.enclosed;
+      if (done) return { ...g, now, done };
+      const waiting = d.breachedGates > 0;
+      const close = !d.enclosed && (gate || now >= g.n);
+      const extra = waiting ? { say: "Gate under repair", n: undefined, mending: true }
+        : close ? { say: `Close the perimeter · ${d.wallCount} walls built`, n: undefined, closeWall: true,
+                    wallTarget: d.gapTiles[0] }
+        : {};
+      return { ...g, now, done, hint:d.feedback, ...extra };
+    }
+    const n = g.count ? Math.min(g.n, g.count(this.has, this)) : 0;
+    return { ...g, now:n, done:g.count ? n >= g.n : !!g.ok(this.has, this) };
+  }
   goals() { let g; const L = [], pay = (q) => { if (q.gift) { storeGoods(this, q.gift, { mode: "strict" }); if (this.originLedger) { for (const [rk, rv] of Object.entries(q.gift)) if (rv > 0) this.originLedger.recordCreation({ commodity: rk === "wood" ? "logs" : rk, qty: rv, originType: "offmap_arrival", originRef: { eventId: "goal_" + q.id, arrivalKind: q.arrivalKind || "envoy_wagon" }, location: { kind: "warehouse", id: "main" }, tick: Math.floor(this.t || 0) }); } this.say("arrival", { goalId: q.id, kind: q.arrivalKind || "envoy_wagon", goods: q.gift }); } L.push(q); }; for (const id of new Set(this.later || [])) { const q = GOALS.find((v) => v.id === id), n = q && this.goalNow(q); if (!q || n.done) { this.later = this.later.filter((v) => v !== id); if (q) pay(n); } }
     while ((g = GOALS[this.next || 0]) && ((g = this.goalNow(g)).done || g.wait && g.wait(this))) { this.next = (this.next || 0) + 1; if (g.done) pay(g); else (this.later = this.later || []).push(g.id); } if (L.length) this.say("goal", { L }); return L; }
   /* what is paid leaves the stores as it lies there: beams for beams, planks for planks. When there aren't enough of one kind, another kind stands in for it and is hewn on the spot, which takes longer.

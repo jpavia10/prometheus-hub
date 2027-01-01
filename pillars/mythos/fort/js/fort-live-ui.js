@@ -483,8 +483,8 @@ export function installFortLiveUI({
           el("h3", {}, "Wall Enclosure"),
           el("p", { class: "fine" }, wd.definition),
           el("p", {}, wd.feedback),
-          wd.gapTiles && wd.gapTiles.length > 0 && !wd.enclosed
-            ? el("button", { type: "button", class: "act", onclick: () => { const [gx, gy] = wd.gapTiles[0]; $("#sheet")?.close(); S.select({ x0: gx, y0: gy, w: 1, d: 1 }, 2); goTo?.(gx + 0.5, gy + 0.5, Math.max(S.cam?.z || 36, 36), 1.0); toast?.(`Open wall gap at (${gx}, ${gy}). Close this segment to complete enclosure.`, 4200); } }, `Highlight Wall Gap (${wd.gapTiles.length})`)
+          wd.gapTiles && wd.gapTiles.length > 0 && !wd.enclosed && !wd.breachedGates
+            ? el("button", { type: "button", class: "act", onclick: () => { const [gx, gy] = wd.gapTiles[0]; $("#sheet")?.close(); S.select({ x0: gx, y0: gy, w: 1, d: 1 }, 2); goTo?.(gx + 0.5, gy + 0.5, Math.max(S.cam?.z || 36, 36), 1.0); toast?.(`Check the wall near (${gx}, ${gy}). The perimeter is open.`, 4200); } }, "Check open wall")
             : null,
         ].filter(Boolean);
       })() : []),
