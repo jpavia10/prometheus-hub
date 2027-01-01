@@ -25,7 +25,7 @@ test("Fort 146 · build choices, goods, units, world roles and the guide illustr
   const root = new URL("../../pillars/mythos/fort/art/", import.meta.url);
   const m = JSON.parse(readFileSync(new URL("detail-art-manifest.json", root)));
   const paths = [];
-  const choices = GROUPS.flatMap((g) => g.list);
+  /* the Beacon (FD-35) is shown by its own model and has no painted plate */ const choices = GROUPS.flatMap((g) => g.list).filter((t) => t !== "beacon");
   assert.equal(new Set(choices).size, 138);
   for (const t of choices) {
     assert.deepEqual(m.items[t].levels, stepsOf(t), t);

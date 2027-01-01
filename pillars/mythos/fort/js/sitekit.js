@@ -10,6 +10,7 @@ import { pads } from "./freight.js";
 import { gauge } from "./stockyard.js";
 import { lie, sum, ARMS } from "./goods.js";
 import { sequence } from "./raising.js";
+import { upway } from "./rising.js";
 const hyp = Math.hypot, clamp = (v, a, b) => v < a ? a : v > b ? b : v, fr = (v) => v - Math.floor(v), PI = Math.PI;
 
 /* ---------- what is being used, and when ---------- */
@@ -201,7 +202,7 @@ export class Mate {
   walking() { return { p: this.p, a: this.a, act: this.steep ? this.load ? 56 : 31 : this.load ? 6 : 1, walked: this.walked, climb: !!this.steep, gear: this.load ? [this.load] : null }; }
 }
 /* down to the ground from wherever a man is: off the platform, along to its ladder, and down it */
-export function down(p, c) { if (p[1] < .02) return []; if (!c || !c.top) return [[p[0], 0, p[2]]]; const foot = [c.foot[0], 0, c.foot[1]]; return hyp(p[0] - c.top[0], p[2] - c.top[2]) < .05 || p[1] < c.top[1] - .03 ? [foot] : [c.top.slice(), foot]; }
+export function down(p, c, K) { if (p[1] < .02) return []; /* from high up on the Beacon: round to the ladders, and down those */ if (K && p[1] > .5) return [[K.at[0], p[1], K.at[1]], ...[...K.way].reverse()]; if (!c || !c.top) return [[p[0], 0, p[2]]]; const foot = [c.foot[0], 0, c.foot[1]]; return hyp(p[0] - c.top[0], p[2] - c.top[2]) < .05 || p[1] < c.top[1] - .03 ? [foot] : [c.top.slice(), foot]; }
 /* all who are at one site. whereIs, day: from site.js. ctx: { t, dt, stopped, good (what is missing), rate } */
 export class Mates {
   constructor() { this.L = []; }
@@ -220,7 +221,7 @@ export class Mates {
     let q = whereIs(day, m.te);
     if (stopped && m.still > .7 && m.mode !== "wait" && m.mode !== "rest") {
       if (q.act === 30 && m.mode === "plan") { m.te = Math.min(m.te, t); return { ...whereIs(day, m.te), hang: 1 }; } /* a beam in the air is held up as long as it takes */
-      const s = this.spot(job, o.good, i), P = down(m.p, q.c || m.c), g = P.length ? P[P.length - 1] : m.p; m.send([...P, ...flat(g, s.at)], "wait", m.mode === "plan" ? q.gear && /^carry/.test(q.gear[0]) ? q.gear[0] : null : m.load); m.goal = s; m.c = q.c; m.since = 0;
+      const s = this.spot(job, o.good, i), P = down(m.p, q.c || m.c, job.climb), g = P.length ? P[P.length - 1] : m.p; m.send([...P, ...flat(g, s.at)], "wait", m.mode === "plan" ? q.gear && /^carry/.test(q.gear[0]) ? q.gear[0] : null : m.load); m.goal = s; m.c = q.c; m.since = 0;
     }
     if (m.mode === "wait") { if (stopped) { if (m.path) { if (!m.step(dt, PACE)) return m.walking(); m.path = null; m.since = 0; } m.since += dt; const s = m.goal || (m.goal = this.spot(job, o.good, i)); m.a = s.face; if (m.load) { const k = m.since / .6; if (k < 1) return { p: m.p, a: m.a, act: 57, ph: k, gear: k < .5 ? [m.load] : null }; m.load = null; } return { p: m.p, a: m.a, act: s.sit && m.since > .3 ? 10 : 59, ph: m.since, gear: null, waits: 1 }; } m.path = null; m.mode = "back"; }
     if (m.mode === "plan") { const far = hyp(q.p[0] - m.p[0], q.p[1] - m.p[1], q.p[2] - m.p[2]); if (far < .05 + 1.45 * Math.abs(m.te - was) || jolt) { m.p = q.p.slice(); if (q.a !== null && q.a !== undefined) m.a = q.a; m.c = q.c; return q; } m.mode = "back"; m.path = null; }
@@ -230,7 +231,7 @@ export class Mates {
       if (!stopped || m.te < t) m.te = Math.max(Math.min(m.te, t), t - LAG); q = whereIs(day, m.te); if (q.gear && /^(carry|pail)/.test(q.gear[0])) { m.te = taken(day, m.te, t - LAG * 1.6); q = whereIs(day, m.te); }
       if (q.p[1] > .12 && m.te < t && q.c && q.c.off * job.secs < t + 1.3 + q.p[1] * .9) { m.te = t; q = whereIs(day, t); } /* too late to go up there */
       if (q.p[1] > .12 && hyp(q.p[0] - m.p[0], q.p[2] - m.p[2]) > .1 && q.c && q.c.off * job.secs < t + .9 + q.p[1] * 1.8) { /* and no use either, when he would have to be down again at once: he waits for him at the foot of it */ const k = day.L.findIndex((s) => s.t1 > t && (s.w ? s.w.P.at(-1)[1] : (s.p || s.c.spot)[1]) < .05); if (k >= 0) { const s = day.L[k]; m.te = Math.min(t + LAG * .9, s.t1); q = { ...whereIs(day, s.t1), p: s.w ? s.w.P.at(-1) : s.p || s.c.spot }; } }
-      if (!m.path || hyp(q.p[0] - m.to[0], q.p[1] - m.to[1], q.p[2] - m.to[2]) > .06) { const P = down(m.p, m.c), g = P.length ? P[P.length - 1] : m.p, c = q.c; m.to = q.p.slice(); m.send([...P, ...(q.p[1] > .02 && c && c.top ? [...flat(g, c.foot), ...(hyp(q.p[0] - c.top[0], q.p[2] - c.top[2]) > .05 && q.p[1] > c.top[1] - .03 ? [c.top.slice()] : []), q.p.slice()] : flat(g, [q.p[0], q.p[2]]))], "back", null); m.c = c; }
+      if (!m.path || hyp(q.p[0] - m.to[0], q.p[1] - m.to[1], q.p[2] - m.to[2]) > .06) { const P = down(m.p, m.c, job.climb), g = P.length ? P[P.length - 1] : m.p, c = q.c; m.to = q.p.slice(); m.send(job.climb && (m.p[1] > .5 || q.p[1] > .5) ? upway(job.climb, m.p, q.p, flat).slice(1) : [...P, ...(q.p[1] > .02 && c && c.top ? [...flat(g, c.foot), ...(hyp(q.p[0] - c.top[0], q.p[2] - c.top[2]) > .05 && q.p[1] > c.top[1] - .03 ? [c.top.slice()] : []), q.p.slice()] : flat(g, [q.p[0], q.p[2]]))], "back", null); m.c = c; }
       if (!m.step(dt, HASTE)) return m.walking(); m.path = null; m.mode = "plan"; m.p = q.p.slice(); m.c = q.c; if (q.a !== null && q.a !== undefined) m.a = q.a; return q;
     }
     return { p: m.p, a: m.a, act: 59, ph: m.since, gear: null, waits: 1 };

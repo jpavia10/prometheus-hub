@@ -23,6 +23,14 @@ async function look() {
   const D = {
     async town() { await lay("middle"); home(+(q.get("z") || 34)); },
     async empty() { home(40); },
+    /* the Beacon (FD-35). l: which stage; at: how much of the stage being built has come, 0 to 1; card; z; t: the second at which the light is looked at; dx, dy: beside its middle */
+    async beacon() {
+      await lay("middle"); const l = +(q.get("l") || 10), Q = R.wonder, P = await import("../../pillars/mythos/fort/js/pieces.js"), ok = (a, b) => { for (let j = -1; j < 14; j++) for (let i = -1; i < 14; i++) if (S.land.heightAt(a + i + .5, b + j + .5) < -.6 || S.land.stackAt(a + i, b + j) || S.land.name(a + i, b + j)) return false; return true; };
+      let at = null; for (let r = 8; r < 60 && !at; r++) for (let k = 0; k < r * 4 && !at; k++) { const w = k / r / 4 * 6.28319, a = Math.round(2504 + Math.cos(w) * r - 6), b = Math.round(2508 + Math.sin(w) * r - 6); if (ok(a, b)) at = [a, b]; }
+      const b = { ...block(["beacon", at[0] + 6, at[1] + 6, l], 0), foot: P.footFor("beacon", 0) }, r = F.lay([b]); if (r && r.then) await r; if (q.get("at")) { if (!Q.w) R.job(b, l > 1 ? "grow" : "up", l > 1 ? { was: { ...b, level: l - 1 } } : {}); const w = Q.w, part = +q.get("at"); for (const g in w.need) w.ord[g] = w.got[g] = Math.round(w.need[g] * part / 20) * 20; w.t = w.T * part * .92; for (const g of ["stone", "logs", "beams", "planks", "iron"]) R.res[g] = Math.max(R.res[g], R.cap[g] || R.cap.wood / 3 || 0); run(20); } else R.works = {};
+      Q.bowl = 200; R.hour = +hour; F.goTo(b.x + .5 + +(q.get("dx") || 0), b.y + .5 + +(q.get("dy") || 0), +(q.get("z") || 34)); t = +(q.get("t") || 5) - 16; await tick(12); for (let i = 0; i < 400 && S.lantern && S.lantern.near && S.lantern.near.todo > 0; i++) draw(1, 0); if (q.get("card")) { F.choose({ x: b.x, y: b.y }); await wait(400); draw(1, 0); }
+      const T = document.querySelector("#log"); log("beacon " + JSON.stringify([Q.stage(), Q.on(), S.lantern ? S.lantern.list.length : -1])); T.hidden = true;
+    },
     async raid() { await lay("middle"); await raid(); },
     async raidcard() { await lay("middle"); await raid(); const b = pick("barracks"); F.choose({ x: b[1], y: b[2] }); await wait(300); draw(); },
     async low() { await lay("middle"); R.res.food = 60; run(30); home(); await wait(1500); draw(); },

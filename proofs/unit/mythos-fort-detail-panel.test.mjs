@@ -63,9 +63,11 @@ function makeWorld(blocks = []) {
   };
 }
 
-test("detail-art-manifest.json covers all 138 TYPES with zero missing metadata", () => {
+/* The Beacon (FD-35) has ten stages and no painted plate: its picture is the game's own model. The 512 plates stay as they are. */
+const PLAIN = ["beacon"];
+test("detail-art-manifest.json covers all 138 painted TYPES with zero missing metadata", () => {
   const manifest = JSON.parse(fs.readFileSync(MANIFEST_PATH, "utf8"));
-  const typeKeys = Object.keys(TYPES);
+  const typeKeys = Object.keys(TYPES).filter((t) => !PLAIN.includes(t));
   assert.equal(typeKeys.length, 138);
   assert.equal(manifest.totalTypes, 138);
   assert.equal(Object.keys(manifest.items).length, 138);
@@ -74,8 +76,9 @@ test("detail-art-manifest.json covers all 138 TYPES with zero missing metadata",
     assert.equal(manifest.items[k].artPath, `art/detail/${k}.svg`);
   }
   const audit = auditAllTypes(manifest);
-  assert.equal(audit.totalTypes, 138);
+  assert.equal(audit.totalTypes, 138 + PLAIN.length);
   assert.deepEqual(audit.missingMetadata, []);
+  assert.deepEqual(audit.missingArt, PLAIN);
   assert.equal(manifest.version, 2);
   assert.equal(manifest.readyTypeCount, 138);
   assert.equal(manifest.readyPlateCount, 393);
