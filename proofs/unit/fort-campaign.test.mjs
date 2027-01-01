@@ -104,3 +104,23 @@ test("legacy migration changes only the working copy and refuses to lose a party
   s.realm.ventures={runs:{old:{cargo:100}}};
   assert.throws(()=>migrateCampaign(s,"home"),/old road/);
 });
+
+test("guest and side campaigns cannot read, connect to, or clear the owner sync file", async()=>{
+  const {Cloud,SECRET,MEMO}=await import("../../pillars/mythos/fort/js/cloud.js");
+  const disk=memory(),owner=campaignStore(disk);
+  owner.setItem(SECRET,"owner fixture");owner.setItem(MEMO,"private memo");
+  disk.setItem(KEY,"legacy fixture");
+  for(const store of [campaignStore(disk,true),...["second","third","sandbox"].map(k=>campaignStore(disk,false,k))]){
+    let requests=0;
+    const cloud=new Cloud({storage:store,fetch:()=>{requests++;}});
+    assert.equal(store.hasLegacy,false);
+    assert.throws(()=>store.legacy());
+    assert.equal(store.getItem(SECRET),null);
+    assert.equal(store.getItem(MEMO),null);
+    await assert.rejects(cloud.connect("test"),/home campaign/);
+    await cloud.round();cloud.forget();
+    assert.equal(requests,0);
+    assert.equal(owner.getItem(SECRET),"owner fixture");
+    assert.equal(owner.getItem(MEMO),"private memo");
+  }
+});

@@ -10,7 +10,7 @@ export const NEWKEY = "https://github.com/settings/personal-access-tokens/new?na
 const API = "https://api.github.com/repos/" + REPO, slow = (ms, p) => { let t; return Promise.race([p, new Promise((_, no) => { t = setTimeout(() => no(new Error("GitHub didn't answer")), ms); })]).finally(() => clearTimeout(t)); };
 export class SyncError extends Error { constructor(why, say) { super(say); this.why = why; } }
 /* what matters in a fort, whatever device or moment it was saved on: the pieces, and what he has done with his soldiers and trade */
-export const mark = (o) => { const f = o && o.fort, r = o && o.realm; const t = JSON.stringify([f ? f.up.map((u) => [u[0], f.types[u[1]], ...u.slice(2, 6), u[7] || 0].join()).sort() : [], f ? [...f.del].sort() : [], r && r.deeds || 0]); let a = 5381, b = 52711; for (let i = 0; i < t.length; i++) { const c = t.charCodeAt(i); a = (a * 33 ^ c) | 0; b = (b * 31 ^ c) | 0; } return (a >>> 0).toString(36) + (b >>> 0).toString(36); };
+export const mark = (o) => { const f = o && o.fort, r = o && o.realm; const t = JSON.stringify([f ? f.up.map((u) => [u[0], f.types[u[1]], ...u.slice(2, 6), u[7] || 0].join()).sort() : [], f ? [...f.del].sort() : [], r && r.deeds || 0, ...(r?.campaign?.chronicle?.length?[r.campaign.chronicle.length,r.campaign.chronicle.at(-1)]:[])]); let a = 5381, b = 52711; for (let i = 0; i < t.length; i++) { const c = t.charCodeAt(i); a = (a * 33 ^ c) | 0; b = (b * 31 ^ c) | 0; } return (a >>> 0).toString(36) + (b >>> 0).toString(36); };
 const empty = (o) => { const s = sum(o); return !s.pieces && !s.men && !(o && o.fort && o.fort.del.length); };
 export class Cloud {
   constructor({ storage, vault = null, fetch: f = (...a) => globalThis.fetch(...a), device = "device", now = () => new Date().toISOString() }) { Object.assign(this, { storage, vault, f, device, now }); this.state = this.key ? "idle" : "off"; this.listeners = []; this.busy = null; }
@@ -23,6 +23,7 @@ export class Cloud {
   }
   /* try a pasted key; only one made for this repository alone is taken */
   async connect(text) {
+    if(this.storage.syncEnabled===false)throw new SyncError("slot","Sync is only available for your home campaign.");
     const key = String(text || "").trim(); if (/^gh[pousr]_/.test(key)) throw new SyncError("wide", "That kind of key opens everything on your GitHub. Make one with the button above: it opens only your fort saves."); if (!/^github_pat_[A-Za-z0-9_]{20,}$/.test(key)) throw new SyncError("shape", "That doesn't look like the whole key. It starts with github_pat_.");
     const r = await this.call("", {}, key); if (r.status === 404) throw new SyncError("repo", "That key can't open fort-saves. When you make it, choose Only select repositories, then fort-saves."); if (!r.ok) throw new SyncError("odd", `GitHub answered ${r.status}. Try again in a minute.`); const o = await r.json(); if (o.private !== true) throw new SyncError("public", "fort-saves isn't private, so nothing was sent. Make it private on GitHub first.");
     this.storage.setItem(SECRET, key); this.storage.removeItem(MEMO); this.set("idle"); return true;
