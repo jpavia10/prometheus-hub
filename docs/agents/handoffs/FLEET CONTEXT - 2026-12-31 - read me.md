@@ -806,3 +806,7 @@ wear decision, Arena calls, Odyssey coordinates, PR #132 keep/revert.
 ## Joseph direct — "nine people moved in" UI flashing all over screen (2026-12-31 evening)
 
 - **J-DIRECT, outstanding/assigned, severe UI, separate from Sebastian findings:** Joseph reports the UI said nine people moved in and kept flashing all over the screen. Arrival/population notices must fire once in one stable place and dismiss cleanly, never repeatedly flash/jump around/obscure play. Reproduce fresh-start nine-settler arrival with recording/screenshots; Joseph Galaxy acceptance gates. Full detail in feedback ledger.
+
+## Joseph direct screenshots — tents, lumber waits stone, temp storage nonexistent (2026-12-31 20:02–20:05 PST)
+
+- **J-DIRECT screenshots, outstanding/assigned, separate from Sebastian findings:** (1) "Raising the tents" camp/wagons/stockpiles https://drive.google.com/file/d/1JwosYSmjvXKi6xztghLOoTbHI48skg5d/view?usp=drivesdk; (2) lumber camp "waits for stone" despite 1,116 stone, Next check lumber, Materials all buildings, grid overlay, pop 9 https://drive.google.com/file/d/1H_W1o3CWFFrJoVNnFqAmvZ9thtsI3X0w/view?usp=drivesdk; (3) Joseph: temp storage nonexistent — lumber ghost waits stone at 1,119 stone, no visible temporary stockpile/carriers https://drive.google.com/file/d/11WZNP87ESW5B6JfBIl7mrypNJI4yCw7A/view?usp=drivesdk. Full labels/checksums/acceptance in feedback ledger. Implementation is not owner acceptance.
