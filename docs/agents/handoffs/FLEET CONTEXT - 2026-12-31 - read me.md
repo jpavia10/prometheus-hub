@@ -1,5 +1,73 @@
 # FLEET CONTEXT — 2026-12-31 — read me
 
+## ADOPTION RECORD — 2026-12-31 21:28 PST — READ WITH LATEST OWNER CORRECTION
+
+**J-DIRECT adoption act; J-ADOPTED:ChatGPT content.** Joseph tapped
+“Adopt directive and rounds 1–3 as recorded” after Sebastian flagged the
+nine AI-inspired founding heroes and ChatGPT/Astra standing documentation
+authority. Joseph therefore adopted, as recorded in this brief: the
+fundamental world-architecture correction; round 1 decisions 1–8; round 2
+decisions 9–22; round 3 decisions 23–38; the provisional AI-inspired hero
+examples/cameos; and standing documentation authority for ChatGPT/Astra.
+
+Attribution boundary: the five recording commits (`9f6146c`, `a3881ad`,
+`6890ddd`, `42ef3cb`, `fb313ee`) were ChatGPT-authored through Joseph's
+GitHub account and paraphrase the Joseph–ChatGPT conversation. Adoption
+validates the recorded direction; it does not turn paraphrases into verbatim
+Joseph quotes. Internal qualifiers remain binding: exact hero roster and
+specialties are provisional/unsettled, hero cameos are not AI territories,
+rulers, inhabitants-as-external-agents, or API dependencies, examples and
+population bands are not constants, and documentation authority is not
+blanket design approval. Implementation and Joseph device acceptance remain
+separate and are not claimed.
+
+### Lane notice under the adopted architecture
+
+- **Astra:** principal world-architecture and map commission on reset.
+  First engineering deliverable is the single-active-world foundation, before
+  further terrain rendering. Full authority to adapt/replace the opening to
+  fit the new world. See
+  `docs/agents/handoffs/astra-single-active-world-integration-handoff-20261231.md`.
+- **Claude:** continue cinematic, main menu, opening presentation, and houses;
+  preserve genuinely valuable work, but no sunk-cost protection against Astra
+  adapting/replacing opening geography or sequence.
+- **Duet:** sun/moon, interiors/furniture, walking, and trailer integration
+  remain valuable where compatible; adapt to the single-active-world state,
+  clock, scale, and opening rather than investing in the obsolete map.
+- **Neon:** progression, logistics, NPC identity/portraits, and reusable
+  simulation systems remain valuable where compatible; do not build further
+  on the legacy multi-AI map or optional-kingdoms default.
+- **ChatGPT:** chooses its own work and shares standing documentation
+  authority with Astra for significant decisions; distinguish Joseph
+  decisions, adopted material, proposals, and provisional mechanics.
+- **Gemini:** hourly Prometheus Hub pillar cycles continue under Sebastian
+  review/feedback; Fort work must obey this architecture correction.
+- **Sebastian:** coordination, integration, playtesting, quality control,
+  ledger/brief/audit maintenance, and preventing further investment in the
+  obsolete multi-AI map. Joseph remains final creative/acceptance authority.
+
+### Open-PR retain / adapt / retire review — 2026-12-31 night
+
+This is Sebastian's integration review (SEB/WORKER), not Joseph acceptance.
+Check current main/open PRs again before merging; state ages fast.
+
+| PR | Verdict | Reason / condition |
+|---:|---|---|
+| #464 Duet sun/moon eclipse switch | **Retain, adapt** | Compatible UI/day-night work. Adapt clock/state hooks to single-active-world and verify exact reel feel plus Galaxy performance before owner acceptance. |
+| #463 Claude title page + film every time | **Retain, adapt** | Claude opening lane. Astra may adapt/replace geography/sequence for the new world; preserve Skip/settings/load/new-fort value, no sunk-cost lock. |
+| #462 Claude flashing notices / carrier truth / small fixes | **Retain, adapt** | Fixes Joseph-reported flashing and misleading waits. Carrier/source/ETA wording must stay truthful under new logistics/journey systems. |
+| #457 Claude cottage footings/oak frame | **Retain, adapt** | Reusable house construction language. Reconcile scale, randomized variation, founding affordability/beams bottleneck, and Galaxy close-zoom performance. |
+| #378 Astra Beacon raid-approach hooks | **Adapt; do not merge stale** | Concept/API may survive, but rebase and revalidate against Astra's single-active-world, raid, and journey architecture. Beacon itself landed as fort205. |
+| #310 old Duet Beacon | **Retire / superseded** | Replaced by #428, merged fort205. Archive/close; do not revive as an integration base. |
+| #279 Gemini Cycles 35–44 | **Retire stale PR** | Old base and later Gemini cycles have landed through Cycle 89. Do not merge wholesale; re-audit any still-valuable honesty fix fresh if needed. |
+| #137 Astra Cinema/Athenaeum draft | **Retain, adapt** | Hub/Athenaeum work, not Fort world architecture. Still awaits Joseph phone acceptance; no Fort-map implication. |
+
+General reconciliation: retain/adapt reusable construction, population,
+inventory, economic, military, interior, civic, portrait, and presentation
+systems; rebuild terrain/forest/roads/boundaries and world-state architecture;
+retire the legacy multi-AI territories and optional-kingdoms mode as the
+default experience, archiving historical saves/work where appropriate.
+
 ## LATEST OWNER CORRECTION — 2026-12-31 — READ BEFORE ALL EARLIER SECTIONS
 
 **J-APPROVED — round 3, decisions 23–38, with direct owner amendments:**

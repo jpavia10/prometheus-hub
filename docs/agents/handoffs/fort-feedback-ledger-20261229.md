@@ -2655,3 +2655,34 @@ Positives to preserve:
 - Sequence landed: Beacon #428 fort205, trailer #456 fort206,
   Batch 005 fort207. Claude cottage #457 reconciliation separate.
   Implementation is not owner acceptance.
+
+## Joseph adoption — world directive and rounds 1–3 as recorded (2026-12-31 21:28 PST)
+
+- **J-DIRECT adoption act:** Joseph tapped “Adopt directive and rounds 1–3
+  as recorded” after Sebastian explicitly flagged the nine AI-inspired
+  founding heroes and ChatGPT/Astra standing documentation authority.
+- **J-ADOPTED:ChatGPT content:** fundamental world-architecture correction
+  and decisions 1–38 as recorded in the fleet brief, including provisional
+  AI-inspired hero examples/cameos and standing documentation authority.
+- **Attribution:** ChatGPT authored the five recording commits
+  (`9f6146c`, `a3881ad`, `6890ddd`, `42ef3cb`, `fb313ee`) through Joseph's
+  GitHub account, paraphrasing their conversation. Adoption validates the
+  recorded direction without converting paraphrases into verbatim Joseph
+  quotes.
+- **Qualifiers preserved:** exact hero roster/specialties unsettled; heroes
+  are cameos/playable founders, not AI territories/rulers/external agents;
+  examples, bands, and tuning are not constants; documentation authority is
+  not blanket design approval; sheltered-bay/mountain-river layout remains
+  proposed implementation within the adopted geography direction.
+- **Architecture:** Joseph's whole home map; no actual-AI territories;
+  traditional local computer civilizations; each foreign kingdom persistent
+  and visitable on its own map; only one territory rendered at a time;
+  inactive realms lightweight-simulated; physical land/sea journeys;
+  handcrafted masterpiece home map; Astra architecture first on reset;
+  Claude cinematic/menu/opening subject to Astra adaptation/replacement.
+- **Status:** outstanding/assigned for implementation. Direction adopted;
+  implementation, performance measurement, and Joseph owner acceptance are
+  not claimed.
+- **Integration review:** open PRs classified retain/adapt/retire in the
+  fleet brief; Astra handoff:
+  `docs/agents/handoffs/astra-single-active-world-integration-handoff-20261231.md`.
