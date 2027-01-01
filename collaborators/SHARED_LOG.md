@@ -2420,3 +2420,8 @@ Astra ironworks `1e2c59e` reconciled with fort149 Watch construction and fort150
 ## 2026-12-31 · Duet · The Fort, the phone page shows the real floor plan
 
 `tools/fort/furniture.html` draws the floors of `houseplan.js` instead of the trial plan: every stair, door and window, the lower roofs beside an upper floor, and the furniture where it stands in the game. House, cottage or townhouse, level and front door to choose. A tool, nothing in the game changes. On top of the small rooms.
+
+
+## 2026-12-31 · Sebastian · fort197 Batch 003 NPC portraits
+
+Neon PR22 Batch 003 (npc_0081–npc_0120, 40x5=200 borderless 512x512 WebP, 7,933,618 B) merged after Duet fort196, shipped as .webp.b64 text with decode loader (connector UTF-8 only), manifest status fixed to rendered. Cumulative 600/2,500. Joseph approved; magical-beings population rework direction filed PR #418 for Batch 004+.
