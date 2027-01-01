@@ -71,7 +71,7 @@ export class SupplyChainProgressionGate {
     unlockedBuildings = [],
     assetRef = null,
   } = {}) {
-    if (this.completedFirstBuilds.has(buildingId)) {
+    if (!buildingId || this.completedFirstBuilds.has(buildingId)) {
       return { triggeredSplash: false };
     }
     this.completedFirstBuilds.add(buildingId);
@@ -99,6 +99,16 @@ export class DevSandboxSession {
     this.unlimitedResources = true;
     this.unlimitedPopulation = true;
     this.bypassProgressionGates = true;
+    this.isolatedState = {
+      gold: 5000,
+      wood: 5000,
+      stone: 5000,
+      food: 5000,
+      iron: 2000,
+      population: 50,
+      savesCount: 0,
+      lastSavedAt: null,
+    };
     this.controls = {
       timeScale: 1.0,
       weatherOverride: null,
@@ -122,6 +132,49 @@ export class DevSandboxSession {
     return slotNamespace === SANDBOX_SAVE_NAMESPACE && slotNamespace !== NORMAL_SAVE_NAMESPACE;
   }
 
+  /* Mutate ONLY sandbox-isolated resources; never touches live Realm.res */
+  mutateIsolatedResource(key, delta) {
+    const allowed = new Set(["gold", "wood", "stone", "food", "iron", "population"]);
+    if (!allowed.has(key) || !Number.isFinite(Number(delta))) {
+      return { ok: false, reason: "invalid_sandbox_resource" };
+    }
+    this.isolatedState[key] = Math.max(0, (this.isolatedState[key] || 0) + Number(delta));
+    return { ok: true, key, value: this.isolatedState[key] };
+  }
+
+  /* Persist sandbox state strictly to SANDBOX_SAVE_NAMESPACE; reject any other slot */
+  saveToStorage(storage, targetNamespace = SANDBOX_SAVE_NAMESPACE) {
+    if (!this.canWriteToSlot(targetNamespace)) {
+      return { ok: false, reason: "sandbox_isolation_violation", attemptedNamespace: targetNamespace };
+    }
+    if (!storage || typeof storage.setItem !== "function") {
+      return { ok: false, reason: "storage_unavailable" };
+    }
+    this.isolatedState.savesCount = (this.isolatedState.savesCount || 0) + 1;
+    this.isolatedState.lastSavedAt = new Date().toISOString();
+    const serialized = JSON.stringify(this.toJSON());
+    storage.setItem(SANDBOX_SAVE_NAMESPACE, serialized);
+    return { ok: true, namespace: SANDBOX_SAVE_NAMESPACE, bytes: serialized.length };
+  }
+
+  /* Load sandbox state strictly from SANDBOX_SAVE_NAMESPACE */
+  loadFromStorage(storage) {
+    if (!storage || typeof storage.getItem !== "function") return { ok: false, reason: "storage_unavailable" };
+    try {
+      const raw = storage.getItem(SANDBOX_SAVE_NAMESPACE);
+      if (!raw) return { ok: false, reason: "empty" };
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.namespace === SANDBOX_SAVE_NAMESPACE && parsed.isolatedState) {
+        this.isolatedState = { ...this.isolatedState, ...parsed.isolatedState };
+        if (parsed.controls) this.controls = { ...this.controls, ...parsed.controls };
+        return { ok: true, namespace: SANDBOX_SAVE_NAMESPACE, state: { ...this.isolatedState } };
+      }
+      return { ok: false, reason: "invalid_sandbox_payload" };
+    } catch (_) {
+      return { ok: false, reason: "parse_error" };
+    }
+  }
+
   toJSON() {
     return {
       namespace: this.namespace,
@@ -129,6 +182,7 @@ export class DevSandboxSession {
       unlimitedResources: this.unlimitedResources,
       unlimitedPopulation: this.unlimitedPopulation,
       bypassProgressionGates: this.bypassProgressionGates,
+      isolatedState: { ...this.isolatedState },
       controls: { ...this.controls },
     };
   }
