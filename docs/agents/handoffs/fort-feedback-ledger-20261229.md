@@ -2116,6 +2116,25 @@ Status: **outstanding / assigned — implementation is not owner acceptance.**
 - **3x speed playable** — at 3x the game remains playable and readable, so faster time is a viable way through slow phases once the speed controls are discoverable in the main HUD (Batch 10: currently buried in dev cheats).
 - **Economy compounding** — the economy continues to compound as production chains come online (continuing Batch 9); growth rewards the buildings placed even where individual income causes remain abstract.
 
+## Sebastian playtest findings — Batches 21–22, continued play (2026-12-31)
+
+Attribution: **SEB** (continued browser playtest, fresh town `intro-playtest-dec31`; wall objective counting, house #5/migration, placement sprawl, stone cap, warehouse).
+Status: **outstanding / assigned — implementation is not owner acceptance.**
+Note: filed at the detail level supplied in the batch summaries, expanded only in plain meaning with no invented repro steps. Items continuing earlier defects are cross-referenced rather than duplicated as new findings.
+
+### Negative findings
+
+1. **Wall objective counting opaque: lengths vs tiles vs stretches** — the wall objective stayed at 29/30 'lengths' even with 50 wall tiles built in total and 3 more tiles marked out: tiles, lengths, and stretches are three different units and the game never defines which one the counter wants or how a placed stretch converts into counted lengths (continuing Batches 9–11, where added south segments also did not move the count). The player cannot tell how to finish: the objective must state the unit in player terms, highlight exactly which segment(s) are missing, and say plainly when the fix is 'place one more length here' instead of leaving a stuck counter. A new stretch also sat unbuilt at night with builders idle and its ghost invisible in the grid, so even the attempted remedy was unreadable.
+2. **House #5 sprawl; lone house in empty field** — house #5 completed as a lone house in an empty field with a flag pole, auto-sited far from the settlement (continuing Batch 19–20 auto-site scatter): sprawl lengthens carrier trips (Batch 14 carrier-throughput bottleneck) and makes wall enclosure harder the more the town spreads. Default placement must site near existing buildings/streets and show the site relative to town before commit.
+3. **Stone hard-capped, production halted** — stone sat at 3,599/3,600 with roughly 65/min of quarry output halted at the cap (continuing Batches 15–16, 19–20 stone-cap waste), while the warehouse that would relieve it (400 wood) remained just out of reach at 289 wood. A capped resource must surface its remedy in guidance (warehouse/storehouse, stop/redirect the producer) at the moment the cap binds, not leave production silently halted.
+4. **'Waits for stone' label wrong again** — house #5 was blocked on beams (41/78 delivered, single sawyer, timber 57) while its status read as waiting for stone with ~3,568 stone in store: the recurring carrier/subtype label defect (Batches 14, 17, 19–20) where 'waits for X' actually means waiting for carriers or a different subtype. The label must name the real constraint so the player fixes hauling/sawyer capacity, not a resource already in surplus.
+
+### Positive findings
+
+- **Queue panel diagnosis superb** — the construction queue shows materials delivered/needed per subtype per site (e.g. house #5 beams 41/78, stone 0/60, builder coming; forester 37% with stone 27/27), which is exactly the diagnosis the wall/house stalls needed: the panel can explain every stall in the game, it just needs to be surfaced in guidance instead of buried behind a waiting pill (continuing Batch 14 queue-panel positive).
+- **Migrants fill beds; pop 25** — house #5 built and population rose to 25/25 beds as migrants filled the new beds (continuing Batch 19–20 instant-fill positive): housing payoff remains immediate and legible; the defects are arrival visibility, pacing, and sprawl, not the migration model.
+- **Iron/gold/food compounding** — iron ~202–292 and rising (~+13/min from the mine), gold ~366–389, food ~1,024–1,084: the mine/market/food chains keep compounding even while wall counting, stone cap, and wood pacing bind.
+
 ## Sebastian playtest findings — Batches 27–28, continued play (2026-12-31)
 
 Attribution: **SEB** (continued browser playtest, fresh town `intro-playtest-dec31`; warehouse/storage caps, wall objective/stairs, army, raid telegraph).
