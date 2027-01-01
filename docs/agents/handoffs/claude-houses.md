@@ -71,3 +71,31 @@ Your #397, #399 and #400 are in here, and the walk climbs the new stairs. What I
 - Yards, plants and landscaping: later, as he said.
 - Buildings other than homes keep their old rooms. Wings he adds to them take the new storey height and windows.
 - One home on two tiles or fewer sleeps fewer people in view upstairs than it has beds in the rules, because the bedroom is a real room now and not the whole floor. No rule and no number was changed.
+
+## What a home stands on, and what holds it up (31 December, evening)
+
+Joseph, 19:29: "The cottage looks lazy like its all blocks on the bottom no timber or footings." He was right. 19:49: "If its more resources and more realistic its ok to change all buildings."
+
+**`js/cruck.js`**, for every home that `homes.js` draws:
+
+- `trench()` digs along the lines of the walls and throws the earth up beside it, inside the home's own tile. It is filled in again before the sills lie (`until: "sill"` on a part: site.js takes it away).
+- `footing()` lays field stones in three courses, 0.066 of a tile above the floor, with a gap and a doorstone at the door. Cut stone where the level has it.
+- `hearth()` and the paving come next, while there is stone.
+- `wall()` puts the oak on the stones: sill, posts at every opening, rails, braces that grew crooked, and the plate. Sticks and clay follow.
+- `gable()` is the cottage's alone: two curved timbers from the stones to the ridge, reared as one frame, before the posts. Where a window or the door is in their way they start at the tie.
+
+**`js/thatch.js`**: straw as one thick coat, rounded at the eaves and at both ends, for every straw roof of a home. It was six boards, each on the edge of the next.
+
+**A new material** in `glsl.js`: `STONE`, one stone by itself, in the color it is painted. Plaster is cleaner everywhere: the photographed wall had stood wet for a hundred years.
+
+**Prices** are counted from the models, as before (`tools/fort/bills.mjs --only house,cottage,townhouse`). The hearth counts. A cottage stays cheaper than a house at every level.
+
+| Level 1 | Wood before | Wood now | Stone before | Stone now |
+| --- | ---: | ---: | ---: | ---: |
+| Cottage | 88 | 135 | 60 | 60 |
+| House | 120 | 144 | 60 | 60 |
+| Townhouse | 200 | 275 | 65 | 70 |
+
+**Tests changed.** The end of a job is the house less its trench. Earth walls are now only in the white wings, so that test looks there. An upgrade keeps the footing and the paving, so up to a quarter of the pieces stay (it was 1 in 20). A house that grows to the west keeps more than half (it was 60 percent): its door and windows move along. A wall is judged by its whole storey. House prices are 144 instead of 120.
+
+**Not good enough yet.** The chimney is a plain square stack. Under the clay the woven sticks are too regular. Nobody has timed it on a phone: a finished home close up has up to twice as many triangles as before (a level 1 cottage 5,900, it was 2,400), from farther away the same as before.
