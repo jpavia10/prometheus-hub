@@ -28,10 +28,11 @@ function makeTestWorld({ wetSet = new Set(), steepSet = new Set(), tiles = new M
   };
 }
 
-test("convoy starts arriving on physical wagons with mixed peoples and 3-house starting population", () => {
+/* Joseph, 31 Dec 2026, 20:37: he chooses the clearing first, with nobody there; then they walk in. So a fresh town begins in site_selection (it was convoy_arriving) */
+test("a fresh town begins with the clearing to choose, its convoy on the way with everything on the wagons, mixed peoples and 3-house starting population", () => {
   const ctrl = new OpeningFoundingController({ world: makeTestWorld(), bedsPerStartingHouse: 4 });
   const s = ctrl.summary();
-  assert.equal(s.phase, "convoy_arriving");
+  assert.equal(s.phase, "site_selection");
   assert.equal(s.startingPopulation, 12); // 3 houses × 4 beds
   assert.ok(s.peoplesPresent.includes("human"));
   assert.ok(s.peoplesPresent.includes("elf"));
@@ -107,11 +108,17 @@ test("real-time unloading and camp construction conserves 100% of cargo with zer
 
 test("living camp idle behavior rotates visible routines without inventing any resources", () => {
   const ctrl = new OpeningFoundingController({ world: makeTestWorld() });
-  ctrl.arriveAtClearingEdge();
+  /* nobody is there before he has chosen: the living camp is the one they have set up */
+  for (let i = 0; i < 30; i++) ctrl.step(1);
+  assert.equal(ctrl.phase, "site_selection");
+  assert.ok(ctrl.refugees.every((r) => r.state === "riding_convoy"));
+  ctrl.confirmCampSite(2500, 2500);
+  for (let i = 0; i < 70; i++) ctrl.step(1);
+  assert.equal(ctrl.phase, "camp_complete");
   const beforeRoutines = ctrl.refugees.map((r) => r.routine);
   const beforeCreated = { ...ctrl.ledger.created };
 
-  /* Player does nothing for 30s while in site_selection */
+  /* Player does nothing for 30s */
   for (let i = 0; i < 30; i++) ctrl.step(1);
   const afterRoutines = ctrl.refugees.map((r) => r.routine);
   assert.notDeepEqual(afterRoutines, beforeRoutines);
@@ -161,7 +168,6 @@ test("OpeningFoundingController survives save/reload round-trip mid-unload witho
 test("phone-first founding overlay and legacy archive notice render clean semantic HTML", () => {
   const world = makeTestWorld();
   const ctrl = new OpeningFoundingController({ world });
-  ctrl.arriveAtClearingEdge();
   const site = evaluateCampSite(world, 2500, 2500);
   const html = renderFoundingOverlayHTML(ctrl, site);
   assert.ok(html.includes("Choose Camp Clearing"));

@@ -29,7 +29,7 @@ import { computeTreasuryView, renderTreasurySheet } from "./treasury-view.js";
 import { computeHealthView, renderHealthSheet } from "./health-view.js";
 import { computeMoraleView, renderMoraleSheet } from "./morale-view.js";
 import { computeRoadsView, renderRoadsSheet } from "./roads-view.js";
-import { trackOpening, markClearing } from "./opening-shot.js";
+import { trackOpening, markClearing, veil } from "./opening-shot.js";
 import { KITS, FIGURES } from "./opening-arrival-gl.js";
 import { installFortLiveUI } from "./fort-live-ui.js";
 const $ = (s) => document.querySelector(s), el = (t, a = {}, ...k) => { const e = document.createElement(t); for (const [n, v] of Object.entries(a)) n === "class" ? e.className = v : n.startsWith("on") ? e[n] = v : v === true ? e.setAttribute(n, "") : v !== false && v != null && e.setAttribute(n, v); e.append(...k.filter((x) => x != null)); return e; };
@@ -100,7 +100,7 @@ async function open() {
         trackOpening(S,op,steady,C.R.acc||0);
       }
       const choice=op.phase === "site_selection" ? op.previewSite : null;
-      markClearing(marker,S,choice);
+      markClearing(marker,S,choice,veil(op,C.R.acc||0));
       if (S.hour < 7 || S.hour > 18) { S.hour = 16.5; if (prefs.clock === "slow") prefs.hour = S.hour; }
       S.campAt = op.campCenter(); wake(600);
       liveUI?.renderOpeningHud();

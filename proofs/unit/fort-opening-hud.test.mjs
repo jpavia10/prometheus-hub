@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import { installFortLiveUI } from "../../pillars/mythos/fort/js/fort-live-ui.js";
 import { OpeningFoundingController } from "../../pillars/mythos/fort/js/opening-founding.js";
 
-test("The live HUD boots with the real convoy and leads through unloading to lumber", (t) => {
+/* the order since 31 Dec 2026, 20:37 (Joseph): first the clearing, then the people */
+test("The live HUD asks for the clearing first, then shows the walk in, and leads through unloading to lumber", (t) => {
   let blocked = true;
   const world = { wet: () => blocked };
   const R = { opening: new OpeningFoundingController({ world }) };
@@ -22,9 +23,8 @@ test("The live HUD boots with the real convoy and leads through unloading to lum
   let notice;
   const ui = installFortLiveUI({ C: { R }, doc, toast: (msg) => { notice = msg; } });
   t.after(() => ui.destroy());
-  assert.equal(doc.body.dataset.arrival,"convoy_arriving");
-  assert.match(host.innerHTML, /Into the valley/);
-  assert.doesNotMatch(host.innerHTML, /approaching|Wagon|Settlers|Hide|Pick Clearing/);
+  assert.equal(doc.body.dataset.arrival,"site_selection");
+  assert.doesNotMatch(host.innerHTML, /approaching|Settlers|Hide|Pick Clearing/);
   assert.doesNotMatch(host.innerHTML, /data-build-piece/);
   // Fort 190 advances with simulation time. The only player decision here
   // is where to found the camp.
@@ -43,7 +43,8 @@ test("The live HUD boots with the real convoy and leads through unloading to lum
   blocked = false;
   assert.equal(ui.previewClearingAt(2500, 2500).valid, true);
   buttons.confirm.onclick();
-  assert.match(host.innerHTML, /To the clearing/);
+  assert.equal(doc.body.dataset.arrival,"wagons_pathing");
+  assert.match(host.innerHTML, /Into the valley/);
   assert.doesNotMatch(host.innerHTML, /data-build-piece/);
   R.opening = OpeningFoundingController.fromJSON(R.opening.toJSON(), { world });
   ui.renderOpeningHud();

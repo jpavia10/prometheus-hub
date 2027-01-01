@@ -20,6 +20,8 @@ export const BAYS = {
   planks: { x: .66, c: 6, r: 1, u: .0325, v: .45, h: .0148, kit: "ys_plank" }, firewood: { x: .43, c: 5, r: 2, u: .0305, v: .215, h: .0262, kit: "ys_billet" },
   food: { x: .075, c: 4, r: 3, u: .108, v: .125, h: .078, kit: "camp_sack", one: 10 }, gold: { x: -.235, y: 1.10, c: 1, r: 2, u: .09, v: .14, h: .052, kit: "p_coffer", one: 25 },
   iron: { x: -.375, y: 1.10, c: 4, r: 3, u: .037, v: .078, h: .021, kit: "p_iron" }, stone: { x: -1.26, c: 5, r: 5, u: .070, v: .088, h: .046, kit: "p_stone" },
+  /* nobody brought any, but a town without a warehouse may come to have some */
+  brick: { x: -1.64, c: 4, r: 8, u: .037, v: .055, h: .0176, kit: "ys_brick" }, ashlar: { x: -1.86, c: 4, r: 6, u: .052, v: .078, h: .029, kit: "yard_ashlar" },
 };
 /* the boards on edge between them, two high: sixteen of the planks they brought */
 export const KERBS = [1.56, 1.075, .785, .535, .325, -.72, -1.045, -1.475];

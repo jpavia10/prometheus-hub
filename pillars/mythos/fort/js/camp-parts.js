@@ -4,7 +4,7 @@
 import { MAT as M, tone } from "./build.js";
 import { TENTS, TENT, PARK, KERBS, SHED, ROW, BANNER, TORCHES, RING } from "./camp-raising.js";
 const PI = Math.PI, clamp = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v), soft = (v) => ((v = clamp(v)), v * v * (3 - 2 * v)), mix = (a, b, k) => a + (b - a) * k, h1 = (n) => { const s = Math.sin(n * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); };
-const OAK = { m: M.PLANK, c: "#7a5638", ao: 1 }, DARK = { m: M.PLANK, c: "#5b412b", ao: 1 }, ASH = { m: M.PLANK, c: "#a07a50", ao: 1 }, FRESH = { m: M.BARE, c: "#c79a5e", ao: 1 }, ROPE = { m: M.BARE, c: "#cdb483", ao: 1 }, IRON = { m: M.METAL, c: "#4a4642", ao: 1 }, BARK = "#8a6a4c";
+const OAK = { m: M.PLANK, c: "#7a5638", ao: 1 }, DARK = { m: M.PLANK, c: "#5b412b", ao: 1 }, ASH = { m: M.PLANK, c: "#a07a50", ao: 1 }, FRESH = { m: M.BARE, c: "#c79a5e", ao: 1 }, ROPE = { m: M.BARE, c: "#cdb483", ao: 1 }, IRON = { m: M.METAL, c: "#4a4642", ao: 1 }, BARK = "#8a6a4c", UP = [[0, 1, 0], [0, 1, 0], [0, 1, 0], [0, 1, 0]];
 /* ---------- cloth ---------- */
 /* a sheet between rows of points, seen from both sides. rows[i][j]: a point; u runs along a row, v across them */
 function sheet(B, rows, c, o = {}) {
@@ -55,9 +55,9 @@ export function drawTent(B, g, S, k) {
 /* ---------- the stockpile's ground, its boards, and the sheet over the food and the tools ---------- */
 /* worn: how far the ground is trodden bare. It wears from where they set the first things down */
 export function drawTrodden(B, g, worn) {
-  if (worn <= 0) return; const C = { m: M.SOIL, c: "#dcbf8c", ao: 1 }, a = mix(1.1, ROW.x0 - .13, worn), b = mix(1.5, ROW.x1 + .13, clamp(worn * 2)), y0 = ROW.y - mix(.24, .37, worn), y1 = ROW.y + mix(.30, .54, worn), n = 22, m = 5, P = [];
-  for (let i = 0; i <= n; i++) { const t = i / n, e = Math.pow(Math.sin(clamp(t * .96 + .02) * PI), .28), r = []; for (let j = 0; j <= m; j++) { const v = j / m * 2 - 1, k = e * (.93 + .13 * h1(i * 3.1 + (j < m / 2 ? 0 : 40))), x = mix(a, b, t) + .03 * (h1(i + j * 9) - .5), y = (y0 + y1) / 2 + v * k * (y1 - y0) / 2; r.push([x, g(x, y) + (j % m ? .0055 : .0035), y]); } P.push(r); }
-  for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) B.poly([P[i][j], P[i][j + 1], P[i + 1][j + 1], P[i + 1][j]], { ...C, c: tone("#dcbf8c", .97 + .06 * h1(i * 7 + j)) });
+  if (worn <= 0) return; const C = { m: M.SOIL, c: "#ffeab4", ao: 1 }, a = mix(1.1, ROW.x0 - .13, worn), b = mix(1.5, ROW.x1 + .13, clamp(worn * 2)), y0 = ROW.y - mix(.24, .37, worn), y1 = ROW.y + mix(.30, .54, worn), n = 22, m = 5, P = [];
+  for (let i = 0; i <= n; i++) { const t = i / n, e = Math.pow(Math.sin(clamp(t * .96 + .02) * PI), .28), r = []; for (let j = 0; j <= m; j++) { const v = j / m * 2 - 1, k = e * (.86 + .26 * h1(i * 3.1 + (j < m / 2 ? 0 : 40))), x = mix(a, b, t) + .09 * (b - a) / 3 * (h1(i + j * 9) - .5), y = (y0 + y1) / 2 + v * k * (y1 - y0) / 2; r.push([x, g(x, y) + (j % m ? .0055 : .0035), y]); } P.push(r); }
+  for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) B.poly([P[i][j], P[i][j + 1], P[i + 1][j + 1], P[i + 1][j]], { ...C, n: UP, c: tone("#f6dfaa", .94 + .10 * h1(i * 7 + j)) });
 }
 export function drawKerbs(B, g, S) {
   KERBS.forEach((x, i) => { const k = S("s" + i); if (!S(i)) return; const y = g(x, ROW.y); for (const e of [0, 1]) B.box(x, y - .006 + e * .0300, ROW.y + (e ? .004 : -.003), .0128, .0302, .448, { m: M.BARE, c: e ? "#e0bd86" : "#d2ab70", ao: 1 }); for (const z of [-.205, .205]) B.box(x + .0135, y - .02, ROW.y + z, .0135, .02 + mix(.122, .084, k), .0135, { ...OAK, taper: .002 }); });
@@ -137,6 +137,6 @@ export const ROLLS = [[-.062, -.02, .262], [.062, -.02, .262], [0, -.02, .340]],
 /* way: [[x, y], ...] in the camp's measure, half: half its track. Returns how far along each pair of corners is, so that they can be shown as far as the wagon has come */
 export function drawRuts(B, g, way, half) {
   const at = []; let s = 0; for (let i = 1; i < way.length; i++) { const a = way[i - 1], b = way[i], d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1e-6, nx = (b[1] - a[1]) / d, ny = -(b[0] - a[0]) / d, c = way[i + 1] || [2 * b[0] - a[0], 2 * b[1] - a[1]], e = Math.hypot(c[0] - b[0], c[1] - b[1]) || 1e-6, mx = (c[1] - b[1]) / e, my = -(c[0] - b[0]) / e; s += d;
-    for (const q of [-1, 1]) { const w = .013 + .010 * h1(i * 1.7 + q), P = [[a, nx, ny, -w], [a, nx, ny, w], [b, mx, my, w], [b, mx, my, -w]].map(([p, X, Y, o]) => { const x = p[0] + X * (q * half + o), y = p[1] + Y * (q * half + o); return [x, g(x, y) + .0045, y]; }); B.poly(P, { m: M.SOIL, c: tone("#8f7450", .86 + .2 * h1(i + q * 3)), n: P.map(() => [0, 1, 0]), ao: .9 }); } at.push(s); }
+    for (const q of [-1, 1]) { const w = .017 + .012 * h1(i * 1.7 + q), P = [[a, nx, ny, -w], [a, nx, ny, w], [b, mx, my, w], [b, mx, my, -w]].map(([p, X, Y, o]) => { const x = p[0] + X * (q * half + o), y = p[1] + Y * (q * half + o); return [x, g(x, y) + .0045, y]; }); B.poly(P, { m: M.SOIL, c: tone("#f0d9a8", .86 + .2 * h1(i + q * 3)), n: P.map(() => [0, 1, 0]), ao: 1 }); } at.push(s); }
   return at;
 }

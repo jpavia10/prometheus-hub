@@ -5,12 +5,14 @@ import { onWay } from "./camp-walkin.js";
 import { PARK, TENTS, TENT } from "./camp-raising.js";
 const ease = t => (t=Math.min(1,Math.max(0,t)), t*t*(3-2*t));
 const mix = (a,b,u) => a+(b-a)*u;
-const SWING = 3.2; /* seconds from where he chose to where they come from */
+/* From where he chose to where they come from it goes dark for a moment, as between two pictures: to fly over the land would be the very haste he did not like. Seconds: dark at the first, light again at the second */
+const DARK = .8, LIGHT = 2;
+export const veil = (op, ahead = 0) => { const t = op?.walk && op.phase === "wagons_pathing" ? op.elapsedSec-op.pathStart+ahead : 9; return t < DARK ? ease(t/DARK) : 1-ease((t-DARK-.1)/(LIGHT-DARK)); };
 
 /* how near it may be: the whole camp across the screen, and above the words at the foot of it */
 function framing(S) {
   const tall = S.w < S.h, sin = S.sp || .62, room = S.h*(tall ? .66 : .72);
-  return { tall, sin, room, camp: Math.min(S.w/(tall ? 4.25 : 5.4), room/(5.6*sin), 190) };
+  return { tall, sin, room, camp: Math.min(S.w/(tall ? 4.35 : 5.4), room/(5.6*sin), 190) };
 }
 /* stands so that (x, y) is in the middle of what the words leave free */
 function over(S, x, y, z, yaw, f) { const d = (S.h-f.room)/2*.86/(z*f.sin); return { x: x+Math.sin(yaw)*d, y: y+Math.cos(yaw)*d, z, yaw }; }
@@ -25,20 +27,19 @@ export function trackOpening(S, op, still = false, ahead = 0) {
   if (op.phase === "site_selection") {
     // After this shot the player owns the camera until confirmation.
     if (S.lastArrival === op.phase) return;
-    target = over(S, cx-.8, cy+.4, Math.min(f.camp*.72, 84), .50, f);
+    target = over(S, cx, cy+.6, Math.min(f.camp*.74, 84), .42, f);
   } else {
     const K = op.walk; if (!K) return;
     const t = op.elapsedSec-op.pathStart+ahead, walking = op.phase === "wagons_pathing";
-    /* they come from the top of the screen towards us, and grow as they come */
-    const u = ease(t/K.total), W = K.W[0], from = onWay(W, Math.max(W.L-10.2, K.s0[0]+2.5)), yaw0 = Math.atan2(cx-from[0], cy-from[1]);
-    const side = f.tall ? -.36 : -.95, yawA = yaw0+side, turn = (v) => mix(yawA, .42, v), near = f.camp, far = Math.min(near*.80, f.room/(8.2*f.sin));
+    /* they come down the screen towards us, out of the wood at its top; as they near the clearing the view comes round to the front of it */
+    const W = K.W[0], from = onWay(W, Math.max(W.L-13.6, K.s0[0]+1)), yaw0 = Math.atan2(cx-from[0], cy-from[1]), yawA = yaw0-(f.tall ? .16 : .85), FRONT = .50, near = f.camp, far = Math.min(near*1.36, f.room/(5.2*f.sin));
     if (walking) {
-      const k = still ? .5 : u; target = over(S, mix(from[0], cx, .22+.78*k), mix(from[1], cy+.35, .22+.78*k), still ? Math.min(far, f.room/(11*f.sin)) : mix(far, near, k), turn(k), f);
-      if (!still) { if (S.lastArrival === "site_selection" || !S.chooseAt) S.chooseAt = {...c}; const enter = ease(t/SWING); if (enter < 1) for (const key of ["x","y","z","yaw"]) target[key] = mix(S.chooseAt[key], target[key], enter); }
+      if (S.lastArrival === "site_selection") S.chooseAt = {...c}; if (t < DARK && S.chooseAt) { S.lastArrival = op.phase; return; }
+      const r = Math.min(1, t/K.total), u = still ? .5 : .5*r+.5*ease(r), k = still ? .5 : u*(.86+.14*r); target = over(S, mix(from[0], cx, k), mix(from[1], cy+.9, k), still ? Math.min(far, f.room/(11*f.sin)) : mix(far, near, u), mix(yawA, FRONT, still ? .3 : u*u), f);
     } else {
       /* first the wagons and the stacks, then over to the tents, and back for the whole of it when the fire is lit */
-      const P = op.plan, v = Math.min(1, (t-K.total)/P.T), close = still ? 0 : ease(v/.10)*(1-ease((v-.80)/.17)), tents = still ? 0 : ease((v-.20)/.22)*(1-ease((v-.80)/.17));
-      target = over(S, cx+close*mix(.28, -.10, tents), cy+.35+close*mix(.85, -.75, tents), near*(1+.20*close), still ? .42 : .42-.16*Math.sin(v*Math.PI), f);
+      const P = op.plan, v = Math.min(1, (t-K.total)/P.T), close = still ? 0 : ease(v/.12)*(1-ease((v-.80)/.18)), tents = still ? 0 : ease((v-.20)/.24)*(1-ease((v-.80)/.18));
+      target = over(S, cx+close*mix(.10, -.02, tents), cy+mix(.9, .45, ease(v/.3))+close*mix(.45, -.70, tents), near*(1+.12*close), still ? .10 : mix(FRONT, .10, ease(v/.34)), f);
     }
   }
   Object.assign(c,target); S.lastArrival=op.phase; S.view();
@@ -78,8 +79,9 @@ export function approachWood(land, op) {
 
 /* Draw the actual plan at ground height, above the grass. The camp rope,
    stockpile and three parking bays have distinct shapes even without colour. */
-export function markClearing(canvas,S,site) {
-  if (!site) { if (!canvas.hidden) canvas.hidden = true; return; }
+export function markClearing(canvas,S,site,dark=0) {
+  if (!site && !(dark > .004)) { if (!canvas.hidden) canvas.hidden = true; return; }
+  if (!site) { /* between two pictures */ if (canvas.hidden) canvas.hidden = false; canvas.dataset.view = "dark"; if (canvas.width !== 2) canvas.width = canvas.height = 2; const g = canvas.getContext("2d"); g.clearRect(0,0,2,2); g.fillStyle = `rgba(12,10,7,${dark.toFixed(3)})`; g.fillRect(0,0,2,2); return; }
   if (canvas.hidden) canvas.hidden = false;
   const scale = Math.min(2,devicePixelRatio || 1);
   const {x,y,valid} = site;

@@ -6,13 +6,17 @@ import { WHEELS, WHEEL_R, ROLLS, TORCH_AT, CARRIED } from "./camp-parts.js";
    Everything is read off one clock (camp-walkin.js, camp-raising.js): this only puts it where the eye can see it. What is drawn on the wagons, in hands and on the stacks is counted piece by piece, and comes to
    what they brought. Tents, ropes and boards are camp-gl.js. */
 
+/* what the nine of them wear: madder, woad, undyed wool, moss, walnut, weld, plum, grey, rust. Nobody is dressed like his neighbour */
 const CLOTH = [
-  [.44, .34, .24],
-  [.30, .38, .44],
-  [.46, .28, .24],
-  [.32, .40, .28],
-  [.48, .42, .30],
-  [.36, .30, .40],
+  [.22, .060, .035],
+  [.045, .095, .17],
+  [.27, .22, .15],
+  [.075, .125, .045],
+  [.13, .075, .035],
+  [.29, .18, .045],
+  [.12, .045, .095],
+  [.15, .155, .15],
+  [.26, .105, .040],
 ];
 
 const HORSE_COATS = [
@@ -95,7 +99,7 @@ export function stacks(goods, emit) { for (const g in goods) { const b = BAYS[g]
 const FLOCK = 13;
 function rooks(T, H, op, t, K) {
   const s = K.at(0, t) - 13.4; if (s < 0 && t < 1) return; const t0 = Math.max(.6, t - s / K.V[0]), [x0, y0] = op.entryPoint;
-  for (let i = 0; i < FLOCK; i++) { const u = (t - t0 - fr(i * .618) * 1.3) / 7.5; if (u <= 0 || u >= 1) continue; const e = i % 2 ? 1 : -1, a = .7 + .9 * fr(i * .37) * e + .2, d = u * u * 6 + u * 7, side = Math.sin(u * 5 + i) * .5, x = x0 + .5 + fr(i * .71) * 2.5 + Math.sin(a) * d * .55 + side, y = y0 + e * (1.7 + 2 * fr(i * .29)) + Math.cos(a) * d * .5 * e, h = H(x, y) + 1.05 + u * 4.2 + .1 * Math.sin(t * 3 + i); T.push(T.kit("hawkfly" + (Math.floor(t * (9 + i % 3) + i) & 3)), [x, h, y, Math.atan2(Math.sin(a) * .55 + Math.cos(u * 5 + i) * .05, Math.cos(a) * .5 * e)], [0, fr(i * .3), 0, .62]); }
+  for (let i = 0; i < FLOCK; i++) { const u = (t - t0 - fr(i * .618) * 1.3) / 7.5; if (u <= 0 || u >= 1) continue; const e = i % 2 ? 1 : -1, a = .7 + .9 * fr(i * .37) * e + .2, d = u * u * 7 + u * 6, side = Math.sin(u * 5 + i) * .5, x = x0 + .5 + fr(i * .71) * 2.5 + Math.sin(a) * d * .55 + side, y = y0 + e * (1.7 + 2 * fr(i * .29)) + Math.cos(a) * d * .5 * e, h = H(x, y) + 1.05 + u * 4.2 + .1 * Math.sin(t * 3 + i); T.push(T.kit("hawkfly" + (Math.floor(t * (9 + i % 3) + i) & 3)), [x, h, y, Math.atan2(Math.sin(a) * .55 + Math.cos(u * 5 + i) * .05, Math.cos(a) * .5 * e)], [0, fr(i * .3), 0, .74]); }
 }
 
 export function drawOpeningConvoy(crowd,T,size,big,t,put,shown) {
@@ -105,7 +109,7 @@ export function drawOpeningConvoy(crowd,T,size,big,t,put,shown) {
   const complete=op.phase==="camp_complete", at=op.campCenter?.()||[0,0], site=op.selectedSite;
   /* He is choosing: nobody is there yet */
   if (!complete && (!op.journey || !site)) return true;
-  if (complete && (!op.journey || !site || !V.camp || !shown(V.project(at[0],H(...at),at[1]),6*V.cam.z))) { if (view) view.stock = false; return false; }
+  if (complete && (!op.journey || !site || !V.camp || !shown(V.project(at[0],H(...at),at[1]),6*V.cam.z))) return false;
   const ahead=op.elapsedSec-op.pathStart+(R.acc||0), K=op.walk, plan=op.plan, walking=op.phase==="wagons_pathing" && ahead<K.total, clock=complete?plan.T:Math.max(0,Math.min(plan.T,ahead-K.total)), now=walking||complete?null:goodsAt(plan,clock);
 
   const person=(i,x,y,h,a,act,ph,gear,kk)=>{ if(shown(V.project(x,h,y),125)) put((SPECIES_MODEL[op.refugees[i].species]||SPECIES_MODEL.human)[i%2],x,y,h,a,act,ph,fr(i*.377+.13),CLOTH[i%CLOTH.length],gear,kk); };
@@ -135,7 +139,7 @@ export function drawOpeningConvoy(crowd,T,size,big,t,put,shown) {
   /* ---- the minute after it, and the camp they live in ---- */
   if (complete) {
     for(const [i,[x,y,a,act]] of FOLK.entries()) { if(!op.refugees[i])continue; const X=at[0]+x,Y=at[1]+y,sd=fr(i*.377+.13); let c=act; if(act===11&&fr(t/6+sd)>=.4)c=0; person(i,X,Y,H(X,Y),a,c,t*2.2+sd*40,null,kOf(i)); }
-    if (view) { const keep=!!crowd.campStock; if(view.stock!==keep){view.stock=keep;V.dirty=true;} } return true;
+    return true;
   }
   const P=op.refugees.slice(0,9).map((_,i)=>{ const q=personAt(plan,i,clock), kk=kOf(i), x=q.p[0], y=q.p[1]; let h=H(at[0]+x,at[1]+y), X=x, Y=y; /* she climbs down from where she sat */ if(MARCH[i].ride&&clock<.7){ const e=soft(clock/.7), [a,b]=atWagon(MARCH[i].w,MARCH[i].u,MARCH[i].v); X=mix(a,x,e); Y=mix(b,y,e); h+=(MARCH[i].ride-.235*MAN*kk+.03)*(1-e)+.06*Math.sin(e*PI)*(1-e); } return { x:X, y:Y, h, a:q.a, k:kk, go:q.go, act:q.act, ph:q.go&&q.act!==30?q.walked*stride(i):q.ph, gear:q.gear }; });
   P.forEach((q,i)=>person(i,at[0]+q.x,at[1]+q.y,q.h,q.a,q.act,q.ph,q.gear,q.k));

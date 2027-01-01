@@ -28,10 +28,10 @@ export class CampView {
     const k = at.join(); if (this.key === k) return; this.key = k; this.clear(); const y = H(at[0], at[1]); this.at = at; this.H = H; this.place = [at[0], y, at[1], 0]; this.g = (u, v) => H(at[0] + u, at[1] + v) - y; this.S.tuftMap?.clear(); this.S.dirty = true;
   }
   /* The parts at a moment of the plan; plan null: everything is done. stock: is there anything on the stacks, or going to be */
-  frame(at, H, plan, t, { stock = true, worn = 1, hood = false } = {}) {
+  frame(at, H, plan, t, { stock = true, worn = 1, hood = false, tents = true } = {}) {
     this.settle(at, H); this.fresh = false; const lod = this.S.cam.z < FINE ? 1 : 0, g = this.g, seen = new Set(); let busy = false;
     for (const [id, draw, yard] of PARTS) {
-      if (yard && !stock) continue; seen.add(id); if (!plan) { this.part(id, "done" + lod, (B) => draw(B, g, DONE)); continue; }
+      if (yard ? !stock : !tents) continue; seen.add(id); if (!plan) { this.part(id, "done" + lod, (B) => draw(B, g, DONE)); continue; }
       const keys = plan.parts[id]; let sig = lod + "", begun = false; for (const k in keys) { const v = stage(plan, id, k, t); if (v > 0) begun = true; if (v > 0 && v < 1) busy = true; sig += "," + Math.round(v * 150); } if (!begun) { seen.delete(id); continue; } this.part(id, sig, (B) => draw(B, g, (k) => stage(plan, id, k, t)));
     }
     if (stock && worn > 0) { seen.add("trodden"); this.part("trodden", lod + "/" + Math.round(worn * 60), (B) => drawTrodden(B, g, worn), false); }
@@ -55,11 +55,11 @@ export class CampView {
   }
   /* called when the scene is set out (scene.js, gather). live: the founding itself is on the screen and says what is to be seen */
   gather(S, near, H) {
-    if (!S.directArrival) { if (S.camp && near) this.frame(S.campAt, H, null, 0, { stock: !!this.stock }); else if (this.key) this.hide(); }
+    if (!S.directArrival) { if ((S.camp || this.stock) && near && S.campAt) this.frame(S.campAt, H, null, 0, { stock: !!this.stock, tents: S.camp }); else if (this.key) this.hide(); }
     if (this.glow && near) for (const k of ["lamp", "flame", "smoke"]) for (const q of this.glow[k]) S.B[k].list.push(...q);
   }
   /* no grass grows through the stacks, the tents and the fire, nor where the wagons stand (scene.js, tufts) */
-  bare(x, y) { if (!this.key) return false; const u = x - this.at[0], v = y - this.at[1]; if (Math.abs(u) > 2.4 || v < -2.4 || v > 3.3) return false; if (u * u + v * v < .13 || Math.abs(v - ROW.y) < .44 && u > ROW.x0 - .1 && u < ROW.x1 + .1) return true; const on = (q, w, l) => { const a = u - q.x, b = v - q.y, c = Math.cos(q.yaw), s = Math.sin(q.yaw); return Math.abs(a * c - b * s) < w && Math.abs(a * s + b * c) < l; }; return TENTS.some((q) => on(q, .44, .52)) || PARK.some((q) => on(q, .24, q.len + .1)); }
+  bare(x, y) { if (!this.key) return false; const u = x - this.at[0], v = y - this.at[1]; if (Math.abs(u) > 2.4 || v < -2.4 || v > 3.3) return false; if (u * u + v * v < .13 || Math.abs(v - ROW.y) < .44 && u > ROW.x0 - .1 && u < ROW.x1 + .1) return true; const on = (q, w, l, more = 0) => { const a = u - q.x, b = v - q.y, c = Math.cos(q.yaw), s = Math.sin(q.yaw), e = (a * c - b * s) * (q.side || 1); return e > -w && e < w + more && Math.abs(a * s + b * c) < l; }; /* and where the sheet of a tent is laid out first */ return TENTS.some((q) => on(q, .54, .66, .46)) || PARK.some((q) => on(q, .26, q.len + .12)); }
   hide() { for (const p of this.L.values()) this.see(p, false); this.glow = null; this.lit = ""; }
   clear() { for (const p of this.L.values()) { for (const m of p.meshes) m.parent?.remove(m); p.geo?.dispose(); } this.L.clear(); this.glow = null; this.lit = ""; }
 }
