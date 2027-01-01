@@ -101,6 +101,17 @@ const REGISTRY = Object.freeze({
     status: PROVISIONAL_STATUS,
     awaitsDecision: "Joseph playtest of settler travel delay, early-population birth gate and per-adult arrival supplies (fort219)",
   },
+  "raids.first_earliest_seconds": {
+    /* Building times grew (fort202) but the first raid clock did not: fresh
+       play drew raiders at about eight minutes, pop 9, no soldiers or walls
+       taught yet. The first raid waits at least this long whatever the
+       defense rating says; Astra's raid numbers themselves are unchanged. */
+    value: 1500,
+    unit: "seconds",
+    section: "Section 3",
+    status: PROVISIONAL_STATUS,
+    awaitsDecision: "Joseph playtest of first-raid earliest time (25 minutes) against longer building times",
+  },
   "opening.camp_build_cost": {
     value: Object.freeze({ logs: 10, planks: 16, beams: 6, stone: 8 }),
     unit: "materials",

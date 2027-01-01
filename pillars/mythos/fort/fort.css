@@ -1005,3 +1005,5 @@ body[data-abroad] > :not(#view,#crossing,#boot,#visit-head,#visit-tools,#walking
 #campaign-recovery a {display:block;margin:0;padding:12px 14px;background:#32281d;border-radius:10px}
 body:has(#crossing:not([hidden])) #view {pointer-events:none}
 @media(max-width:380px){#visit-tools button{padding:4px 6px;font-size:13px}}
+
+#tray.menu #pieces button.veiled{opacity:.55;filter:grayscale(.6)}

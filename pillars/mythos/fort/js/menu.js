@@ -24,6 +24,16 @@ export const GROUPS = [
 ];
 const HOME = Object.fromEntries(GROUPS.flatMap((g) => g.list.map((t) => [t, g.id])));
 export const groupOf = (t) => HOME[t] || GROUPS[0].id;
+/* Progression concealment, basics (Joseph: locked buildings shown as a
+   placeholder without revealing too much; normal game must not show
+   everything at the start, sandbox excepted). While the town is small --
+   no town hall and fewer than 25 folk -- only the early chains are named;
+   the rest of each group is one veiled tile: no name, cost or picture.
+   Anything already built stays visible, and a free/sandbox town sees all.
+   Threshold and early list are PROVISIONAL, await Joseph playtest. */
+export const EARLY = new Set("cottage house tent farm granary lumber quarry sawmill forester stall market warehouse well wall gate palisade barracks range road street lantern campfire tree garden".split(" "));
+export const veiledTown = (R) => !!R && !R.free && !(R.has && R.has.townhall) && (R.folk || 0) < 25;
+export const shownInMenu = (R, t) => !veiledTown(R) || EARLY.has(t) || !!(R.has && R.has[t]);
 
 /* ---------- what each thing is for ---------- */
 /* One sentence, two lines at most on a phone. Whatever is a number comes out of the rules, so the menu can't promise what the town doesn't keep. A thing that isn't here has said it well enough itself (TYPES[t].say) */
@@ -160,11 +170,11 @@ export class Menu {
   }
   lift(V) { this.box.style.setProperty("--keys", this.seek && V ? `${Math.max(0, Math.round(innerHeight - V.height - V.offsetTop))}px` : "0px"); }
   /* what he has in his hand, and the group it is in. Whatever it was that chose it, the thing is in sight */
-  show(t) { const g = groupOf(t); this.piece = t; this.last[g] = t; if (this.seek) this.look(false, true); const turned = this.rot(); if (this.at !== g || this.turned !== turned) { this.at = g; this.turned = turned; this.fill(GROUPS.find((q) => q.id === g).list); this.list.setAttribute("aria-label", GROUPS.find((q) => q.id === g).name); } for (const [n, q] of this.tiles) q.b.setAttribute("aria-pressed", String(n === t)); [...this.cats.children].forEach((b) => { const on = b.dataset.c === g; b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1; }); this.beat(true); this.back(true); }
+  show(t) { const g = groupOf(t); this.piece = t; this.last[g] = t; if (this.seek) this.look(false, true); const turned = this.rot(), R = this.realm(), list = GROUPS.find((q) => q.id === g).list, shown = list.filter((q) => shownInMenu(R, q)), veil = shown.length < list.length; if (this.at !== g || this.turned !== turned || this.veiled !== veil) { this.at = g; this.turned = turned; this.veiled = veil; this.fill(shown); if (veil) this.list.append(this.el("button", { type: "button", class: "veiled", "aria-label": "More to come as your town grows", onclick: () => this.hint.replaceChildren(this.el("b", {}, "Not yet"), " ", this.el("span", {}, "More opens as your town grows.")) }, this.el("span", {}, this.el("b", {}, "···"), this.el("small", {}, "As your town grows")))); this.list.setAttribute("aria-label", GROUPS.find((q) => q.id === g).name); } for (const [n, q] of this.tiles) q.b.setAttribute("aria-pressed", String(n === t)); [...this.cats.children].forEach((b) => { const on = b.dataset.c === g; b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1; }); this.beat(true); this.back(true); }
   /* the tray has been away, or holds other things now: where he left it. sight: moved as far as the thing in his hand needs to be seen */
   back(sight) { const L = this.list; if (!L.clientHeight) return; L.scrollTop = this.seek ? 0 : this.tops[this.at] || 0; const q = sight && !this.seek && this.tiles.get(this.piece); if (q) { const a = q.b.offsetTop - L.offsetTop, z = a + q.b.offsetHeight; if (a < L.scrollTop) L.scrollTop = a - 4; else if (z > L.scrollTop + L.clientHeight) L.scrollTop = z - L.clientHeight + 14; this.tops[this.at] = L.scrollTop; } this.edge(); const C = this.cats, b = [...C.children].find((e) => e.dataset.c === this.at), w = b ? b.offsetWidth : 0, x = b ? b.offsetLeft - C.offsetLeft : 0; if (w && (x < C.scrollLeft - 2 || x + w > C.scrollLeft + C.clientWidth + 2)) C.scrollLeft = Math.max(0, x - 2 * w); this.arrow(); }
   /* a group by its name: what he last had of it, or what his goal asks for, or the first thing in it */
-  open(id) { const g = GROUPS.find((q) => q.id === id), n = this.next(); this.pick(g.list.includes(n) ? n : this.last[id] || g.list[0]); }
+  open(id) { const g = GROUPS.find((q) => q.id === id), n = this.next(), R = this.realm(), shown = g.list.filter((q) => shownInMenu(R, q)); this.pick(shown.includes(n) ? n : shown.includes(this.last[id]) ? this.last[id] : shown[0] || g.list[0]); }
   turn() { const C = this.cats, end = C.scrollLeft + C.clientWidth > C.scrollWidth - 4, w = C.children[0].offsetWidth || 1; C.scrollTo({ left: end ? 0 : C.scrollLeft + Math.floor(C.clientWidth / w + .1) * w, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }
   arrow() { const C = this.cats; if (!C.clientWidth) return; const end = C.scrollLeft + C.clientWidth > C.scrollWidth - 4; if (this.end === end) return; this.end = end; this.more.replaceChildren(this.icon(end ? LEFT : RIGHT)); this.more.setAttribute("aria-label", end ? "Back to the first groups" : "More groups"); }
   /* the last row in sight fades while there is more under it */ edge() { const L = this.list; L.classList.toggle("on", L.scrollTop + L.clientHeight < L.scrollHeight - 6); }
@@ -181,7 +191,11 @@ export class Menu {
      sum: he is drawing a line or a field, and goods is the price of that many pieces together. undo: takes the last stroke back */
   tell(t, { word: say, how, goods, ghost, sum, undo }) {
     const { el } = this, R = this.realm(); const rl = rateLine(t); this.hint.replaceChildren(el("b", {}, TYPES[t].label), " ", el("small", {}, how || ""), el("span", { class: say ? "news" : null }, say || forWhat(t)), rl ? el("small", { class: "rate" }, rl) : "", undo ? el("button", { type: "button", class: "undo", onclick: undo }, "Undo") : ""); this.put1.hidden = !ghost; this.put1.setAttribute("aria-label", `Place it: show the ${TYPES[t].label.toLowerCase()} on open ground`); if (this.info1) this.info1.setAttribute("aria-label", `Details for ${TYPES[t].label}`); this.owes = goods ? asCost(goods) : null;
-    const wood = ghost && goods ? woodSay(goods) : "", each = !sum && !ghost && (TYPES[t].paint || TYPES[t].link) && t !== "gate" && t !== "tower" ? " a tile" : ""; this.cost.classList.toggle("side", !ghost); this.cost.replaceChildren(...(R.free ? [] : !goods ? [el("p", {}, "Free")] : [this.faces.bill(ghost ? goods : this.owes, { names: (g) => CALL[g] + each, apart: 1 }), wood ? el("p", {}, wood) : null, sum ? el("p", {}, sum > 1 ? `for all ${sum} together` : "for this one") : null].filter(Boolean))); this.poor(); if (this.list) this.back(true);
+    const wood = ghost && goods ? woodSay(goods) : "", each = !sum && !ghost && (TYPES[t].paint || TYPES[t].link) && t !== "gate" && t !== "tower" ? " a tile" : "";
+    /* a bigger plan costs more than its tile says: say so plainly, with the
+       multiple, instead of the price silently inflating (Joseph fresh play) */
+    const base = costOf(t, 1), sized = ghost && goods && base ? (() => { const a = asCost(goods), sumOf = (o) => Object.values(o).reduce((s, n) => s + n, 0), k = sumOf(base) ? sumOf(a) / sumOf(base) : 1; return k > 1.05 ? `This size is ${times(k)}× the plain ${TYPES[t].label.toLowerCase()} price on its tile.` : ""; })() : "";
+    this.cost.classList.toggle("side", !ghost); this.cost.replaceChildren(...(R.free ? [] : !goods ? [el("p", {}, "Free")] : [this.faces.bill(ghost ? goods : this.owes, { names: (g) => CALL[g] + each, apart: 1 }), wood ? el("p", {}, wood) : null, sized ? el("p", {}, sized) : null, sum ? el("p", {}, sum > 1 ? `for all ${sum} together` : "for this one") : null].filter(Boolean))); this.poor(); if (this.list) this.back(true);
   }
   /* ---- the search ---- */
   async look(on, quiet) {
@@ -189,5 +203,5 @@ export class Menu {
     if (!on) { this.field.value = ""; this.field.blur(); this.lift(null); this.at = null; if (!quiet) this.show(this.piece); return; }
     this.index = this.index || indexOf(); this.search(); this.field.focus(); /* who makes what of what is in chainmap.js, which isn't needed before now. Without it he still finds everything by its name and by other words for it */ if (!this.wise) { try { const { steps } = await import("./chainmap.js"); this.index = indexOf(steps()); this.wise = true; if (this.seek) this.search(); } catch (_) { /* no connection the first time */ } }
   }
-  search() { const { el } = this, q = this.field.value.trim(), { hits, near } = find(q, this.index), n = this.next(); this.found = hits.length ? hits : near; this.list.setAttribute("aria-label", q ? `Search results for ${q}` : "Search"); const P = (...k) => el("p", { role: "status" }, ...k); this.fill(q ? this.found : n ? [n] : [], !q ? P("Type what it is, what it makes or what it is for: smith, bread, sleep.") : hits.length ? "" : P(near.length ? `Nothing here goes by “${q}”. The nearest:` : `Nothing here goes by “${q}”. Try what it makes or what it is for: bread, rope, sleep.`)); this.beat(true); this.list.scrollTop = 0; this.edge(); }
+  search() { const { el } = this, q = this.field.value.trim(), R = this.realm(), raw = find(q, this.index), hits = raw.hits.filter((t) => shownInMenu(R, t)), near = raw.near.filter((t) => shownInMenu(R, t)), n = this.next(); this.found = hits.length ? hits : near; this.list.setAttribute("aria-label", q ? `Search results for ${q}` : "Search"); const P = (...k) => el("p", { role: "status" }, ...k); this.fill(q ? this.found : n ? [n] : [], !q ? P("Type what it is, what it makes or what it is for: smith, bread, sleep.") : hits.length ? "" : P(near.length ? `Nothing here goes by “${q}”. The nearest:` : `Nothing here goes by “${q}”. Try what it makes or what it is for: bread, rope, sleep.`)); this.beat(true); this.list.scrollTop = 0; this.edge(); }
 }

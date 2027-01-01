@@ -1025,11 +1025,16 @@ export class Realm {
     }
     {
       if(this.raid.recoveryUntil>this.t)return;
+      if(!this.raid.n){const floor=getProvisional("raids.first_earliest_seconds");if(this.raid.at<floor+MUSTER)this.raid.at=floor+MUSTER;}
       // Check the first threshold periodically, never run an enclosure
       // flood fill each animation frame. Leave time for scouts to warn.
       if(!this.raid.n && this.raid.at-this.t>MUSTER && this.t>=(this.readDefenseAt||0)){
         this.readDefenseAt=this.t+5;
-        if(computeDefenseRating(this).defenseScore>=FIRST_RATING)this.raid.at=this.t+MUSTER;
+        /* first raid never before the provisional floor, however fast the
+           rating climbs: longer building times need a taught defense first */
+        const floor=getProvisional("raids.first_earliest_seconds");
+        if(this.t<floor)this.raid.at=Math.max(this.raid.at,floor+MUSTER);
+        else if(computeDefenseRating(this).defenseScore>=FIRST_RATING)this.raid.at=this.t+MUSTER;
       }
     }
     if(this.campaign && this.t<this.raid.at && this.raid.at-this.t<=MUSTER &&

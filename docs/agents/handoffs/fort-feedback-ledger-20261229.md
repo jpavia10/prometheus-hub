@@ -1,3 +1,7 @@
+## Joseph — fresh-save early tweaks · 2027-01-01 11:42 PST · fort220
+
+Joseph asked for easy early-game tweaks before booting a fresh save so the run is not wasted. Implemented by Sebastian, not owner-accepted: progression concealment basics (late buildings veiled behind placeholder, sandbox excepted), gate ghost-confirm, first raid 25-minute floor provisional, HUD build stamp, bigger-plan price multiple labelled. Carrier truth and objective order already present. Status: implemented, Joseph Galaxy fresh-save play decides.
+
 # Fort feedback ledger · 2026-12-29 (fort161 integration)
 
 Standing rule (Joseph, 2026-12-29): ALL substantive Joseph gameplay criticism,
