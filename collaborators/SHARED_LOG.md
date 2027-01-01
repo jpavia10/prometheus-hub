@@ -2,6 +2,7 @@
 
 Joseph: "Do the staging site is ok that seems like a good use of resources next". Every material has its own staked place beside the building, builders fetch each piece from there, and wait by the empty place when a load is missing. Timber looks like timber, the ground under it is trodden. [What is where, and what is still weak](../docs/agents/handoffs/claude-builders.md). On top of #415. No rule, cost, time or stamp changed. Not accepted by Joseph yet.
 
+## 2026-12-31 · Sebastian · Duet PR #419 rendering slide-again (fort199)
 ## 2026-12-31 · Claude · The Fort, stairs that make sense
 
 Joseph on the first ones: "These stairs are not logical." Now a stair goes up along one wall, turns on a landing in the corner and goes on along the other (`stairs.js`, `houseplan.js`). Looking in from above, the walls behind stand whole. Follows #396, #397, #399 and #400 (fort196) and puts the stairs right everywhere: the view, the walk, the furniture, the inspector, the phone page. [What is where](../docs/agents/handoffs/claude-houses.md). No rule, number or stamp changed. Not accepted by Joseph yet.
@@ -11,8 +12,6 @@ Joseph on the first ones: "These stairs are not logical." Now a stair goes up al
 [The plan, its form for Duet, and what is not done](../docs/agents/handoffs/claude-houses.md). Any mix of 0 to 3 storeys per tile, with bedrooms upstairs, stairs that line up and a chimney over the fire. New `houseplan.js` and `planrooms.js`; `homes.js`, `inside.js`, `peek.js` read it. On top of #358. No rule, number or stamp changed. Not accepted by Joseph yet.
 
 ## 2026-12-31 · Sebastian · Duet stack PR #396/#397/#399/#400 (fort196)
-
-## 2026-12-31 · Sebastian · Duet PR #419 rendering slide-again (fort199)
 
 Joseph approved sequence after PR429. still.js shader-ending match hardened so cached ground picture slides again (fort194 kingdoms edge color had disabled it; ~2.3s to ~0.4s per picture no-GPU, Duet claim). Preserved alongside PR429 haze change. Joseph phone timing owed.
 
@@ -2450,4 +2449,3 @@ Astra ironworks `1e2c59e` reconciled with fort149 Watch construction and fort150
 ## 2026-12-31 · Sebastian · fort197 Batch 003 NPC portraits
 
 Neon PR22 Batch 003 (npc_0081–npc_0120, 40x5=200 borderless 512x512 WebP, 7,933,618 B) merged after Duet fort196, shipped as .webp.b64 text with decode loader (connector UTF-8 only), manifest status fixed to rendered. Cumulative 600/2,500. Joseph approved; magical-beings population rework direction filed PR #418 for Batch 004+.
-
