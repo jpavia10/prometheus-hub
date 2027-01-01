@@ -159,12 +159,16 @@ export function runFinalIntegrationAudit() {
   const prov = auditProvisionalRegistry();
   const satireDefault = getProvisional("oppressor.satire_explicitness");
   if (
-    prov.count === 40 &&
+    prov.count === 41 &&
+    ["approach", "distance", "speed", "unload"].every(k => {
+      const v = getProvisional("opening.journey")?.[k];
+      return Number.isFinite(v) && v > 0;
+    }) &&
     prov.unflaggedCount === 0 &&
     satireDefault === "subtle_archetype" &&
     PROVISIONAL_STATUS === "PROVISIONAL — NOT JOSEPH-APPROVED"
   ) {
-    pass("provisional_config", `40 constants, 0 unflagged, satire_explicitness=${satireDefault}`);
+    pass("provisional_config", `${prov.count} constants, 0 unflagged, satire_explicitness=${satireDefault}`);
   } else {
     fail("provisional_config", `count=${prov.count}, unflagged=${prov.unflaggedCount}, satire=${satireDefault}`);
   }

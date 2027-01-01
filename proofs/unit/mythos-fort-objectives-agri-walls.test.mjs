@@ -135,6 +135,14 @@ test("NEON-FIX-08: defensive wall and gate objectives require actual enclosure a
     ringBlocks.push({ id: `wl${wid++}`, type: "wall", x: 2495, y });
     ringBlocks.push({ id: `wr${wid++}`, type: "wall", x: 2505, y });
   }
+  const open = new Realm(makeWorld(ringBlocks.filter(b=>!(b.x===2503 && b.y===2505))));
+  const progress = open.goalNow(wallGoal);
+  assert.equal(progress.now, 38);
+  assert.equal(progress.done, false);
+  assert.equal(progress.closeWall, true);
+  assert.match(progress.say, /38 walls built/);
+  assert.deepEqual(progress.wallTarget,[2503,2505]);
+  assert.equal(open.goalNow(gateGoal).done, false);
   const Rring = new Realm(makeWorld(ringBlocks));
   const dRing = Rring.wallDefense();
   assert.equal(dRing.enclosed, true, "Closed perimeter encloses town house");

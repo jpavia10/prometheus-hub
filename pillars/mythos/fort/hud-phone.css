@@ -309,3 +309,37 @@ body[data-mode=army] .fort-opening-host {
 .fort-op-roster ul { list-style: none; margin: 4px 0 0; padding: 0; max-height: 110px; overflow-y: auto; display: grid; gap: 2px; }
 .fort-op-roster li { opacity: 0.92; line-height: 1.3; }
 .fort-op-live-note { font-size: 11px; color: #e8d9a8; align-self: center; }
+
+/* First light. Only the world and its current decision fill the screen. */
+body[data-arrival] > :not(#arrival-site,#view,#fort-opening-host,#boot,script,style) {visibility:hidden!important;pointer-events:none!important}
+body[data-arrival]:not([data-arrival=site_selection]) #view {pointer-events:none}
+body[data-arrival] #fort-opening-host {
+  display:flex;align-items:end;justify-content:center;position:fixed;inset:0;width:100%;z-index:8;
+  pointer-events:none;text-align:center;padding:0 18px max(6vh, calc(16px + var(--safe-b)));
+  background:linear-gradient(180deg,#100f114d,transparent 17%,transparent 56%,#100e0c51 68%,#100e0cef 97%);
+}
+.arrival-caption {max-width:24rem;text-wrap:balance;text-shadow:0 2px 5px #120c05}
+.arrival-caption h2 {font:600 clamp(29px,5vh,46px)/1.1 var(--name);margin:0 0 8px;color:#ffe7ad;letter-spacing:.01em}
+.arrival-caption h2:before {content:"";display:block;width:92px;height:1px;margin:0 auto 14px;background:linear-gradient(90deg,transparent,#ffda84,transparent)}
+.arrival-caption p {margin:0;color:#fff6dd;line-height:1.42;font-size:clamp(15px,2.1vh,18px)}
+.arrival-caption button {pointer-events:auto;min-height:49px;padding:0 35px;margin-top:16px;min-width:202px;border-radius:6px;
+  border:1px solid #ffe3a2;box-shadow:inset 0 0 0 3px #a3682e75,0 6px 20px #110a0777;
+  background:linear-gradient(#ffdd91,#e9ae54);color:#301d11;font-weight:600;font-size:17px}
+.arrival-caption button:disabled {opacity:.45}
+.arrival-caption progress {display:block;margin:18px auto 6px;appearance:none;background:#704e2b;accent-color:#ffc66b;width:148px;height:5px;border:0}
+@media(max-height:500px){
+  body[data-arrival] #fort-opening-host {padding-bottom:max(10px,var(--safe-b));background:linear-gradient(transparent 54%,#120f0bea)}
+  .arrival-caption {max-width:90%;display:grid;grid-template-columns:1fr auto;column-gap:14px;align-items:center}
+  .arrival-caption h2 {font-size:25px;margin:0}
+  .arrival-caption h2:before {display:none}
+  .arrival-caption p {font-size:14px;grid-row:2}
+  .arrival-caption button,.arrival-caption progress {grid-row:1/3;grid-column:2;margin:0}
+}
+@media(prefers-reduced-motion:no-preference){
+  body:not([data-arrival]) :is(#top,#side,#dock,#stores) {animation:town-light .7s ease-out}
+  @keyframes town-light {from{opacity:0}to{opacity:1}}
+}
+.arrival-caption progress::-webkit-progress-bar {background:#baa88752}
+.arrival-caption progress::-webkit-progress-value {background:linear-gradient(90deg,#ce8f44,#ffe8a2)}
+body[data-plan] #goal {visibility:hidden}
+#arrival-site {position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}

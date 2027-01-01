@@ -23,9 +23,9 @@ import {
   createUnlockSplashController,
 } from "../../pillars/mythos/fort/js/fort-live-ui.js";
 
-test("PR #9 Audit: provisional registry has 33 flagged entries and satire_explicitness defaults to subtle_archetype", () => {
+test("PR #9 Audit: provisional registry has 41 flagged entries and satire_explicitness defaults to subtle_archetype", () => {
   const audit = auditProvisionalRegistry();
-  assert.equal(audit.count, 40, `Expected 40 provisional constants, got ${audit.count}`);
+  assert.equal(audit.count, 41, `Expected 41 provisional constants, got ${audit.count}`);
   assert.equal(audit.unflaggedCount, 0);
   assert.equal(getProvisional("oppressor.satire_explicitness"), "subtle_archetype");
   assert.equal(new OppressorRegimeController().explicitness, "subtle_archetype");
@@ -235,13 +235,13 @@ test("PR #14 Priority 1: playable real-time founding via Realm.step(dt), establi
   assert.equal(estRealm.opening.phase, "camp_complete");
 
   /* 3D opening convoy renderer emits wagon, horse, settler, and preview draw calls */
-  const pushed = { kit: 0, crew: 0, under: 0, folk: 0 };
+  const pushed = { kit: [], crew: 0, under: 0, folk: 0 };
   const fakeT = {
     kit: (n) => ({ k: "kit", n }),
     crew: (n) => ({ k: "crew", n }),
     under: { k: "under" },
     push(target) {
-      if (target.k === "kit") pushed.kit++;
+      if (target.k === "kit") pushed.kit.push(target.n);
       else if (target.k === "crew") pushed.crew++;
       else if (target.k === "under") pushed.under++;
     },
@@ -253,7 +253,8 @@ test("PR #14 Priority 1: playable real-time founding via Realm.step(dt), establi
   };
   const drew = drawOpeningConvoy(fakeCrowd, fakeT, 1, 1, 1.5, () => { pushed.folk++; }, () => true);
   assert.equal(drew, true);
-  assert.equal(pushed.kit, 3, "3 opening wagons drawn in 3D");
+  assert.deepEqual(pushed.kit.filter(n=>!n.startsWith("s_")), ["bolster","wagon","tipper"], "three distinct wagons");
+  assert.equal(pushed.kit.filter(n=>n.startsWith("s_")).length,6,"timber and stone loaded on wagons");
   assert.equal(pushed.crew, 6, "6 pulling horses drawn in 3D");
   assert.equal(pushed.folk, 9, "all 9 named founding refugees drawn in 3D");
 

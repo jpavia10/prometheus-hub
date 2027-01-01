@@ -1,7 +1,7 @@
 /* The settlers who came with Joseph: 9 named founding refugees (exact capacity of 3 starting houses).
    Reconciled 1-to-1 with OpeningFoundingController and Realm.baseCampBeds:
-   - Static tents & campfire only appear once the player founds the camp (phase === "camp_complete")
-     at the player's chosen validated clearing (campOrigin(opening)), never before.
+   - The finished camp and the construction sequence share the same footprint
+     at the chosen clearing. The opening director raises them in sequence.
    - Exact 9 settler slots (no extra anonymous folk) and 3 parked wagon bays (no phantom log walkers).
    - Disperses cleanly once homes house the founding settlers or something is built on their ground. */
 export const AT = [2504.6, 2502.6], ROOM = 4;
@@ -28,12 +28,12 @@ export const THINGS = [
   ["campfire:3", 0, 0, .3, 1.15],
   ["tent:2", -1.35, -1.15, .85, 1.15],
   ["tent:3", .35, -1.75, .1, 1.1],
-  ["tent:1", 1.85, -.8, -.15, 1.1],
-  ["cart:3", 1.9, .65, .9, 1],
-  ["cart:2", -1.35, 1.75, 2.3, 1],
-  ["haystack:1", 2.55, 2.0, 0, .62],
+  ["tent:1", 1.47, -1.21, -.15, 1.1],
+  ["cart:3", 1.35, .98, .9, 1],
+  ["cart:2", -1.65, .58, 2.3, 1],
+  ["haystack:1", -2.03, -.64, 0, .62],
   ["banner:2", -.55, -.95, .5, 1],
-  ["torch:1", 1.1, -1.25, 0, .8],
+  ["torch:1", 1.01, -.48, 0, .8],
   ["torch:1", -1.8, -.2, 0, .8],
 ];
 
@@ -57,3 +57,13 @@ export const FOLK = [
 
 /* Zero phantom log-chopping walkers: all wood production must come from a real Lumber Camp */
 export const WALKS = [];
+
+// Each item uses the final model and footing. Stages count halves of a
+// second at the provisional 45-second pace. A reload resumes the same stage.
+const sequence = [[79,10],[6,17],[26,17],[46,17],[1,6],[3,6],[60,7],[66,11],[75,6],[77,6]];
+export function raised(index, stage) {
+  if(stage == null) return 1;
+  const [begin, span]=sequence[index];
+  const f=Math.min(1, Math.max(0,(stage-begin)/span));
+  return f*f*(3-2*f);
+}

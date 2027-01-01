@@ -114,7 +114,7 @@ export const GOALS = [
   { id: "barracks", say: "Build a barracks", ok: (h) => h.barracks, gift: c(0, 0, 35, 20, 35), visibleArrival: true, arrivalKind: "envoy_wagon" },
   { id: "four", say: "Train four soldiers", n: 4, count: (h, R) => R.mine().length, gift: c(35, 35, 35), visibleArrival: true, arrivalKind: "envoy_wagon" },
   { id: "market", say: "Open a market", ok: (h) => h.market, gift: c(0, 0, 0, 0, 70), visibleArrival: true, arrivalKind: "envoy_wagon" },
-  { id: "wall", say: "Raise thirty lengths of wall enclosing the town", n: 30, count: (h, R) => (R && typeof R.wallDefense === "function" ? (R.wallDefense().enclosed ? (h.wall || 0) : Math.min(29, h.wall || 0)) : (h.wall || 0)), gift: c(0, 160), visibleArrival: true, arrivalKind: "envoy_wagon" },
+  { id: "wall", say: "Raise thirty lengths of wall enclosing the town", n: 30, count: h => h.wall || 0, gift: c(0, 160), visibleArrival: true, arrivalKind: "envoy_wagon" },
   { id: "gate", say: "Give the enclosing wall a working gate", ok: (h, R) => (R && typeof R.wallDefense === "function" ? R.wallDefense().functionalGate : !!h.gate), gift: c(35, 35, 0, 10), visibleArrival: true, arrivalKind: "envoy_wagon" },
   { id: "range", say: "Build an archery range", ok: (h) => h.range, gift: c(60, 0, 25), visibleArrival: true, arrivalKind: "envoy_wagon" },
   { id: "bows", say: "Train four archers", n: 4, count: (h, R) => R.mine().filter((m) => m.u === "bow").length, gift: c(50, 0, 35, 0, 25), visibleArrival: true, arrivalKind: "envoy_wagon" },
@@ -228,7 +228,7 @@ export function syncDeepEconomy(R) {
 export class Realm {
   /* world: { plot, town() -> blocks, name(x, y) -> piece on a tile, bigAt(x, y), stack(x, y), steps(x, y), h(x, y) ground, top(x, y) height of a wall's walk, wet(x, y), steep(x, y) } */
   constructor(world, save, now = Date.now()) {
-    this.w = world; const p = world.plot; this.x0 = p.x0 - FAR; this.y0 = p.y0 - FAR; this.N = 750 + FAR * 2; this.res = purse(START); this.spent = null; this.men = []; this.queue = {}; this.shots = []; this.events = []; this.id = 1; this.t = 0; this.acc = 0; this.free = false; this.peace = false; this.wins = 0; this.next = 0; this.siege = null; this.casualties = []; this.raidHistory = []; this.raid = { at: 900, n: 0 }; this.forced = {}; this.gates = {}; this.seed = 11; this.camps = []; this.stopped = {}; this.works = {}; this.crew = 2; this.instant = false; this.last = now; this.baseCampBeds = 9; /* reconciled single truth: 9 named founding refugees (3 starting houses x 3 beds) */ this.originLedger = new OriginLedger(); this.assignments = new AssignmentRegistry(); this.opening = new OpeningFoundingController({ world: this.w, ledger: this.originLedger }); this.openingObjectives = OPENING_OBJECTIVE_CHAIN; this.devLedger = new DevelopmentLedger(); this.unlockRegistry = new UnlockRegistry(); this.kingAttention = new KingAttentionMachine(); this.oppressorRegime = new OppressorRegimeController(); this.deepEconomy = new DeepEconomyLedger({ treasuryGold: Math.max(0, Math.round(this.res.gold || 0)), originLedger: this.originLedger }); this.otherLands = new OtherLandsController(); this.liveSystemsVersion = LIVE_SYSTEMS_SCHEMA_VERSION; this._lastLiveDay = 0;
+    this.w = world; const p = world.plot; this.x0 = p.x0 - FAR; this.y0 = p.y0 - FAR; this.N = 750 + FAR * 2; this.res = purse(world.refugeeStart && !save && !world.town().length ? {} : START); this.spent = null; this.men = []; this.queue = {}; this.shots = []; this.events = []; this.id = 1; this.t = 0; this.acc = 0; this.free = false; this.peace = false; this.wins = 0; this.next = 0; this.siege = null; this.casualties = []; this.raidHistory = []; this.raid = { at: 900, n: 0 }; this.forced = {}; this.gates = {}; this.seed = 11; this.camps = []; this.stopped = {}; this.works = {}; this.crew = 2; this.instant = false; this.last = now; this.baseCampBeds = 9; /* reconciled single truth: 9 named founding refugees (3 starting houses x 3 beds) */ this.originLedger = new OriginLedger(); this.assignments = new AssignmentRegistry(); this.opening = new OpeningFoundingController({ world: this.w, ledger: this.originLedger }); this.openingObjectives = OPENING_OBJECTIVE_CHAIN; this.devLedger = new DevelopmentLedger(); this.unlockRegistry = new UnlockRegistry(); this.kingAttention = new KingAttentionMachine(); this.oppressorRegime = new OppressorRegimeController(); this.deepEconomy = new DeepEconomyLedger({ treasuryGold: Math.max(0, Math.round(this.res.gold || 0)), originLedger: this.originLedger }); this.otherLands = new OtherLandsController(); this.liveSystemsVersion = LIVE_SYSTEMS_SCHEMA_VERSION; this._lastLiveDay = 0;
     const n = this.N * this.N; this.nav = null; this.g = new Float32Array(n * 2); this.from = new Int32Array(n * 2); this.mark = new Uint32Array(n * 2); this.run = 0; this.waiting = [];
     if (save) this.restore(save); else if (this.w.town().length > 0) this.opening.markEstablished(); this.opening.syncAssignments(this.assignments); this.census(); if (save) this.away(now);
   }
@@ -532,26 +532,26 @@ export class Realm {
           enclosed = interiorTiles.size > 0;
         }
         if (!enclosed) {
-          const seenGap = new Set();
+          // A missing block between opposing segments is a better lead than
+          // an arbitrary empty tile beside a wall. For an open arc, look along
+          // the line of each free end. These are suggestions, never a gap count.
+          const candidates = new Map();
+          const dirs = [[1,0],[-1,0],[0,1],[0,-1]];
           for (const wk of solid) {
-            const sep = wk.indexOf(",");
-            const wx = +wk.slice(0, sep), wy = +wk.slice(sep + 1);
-            let solidNeighbors = 0;
-            for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
-              if (solid.has(key(wx + dx, wy + dy))) solidNeighbors++;
+            const [wx, wy] = wk.split(",").map(Number);
+            const tip = dirs.filter(([dx,dy]) => solid.has(key(wx+dx,wy+dy))).length <= 1;
+            for (const [dx,dy] of dirs) {
+              const x=wx+dx, y=wy+dy, k=key(x,y);
+              if (x<minX || x>maxX || y<minY || y>maxY || solid.has(k)) continue;
+              const opposite=solid.has(key(x+dx,y+dy));
+              if (!tip && !opposite) continue;
+              const straight=solid.has(key(wx-dx,wy-dy));
+              const rank=opposite ? 3 : straight ? 2 : 1;
+              if ((candidates.get(k)?.rank || 0)<rank) candidates.set(k,{x,y,rank});
             }
-            if (solidNeighbors <= 1) {
-              for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
-                const gx = wx + dx, gy = wy + dy, gk = key(gx, gy);
-                if (gx >= minX && gx <= maxX && gy >= minY && gy <= maxY && !solid.has(gk) && !seenGap.has(gk)) {
-                  seenGap.add(gk);
-                  gapTiles.push([gx, gy]);
-                  if (gapTiles.length >= 16) break;
-                }
-              }
-            }
-            if (gapTiles.length >= 16) break;
           }
+          const ranked = [...candidates.values()].sort((a,b)=>b.rank-a.rank || a.y-b.y || a.x-b.x);
+          for (const {x,y} of ranked.slice(0,16)) gapTiles.push([x,y]);
         }
         if (enclosed && gateInWall) {
           for (const g of intactGates) {
@@ -573,8 +573,8 @@ export class Realm {
       : "";
     const feedback = breachedGates.length
       ? `${breachedGates.length === 1 ? "A gate was" : `${breachedGates.length} gates were`} forced by raiders and ${breachedGates.length === 1 ? "is" : "are"} being mended (${mendingIn}s left).`
-      : wallCount < 30 && !enclosed ? `Build ${Math.max(0, 30 - wallCount)} more wall tiles and close the perimeter around your town${gapTiles.length ? ` (${gapTiles.length} open gap${gapTiles.length === 1 ? "" : "s"} found)` : ""}.`
-      : !enclosed ? `Walls do not yet enclose the town — close ${gapTiles.length ? `${gapTiles.length} open gap tile${gapTiles.length === 1 ? "" : "s"}` : "the open gap"} in your perimeter.`
+      : wallCount < 30 && !enclosed ? `Build ${30-wallCount} more wall lengths${enclosed ? "." : " and close the perimeter around your town."}`
+      : !enclosed ? `${wallCount} lengths built. Enclose a home or town building.${gapTiles.length ? " Check the highlighted section first." : ""}`
       : !allGates.length ? "Add a gate along the enclosing wall (placing a gate on a wall tile replaces it automatically)."
       : !gateInWall ? "Place the gate inside the wall line (touching walls on both sides), not standing alone."
       : !functionalGate ? "Ensure the gate connects the enclosed interior to the outside."
@@ -683,6 +683,14 @@ export class Realm {
     return null;
   }
   goal() {
+    if (this.opening?.journey && !this.opening.established) {
+      if (this.opening.phase !== "camp_complete") return null;
+      // Keep the existing goal/reward indices stable in saved towns.
+      if (!this.has.lumber) return this.goalNow(GOALS[0]);
+      if (!this.has.sawmill && this.next <= 1) return this.goalNow({
+        id: "saw", say: "Build a sawmill", ok: h => h.sawmill, gift: c(0)
+      });
+    }
     const late = (this.later || []).map((id) => GOALS.find((q) => q.id === id)).find((q) => q && !q.wait(this)), g = late || GOALS[this.next || 0];
     const urg = this.urgentGoal();
     if (urg) {
@@ -693,7 +701,23 @@ export class Realm {
     if (blocked) return blocked;
     return g ? this.goalNow(g) : null;
   }
-  goalNow(g) { const n = g.count ? Math.min(g.n, g.count(this.has, this)) : 0, done = g.count ? n >= g.n : !!g.ok(this.has, this); const hint = !done && (g.id === "wall" || g.id === "gate") ? this.wallDefense().feedback : undefined; return { ...g, now: n, done, ...(hint ? { hint } : {}) }; }
+  goalNow(g) {
+    if (g.id === "wall" || g.id === "gate") {
+      const d = this.wallDefense();
+      const gate = g.id === "gate", now = gate ? 0 : g.count(this.has,this);
+      const done = gate ? d.functionalGate : now >= g.n && d.enclosed;
+      if (done) return { ...g, now, done };
+      const waiting = d.breachedGates > 0;
+      const close = !d.enclosed && (gate || now >= g.n);
+      const extra = waiting ? { say: "Gate under repair", n: undefined, mending: true }
+        : close ? { say: `Close the perimeter · ${d.wallCount} walls built`, n: undefined, closeWall: true,
+                    wallTarget: d.gapTiles[0] }
+        : {};
+      return { ...g, now, done, hint:d.feedback, ...extra };
+    }
+    const n = g.count ? Math.min(g.n, g.count(this.has, this)) : 0;
+    return { ...g, now:n, done:g.count ? n >= g.n : !!g.ok(this.has, this) };
+  }
   goals() { let g; const L = [], pay = (q) => { if (q.gift) { storeGoods(this, q.gift, { mode: "strict" }); if (this.originLedger) { for (const [rk, rv] of Object.entries(q.gift)) if (rv > 0) this.originLedger.recordCreation({ commodity: rk === "wood" ? "logs" : rk, qty: rv, originType: "offmap_arrival", originRef: { eventId: "goal_" + q.id, arrivalKind: q.arrivalKind || "envoy_wagon" }, location: { kind: "warehouse", id: "main" }, tick: Math.floor(this.t || 0) }); } this.say("arrival", { goalId: q.id, kind: q.arrivalKind || "envoy_wagon", goods: q.gift }); } L.push(q); }; for (const id of new Set(this.later || [])) { const q = GOALS.find((v) => v.id === id), n = q && this.goalNow(q); if (!q || n.done) { this.later = this.later.filter((v) => v !== id); if (q) pay(n); } }
     while ((g = GOALS[this.next || 0]) && ((g = this.goalNow(g)).done || g.wait && g.wait(this))) { this.next = (this.next || 0) + 1; if (g.done) pay(g); else (this.later = this.later || []).push(g.id); } if (L.length) this.say("goal", { L }); return L; }
   /* what is paid leaves the stores as it lies there: beams for beams, planks for planks. When there aren't enough of one kind, another kind stands in for it and is hewn on the spot, which takes longer.
@@ -1008,7 +1032,30 @@ export class Realm {
   gateway(m, ux, uy) { let q = -1; for (const f of [.3, .6, .9]) { const k = this.q(m.x + ux * f, m.y + uy * f); if (k >= 0 && this.map()[k] === 4 && !(this.forced[k] > this.t)) { q = k; break; } } if (q < 0 || this.map()[this.q(m.x, m.y)] === 4) return false; const g = this.gates[q] = this.gates[q] || { hp: GATE * MORE((this.w.get(this.x0 + q % this.N, this.y0 + (q / this.N | 0)).find((b) => b.type === "gate") || {}).level) }; if (m.cd <= 0) { m.cd = U[m.u].cd; m.sw = 0; m.act = "swing"; g.hp -= U[m.u].dmg; if (g.hp <= 0) { this.forced[q] = this.t + 75; delete this.gates[q]; this.say("forced", { x: this.x0 + q % this.N, y: this.y0 + (q / this.N | 0) }); } } return true; }
   plunder(m, dt) { if (!m.busy) return; m.busy -= dt; if (m.busy > 0) return; m.busy = 0; const took = {}; for (const r of ["food", "gold", "wood"]) { const n = Math.floor(Math.min(this.res[r], Math.floor((Math.floor(this.res[r] * .03) + 6 * fine(r)) * (r === "gold" && this.finery ? this.finery.loses() : 1)))); this.res[r] -= n; took[r] = n; if (this.siege) this.siege.took[r] = (this.siege.took[r] || 0) + n; } if (this.siege && Object.values(took).some((v) => v > 0)) { let near = null, best = 9; for (const b of (this.w.town ? this.w.town() : [])) { const d = hyp(b.x - m.x, b.y - m.y) * (HOLDS[b.type] ? .6 : 1); if (d < best) { best = d; near = b; } } const key = near ? near.id : `${Math.round(m.x)},${Math.round(m.y)}`, list = this.siege.hit = this.siege.hit || []; let rec = list.find((h) => h.id === key); if (!rec) { rec = { id: key, type: near ? near.type : "store", x: near ? near.x : Math.round(m.x), y: near ? near.y : Math.round(m.y), took: {} }; list.push(rec); } for (const r in took) if (took[r] > 0) rec.took[r] = (rec.took[r] || 0) + took[r]; } m.took = took; this.say("robbed", { m, took }); m.leave = 1; this.prowl(m); }
 
-  step(dt) { this.t += dt; if (this.opening && !this.opening.established && this.opening.phase !== "camp_complete") { const prevPhase = this.opening.phase; this.opening.step(dt); if (this.opening.phase !== prevPhase) { this.opening.syncAssignments(this.assignments); if (this.opening.phase === "camp_complete") { this.opening.transferStagingToStores(this, storeGoods); this.census(); this.say("opening_camp_complete", { site: this.opening.selectedSite }); } } } if (this.annals) this.annals.step(dt); if (this.spells) this.spells.step(dt); if (this.hero) this.hero.step(dt); if (this.trio) this.trio.step(dt); if (this.fires) this.fires.step(dt); this.serve(); for (const m of this.men) { if (m.hp <= 0) { m.dead = (m.dead || 0) + dt; continue; } if (m.busy) { this.plunder(m, dt); m.eye -= dt; if (m.eye <= 0) { const e = this.foeOf(m, 2); m.eye = .4; if (e) { m.busy = 0; m.aim = e.id; m.st = "hunt"; } } continue; } this.think(m, dt); } if (this.guns.length) this.battery(dt); this.flights(dt); this.pt = (this.pt || 0) + dt; if (this.pt > .11) { this.pt = 0; this.part(); } this.drill(dt); if (this.haul) this.haul.step(dt); if (this.fellers && !this.instant) this.fellers.step(dt); if (this.trades && !this.instant) this.trades.step(dt); if (this.ward) this.ward.step(dt); if (this.arts) this.arts.step(dt); this.raise(dt); if (this.men.some((m) => m.hp <= 0 && (m.dead > 14 || m.fled))) this.men = this.men.filter((m) => m.hp > 0 || !m.fled && m.dead <= 14); const s = Math.floor(this.t); if (this.fields) { this.ft = (this.ft || 0) + dt; if (this.ft >= .2) { this.fields.step(this.ft); this.ft = 0; } } if (s !== this.sec) { this.sec = s; const liveDay = Math.floor(this.t / 60); if (liveDay > (this._lastLiveDay || 0)) { this._lastLiveDay = liveDay; if (this.otherLands && typeof this.otherLands.advanceDay === "function") { const arrived = this.otherLands.advanceDay(liveDay); for (const ev of arrived) this.say("other_lands_transit", { transitId: ev.id, kind: ev.type, landId: ev.landId, status: ev.status }); } if (this.deepEconomy) { const cadence = getProvisional("economy.payday_interval_days"); if (liveDay - (this.deepEconomy.lastPaydayDay || 0) >= cadence) { syncDeepEconomy(this); if (this.deepEconomy.workers.size > 0) { const storeGold = Math.max(0, Math.round(this.res.gold || 0)); const payRes = this.deepEconomy.runBatchedPayday(liveDay); if (payRes && payRes.executed) { const delta = this.deepEconomy.treasuryGold - storeGold; this.res.gold = Math.max(0, (this.res.gold || 0) + delta); this.say("batched_payday", { day: liveDay, wagesPaid: payRes.cyclePaid, arrearsCount: payRes.unpaidWorkers.length, cycleUnpaid: payRes.cycleUnpaid }); } } } } } this.gain(1 / 60); this.raids(); this.mendGates(1); if (this.lair) this.lair.second(); if (this.foe) this.foe.second(); if (this.pact) this.pact.second(); if (this.trio) this.trio.second(); if (this.court) this.court.second(); if (this.graves) this.graves.second(); if (this.comforts) this.comforts.second(); if (this.baths) this.baths.second(); if (this.cellars) this.cellars.second(); if (this.finery) this.finery.second(); if (this.timber) this.timber.second(); if (this.hunt) this.hunt.second(); if (this.hearths) this.hearths.second(); if (this.homes) this.homes.second(); if (this.fires) this.fires.second(); if (this.kit) this.kit.second(); if (this.deep) this.deep.second(); if (this.traders) this.traders.tick(); if (this.people) { this.people.tick(1, Date.now()); /* someone enlisted, came home or fell */ const n = this.men.reduce((a, m) => a + (!m.side && m.hp > 0 && !U[m.u].own ? m.id * 7 + 1 : 0), 0) + Object.values(this.queue).reduce((a, q) => a + q.length, 0) * 1e6; if (n !== this.muster) { this.muster = n; this.census(); } } /* rest closes a scratch, and no more than that; the rest is the healer's work (ward.js) */ if (this.ward) { for (const m of this.men) if (!m.side && m.hp > 0 && m.hp < m.max * .6 && m.st === "stand") m.hp = Math.min(m.max * .6, m.hp + .12); } else if (this.has.healer) for (const m of this.men) if (!m.side && m.hp > 0 && m.hp < m.max && m.st === "stand") m.hp = Math.min(m.max, m.hp + 1.5 * Math.min(8, this.heals)); } }
+  step(dt) {
+    const founding = this.opening && !this.opening.established && this.opening.phase !== "camp_complete";
+    if (!founding || !this.opening.journey) this.t += dt;
+    if (founding) {
+      const prevPhase = this.opening.phase;
+      this.opening.step(dt);
+      if (this.opening.phase !== prevPhase) {
+        this.opening.syncAssignments(this.assignments);
+        if (this.opening.phase === "camp_complete") {
+          this.opening.transferStagingToStores(this, storeGoods);
+          if (this.opening.depot()) {
+            this.w.camp = this.opening.depot();
+            const [x,y] = this.opening.campCenter();
+            if (this.hero?.m) Object.assign(this.hero.m, {x:x-.87,y:y+.27,rx:x-.87,ry:y+.27});
+            this.deepEconomy.treasuryGold = this.res.gold;
+          }
+          this.census();
+          this.say("opening_camp_complete", { site: this.opening.selectedSite });
+        }
+      }
+      // A player choosing a site may take as long as they need before the raid clock starts.
+      if (this.opening.journey) return;
+    }
+    if (this.annals) this.annals.step(dt); if (this.spells) this.spells.step(dt); if (this.hero) this.hero.step(dt); if (this.trio) this.trio.step(dt); if (this.fires) this.fires.step(dt); this.serve(); for (const m of this.men) { if (m.hp <= 0) { m.dead = (m.dead || 0) + dt; continue; } if (m.busy) { this.plunder(m, dt); m.eye -= dt; if (m.eye <= 0) { const e = this.foeOf(m, 2); m.eye = .4; if (e) { m.busy = 0; m.aim = e.id; m.st = "hunt"; } } continue; } this.think(m, dt); } if (this.guns.length) this.battery(dt); this.flights(dt); this.pt = (this.pt || 0) + dt; if (this.pt > .11) { this.pt = 0; this.part(); } this.drill(dt); if (this.haul) this.haul.step(dt); if (this.fellers && !this.instant) this.fellers.step(dt); if (this.trades && !this.instant) this.trades.step(dt); if (this.ward) this.ward.step(dt); if (this.arts) this.arts.step(dt); this.raise(dt); if (this.men.some((m) => m.hp <= 0 && (m.dead > 14 || m.fled))) this.men = this.men.filter((m) => m.hp > 0 || !m.fled && m.dead <= 14); const s = Math.floor(this.t); if (this.fields) { this.ft = (this.ft || 0) + dt; if (this.ft >= .2) { this.fields.step(this.ft); this.ft = 0; } } if (s !== this.sec) { this.sec = s; const liveDay = Math.floor(this.t / 60); if (liveDay > (this._lastLiveDay || 0)) { this._lastLiveDay = liveDay; if (this.otherLands && typeof this.otherLands.advanceDay === "function") { const arrived = this.otherLands.advanceDay(liveDay); for (const ev of arrived) this.say("other_lands_transit", { transitId: ev.id, kind: ev.type, landId: ev.landId, status: ev.status }); } if (this.deepEconomy) { const cadence = getProvisional("economy.payday_interval_days"); if (liveDay - (this.deepEconomy.lastPaydayDay || 0) >= cadence) { syncDeepEconomy(this); if (this.deepEconomy.workers.size > 0) { const storeGold = Math.max(0, Math.round(this.res.gold || 0)); const payRes = this.deepEconomy.runBatchedPayday(liveDay); if (payRes && payRes.executed) { const delta = this.deepEconomy.treasuryGold - storeGold; this.res.gold = Math.max(0, (this.res.gold || 0) + delta); this.say("batched_payday", { day: liveDay, wagesPaid: payRes.cyclePaid, arrearsCount: payRes.unpaidWorkers.length, cycleUnpaid: payRes.cycleUnpaid }); } } } } } this.gain(1 / 60); this.raids(); this.mendGates(1); if (this.lair) this.lair.second(); if (this.foe) this.foe.second(); if (this.pact) this.pact.second(); if (this.trio) this.trio.second(); if (this.court) this.court.second(); if (this.graves) this.graves.second(); if (this.comforts) this.comforts.second(); if (this.baths) this.baths.second(); if (this.cellars) this.cellars.second(); if (this.finery) this.finery.second(); if (this.timber) this.timber.second(); if (this.hunt) this.hunt.second(); if (this.hearths) this.hearths.second(); if (this.homes) this.homes.second(); if (this.fires) this.fires.second(); if (this.kit) this.kit.second(); if (this.deep) this.deep.second(); if (this.traders) this.traders.tick(); if (this.people) { this.people.tick(1, Date.now()); /* someone enlisted, came home or fell */ const n = this.men.reduce((a, m) => a + (!m.side && m.hp > 0 && !U[m.u].own ? m.id * 7 + 1 : 0), 0) + Object.values(this.queue).reduce((a, q) => a + q.length, 0) * 1e6; if (n !== this.muster) { this.muster = n; this.census(); } } /* rest closes a scratch, and no more than that; the rest is the healer's work (ward.js) */ if (this.ward) { for (const m of this.men) if (!m.side && m.hp > 0 && m.hp < m.max * .6 && m.st === "stand") m.hp = Math.min(m.max * .6, m.hp + .12); } else if (this.has.healer) for (const m of this.men) if (!m.side && m.hp > 0 && m.hp < m.max && m.st === "stand") m.hp = Math.min(m.max, m.hp + 1.5 * Math.min(8, this.heals)); } }
   advance(dt) { this.acc += clamp(dt, 0, 1.5); let n = 0; while (this.acc + 1e-9 >= STEP && n < 15) { this.step(STEP); this.acc -= STEP; n++; } this.acc = Math.max(0,this.acc); return this.acc / STEP; }
 
   /* ---- keeping ---- */

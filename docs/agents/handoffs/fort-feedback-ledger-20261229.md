@@ -2126,3 +2126,132 @@ Status: **outstanding / assigned — implementation is not owner acceptance.**
 - **Costs transparent** — building/action costs are transparent before committing; the player can plan around real numbers instead of discovering them after placement.
 - **3x speed playable** — at 3x the game remains playable and readable, so faster time is a viable way through slow phases once the speed controls are discoverable in the main HUD (Batch 10: currently buried in dev cheats).
 - **Economy compounding** — the economy continues to compound as production chains come online (continuing Batch 9); growth rewards the buildings placed even where individual income causes remain abstract.
+
+## Sebastian playtest findings — Batches 21–22, continued play (2026-12-31)
+
+Attribution: **SEB** (continued browser playtest, fresh town `intro-playtest-dec31`; wall objective counting, house #5/migration, placement sprawl, stone cap, warehouse).
+Status: **outstanding / assigned — implementation is not owner acceptance.**
+Note: filed at the detail level supplied in the batch summaries, expanded only in plain meaning with no invented repro steps. Items continuing earlier defects are cross-referenced rather than duplicated as new findings.
+
+### Negative findings
+
+1. **Wall objective counting opaque: lengths vs tiles vs stretches** — the wall objective stayed at 29/30 'lengths' even with 50 wall tiles built in total and 3 more tiles marked out: tiles, lengths, and stretches are three different units and the game never defines which one the counter wants or how a placed stretch converts into counted lengths (continuing Batches 9–11, where added south segments also did not move the count). The player cannot tell how to finish: the objective must state the unit in player terms, highlight exactly which segment(s) are missing, and say plainly when the fix is 'place one more length here' instead of leaving a stuck counter. A new stretch also sat unbuilt at night with builders idle and its ghost invisible in the grid, so even the attempted remedy was unreadable.
+2. **House #5 sprawl; lone house in empty field** — house #5 completed as a lone house in an empty field with a flag pole, auto-sited far from the settlement (continuing Batch 19–20 auto-site scatter): sprawl lengthens carrier trips (Batch 14 carrier-throughput bottleneck) and makes wall enclosure harder the more the town spreads. Default placement must site near existing buildings/streets and show the site relative to town before commit.
+3. **Stone hard-capped, production halted** — stone sat at 3,599/3,600 with roughly 65/min of quarry output halted at the cap (continuing Batches 15–16, 19–20 stone-cap waste), while the warehouse that would relieve it (400 wood) remained just out of reach at 289 wood. A capped resource must surface its remedy in guidance (warehouse/storehouse, stop/redirect the producer) at the moment the cap binds, not leave production silently halted.
+4. **'Waits for stone' label wrong again** — house #5 was blocked on beams (41/78 delivered, single sawyer, timber 57) while its status read as waiting for stone with ~3,568 stone in store: the recurring carrier/subtype label defect (Batches 14, 17, 19–20) where 'waits for X' actually means waiting for carriers or a different subtype. The label must name the real constraint so the player fixes hauling/sawyer capacity, not a resource already in surplus.
+
+### Positive findings
+
+- **Queue panel diagnosis superb** — the construction queue shows materials delivered/needed per subtype per site (e.g. house #5 beams 41/78, stone 0/60, builder coming; forester 37% with stone 27/27), which is exactly the diagnosis the wall/house stalls needed: the panel can explain every stall in the game, it just needs to be surfaced in guidance instead of buried behind a waiting pill (continuing Batch 14 queue-panel positive).
+- **Migrants fill beds; pop 25** — house #5 built and population rose to 25/25 beds as migrants filled the new beds (continuing Batch 19–20 instant-fill positive): housing payoff remains immediate and legible; the defects are arrival visibility, pacing, and sprawl, not the migration model.
+- **Iron/gold/food compounding** — iron ~202–292 and rising (~+13/min from the mine), gold ~366–389, food ~1,024–1,084: the mine/market/food chains keep compounding even while wall counting, stone cap, and wood pacing bind.
+
+## Sebastian playtest findings — Batches 25–26, continued play (2026-12-31)
+
+Attribution: **SEB** (continued browser playtest, fresh town `intro-playtest-dec31`; town render/LOD, storage caps, wall stairs).
+Status: **outstanding / assigned — implementation is not owner acceptance.**
+Note: filed at the detail level supplied in the batch summaries, expanded only in plain meaning with no invented repro steps. Items continuing earlier defects are cross-referenced rather than duplicated as new findings.
+
+### Negative findings
+
+1. **Town invisible — LOD/camera bug is the #1 blocker; only a reload restores render** — the town did not render at the current zoom: Zoom-in x4 had no visible effect, Home x2 stayed on the territory label 'Joseph's Fort 94 pieces' over trees, and Tour 'Your whole town' showed empty land, while the simulation kept running underneath (iron 414 +15/min, gold 470, food 1,277, pop 25). Buildings existed in the sim but were invisible, making stairs/wall precise placement impossible blind (continuing Batch 11 town-vanishes-at-zoom, Batch 20 auto-site sprawl, Batch 24 placement-at-zoom). A page reload restored the render — curved stone wall and gate tower with torches, house, working minimap, save intact — which proves the state was sound and the render/LOD layer was not; a player must never need a reload to see their own town. Zoom/Home/Tour must always recover a rendered town view (same family as the white-map-on-load defect).
+2. **Caps halting production while relief waits on subtypes** — stone sat at the cap (3,599/3,600, ~75/min halted) and wood production was cap-halted (~47/min) while the warehouse waited first for beams, then for planks (108 wood, subtype): capped production is silently discarded at the same time as the building that would relieve the cap stalls on a wood subtype (continuing Batches 15–16, 19–24 cap waste and subtype fragmentation). Cap guidance must arrive when the cap binds, and warehouse construction must not be starved by the very subtype caps it exists to relieve without that being named to the player.
+3. **Wall stairs still pending; objective still 29/30** — the stairs tool was selected with a clear instruction ('Tap a wall, or beside one'), but the stairs were not placed in these batches and the wall objective remained at 29/30 (continuing Batches 9–11, 21–24: lengths vs tiles vs stretches undefined, stairs requirement surfaced only via a random toast). Until the objective names its missing piece and placement works at a zoom where the town renders, the wall objective remains unfinishable by guidance alone.
+
+### Positive findings
+
+- **Reload render: wall, gate, torches, minimap** — once rendering restored, the curved stone wall and gate tower with torches read well, the minimap worked, and the save was intact (25 pop, iron 449, gold 482, food 1,196): the town the player built is worth seeing — the defect is the render layer hiding it, not the town itself.
+- **Save intact through the render failure** — economy and population survived the invisible-town state and the reload without loss; autosave/persistence remains reliable (continuing Batches 2–3, 6, 9).
+- **Wish event storytelling** — a 'Good family has a wish — Hear her' event popup appeared: named-family wishes are the kind of personal storytelling surface the census (Batch 18) promises, and worth preserving as systems connect.
+- **Stairs tool instruction clear** — 'Tap a wall, or beside one' is plain player language for the exact action needed; guidance text of this quality belongs in the objective/Next banner itself, not only in the tool.
+
+## Sebastian playtest findings — Batches 27–28, continued play (2026-12-31)
+
+Attribution: **SEB** (continued browser playtest, fresh town `intro-playtest-dec31`; warehouse/storage caps, wall objective/stairs, army, raid telegraph).
+Status: **outstanding / assigned — implementation is not owner acceptance.**
+Note: filed at the detail level supplied in the batch summaries, expanded only in plain meaning with no invented repro steps. Items continuing earlier defects are cross-referenced rather than duplicated as new findings.
+
+### Negative findings
+
+1. **Wall objective unstable: complete, then flipped back to 29/30; stairs red/invalid** — the wall objective first completed (Next advanced to 'Train defenders before the raid arrives'), then flipped back to 29/30 with a toast that the wall needs stairs against it. The stairs had been placed as a red invalid block in open ground not touching the wall (the tap landed center-canvas); that red block does not count, and stairs functionality remains unproven. An objective that completes and then un-completes, whose missing piece is named only by a later toast, leaves the player unable to tell what state they are in or what action finishes it (continuing Batches 9–11, 21–24: lengths vs tiles vs stretches undefined, stairs requirement surfaced only via random toast, placement at render zoom). Fix direction: the objective/Next banner itself must name the missing piece ('place stairs against the wall'), invalid stairs placement must be refused or clearly not counted at placement time, and objective completion must not silently revert.
+2. **Army vanished unseen; retraining eats scarce wood** — the army was found at 0 serving: the previous 4 soldiers had vanished or died unseen between sessions with no report noticed. Retraining 3 spearmen cost 48 wood each, eating the scarce wood subtypes that are already the town's bottleneck. Soldier loss with no visible cause, report, or lasting-cost readout — followed by a wood-priced replacement — makes defense feel arbitrary (continuing Batches 3, 7, 11, 13–16, 28-family raid combat unseen/off-screen, defender death unseen). Every soldier loss needs a named, findable report; training costs must be legible against the subtype stock they drain.
+3. **Wood subtype cap still halts production after warehouse** — even with warehouse caps doubled, wood sat at 148–172 with the wood producer subtype-cap-halted (~47/min): the headline cap relief does not reach the subtype layer where wood actually binds (continuing Batches 12, 15–24 subtype fragmentation and cap waste). Cap guidance must name the binding subtype and its relief, not only the doubled totals.
+
+### Positive findings
+
+- **Warehouse built; caps doubled and working** — warehouse completion doubled caps (wood/stone 7,200, iron 2,800); stone flowed again (3,628, +75/min; later 3,874 +67/min), iron 466–474 +15/min, gold ~491–494, food ~1,106–1,181, pop 25. The storage fix, once built, does exactly what it promises — the defect was reaching it through the wood bottleneck (Batches 15–16, 19–24), not its effect.
+- **Raid telegraphed with preparation objective** — 'Train defenders before the raid arrives', then 'scouts seen raiders, two minutes off' with a Your-soldiers button: warning, preparation time, and a direct action surface. This is the raid UX the earlier unseen raids (Batches 3, 7, 11, 13–16) lacked; preserve and extend it to visible combat and a loss report.
+- **Town render excellent at this zoom** — wall ring plus straight south wall and gate, barracks yard with torches and settlers, market stalls, thatched house: at the render band where the town is visible, the built town reads as a real fortified settlement (continuing Batch 26 reload render). The work is making this view reliably reachable (Batches 11, 24–25), not replacing it.
+
+## Sebastian playtest findings — Batches 29–30, continued play (2026-12-31)
+
+Attribution: **SEB** (continued browser playtest, fresh town `intro-playtest-dec31`; raid outcome/army state, sawmill fire, wall/stairs).
+Status: **outstanding / assigned — implementation is not owner acceptance.**
+Note: filed at the detail level supplied in the batch summaries, expanded only in plain meaning with no invented repro steps. Items continuing earlier defects are cross-referenced rather than duplicated as new findings.
+
+### Negative findings
+
+1. **Raid won but combat still unseen; all 3 defenders lost** — the raid resolved through status text ('Two of eight strangers left, still fighting' → 'You beat the raid. Eight of eight fell. No supplies lost. You lost three defenders.') while the camera sat at the barracks, the raiders were elsewhere, and 'See it' did not show the fight. Losing every defender in a victory the player never saw leaves no way to judge positioning, wall/gate value, or what to change next time (continuing Batches 3, 7, 11, 13–16, 28 unseen/off-screen raid combat). The warning/countdown/report chain works; the battle itself must be findable and watchable, with casualties named.
+2. **Army state inconsistent after defender deaths** — all 3 spearmen died, yet the Barracks panel still read 'Spearman 3 serving'; only later did retraining confirm Army 1 with the previous 3 dead. This explains the Batch 28 Army-0 mystery: deaths are not reflected in serving counts when they happen, so the player plans around soldiers who no longer exist. Serving/dead counts must update at the moment of loss and agree across HUD, Army, and Barracks surfaces.
+3. **Wall still 29/30; stairs still not against the wall** — the objective remained 29/30 through both batches, with the red stairs block still not placed against the wall (continuing Batches 9–11, 21–28: lengths/tiles/stretches undefined, stairs requirement surfaced by toast, objective completing then reverting). The Next banner must name the exact missing piece and placement, and invalid stairs must be refused or clearly uncounted at placement time.
+4. **Clock pill stale at 8am again** — the top clock pill again read 8am while play continued (continuing Batches 13–14, 23: pill stale after dawn jump while actual time advances). A clock that lies about work hours and approaching night undermines planning; pill and Hour panel must always agree.
+
+### Positive findings
+
+- **Raid warning/countdown/report chain** — telegraphed approach, live remaining-count status, explicit outcome (8 of 8 fell, no supplies lost, 3 defenders lost), and gold recovered (+24, gold 538) attributed in the ledger. The reporting frame around the raid is good; it needs the visible fight and consistent army state inside it.
+- **Sawmill fire is the best event system** — fire #3 rendered with visible flames/smoke and 15 people running a bucket line from the well, consistently the strongest event in the game (continuing Batches 6, 16): visible people doing the physical task, exactly the specified simulation. Preserve as the template for raid combat visibility.
+- **A real fort town is forming** — at the render zoom the wall ring, gate, barracks, market, houses, and warehouse read as a genuine fortified settlement, pop 25, stone 4,072–4,179 (+74–79/min), iron ~479–482, gold ~536–538, food ~1,076–1,192, wood recovering to 326. The built result rewards the grind; the defects are guidance, state consistency, and camera/render reliability around it, not the town itself.
+
+## Joseph direct — cinematic trailer becomes the Fort intro cinematic (2026-12-31)
+
+Attribution: **J-DIRECT** (Joseph, 2026-12-31 18:43 PST: "I want that cinematic that you made to be the intro cinematic for this game it was really good.")
+Status: **outstanding / assigned — implementation is not owner acceptance. Filing only; do not implement/merge the cinematic integration yet.**
+
+- **The asset:** `workspace/your_files/mythos-fort-trailer.mp4` — the 54-second cinematic Mythos Fort trailer Joseph rated A+ ("giving me the chills") on 2026-12-30: mixed refugees arrive by wagons, found camp, grow a town, spread influence to neighboring lands, attract the corrupt king's attention, end as a fortified city under "MYTHOS FORT — Build. Endure. Become more powerful than them." Joseph now directs that this cinematic be the game's intro cinematic, not only a trailer.
+- **When it plays:** on new game / first launch, as the opening beat before playable founding — the emotional arrival the intro playtest found missing (Batch 1: dashboard hard-cut, stuff already on the map, no cinematic). It sets up the refugee story, then hands off to play.
+- **Skip and replay:** always skippable (visible skip control from the first seconds, no forced 54s watch), and replayable later from a menu/help surface so returning players can rewatch without starting a new town.
+- **Asset delivery:** ship a compressed streaming asset, not the current ~49MB file in the service-worker precache. Encode for phone playback (progressive/streaming, poster frame, sensible bitrate/resolution for the S24 Ultra), load on demand for new-game/first-launch and replay, and keep it out of the precache so install/update size and first load do not regress. Offline behavior must degrade gracefully (skip straight to playable arrival if the asset is unavailable).
+- **Transition into play:** the cinematic ends by transitioning into the PR #429 "First Light" playable arrival — wagons traveling the woodland track, clearing choice, visible unloading into stockpiles, tent raising — so film and game read as one continuous arrival, not a video followed by an unrelated dashboard. No full HUD/chrome over the cinematic; HUD reveals as play begins.
+- **Established saves:** never forced. Existing towns/saves load straight into the game as today; the cinematic is new-game/first-launch (plus voluntary replay) only, and must not reset, gate, or delay access to an established save.
+- **Acceptance:** Joseph plays a fresh start on his Galaxy: cinematic plays, skip works, replay works, transition into playable arrival is seamless, established save is untouched, and phone load/performance does not regress. Implementation or merging alone is not owner acceptance.
+
+## Joseph approved: six-species magical roster for remaining identities (2026-12-31) — J-DIRECT
+
+Attribution: **J-DIRECT** — Joseph approved Neon's proposed catalog rework on 2026-12-31 ("Approve 6-species roster, proceed PR23 then Batch004"). The roster/counts below are Neon's proposal as approved by Joseph; approval is direction to proceed, not owner acceptance of rendered portraits.
+Status: **approved / assigned Neon — PR #23 catalog rework first, then PR #24 Batch 004 rendering. Implementation is not owner acceptance; each portrait batch still gets Joseph QA.**
+
+### Approved roster and counts
+
+- **Locked, untouched:** npc_0001–npc_0120 (Batches 001–003), 600 verified WebP portraits preserved exactly as merged/live (fort197). No re-render, no ID change.
+- **Reworked:** remaining 380 identities, npc_0121–npc_0500 (Batches 004–013).
+- **Six new original magical peoples (280 of remaining 380 = 73.7%; 280/500 = 56% of full population):**
+  - **Aetherborn 46** — semi-translucent opalescent cyan/pearlescent skin, subtle inner starlight glow, floating light-motes, luminous irisless eyes, slender neck (the Sebastian/Sylade non-normal-skin direction).
+  - **Duskkin 48** — deep indigo / twilight violet / moonlit cobalt skin, long swept-back tapered ears, glowing silver/amber eyes, silver or midnight hair.
+  - **Tidekin 46** — seafoam-teal to cerulean skin, translucent webbed ear-fins, faint gill shimmer, pearl/kelp-braided hair.
+  - **Cinderkin 48** — terracotta-red / burnt-crimson / ember-ochre skin, curved ram/antelope-style horns, warm gold eyes, sturdy shoulders.
+  - **Tuskkin 46** — moss-green / sage-olive / deep emerald skin, prominent upturned lower tusks, broad heavy jaw, braided dark hair with bone/copper beads.
+  - **Ashkin 46** — cool ash-grey / granite-slate / charcoal-stone skin, faceted mineral brow ridges or quartz/obsidian crests, glowing quartz/ember eyes, broad monolithic shoulders.
+- **Existing peoples in remaining 380:** Human 32, Dwarf 24, Elf 22, Halfling 22.
+- **New totals (500):** Aetherborn 46, Duskkin 48, Tidekin 46, Cinderkin 48, Tuskkin 46, Ashkin 46, Human 90, Dwarf 44, Elf 43, Halfling 43. Magical peoples 56%, existing peoples 44%.
+- Distributed across all origin regions; no region mono-species; mixed-peoples refugee start stands.
+
+### Guardrails approved with the roster
+
+- **Zero-IP:** original peoples/names only. PR #23 expands `npc-identity.js` species-cue rules for all six groups, full name/gender/voice-pitch alignment across the reworked 380, and an expanded IP blocklist covering World of Warcraft race/character/place names. WoW is breadth/skin/silhouette inspiration only, never copied IP. Schema, anchors, mixed-region, lazy-load, and negative-probe tests re-run before any Batch 004 rendering.
+- **Five-stage aging/greying:** child (8) → teenager (15) → young adult (24) → adult (40, full natural color/glow, zero premature greying) → old age (68, silver-white/frosted hair plus species-native weathering: Cinderkin horn ridges/patina, Ashkin mineral veining, Tuskkin ringed tusks, Aetherborn softer glow, Tidekin silvered fin edges). Child/teen modest, same person aging, thumbnail-readable at 128px.
+- **WebP discipline:** borderless 512×512, hard cap 45,000 B/portrait, average back from Batch 003's ~39.7 KB toward ~35 KB (start q=80, calmer painterly backdrops).
+- **Sequence:** PR #23 catalog rework for Sebastian audit, then PR #24 Batch 004. Priority 5 sculptural building mesh redo remains Astra/Claude work and is not claimed complete by this approval.
+
+## Joseph direct — full-quality intro cinematic on Drive for game integration (2026-12-31)
+
+Attribution: **J-DIRECT** — Joseph directed a full-quality upload so somebody can put the cinematic into the game properly.
+Status: **outstanding / assigned — source asset ready for integration; implementation is not owner acceptance.**
+
+- **Asset:** `Mythos Fort intro cinematic full quality.mp4`
+- **Drive ID:** `14ynfencrSxaxCJe3pEbXIrW_7NR62Bih`
+- **Drive link:** https://drive.google.com/file/d/14ynfencrSxaxCJe3pEbXIrW_7NR62Bih/view?usp=drivesdk
+- **Location:** Sebastian folder on Google Drive.
+- **Size:** 50543880 bytes.
+- **MD5:** `15c4bc23e9da1b67e3d4fd170bf3c9c7` — verify this checksum after downloading, before encoding or integrating.
+- **Use:** this is the full-quality source for the Fort intro cinematic directed in the cinematic-intro section above. Whoever integrates it should derive the compressed, phone-friendly streaming encode from this source (poster frame, on-demand load, visible skip, menu replay, graceful offline fallback, seamless handoff into playable arrival, established saves never forced) rather than shipping or service-worker-precaching the full-quality file as-is.
+- **Acceptance:** unchanged — Joseph fresh-start play on his Galaxy (plays, skips, replays, seamless handoff, established save untouched, no load/performance regression). Uploading, encoding, implementing, or merging alone is not owner acceptance.

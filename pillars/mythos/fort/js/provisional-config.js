@@ -17,6 +17,13 @@ const REGISTRY = Object.freeze({
     status: PROVISIONAL_STATUS,
     awaitsDecision: "Joseph approval on starting wagon count and capacities after playable opening slice",
   },
+  "opening.journey": {
+    value: Object.freeze({ approach: 9, distance: 7, speed: 1.55, unload: 13.5 }),
+    unit: "seconds, tiles, tiles per second, seconds",
+    section: "Section 3",
+    status: PROVISIONAL_STATUS,
+    awaitsDecision: "Joseph playtest of the woodland approach and unloading pace",
+  },
   "opening.camp_build_seconds": {
     value: 45,
     unit: "seconds",
@@ -34,14 +41,14 @@ const REGISTRY = Object.freeze({
 
   "opening.wagon_templates": {
     value: Object.freeze([
-      Object.freeze({ kind: "timber_wagon", label: "Timber & Poles Wagon", presentationNote: "Placeholder wagon model — awaits Claude/Astra 3D wagon asset", capacity: 120, manifest: Object.freeze({ logs: 30, planks: 48, beams: 24 }) }),
+      Object.freeze({ kind: "timber_wagon", label: "Timber & Poles Wagon", presentationNote: "Placeholder wagon model — awaits Claude/Astra 3D wagon asset", capacity: 252, manifest: Object.freeze({ logs: 164, planks: 49, beams: 39 }) }),
       Object.freeze({ kind: "provision_wagon", label: "Provisions & Bedding Wagon", presentationNote: "Placeholder wagon model — awaits Claude/Astra 3D wagon asset", capacity: 140, manifest: Object.freeze({ food: 120, firewood: 20 }) }),
-      Object.freeze({ kind: "stone_tool_wagon", label: "Stone & Tools Wagon", presentationNote: "Placeholder wagon model — awaits Claude/Astra 3D wagon asset", capacity: 80, manifest: Object.freeze({ stone: 40, iron: 12, gold: 25 }) }),
+      Object.freeze({ kind: "stone_tool_wagon", label: "Stone & Tools Wagon", presentationNote: "Placeholder wagon model — awaits Claude/Astra 3D wagon asset", capacity: 120, manifest: Object.freeze({ stone: 74, iron: 12, gold: 25 }) }),
     ]),
     unit: "wagon_templates",
     section: "Section 3",
     status: PROVISIONAL_STATUS,
-    awaitsDecision: "Joseph approval on starting wagon types, capacities, and load manifests after playable opening slice",
+    awaitsDecision: "First timber load covers camp + actual level-one lumber bill. Stone covers camp, lumber and sawmill. Joseph to playtest these loads and capacities.",
   },
   "opening.camp_build_cost": {
     value: Object.freeze({ logs: 10, planks: 16, beams: 6, stone: 8 }),
