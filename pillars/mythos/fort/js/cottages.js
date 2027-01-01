@@ -22,8 +22,8 @@ export function thatchRidgeSpars(B, r, ax, m, th, oak, part, solved = null) {
   const a0 = r.b0 + (r.end[0] ? .04 : .07), a1 = r.b1 - (r.end[1] ? .04 : .07);
   if (a1 - a0 < .08) return;
   const y = r.y + r.rise, key = r.g.n * 100 + 25;
-  const hazel = { m: M.LOG, c: tone(oak.c, 1.32), ao: 1 };
-  const rodMat = { m: M.LOG, c: "#735330", ao: 1 };
+  const hazel = { m: M.HAY, c: "#8f7748", ao: .85 };
+  const rodMat = { m: M.HAY, c: "#86703f", ao: .8 };
   const n = Math.min(18, Math.max(3, Math.round((a1 - a0) / .14)));
   const span = a1 - a0;
 
@@ -105,14 +105,14 @@ export function woodShelter(B, w, oak, roof, part, seed = 0) {
     /* Stacked split firewood logs (end grain facing outward). */
     const rows = [5, 4, 3], rLog = .0135, pitchX = .034, rowY = .023;
     const zBack = .012, zFront = d - .014;
-    for (let row = 0; row < rows.length; row++) {
+    /* (firewood: nobody pays for it with the house) */ B.wares(() => { for (let row = 0; row < rows.length; row++) {
       const n = rows[row], ly = .020 + rLog + row * rowY;
       for (let i = 0; i < n; i++) {
         const lx = c + (i - (n - 1) / 2) * pitchX + (row % 2) * .002;
         const k = .88 + ((i * 7 + row * 13 + Math.abs(Math.round(seed * 10))) % 5) * .05;
         B.log([lx, ly, zBack], [lx, ly, zFront], rLog, { m: M.LOG, c: tone("#7a5838", k), end: "#c89e68", ao: .95 });
       }
-    }
+    } });
   }, { w: .22 });
 }
 
