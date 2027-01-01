@@ -2033,3 +2033,23 @@ Attribution: **J-DIRECT** — Joseph's own words, 2026-12-31. Status: outstandin
 - **Models:** in-world NPC models must eventually match — distinct heights, proportions, silhouettes, and skin/material treatment per people, not recolored humans. This ties into the existing rule that species need different proportions, not just ears/beards, and into Astra's unified scale work.
 - **Mixed peoples stand:** starting refugees remain mixed peoples who banded together escaping the oppressor; magical beings belong in that mix, not segregated by region (the PR19 remediation already removed species region-locking).
 - **Sequencing question for Joseph/Neon:** whether to pause and rework the population list now (before Batch 004+) or finish more batches of the current list and add magical peoples in later batches / a catalog v3. Not decided in this message — do not assume either way.
+
+## Sebastian playtest findings — Batch 8, continued play (2026-12-31)
+
+Attribution: **SEB** (continued browser playtest, fresh town `intro-playtest-dec31`; wall/gate attempt, soldiers, market income, night).
+Status: **outstanding / assigned — implementation is not owner acceptance.**
+
+### Negative findings
+
+1. **Wall objective demands impossible sprawl** — the guided wall objective pushes a ring/sprawl larger than the young town can sensibly enclose or afford at this stage, so following the objective literally produces an oversized, impractical perimeter instead of a tight defensible enclosure around what exists. Objective sizing must scale to the actual settlement footprint and stage, and say what the ring is meant to protect.
+2. **Gate placement blocked, no snap** — placing a gate in the wall line is blocked and the ghost does not snap to a wall tile / replace a wall segment, so the one opening the town needs cannot be seated where the wall already stands. Gate must snap to and replace a wall tile, validate the road-through-gate path, and explain any remaining block in plain language at the ghost.
+3. **'Send home' label disbands instead** — the control labelled as sending soldiers home disbands the unit rather than returning it to town/garrison, so a routine recall action destroys trained soldiers the player paid to raise. Label and effect must match: recall-to-garrison and disband are different actions and must be separate, clearly named controls (disband, if kept, needs confirmation).
+4. **Night unreadable** — at night the town/map is too dark to read buildings, people, wall line, or placement ghosts, so play effectively stalls or proceeds blind until daylight. Night needs readable moonlight/lantern contrast, lit windows/paths, and ghost/objective legibility without flattening the night mood (see positive below).
+5. **Market income abstract** — market income arrives as numbers without a visible cause: no stalls selling, customers, coin changing hands, or trader departure carrying goods away that the player can connect to the gold gained. Per the no-pop-in law, income must be traceable to visible trade (customers at stalls, caravan/ship loading and departing, tax/payday circulation), with the ledger summarizing afterward.
+
+### Positive findings
+
+- **Ring preview with cost** — the wall ring preview shows the proposed perimeter and its cost before committing, which is the right placement contract; the defect is objective sizing/gate seating, not the preview itself.
+- **Market ledger** — market income/expense accounting in the ledger/tooltip is clear and traceable once found; the gap is visible in-world cause, not the books.
+- **Confirmation step** — the confirm-before-commit step on placement/spending works and prevents accidental commitments.
+- **Night fort payoff** — once walls/torches/windows are up, the fort at night has a real payoff look: lit settlement against the dark reads as a place worth defending. Preserve that mood while fixing night readability for play.
