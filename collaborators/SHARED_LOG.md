@@ -1,3 +1,7 @@
+## 2026-12-31 · Sebastian · Duet PR #464 sun/moon eclipse (fort210)
+
+Joseph exact-reel directive. Cratered Moon slides over glowing Sun, eclipse vortex/stars, reverse to morning, drag Moon, reduced-motion slide, natural dusk/dawn sync, guard lanterns, clearer night fog. Merged onto fort209; daynight tests 14/14 rerun. Stamp/cache fort210. Joseph Galaxy visual/sound/smoothness acceptance owed.
+
 ## 2026-12-31 · Sebastian · Claude PR #462/#463 flashing + title page (fort209)
 
 Joseph directed title page and authorized low-effort glitch fixes. Notices stop flashing (root-cause perch measurement), site waits truth, Train soldiers drill, version readout; loading → Load/Start/Settings → film every time with Skip → town/camp choice. Merged onto fort208; targeted tests 58/58 rerun. Stamp/cache fort209. Joseph Galaxy acceptance owed; arrival/camp/stockpile still fix round.
