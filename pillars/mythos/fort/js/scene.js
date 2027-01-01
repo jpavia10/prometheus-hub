@@ -52,6 +52,7 @@ export class Scene {
       U.uPlotCol.value.push(new THREE.Vector3());
     }
     u("uKingdoms", land.world?.kingdoms ? 1 : 0);
+    u("uValley", land.world?.valley ? 1 : 0);
     u("tShadow", null); this.lantern = new Lantern(land, this); u("tArm", this.lantern.none); this.shadowTo(opts.shadow || 2048);
     this.lampRT = new THREE.WebGLRenderTarget(512, 512, { depthBuffer: false, type: THREE.UnsignedByteType }); u("tLamp", this.lampRT.texture);
     Object.assign(this, { main: new THREE.Scene(), shade: new THREE.Scene(), lamps: new THREE.Scene(), ghostScene: new THREE.Scene(), camera: new THREE.OrthographicCamera(), sunCam: new THREE.OrthographicCamera() }); for (const s of [this.main, this.shade, this.lamps, this.ghostScene]) s.matrixWorldAutoUpdate = false; for (const c of [this.camera, this.sunCam]) c.matrixWorldAutoUpdate = true;
@@ -205,7 +206,28 @@ ready(b, L = [0, 1]) { const M = this.maker; if (!M) return; for (const key of d
     for (const b of this.batches.values()) b.reset(); for (const b of Object.values(this.B)) b.reset(); let pieces = 0; const m = wide, r = CHUNK * .75, bx = this.hw * m + this.hd * m + r + hs;
     if (px > 1.05) for (const p of L.plots) { const i0 = Math.max(0, Math.floor((cx - bx - p.x0) / CHUNK)), i1 = Math.min(PLOT / CHUNK - 1, Math.floor((cx + bx - p.x0) / CHUNK)), j0 = Math.max(0, Math.floor((cz - bx - p.y0) / CHUNK)), j1 = Math.min(PLOT / CHUNK - 1, Math.floor((cz + bx - p.y0) / CHUNK)); for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const X = p.x0 + (i + .5) * CHUNK, Z = p.y0 + (j + .5) * CHUNK; if (!inside(X, Z, r, m)) continue; const here = E ? E.lod(X, Z) : lod; if (here < 0) continue; /* a square at the very edge, that he can't see yet, may come later */ const had = this.more, k = this.chunk(p, i, j); if (this.more) { const n = p.i * 1e6 + j * 1000 + i; if (!this.chunks.has(n) || this.stale.has(n)) lacks.push([p, i, j]); } if (this.more && !had && !inside(X, Z, r, 1.2)) { this.more = false; this.later = true; } if (px > 12 && inside(X, Z, r, 1)) { const tk = p.i * 1e6 + j * 1000 + i; this.tuftMap = this.tuftMap || new Map(); let t = this.tuftMap.get(tk); if (!t && !this.late()) { if (this.tuftMap.size > 200) this.tuftMap.clear(); t = this.tufts(p, i, j); this.tuftMap.set(tk, t); } if (t) { const n = Math.floor(t.n * detail * clamp((px - 6) / 16, .3, 1) * (1 - .72 * this.season[3])); this.B.tuft.list.add(t.A.subarray(0, n * 4), t.B.subarray(0, n * 4)); } } if (!k) continue; pieces += k.count; for (const [key, it] of k.items) { if (here === 2 && SMALL.has(key.split(":")[0])) continue; const b = this.tryBatch(key, here); if (b) b.list.add(it.A, it.B); } this.B.tree.list.add(k.tree.A, k.tree.B); this.B.lamp.list.add(k.lamp.A, k.lamp.B); if (px > 2.2) this.B.flame.list.add(k.flame.A, k.flame.B); if (px > 6) this.B.smoke.list.add(k.smoke.A, k.smoke.B); if (px > 9) { this.B.sheep.list.add(k.sheep.A, k.sheep.B); this.B.cow.list.add(k.cow.A, k.cow.B); } for (const b of k.beams) this.B.beam.list.push(b[0], b[1], b[2], 6.5, 0, b[3], 0, 0); } }
     /* the Beacon's two long arms in the haze; how bright they are, and where they point, the shaders know from the lantern (lantern.js) */ for (const o of this.lantern.list) this.B.beam.list.push(o.x, o.fire, o.y, REACH * .92, 0, 0, 1, 0);
-    /* wild woods */ if (px > 2.3) { const wr = WILD * .75, wb = this.hw * m + this.hd * m + wr + hs; const keep = clamp((px - 2.3) / 5.5, .10, 1) * detail; for (let j = Math.floor((cz - wb) / WILD); j <= Math.floor((cz + wb) / WILD); j++) for (let i = Math.floor((cx - wb) / WILD); i <= Math.floor((cx + wb) / WILD); i++) { if (!inside((i + .5) * WILD, (j + .5) * WILD, wr + 12, m)) continue; const k = (j + 400) * 1000 + i + 400; let w = this.wild.get(k); if (!w && this.late()) { lacks.push([null, i, j]); continue; } if (!w) w = this.grove(i, j, k); const n = Math.ceil(w.n * keep); if (n) this.B.tree.list.add(w.A.subarray(0, n * 4), w.B.subarray(0, n * 4)); if (px > 4) for (const q of w.rocks) this.batch("boulder:" + q[5], lod).list.push(q[0], q[1], q[2], q[3], 0, q[3], 0, q[4]); if (px > 9) for (const q of w.stumps) this.batch("stump:1:p", lod).list.push(q[0], q[1], q[2], q[3], 0, q[3], 0, q[4]); } }
+    // Each cell is sorted by a stable, uniformly distributed rank.
+    // As crowns get small and overlap, use the shaded canopy underneath
+    // instead of shading every hidden leaf card. Sparse cells retain
+    // their scattered trees. The street view still gets full detail.
+    if(px>2.3){
+      const wr=WILD*.75,wb=this.hw*m+this.hd*m+wr+hs;
+      const keep=clamp((px-2.3)/5.5,.10,1)*detail;
+      const cover=L.world?.valley&&!E?clamp(.16+(px-2.3)/15,.10,1):1;
+      for(let j=Math.floor((cz-wb)/WILD);j<=Math.floor((cz+wb)/WILD);j++){
+        for(let i=Math.floor((cx-wb)/WILD);i<=Math.floor((cx+wb)/WILD);i++){
+          if(!inside((i+.5)*WILD,(j+.5)*WILD,wr+12,m))continue;
+          const k=(j+400)*1000+i+400;
+          let w=this.wild.get(k);
+          if(!w&&this.late()){lacks.push([null,i,j]);continue;}
+          if(!w)w=this.grove(i,j,k);
+          const n=Math.ceil(Math.min(w.n*keep,Math.max(76,w.n*cover)*detail));
+          if(n)this.B.tree.list.add(w.A.subarray(0,n*4),w.B.subarray(0,n*4));
+          if(px>4)for(const q of w.rocks)this.batch("boulder:"+q[5],lod).list.push(q[0],q[1],q[2],q[3],0,q[3],0,q[4]);
+          if(px>9)for(const q of w.stumps)this.batch("stump:1:p",lod).list.push(q[0],q[1],q[2],q[3],0,q[3],0,q[4]);
+        }
+      }
+    }
     /* river bridges */ if (px > .9) for (const b of this.spans || []) if (inside(b[0], b[2], 6, m)) { this.batch("riverSpan:1:p", Math.max(1, lod)).list.push(b[0], b[1], b[2], b[3], 0, .3, 0, 1); for (const s of [1, -1]) { const X = b[0] + Math.cos(b[3]) * 2.45 * s, Z = b[2] - Math.sin(b[3]) * 2.45 * s; this.B.lamp.list.push(X, 0, Z, 7, 1, 0, 0, 0); this.B.flame.list.push(X, b[1] + 1.15, Z, .4, 0, s, 0, 0); this.B.flame.list.push(X, b[1] + 1.2, Z, 1.6, 1, s, 0, 0); } }
     /* people keep to the streets */ if (px > 9) for (const p of L.plots) { if (!inside(p.center[0], p.center[1], 540, 1)) continue; if (!p.folk && !this.budget) p.folk = this.streets(p); if (!p.folk || p.walked) this.walks.add(p); if (p.folk) for (const f of p.folk) if (inside((f[0] + f[2]) / 2, (f[1] + f[3]) / 2, Math.hypot(f[2] - f[0], f[3] - f[1]) / 2 + 2, 1)) this.B.folk.list.push(f[0], f[1], f[2], f[3], f[4], f[5], 0, .34 + .2 * f[5]); if (!p.guards && !this.budget) p.guards = this.watch(p); if (p.guards) for (const f of p.guards) if (inside((f[0] + f[2]) / 2, (f[1] + f[3]) / 2, Math.hypot(f[2] - f[0], f[3] - f[1]) / 2 + 2, 1)) this.B.guard.list.push(f[0], f[1], f[2], f[3], f[4], f[5], .25, .26 + .12 * f[5]); }
     /* the settlers' camp at their chosen clearing, while it is set up, once it is founded and until homes stand (camp-gl.js) */ const campAt = this.campAt || CAMP.AT; this.campView?.gather(this, px > 3 && inside(campAt[0], campAt[1], 5, m), (x, y) => L.heightAt(x, y));

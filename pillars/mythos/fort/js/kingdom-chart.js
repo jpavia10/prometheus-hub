@@ -91,7 +91,14 @@ export function chart(canvas,land,realm){
     for(const r of PASSES) route(g,r.map(normal));
     route(g,CHANNEL.map(normal),true);
     for(const [i,[name,x,y]] of LOCATIONS.entries()){
-      if(i===2) continue;
+      if(name==="Birchwater"){
+        const u=x/MAP*N,v=y/MAP*N;
+        g.save();g.translate(u-15,v-8);g.rotate(.31);
+        g.font="italic 30px Georgia,serif";g.textAlign="right";
+        g.strokeStyle="#123238";g.lineWidth=6;g.fillStyle="#cef4ef";
+        g.strokeText(name,0,0);g.fillText(name,0,0);
+        g.restore();continue;
+      }
       mark(g,x/MAP,y/MAP,name,i===0);
     }
     g.save();g.translate(206,677);g.rotate(.42);g.fillStyle="#e5f1e9b0";

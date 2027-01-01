@@ -72,3 +72,9 @@ test("a save can never select another home map",async()=>{
   (await inactiveHome(reload,null,opts)).C.keep();
   assert.equal(JSON.parse(reload.getItem(SAVE)).campaign.home.geography,HEARTHVALE);
 });
+test("Westhaven has high ground on both sides of the southwest lookout, with an open centre",()=>{
+  const height=(along,across)=>land.heightAt(2500+(across-along)*Math.SQRT1_2,2720+(across+along)*Math.SQRT1_2);
+  assert.ok(height(75,-13)>3);
+  assert.ok(height(60,10)>2);
+  for(let s=10;s<120;s++)assert.ok(height(s,0)<WATER-1);
+});

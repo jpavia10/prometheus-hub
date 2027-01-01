@@ -63,11 +63,16 @@ function heartwood(x,y,noise){
   const u=x-2500,v=y-2500;
   if(Math.abs(u)>126||Math.abs(v)>126)return 0;
   const edge=23+10*(noise(x/15,y/15,72)-.5)+6*noise(x/9,y/9,54);
-  const brake=.69+.31*noise(x/18,y/18,67);
+  // Interrupt the canopy with a few small leaf-litter gaps. Keep the
+  // timber close, without filling the frame with an even carpet.
+  const brake=.45+.51*noise(x/18,y/18,67);
+  const break1=smooth((Math.hypot(u+34+.33*v,(v+38)*1.36)-5)/7);
+  const break2=smooth((Math.hypot(u-34-.42*v,(v-24)*1.15)-4)/8);
+  const bend=smooth((Math.hypot((u+51)*.61,v-.33*u-19)-5)/10);
   const meadow=smooth((Math.hypot((u-68)*.81,v+34)-13)/11);
   const bank=smooth((u+79)/11);
   const south=smooth((Math.abs(u+v*.36)-3)/7);
-  return smooth((glade(u,v)-edge)/8)*brake*meadow*bank*mix(1,south,smooth((v-17)/17));
+  return smooth((glade(u,v)-edge)/8)*brake*break1*break2*bend*meadow*bank*mix(1,south,smooth((v-17)/17));
 }
 
 export function survey(land,radius,noise){
@@ -84,12 +89,30 @@ export function survey(land,radius,noise){
     for(let i=lo,k=j*HN+lo;i<hi;i++,k++){
       const x=(i+.5)*CELL,u=x-2500,v=y-2500;
       let d=coast[i]-y;
-      if(d<-64){H[k]=WATER-14;continue;}
-      const quay=Math.sqrt(u*u+(y-2720)**2);
+      const quay2=u*u+(y-2720)**2;
+      if(d<-64&&quay2>15625){H[k]=WATER-14;continue;}
+      const quay=Math.sqrt(quay2);
       const grain=noise(x/19,y/19,11),stone=noise(x/76,y/76,4);
       const blend=smooth((quay-43)/115);
       d+=blend*(32*(stone-.5)+13*(grain-.5));
-      const slope=mix(.27,.09+.29*smooth((stone-.48)*4),blend);
+      // Measure along and across the southwest sailing line. A short
+      // eastern arm, long western arm and two outlying reefs shelter
+      // Westhaven. The shipping lane and the sun share a clear gap.
+      let bluff=0;
+      if(quay<125){
+        const w=(u+y-2720)*Math.SQRT1_2, s=(y-2720-u)*Math.SQRT1_2;
+        const east=23*bell((w-29)/10)+9*bell((w-51)/19);
+        const west=34*bell((w+37)/13)+17*bell((w+57)/17);
+        const cove=east+west-6*bell((w+14)/7)-5*bell((w-12)/6);
+        const lip=cove+smooth((Math.abs(w)-6)/22)*(grain-.5)*8;
+        d=mix((lip-s)*Math.SQRT2,d,smooth((quay-66)/52));
+        const outer=1.3*bell((w+18+.17*(s-74))/9)*bell((s-74)/18);
+        const inner=bell((w-16+.08*(s-59))/8)*bell((s-59)/12);
+        const spine=Math.max(outer,inner);
+        d=Math.max(d,(spine-.36)*62+3*(grain-.5));
+        bluff=spine*4+east*.18*bell((s-10)/15)+west*.14*bell((s-26)/16);
+      }
+      const slope=mix(.22,.09+.29*smooth((stone-.48)*4),blend);
       if(d<=0){H[k]=WATER-Math.min(14,-d*slope);continue;}
       const home=Math.sqrt(u*u+v*v);
       const rough=stone*.35+grain*.12+noise(x/203,y/203,3)*.53;
@@ -107,7 +130,11 @@ export function survey(land,radius,noise){
       h=mix(.94,h,smooth((bank-10)/182));
       h=mix(WATER-4.2,h,smooth((bank+4)/10));
       h=mix(1.25,h,smooth((home-49)/19));
-      H[k]=Math.min(h,WATER+d*slope);
+      // Short, steeper toes to the coastal bluffs, gentler shelves
+      // alongside the river. Keep the work pad on the inner bank level.
+      const shoulder=bell((x-2380)/19)*bell((y-2434)/23);
+      const craggy=(bluff+2.7*shoulder)*(.69+.67*grain);
+      H[k]=Math.min(h+craggy,WATER+d*(slope+.12*craggy));
       if(H[k]<=WATER+.42)continue;
       const fol=noise(x/124,y/124,31)*.56+noise(x/36,y/36,21)*.31+grain*.13;
       const pasture=bell((x-2645)/137)*bell((y-2350)/122);
@@ -115,7 +142,9 @@ export function survey(land,radius,noise){
       const cover=smooth((fol-.299-.22*pasture-.18*orchard)*4.25)
         *smooth((bank-4)/12)*smooth((d-6)/14)*(1-smooth((h-48)/59))*smooth((quay-29)/25);
       const near=Math.max(Math.abs(u),Math.abs(v));
-      const density=near>120?cover:mix(land.grove(x,y),cover,smooth((near-92)/28));
+      let density=near>120?cover:mix(land.grove(x,y),cover,smooth((near-92)/28));
+      if(bluff>.25) density=Math.max(density,smooth((bluff-.25)/1.9)*smooth((d-2)/9)*(.5+.45*grain));
+      if(shoulder>.2) density=Math.max(density,smooth((shoulder-.2)/.43)*smooth((bank-2)/6));
       F[k]=Math.round(255*density);
     }
   }

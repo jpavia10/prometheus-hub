@@ -17,9 +17,9 @@ export const ANCHORAGE = [2492,2728];
 export const LANDING = [2505,2714];
 export const CHANNEL = [ANCHORAGE,[2370,2850],[2100,3140],[1480,3530],[970,4210],[620,MAP+8]];
 export const PASSES = [
-  [[2500,2500],[2525,2340],[2584,2210],[2560,2020],[2654,1770],[2588,1420],[2700,1110],[2780,825],[2650,560],[2680,380],[2820,-8]],
-  [[2500,2500],[2630,2498],[2790,2464],[3120,2380],[3410,2435],[3600,2410],[3920,2240],[4180,2270],[4460,2170],[4720,2260],[MAP+8,2110]],
-  [[2500,2500],[2474,2570],[2498,2650],LANDING]
+  [[2500,2500],[2503,2481],[2500,2464],[2502,2451],[2515,2432],[2524,2414],[2523,2380],[2525,2340],[2584,2210],[2560,2020],[2654,1770],[2588,1420],[2700,1110],[2780,825],[2650,560],[2680,380],[2820,-8]],
+  [[2500,2500],[2516,2501],[2532,2506],[2545,2506],[2562,2499],[2575,2495],[2593,2496],[2630,2498],[2790,2464],[3120,2380],[3410,2435],[3600,2410],[3920,2240],[4180,2270],[4460,2170],[4720,2260],[MAP+8,2110]],
+  [[2500,2500],[2496,2518],[2482,2542],[2474,2570],[2479,2602],[2495,2630],[2498,2650],[2494,2672],[2496,2687],[2503,2702],LANDING]
 ];
 export const LOCATIONS = [
   ["Hearthvale",2500,2500],["Westhaven",...LANDING],["Birchwater",2270,1730],
@@ -29,7 +29,7 @@ export const LOCATIONS = [
 export function homeland({simulationOnly=false}={}) {
   const index={v:1,version:"kingdoms-1",hash:HEARTHVALE,map:MAP,
     plots:[{owner:"joseph",center:[2500,2500],radius:PLOT/2,name:"Hearthvale",color:"#cfab60",count:0}],
-    landforms:[],roads:[],highways:PASSES,kingdoms:true};
+    landforms:[],roads:[],highways:PASSES,kingdoms:true,valley:true};
   const land=new Land(index);
   // Inactive simulation needs collision samples for the settlement and
   // patrol margin only. No textures, vegetation batches or render graph.

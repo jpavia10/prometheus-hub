@@ -40,8 +40,9 @@ const SKY_FRAG = /* glsl */`uniform vec3 uRx, uRy, uRz, uTop; uniform float uDul
   }
   float g1=dot(c,vec3(.30,.59,.11)); c=mix(vec3(g1),c,.92); c*=uExpo; c=(c*(2.51*c+.03))/(c*(2.43*c+.59)+.14); c=pow(clamp(c,0.,1.),vec3(1./2.2)); o=vec4(c+(h21(gl_FragCoord.xy)-.5)/255.,1.); }`;
 export class Eye {
-  constructor(S) {
-    this.S = S; this.cam = new THREE.PerspectiveCamera(60, 1, FIRST, FAR * 2.4); this.at = [0, 1, 0]; this.yaw = 0; this.pitch = 0; this.fov = 62; this.v = new THREE.Vector3(); this.f = [0, 0, 1]; this.D = [0, 0, 1]; this.had = null; this.shaded = null; this.was = { cam: { ...S.cam } };
+  constructor(S, {horizon=FAR}={}) {
+    this.horizon=horizon;
+    this.S = S; this.cam = new THREE.PerspectiveCamera(60, 1, FIRST, Math.max(FAR * 2.4,horizon+4)); this.at = [0, 1, 0]; this.yaw = 0; this.pitch = 0; this.fov = 62; this.v = new THREE.Vector3(); this.f = [0, 0, 1]; this.D = [0, 0, 1]; this.had = null; this.shaded = null; this.was = { cam: { ...S.cam } };
     const g = new THREE.BufferGeometry(); g.setAttribute("aQ", new THREE.BufferAttribute(new Float32Array([-1, -1, 3, -1, -1, 3]), 2)); g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(9), 3)); const N = () => ({ value: new THREE.Vector3() }); this.u = { uRx: N(), uRy: N(), uRz: N(), uTop: N(), uDull: { value: 0 } };
     this.sky = new THREE.Mesh(g, new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: COMMON + SKY_VERT, fragmentShader: COMMON + LIGHT + SKY_FRAG, uniforms: { ...S.U, ...this.u }, depthWrite: false })); this.sky.frustumCulled = false; /* after the houses and the ground, so that it is painted only where nothing stands before it: indoors that is nowhere */ this.sky.renderOrder = 6; S.main.add(this.sky); this.half = Math.PI; this.due = false; S.grid = () => this.ground();
   }
@@ -55,10 +56,27 @@ export class Eye {
       const glow=clamp((.36-k.sun[1])/.22,0,1)*(1-.92*dull);
       for(let i=0;i<3;i++) air[i]+=([.86,.24,.075][i]-air[i])*glow;
     }
-    U.uHaze.value.set(...air); this.u.uTop.value.set(...k.sky.map((v, i) => v * [.42, .66, 1.12][i] * (1 - .35 * night))); U.uEye.value.set(a[0], a[1], a[2], HAZE); U.uEyeP.value = 2 * t / (S.h * S.dpr) * 1.7;
+    U.uHaze.value.set(...air); this.u.uTop.value.set(...k.sky.map((v, i) => v * [.42, .66, 1.12][i] * (1 - .35 * night))); U.uEye.value.set(a[0], a[1], a[2], HAZE*FAR/this.horizon); U.uEyeP.value = 2 * t / (S.h * S.dpr) * 1.7;
   }
   /* the ground under what he sees: from a little behind him to where the haze ends, and no wider than that. Behind him lay as much again, and to his sides more */
-  ground() { const S = this.S, c = S.cam, k = { x: c.x, y: c.y, hw: S.hw, hd: S.hd }, grid = Object.getPrototypeOf(S).grid, over = 210 * 6 / 16 * S.cp / S.sp, hd = (FAR + 3 - over) / 2, half = Math.min(1.2, spread(this.fov, S.w / S.h, Math.abs(this.pitch) < .3 ? .3 : 1.2)); S.hw = Math.min(k.hw, FAR * Math.tan(half) + 1.5); S.hd = hd; c.x = this.at[0] + this.f[0] * (FAR - hd); c.y = this.at[2] + this.f[2] * (FAR - hd); /* cells of half a tile: nobody can tell them from quarters, and there are four times fewer */ const z = c.z; c.z = 16; const g = grid.call(S, S.hw, S.hd); Object.assign(c, { x: k.x, y: k.y, z }); S.hw = k.hw; S.hd = k.hd; return g; }
+  ground() {
+    const S=this.S,c=S.cam,old={x:c.x,y:c.y,z:c.z,hw:S.hw,hd:S.hd};
+    // A tree card can be seen beyond the old ground cut. At Westhaven
+    // carry the real ground to the outer reefs. A coarser mesh there
+    // keeps the ordinary street view and its near-field cost unchanged.
+    const far=this.horizon;
+    const half=Math.min(1.2,spread(this.fov,S.w/S.h,Math.abs(this.pitch)<.3?.3:1.2));
+    c.z=far>FAR?8:16;
+    const over=210*6/c.z*S.cp/S.sp;
+    S.hw=Math.min(far>FAR?far*1.35:old.hw,far*Math.tan(half)+1.5);
+    S.hd=(far+3-over)/2;
+    c.x=this.at[0]+this.f[0]*(far-S.hd);
+    c.y=this.at[2]+this.f[2]*(far-S.hd);
+    const g=Object.getPrototypeOf(S).grid.call(S,S.hw,S.hd);
+    Object.assign(c,{x:old.x,y:old.y,z:old.z});
+    S.hw=old.hw;S.hd=old.hd;
+    return g;
+  }
   /* the models of a square of the land: whole near by, simpler farther off, none of it when it lies behind him. x, z: its middle */
   lod(x, z) { const dx = x - this.at[0], dz = z - this.at[2], d = Math.max(0, hyp(dx, dz) - CHUNK * .6); return dx * this.f[0] + dz * this.f[2] < -CHUNK * .8 ? -1 : d < PLAIN[0] ? 0 : d < PLAIN[1] ? 1 : 2; }
   /* What was gathered goes by squares of fifteen tiles. Now each thing by itself: a house some way off is drawn with a plainer model, and what he can't see is left out. What throws a shadow where he sees it is drawn for the shadows all the same,
