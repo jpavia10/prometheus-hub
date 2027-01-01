@@ -96,10 +96,35 @@ export function buildRaidReportData(R, rep) {
 }
 
 /**
+ * Clear 1-line human-readable raid outcome summary (fort180 playtest readability).
+ */
+export function formatRaidOutcomeLine(data) {
+  if (!data) return "No raid outcome recorded.";
+  const killed = data.killed || 0, total = data.total || 0, escaped = data.escaped || 0;
+  const fell = Array.isArray(data.fell) ? data.fell.length : 0;
+  const lostGoods = Array.isArray(data.netLost) ? data.netLost.reduce((a, g) => a + (g.amount || 0), 0) : 0;
+  const verdict = escaped === 0 && lostGoods === 0
+    ? "Raid repelled cleanly"
+    : killed >= escaped && lostGoods === 0
+      ? "Raid driven off"
+      : lostGoods > 0
+        ? "Raiders escaped with loot"
+        : "Raid ended";
+  const parts = [
+    `${killed} of ${total} raiders killed`,
+    escaped > 0 ? `${escaped} escaped` : "none escaped",
+    fell > 0 ? `${fell} defender${fell === 1 ? "" : "s"} fell` : "no defenders lost",
+    data.gold > 0 ? `${data.gold} gold recovered` : null,
+  ].filter(Boolean);
+  return `${verdict}: ${parts.join(" · ")}.`;
+}
+
+/**
  * Render the phone-first post-raid report inside #sheet.
  */
 export function renderRaidReport(el, faces, data, { goTo, close, history = [], onSelectRaid, onOpenEventLog } = {}) {
   if (!data) return [el("p", {}, "No raid report yet.")];
+  const outcomeBanner = el("p", { class: "rr-outcome", style: "font-weight:600;color:var(--paper);margin:0 0 8px" }, formatRaidOutcomeLine(data));
 
   const chips = el("div", { class: "rr-kpis" },
     el("div", { class: "rr-kpi rr-good" }, el("small", {}, "Raiders killed"), el("b", {}, `${data.killed} / ${data.total}`)),
@@ -221,6 +246,7 @@ export function renderRaidReport(el, faces, data, { goTo, close, history = [], o
   );
 
   return [
+    outcomeBanner,
     subline,
     chips,
     el("h3", {}, "Who fell"),

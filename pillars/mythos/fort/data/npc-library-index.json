@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 1,
-  "styleBibleVersion": "1.0",
+  "schemaVersion": 2,
+  "styleBibleVersion": "2.0",
   "totalIdentities": 500,
   "stagesPerIdentity": 5,
   "totalPortraitSlots": 2500,
@@ -142,5 +142,18 @@
       "identityCount": 20,
       "portraitSlots": 100
     }
-  ]
+  ],
+  "framingRule": "borderless_square_crop",
+  "framingDecisionNote": "Borderless 512x512 square WebP crop is the official framing ruling (Sebastian recommendation, Joseph delegated 2026-12-31). Alden's approved framed sheet remains the painterly style reference; all sliced portrait assets are borderless square crops with recorded cropBox, dimensions, sha256, and QA status.",
+  "tombstones": [],
+  "portraitBudget": {
+    "format": "webp",
+    "widthPx": 512,
+    "heightPx": 512,
+    "framingRule": "borderless_square_crop",
+    "targetMaxBytesPerPortrait": 45000,
+    "totalPortraitSlots": 2500,
+    "maxTotalBytes": 112500000
+  },
+  "framingRuling": "borderless_square_crop (Sebastian recommendation, Joseph delegated 2026-12-31)"
 }

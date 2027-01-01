@@ -26,7 +26,7 @@ import {
   POPULATION_OUTLET_TYPES,
 } from "./other-lands-influence.js";
 import { OPENING_OBJECTIVE_CHAIN } from "./opening-founding.js";
-import { createWorldCivicSheets } from "./fort-world-civic-ui.js";
+import { createWorldCivicSheets, ensureWorldCivicSystems } from "./fort-world-civic-ui.js";
 
 /* Contract-layer status badges surfaced honestly in UI/audit helpers */
 export const LIVE_UI_CONTRACT_STATUS = Object.freeze({
@@ -246,20 +246,50 @@ export function installFortLiveUI({
   doc = document,
 } = {}) {
   if (!C || !C.R) return null;
-  const R = C.R;
-  const systems = ensureRealmLiveSystems(R);
+  let lastRealmRef = C.R;
   const splash = createUnlockSplashController({ doc });
-  const worldCivic = createWorldCivicSheets({ C, el, sheet, toast, onBackToHub: () => openRealmHubSheet() });
+  const worldCivic = createWorldCivicSheets({
+    C,
+    W,
+    S,
+    el,
+    sheet,
+    toast,
+    storage: C.storage,
+    doc,
+    onBackToHub: () => openRealmHubSheet(),
+  });
   let openingCollapsed = false;
   let pickClearingMode = false;
-  let lastOpeningPhase = R.opening?.phase || null;
+  let lastOpeningPhase = C.R.opening?.phase || null;
   let lastUnlockedCount = 0;
+
+  function getR() {
+    const cur = C?.R || null;
+    if (cur && cur !== lastRealmRef) {
+      lastRealmRef = cur;
+      openingCollapsed = false;
+      pickClearingMode = false;
+      lastOpeningPhase = cur.opening?.phase || null;
+      lastUnlockedCount = 0;
+      splash.shownIds.clear();
+    }
+    return cur;
+  }
+
+  function getSystems() {
+    const cur = getR();
+    return cur ? ensureRealmLiveSystems(cur) : null;
+  }
 
   function getBlocks() {
     return (W && W.towns && W.towns.joseph) || [];
   }
 
   function syncDevelopment(reason = "live_tick") {
+    const R = getR();
+    const systems = getSystems();
+    if (!R || !systems) return null;
     const blocks = getBlocks();
     const inputs = snapshotRealmDevelopmentInputs(R, blocks);
     const standingState = snapshotStandingBuildings(R, blocks);
@@ -286,9 +316,42 @@ export function installFortLiveUI({
     return { inputs, standingState, update, evalRes, kingRes };
   }
 
+  /* Real first-build unlock splash during play — fires on completed build, never pauses simulation */
+  function onBuildingCompleted(buildingOrType) {
+    const R = getR();
+    if (!R) return { triggeredSplash: false };
+    const type = typeof buildingOrType === "string" ? buildingOrType : buildingOrType?.type;
+    if (!type) return { triggeredSplash: false };
+    const NON_BUILDING_TYPES = new Set(["wall", "road", "fence", "palisade", "hedge", "garden", "meadow", "lavender", "reeds", "pond", "moat", "bridge", "stairs", "banner"]);
+    if (NON_BUILDING_TYPES.has(type)) {
+      syncDevelopment("structure_complete");
+      return { triggeredSplash: false };
+    }
+    const devState = syncDevelopment("build_complete");
+    const wcSys = ensureWorldCivicSystems(R);
+    const unlockedLabels = (devState?.evalRes?.newlyUnlocked || []).map((id) => {
+      const hit = devState?.evalRes?.unlocked?.find((u) => u.id === id);
+      return hit ? hit.label : id;
+    });
+    const gateRes = wcSys.progressionGate.onBuildingCompleted(type, { unlockedBuildings: unlockedLabels });
+    if (gateRes.triggeredSplash) {
+      const pretty = type.charAt(0).toUpperCase() + type.slice(1).replace(/_/g, " ");
+      const unlockNote = unlockedLabels.length ? ` Newly unlocked: ${unlockedLabels.join(", ")}.` : "";
+      splash.show({
+        id: `first_build_${type}`,
+        title: `First ${pretty} Built`,
+        detail: `${pretty} now stands in your town.${unlockNote} Simulation continues uninterrupted.`,
+        tag: "First Build · Simulation Running",
+      });
+    }
+    renderOpeningHud();
+    return gateRes;
+  }
+
   /* ---------- Opening Founding HUD & Interactive Slice ---------- */
   function previewClearingAt(x, y) {
-    const op = R.opening;
+    const R = getR();
+    const op = R?.opening;
     if (!op || op.established || op.phase !== "site_selection") return null;
     const evalRes = op.previewCampSite(x, y);
     if (wake) wake(1200);
@@ -303,13 +366,15 @@ export function installFortLiveUI({
   }
 
   function isPickingClearing() {
-    const op = R.opening;
+    const R = getR();
+    const op = R?.opening;
     return Boolean(pickClearingMode && op && !op.established && op.phase === "site_selection");
   }
 
   function renderOpeningHud() {
+    const R = getR();
     const host = doc.getElementById("fort-opening-host");
-    if (!host) return;
+    if (!host || !R) return;
     const op = R.opening;
     if (!op || op.established) {
       host.hidden = true;
@@ -472,11 +537,7 @@ export function installFortLiveUI({
         if (setMode && pickPiece) {
           setMode("build");
           pickPiece(p);
-          splash.show({
-            id: `first_build_${p}`,
-            title: `First Build: ${p.charAt(0).toUpperCase() + p.slice(1)}`,
-            detail: `Tap open ground to place your ${p}. Simulation continues uninterrupted.`,
-          });
+          toast?.(`Select open ground to place your ${p}.`, 3000);
         }
       };
     });
@@ -484,6 +545,8 @@ export function installFortLiveUI({
 
   /* ---------- Town Hall & Development Sheet ---------- */
   function openTownHallSheet() {
+    const systems = getSystems();
+    if (!systems) return;
     const { inputs, standingState, update, evalRes, kingRes } = syncDevelopment("town_hall_open");
     const decrees = systems.oppressorRegime.getDecreesForStage(kingRes.stageId);
     const catalogView = systems.unlockRegistry.getVisibleCatalog(standingState);
@@ -528,6 +591,17 @@ export function installFortLiveUI({
         el("div", {}, el("small", {}, "Population"), el("b", {}, String(inputs.population))),
         el("div", {}, el("small", {}, "Real Buildings / Upgrades"), el("b", {}, `${inputs.buildings} / ${inputs.upgrades}`))
       ),
+      ...(R.wallDefense ? (() => {
+        const wd = R.wallDefense();
+        return [
+          el("h3", {}, "Wall Enclosure"),
+          el("p", { class: "fine" }, wd.definition),
+          el("p", {}, wd.feedback),
+          wd.gapTiles && wd.gapTiles.length > 0 && !wd.enclosed
+            ? el("button", { type: "button", class: "act", onclick: () => { const [gx, gy] = wd.gapTiles[0]; $("#sheet")?.close(); S.select({ x0: gx, y0: gy, w: 1, d: 1 }, 2); goTo?.(gx + 0.5, gy + 0.5, Math.max(S.cam?.z || 36, 36), 1.0); toast?.(`Open wall gap at (${gx}, ${gy}). Close this segment to complete enclosure.`, 4200); } }, `Highlight Wall Gap (${wd.gapTiles.length})`)
+            : null,
+        ].filter(Boolean);
+      })() : []),
       el("h3", {}, "King Attention & Regime Dial"),
       el(
         "p",
@@ -551,6 +625,9 @@ export function installFortLiveUI({
 
   /* ---------- Economy & Batched Payday Sheet ---------- */
   function openEconomySheet() {
+    const R = getR();
+    const systems = getSystems();
+    if (!R || !systems) return;
     const eco = syncEconomyFromRealm(R, getBlocks()) || systems.deepEconomy;
     const summary = eco.renderEconomyLegibilitySummary();
     const cadence = getProvisional("economy.payday_interval_days");
@@ -570,6 +647,7 @@ export function installFortLiveUI({
         el("div", {}, el("small", {}, "Real Households"), el("b", {}, String(summary.householdCount))),
         el("div", {}, el("small", {}, "Assigned Workers / Arrears"), el("b", {}, `${summary.workerCount} / ${summary.workersInArrears}`))
       ),
+      ...(R.storageCapStatus ? R.storageCapStatus().map((st) => el("p", { class: "fine", style: "color:var(--warn)" }, st.notice)) : []),
       summary.householdCount === 0
         ? el("p", { class: "fine" }, "No houses standing yet. Households and wage ledgers populate only from real standing homes and assigned workers.")
         : null,
@@ -583,8 +661,9 @@ export function installFortLiveUI({
   }
 
   function findAvailableEnvoy(ol) {
+    const R = getR();
     const busy = ol.getBusyEnvoyIds ? ol.getBusyEnvoyIds() : new Set();
-    const candidates = Array.isArray(R.opening?.refugees) ? R.opening.refugees : [];
+    const candidates = Array.isArray(R?.opening?.refugees) ? R.opening.refugees : [];
     for (const s of candidates) {
       if (s && s.id && s.name && !busy.has(s.id)) return { id: s.id, name: s.name };
     }
@@ -593,6 +672,9 @@ export function installFortLiveUI({
 
   /* ---------- Other Lands & Influence Sheet ---------- */
   function openInfluenceSheet() {
+    const R = getR();
+    const systems = getSystems();
+    if (!R || !systems) return;
     const ol = systems.otherLands;
     const currentDay = Math.floor((R.t || 0) / 60);
     const ENVOY_COST_GOLD = getProvisional("influence.envoy_cost_gold");
@@ -733,9 +815,12 @@ export function installFortLiveUI({
   }, 1500);
 
   return {
-    systems,
+    get systems() {
+      return getSystems();
+    },
     splash,
     syncDevelopment,
+    onBuildingCompleted,
     renderOpeningHud,
     previewClearingAt,
     isPickingClearing,
