@@ -2115,3 +2115,22 @@ Status: **outstanding / assigned — implementation is not owner acceptance.**
 - **Costs transparent** — building/action costs are transparent before committing; the player can plan around real numbers instead of discovering them after placement.
 - **3x speed playable** — at 3x the game remains playable and readable, so faster time is a viable way through slow phases once the speed controls are discoverable in the main HUD (Batch 10: currently buried in dev cheats).
 - **Economy compounding** — the economy continues to compound as production chains come online (continuing Batch 9); growth rewards the buildings placed even where individual income causes remain abstract.
+
+## Sebastian playtest findings — Batches 29–30, continued play (2026-12-31)
+
+Attribution: **SEB** (continued browser playtest, fresh town `intro-playtest-dec31`; raid outcome/army state, sawmill fire, wall/stairs).
+Status: **outstanding / assigned — implementation is not owner acceptance.**
+Note: filed at the detail level supplied in the batch summaries, expanded only in plain meaning with no invented repro steps. Items continuing earlier defects are cross-referenced rather than duplicated as new findings.
+
+### Negative findings
+
+1. **Raid won but combat still unseen; all 3 defenders lost** — the raid resolved through status text ('Two of eight strangers left, still fighting' → 'You beat the raid. Eight of eight fell. No supplies lost. You lost three defenders.') while the camera sat at the barracks, the raiders were elsewhere, and 'See it' did not show the fight. Losing every defender in a victory the player never saw leaves no way to judge positioning, wall/gate value, or what to change next time (continuing Batches 3, 7, 11, 13–16, 28 unseen/off-screen raid combat). The warning/countdown/report chain works; the battle itself must be findable and watchable, with casualties named.
+2. **Army state inconsistent after defender deaths** — all 3 spearmen died, yet the Barracks panel still read 'Spearman 3 serving'; only later did retraining confirm Army 1 with the previous 3 dead. This explains the Batch 28 Army-0 mystery: deaths are not reflected in serving counts when they happen, so the player plans around soldiers who no longer exist. Serving/dead counts must update at the moment of loss and agree across HUD, Army, and Barracks surfaces.
+3. **Wall still 29/30; stairs still not against the wall** — the objective remained 29/30 through both batches, with the red stairs block still not placed against the wall (continuing Batches 9–11, 21–28: lengths/tiles/stretches undefined, stairs requirement surfaced by toast, objective completing then reverting). The Next banner must name the exact missing piece and placement, and invalid stairs must be refused or clearly uncounted at placement time.
+4. **Clock pill stale at 8am again** — the top clock pill again read 8am while play continued (continuing Batches 13–14, 23: pill stale after dawn jump while actual time advances). A clock that lies about work hours and approaching night undermines planning; pill and Hour panel must always agree.
+
+### Positive findings
+
+- **Raid warning/countdown/report chain** — telegraphed approach, live remaining-count status, explicit outcome (8 of 8 fell, no supplies lost, 3 defenders lost), and gold recovered (+24, gold 538) attributed in the ledger. The reporting frame around the raid is good; it needs the visible fight and consistent army state inside it.
+- **Sawmill fire is the best event system** — fire #3 rendered with visible flames/smoke and 15 people running a bucket line from the well, consistently the strongest event in the game (continuing Batches 6, 16): visible people doing the physical task, exactly the specified simulation. Preserve as the template for raid combat visibility.
+- **A real fort town is forming** — at the render zoom the wall ring, gate, barracks, market, houses, and warehouse read as a genuine fortified settlement, pop 25, stone 4,072–4,179 (+74–79/min), iron ~479–482, gold ~536–538, food ~1,076–1,192, wood recovering to 326. The built result rewards the grind; the defects are guidance, state consistency, and camera/render reliability around it, not the town itself.
