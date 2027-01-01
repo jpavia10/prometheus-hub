@@ -2,6 +2,8 @@
 
 > **Update 2026-12-31 evening (fort196):** Joseph approved and Sebastian merged Duet stack PR #396 (Claude houses one floor plan) → #397 (walk by plan) → #399 (small rooms) → #400 (phone plan page) in order onto fort195. Duet started Beacon ten stages/turning light as its own PR; raid warning left for Astra #378. Intro failure remains blocking priority; Joseph phone acceptance owed for houses/walking.
 
+
+> **Update 2026-12-31 night (fort197):** Joseph approved Batch 003 portraits; merged PR #426 (merge `a7f2617`) after Duet fort196 — npc_0081–0120, 200 portraits as .webp.b64, cumulative 600/2,500, manifest status rendered. Batch 004 relayed with Joseph magical-beings/population-rework direction (PR #418). Live stamp verify before claiming on Joseph's phone; intro failure still blocking.
 ## SUPERSEDED ARCHITECTURE — READ FIRST
 
 **Do not reason from the old multi-AI map.** Joseph directly raised redoing
