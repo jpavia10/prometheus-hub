@@ -8,6 +8,7 @@ import {
   NpcIdentityRegistry,
   NPC_AGE_STAGES,
   renderNpcPortraitSlotHTML,
+  hydrateNpcPortraits,
 } from "./npc-identity.js";
 import {
   SupplyChainProgressionGate,
@@ -288,6 +289,7 @@ export function createWorldCivicSheets({
       pager,
       el("div", { class: "acts" }, onBackToHub ? el("button", { type: "button", class: "act", onclick: onBackToHub }, "Back to Realm") : null)
     );
+    hydrateNpcPortraits();
   }
 
   /* ---------- Section 16: Wonders, Weather & Living World Sheet ---------- */

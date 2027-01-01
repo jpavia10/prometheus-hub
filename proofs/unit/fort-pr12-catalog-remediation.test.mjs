@@ -138,6 +138,11 @@ test("PR12 Remediation Negative Probes: validator rejects expanded IP tokens, na
   /* 5. Dishonest rendered assetMeta rejection (rendered slot missing dimensions/bytes/sha256/cropBox) */
   const badRenderedMeta = structuredClone(valid);
   badRenderedMeta.stages.adult.renderStatus = "rendered";
+  badRenderedMeta.stages.adult.assetMeta.widthPx = null;
+  badRenderedMeta.stages.adult.assetMeta.heightPx = null;
+  badRenderedMeta.stages.adult.assetMeta.fileSizeBytes = null;
+  badRenderedMeta.stages.adult.assetMeta.sha256 = null;
+  badRenderedMeta.stages.adult.assetMeta.cropBox = null;
   const rMeta = validateNpcIdentity(badRenderedMeta);
   assert.equal(rMeta.ok, false);
   assert.ok(rMeta.errors.some((e) => /rendered assetMeta dimensions/i.test(e)));

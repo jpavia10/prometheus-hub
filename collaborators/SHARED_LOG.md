@@ -1,3 +1,7 @@
+## 2026-12-31 · Sebastian · Neon PR20 Batch 001 portraits (fort193)
+
+Joseph approved Batch 001 (QA pass 8.5/10) and merge after fort192, then Batch 002. 200 borderless square-crop 512x512 WebP portraits (npc_0001-0040 x 5 ages), manifest/index hashes verified. Female dwarf/halfling species distinction weak in bust crop — strengthen in later batches. Priority 5 sculptural redo remains Astra/Claude work.
+
 ## 2026-12-31 · Sebastian · Neon PR19 catalog remediation (fort192)
 
 500 identities schema v2, 2,500 anchors audited, zero expanded-blocklist IP hits, name/gender/voice aligned, surname period-48 broken (3/412), 216 bio openings, .webp borderless square crop (Joseph delegated). Portraits unpaused after merge; 40/2,500 rendered. Priority 5 sculptural redo NOT done.
