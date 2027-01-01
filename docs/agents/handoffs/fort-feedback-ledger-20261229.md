@@ -1863,3 +1863,58 @@ not owner acceptance.
 - Status: outstanding/assigned — Claude cottage floor plan first; Astra
   map/scale/inn; Duet furniture against Claude's plan. Filing is not
   implementation; Joseph acceptance owed.
+
+## Joseph direct feedback — Fort intro is dog shit, start over (2026-12-31 16:18–16:30 PST)
+
+Status: **outstanding / assigned Sebastian + Neon/ChatGPT (opening) — implementation is not owner acceptance.**
+Attribution: **J-DIRECT** (Joseph voice, transcribed; transcription artifacts preserved, unsanitized).
+
+> Jesus Christ he grew up with play test and fix his game I can't it's unplayable. And for the record when I said it needs to start out as it should start out like a like a cinematic like a cut scene and then of them like coming out of a clearing or something. out of the woods or out of the out of a path and then it just shows them travel with all their supplies so there shouldn't be anything sitting on the map. When I get there and then they travel they unload everything and then they set up their camp so they set up like a little stockpile area temporary one. I open it up first of all the UI is going crazy it's fucking crazy. Unplayable. And there's just a bunch of shit sitting in the map. And half assed I half assed extremely half assed version of what I asked for.
+
+> Okay boot up a play test now in the browser. Start. Getting feedback ASAP. Boot violet instantly don't wait for an hour because I'm going to start ChatGPT up in like 40 minutes.
+
+> You should be starting over so you can criticize the intro we can optimize the late game later on. The intro is dog shit.
+
+> Keep playing and eyes for prompt later Actually just keep updating the feedback document. Don't rely on a prompt update it as you find a negative finding or a positive finding just continuously update it.
+
+### Joseph specification restated (substance unchanged)
+
+1. Start over for the intro; criticize/fix the intro first, optimize late game later.
+2. Opening must be a cinematic/cut scene: settlers emerge from the woods/path into a clearing.
+3. Show them travel with all their supplies; nothing already sitting on the map.
+4. On arrival they unload everything into a little temporary stockpile area, then set up camp.
+5. Current state: UI going crazy, unplayable, bunch of stuff sitting in the map, extremely half-assed version of what he asked for.
+6. Process: keep playing and continuously update this feedback document as negative or positive findings arrive; do not rely on a prompt relay.
+
+<!-- Sebastian findings section: separate from Joseph direct feedback above. -->
+
+## Sebastian intro playtest findings — fresh town, live build (2026-12-31 16:19–16:27 PST)
+
+Attribution: **SEB** (browser playtest, fresh town `intro-playtest-dec31`; prior save backed up first, none deleted; `?kingdoms=1` not checked — intro priority).
+Status: **outstanding / assigned opening fix — implementation is not owner acceptance.**
+
+### Severe (negative)
+
+1. **No cinematic at all; intro is a dashboard, not an arrival.** Fresh town → loading art → hard cut into full game UI on a clearing. No empty-map establishing shot, no refugees emerging from woods, no traveling down a path with supplies, no arrival moment. First playable frame already has town name + 6-resource HUD (1,680 wood / 1,040 stone / 240 food / 120 iron / 160 gold / 0 pop), "Next: Build a lumber camp", minimap + Summer/5pm, 11 unlabeled icon buttons, bottom Look/Build/Remove/Army/Undo/Towns bar, and a large "The Fort Opening · Arrival" panel. Army/Remove/Towns/Realm Panels are irrelevant noise in minute one.
+2. **Stuff already sitting on the map before anyone arrives/unloads.** First frame: pre-placed piles in the clearing (picket/fence pieces, crates/barrels, stone pile, logs), two loaded wagons parked far apart, one tiny figure alone. Panel says "Your land is empty" and "Founding Settlers (9)" while HUD says 0 pop and no 9 refugees are visible. Resources already in HUD before unloading; unloading later inflates numbers (wood 1,680→1,749, food 240→360, gold 160→185) with no visible cause.
+3. **Contradictory first instructions.** "Next: Build a lumber camp" vs panel "Choose a Validated Clearing" / "Found Camp Here" / "Founding site: awaiting site — 7.1, 7.1" / "Click a clearing on the map". Player told to build, found, and click a clearing at once; "validated clearing" and raw coordinates are dev jargon. "Realm Panels" button overflows/clips the panel edge.
+4. **"Found Camp" is a timer, not unload→stockpile→camp.** Click: camera violently jumps far out, status "Unloading the refugee wagons… 0.8s / 55s" with progress bar. Settlers are tiny specks, not carrying supplies; no temporary stockpile visibly grows; panel invents a "Staging pad" matching neither map piles nor HUD. At ~55% wagons "parked empty" but no camp; at 100% camp pops in fully formed (3 tents, campfire, torches, crates, horses, wagons scattered, one stranded). ~55 seconds watching specks + a bar, then pop-in. None of Joseph's five beats staged: empty map → emerge woods/path traveling with supplies → arrive clearing → unload temporary stockpile → build camp.
+5. **UI chaos/overlap on load and phone width.** Existing-town first load: map completely white/blank, floating "Lord Joseph" label, blank minimap, full HUD + "Tribute from the Free Folk" popup stack (7 notices); map appeared only after interaction/resize. At ~500px width: save/town panel fills screen, top HUD truncated, bottom bar crowded, minimap blank grey circle. Post-camp panel: 3 "parked empty" wagon cards + 3 identical yellow Build buttons (Lumber/Sawmill/Houses simultaneously) + "Place lumber" + "Realm Panels" — no single guided next step.
+
+### Root causes (code-verified, Sebastian analysis)
+
+- No cinematic in code: wagons spawn already on map, move east, flip to site selection after ~2 seconds; camera parks on Lord Joseph/plot heart, never follows convoy.
+- Full static HUD + ~350px opening panel + Next pill + toasts from frame one; on phone most of the screen.
+- Legacy START purse renders 1,680/1,040/240/120/160 before founding, double-counting wagon manifests.
+- Map pre-dressed: road cross, neighbor towns/shared-world blocks, Lord Joseph pre-placed, minimap markers; default open loads existing save so founding may never appear without New Town.
+- Panel-first design: site selection is a form with coordinates/roster/objectives before camp exists.
+
+### Positive findings
+
+- Camp tents/fire look good once popped in — art is not the problem; staging/UI gating is.
+- Minimap works in the fresh town (blank only in existing-town load).
+- Loading art ("The Fort / Raising the land…") presents well before the hard cut.
+
+### Fix direction / acceptance
+
+Hide all chrome (resources, Army/Remove/Towns/right rail, toasts queued) until camp founded; start on truly empty clearing (no piles/wagons/stores), camera on woods/path, refugees+wagons travel in with supplies, one-tap clearing confirm, unload visibly builds one temporary stockpile, tents/camp raise progressively, stores stay 0 until camp_complete then equal unloaded totals, HUD fades in after with one objective (lumber camp). Established saves unchanged. Acceptance: phone-viewport click-path screenshots/video fresh start → camp founded, then Joseph Galaxy acceptance. Merged/tests do not count.

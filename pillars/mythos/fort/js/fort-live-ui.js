@@ -545,8 +545,9 @@ export function installFortLiveUI({
 
   /* ---------- Town Hall & Development Sheet ---------- */
   function openTownHallSheet() {
+    const R = getR();
     const systems = getSystems();
-    if (!systems) return;
+    if (!R || !systems) return;
     const { inputs, standingState, update, evalRes, kingRes } = syncDevelopment("town_hall_open");
     const decrees = systems.oppressorRegime.getDecreesForStage(kingRes.stageId);
     const catalogView = systems.unlockRegistry.getVisibleCatalog(standingState);

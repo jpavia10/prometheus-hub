@@ -481,7 +481,7 @@ truth on 2026-12-31, exact scope and internal qualifiers preserved.
 
 ## 4. Current merged / pending state (verify live before relying)
 
-Merged on main at fort192 refresh (2026-12-31 ~16:00 PST, main `247b431c` PR #406; fort190 live stamp verified earlier, fort191/192 Pages deployment verify live stamp before claiming on Joseph's phone):
+Merged on main at fort194 refresh (2026-12-31, main `0ae6bca` PR #410; live stamp lagging Pages deployment at last check — verify live stamp before claiming on Joseph's phone):
 - Hub entrance/password PR #333 live (privacy curtain, not server security;
   mobile/Joseph confirmation owed).
 - Neon PR #1–#12 as GitHub PR #359, #361–#368, #371, #373–#375; PR #377
@@ -514,11 +514,25 @@ Merged on main at fort192 refresh (2026-12-31 ~16:00 PST, main `247b431c` PR #40
   zero expanded-blocklist IP hits, name/gender/voice aligned, surname cycle
   3/412, 2,500 WebP borderless-square-crop slots). Priority 5 sculptural
   redo NOT claimed — Astra map/scale/inn, Claude houses cottage first.
-- Portraits: **40 actual portraits hash-verified** (npc_0001–0008 × 5 stages,
-  512×512 WebP + 9 contact sheets, all SHA-256 match); 2,460 remain.
-  PR19 v3 merged fort192, so portrait rendering is UNPAUSED: Neon cleared
-  for Batch 001 (40×5 borderless square-crop WebP, verified dims/hashes/QA);
-  existing 40 count only if they match remediated identities/framing.
+- Portraits: **Batch 001 merged PR #408 (fort193)** — Joseph approved after
+  QA pass 8.5/10. 200/200 portraits (npc_0001–0040 × 5 ages) freshly rendered
+  to remediated catalog, 512×512 WebP, hashes/sizes/manifest verified, identity
+  continuity strong; female dwarf/halfling species distinction weak in bust
+  crop — strengthen in later batches. Shipped as base64 text (.webp.b64) with
+  runtime decode loader hydrateNpcPortraits because GitHub connector push is
+  UTF-8 only (binary test proved base64 text stored); manifest hashes describe
+  decoded bytes, test verifies decoded dims/size/sha. 200/2,500 done, 2,300
+  remain; Joseph cleared Neon to start Batch 002.
+- ChatGPT PR #404 independent kingdoms merged as **fort194 via PR #410**,
+  Joseph-approved **opt-in `?kingdoms=1` only, NOT default**: southwest
+  diagonal coast / NE mountains map, four independent computer kingdoms with
+  local economic simulation, functional merchant trade (physical cargo haul
+  pile, influence, unsold return), separate save namespace, original
+  map/save untouched. Screenshots stripped; invented constants registered
+  provisional (registry 33 -> 40, 0 unflagged); kingdom tests 9/9, audit/UI
+  19/19. Foreign realms 2D strategic only, ~11% SwiftShader perf regression;
+  Galaxy/Joseph acceptance required before any default flip. PR #404 closed
+  superseded.
 
 ### Portrait framing ruling — borderless square crop (2026-12-31)
 
@@ -528,7 +542,7 @@ Merged on main at fort192 refresh (2026-12-31 ~16:00 PST, main `247b431c` PR #40
 - This supersedes Neon's unilateral `borderless_square_crop` recording in PR #19: the value stands, but authority is Joseph's delegation to Sebastian, not Neon's call.
 - Status: ruling final. Applies to Batch 001 completion and all subsequent portrait rendering, unpaused after PR #19 v3 re-audit PASS and fort192 merge. Crop dimensions/hash/QA recorded per portrait in assetMeta at render time.
 
-Open / pending at fort192 refresh:
+Open / pending at fort194 refresh:
 - **Governing document approval pending:** this brief carries the adopted
   distinctions (owner-approved / creative / delegated / provisional /
   superseded / acceptance), but Joseph has not yet approved the document
@@ -537,13 +551,13 @@ Open / pending at fort192 refresh:
 - PR #378 Beacon raid approach (adapt to PR #380, rebase, CI, merge).
 - PR #310 Beacon frozen; PR #279 Gemini Cycles 35–44 (checks failing; later
   cycles merged separately — do not confuse); PR #137 Astra thresholds draft
-  awaiting Joseph phone acceptance. Neon next: Batch 001 portraits;
+  awaiting Joseph phone acceptance. Neon next: Batch 002 portraits;
   Priority 5 sculptural redo remains Astra/Claude.
 - Economy `undefined`/payday defect is **fixed and merged**: counts/toast
   PR #392 (fort185), then phantom economy/automatic payday PR #394 (fort186).
   Dropdown click proof was headless; Joseph handset proof still owed.
-- Deployment: live stamp fort190 verified 2026-12-31; fort191 PR #405 and
-  fort192 PR #406 merged, Pages deployment to verify; verify live
+- Deployment: fort194 PR #410 merged 2026-12-31; Pages deployment/live
+  stamp to verify (crawl lagged at fort191); verify live
   stamp/files byte-match main before claiming anything is on Joseph's phone,
   and Joseph must close/reopen the installed app once for the service worker.
   Every hub build bumps service-worker cache, DEPLOY_STAMP, SHARED_LOG;
@@ -645,3 +659,11 @@ wear decision, Arena calls, Odyssey coordinates, PR #132 keep/revert.
 
 **Relay line for Joseph (one line to any agent):**
 `Read docs/agents/handoffs/FLEET CONTEXT - 2026-12-31 - read me.md on main in jpavia10/prometheus-hub (same brief in Drive Sebastian folder) before starting; check current main/open PRs, separate Joseph decisions from agent proposals, and choose/continue your lane without colliding.`
+
+## URGENT — Fort intro failed Joseph playtest; intro first, late game later (2026-12-31 16:18–16:30 PST)
+
+- **J-DIRECT:** Joseph opened the game and called it unplayable: UI going crazy, bunch of stuff already sitting in the map, "extremely half assed version of what I asked for"; then: start over to criticize the intro, optimize late game later, "The intro is dog shit." Full unsanitized quote in the feedback ledger, Joseph-direct section.
+- **Joseph specification (unchanged):** cinematic/cut-scene opening — settlers emerge from woods/path into a clearing, travel visibly with all supplies, nothing pre-sitting on the map, unload everything into a little temporary stockpile, then set up camp.
+- **SEB playtest (fresh town, live):** no cinematic; loading art hard-cuts to full dashboard HUD + opening panel; pre-placed piles/wagons and 1,680 wood already in stores at 0 pop; contradictory first instructions with dev-jargon coordinates; Found Camp = ~55s timer with specks then camp pop-in; UI overlap/white-map/truncation at phone width. Positive: camp tents/fire art good once present; minimap works in fresh town; loading art presents well. Full severe-first findings in ledger Sebastian section.
+- **Process (J-DIRECT):** keep playing and continuously update the feedback document as negative or positive findings arrive; do not rely on a prompt relay.
+- **Gate:** intro fix is the blocking priority. Acceptance = phone click-path proof fresh start → camp founded + Joseph Galaxy acceptance. Merged/tests ≠ acceptance. Governing-document approval still Joseph's pending call; this does not flip any default.

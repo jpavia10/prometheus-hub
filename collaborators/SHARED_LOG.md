@@ -1,6 +1,17 @@
+## 2026-12-31 · Claude · The Fort, stairs that make sense
+
+Joseph on the first ones: "These stairs are not logical." Now a stair goes up along one wall, turns on a landing in the corner and goes on along the other (`stairs.js`, `houseplan.js`). Looking in from above, the walls behind stand whole. Contains #396, #397, #399 and #400 with the stairs put right everywhere: the view, the walk, the furniture, the inspector, the phone page. [What is where](../docs/agents/handoffs/claude-houses.md). No rule, number or stamp changed. Not accepted by Joseph yet.
+
 ## 2026-12-31 · Claude · The Fort, houses from one floor plan
 
 [The plan, its form for Duet, and what is not done](../docs/agents/handoffs/claude-houses.md). Any mix of 0 to 3 storeys per tile, with bedrooms upstairs, stairs that line up and a chimney over the fire. New `houseplan.js` and `planrooms.js`; `homes.js`, `inside.js`, `peek.js` read it. On top of #358. No rule, number or stamp changed. Not accepted by Joseph yet.
+## 2026-12-31 · Sebastian · ChatGPT PR #404 independent kingdoms opt-in (fort194)
+
+Joseph approved merge as opt-in ?kingdoms=1 after fort193, NOT default. Southwest diagonal coast / NE mountains map, four independent computer kingdoms with local economic simulation, functional merchant trade (physical cargo haul pile, influence, unsold return), separate save namespace, original map/save untouched. 16 MB screenshots stripped from repo; invented constants registered provisional (registry 33 -> 40, 0 unflagged). Foreign realms 2D strategic only; ~11% SwiftShader perf regression, Galaxy/Joseph acceptance owed before any default flip. Governing-document approval still Joseph pending.
+
+## 2026-12-31 · Sebastian · Neon PR20 Batch 001 portraits (fort193)
+
+Joseph approved Batch 001 (QA pass 8.5/10) and merge after fort192, then Batch 002. 200 borderless square-crop 512x512 WebP portraits (npc_0001-0040 x 5 ages), manifest/index hashes verified. Female dwarf/halfling species distinction weak in bust crop — strengthen in later batches. Priority 5 sculptural redo remains Astra/Claude work.
 
 ## 2026-12-31 · Sebastian · Neon PR19 catalog remediation (fort192)
 
@@ -2399,3 +2410,6 @@ Astra ironworks `1e2c59e` reconciled with fort149 Watch construction and fort150
 ## 2026-12-31 · Duet · The Fort, the phone page shows the real floor plan
 
 `tools/fort/furniture.html` draws the floors of `houseplan.js` instead of the trial plan: every stair, door and window, the lower roofs beside an upper floor, and the furniture where it stands in the game. House, cottage or townhouse, level and front door to choose. A tool, nothing in the game changes. On top of the small rooms.
+## 2026-12-31 — Fort fort195: Neon PR21 Batch 002 NPC portraits (Sebastian QA pass, Joseph approved)
+- 200 borderless square-crop 512x512 WebP portraits (npc_0041-0080 x 5 ages) shipped as .webp.b64 text + existing decode loader; hashes/sizes/manifest verified, cumulative 400/2,500.
+- Greying fix landed; female dwarf/halfling species cues improved, still subtle at small size. Priority 5 sculptural redo remains Astra/Claude, not claimed.
