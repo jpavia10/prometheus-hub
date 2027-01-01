@@ -1,0 +1,636 @@
+{
+  "seconds": 90,
+  "inactiveMs": 2028.5999999998603,
+  "evidence": [
+    {
+      "stage": "new",
+      "ms": 9154.90000000014,
+      "plots": [
+        "joseph"
+      ],
+      "towns": [
+        [
+          "joseph",
+          0
+        ]
+      ],
+      "phase": "site_selection",
+      "active": "joseph",
+      "hero": 1,
+      "away": false,
+      "time": 0,
+      "left": 0,
+      "gold": 0,
+      "day": 0,
+      "log": [],
+      "heap": 141848918,
+      "memory": {
+        "geometries": 9,
+        "textures": 19
+      },
+      "atlasBytes": 5625000,
+      "bad": false,
+      "cam": {
+        "x": 2486.308171686011,
+        "y": 2485.909720935008,
+        "z": 73.0632911392405,
+        "yaw": 0.42,
+        "turn": 0,
+        "pitch": 0.66
+      },
+      "crews": []
+    },
+    {
+      "stage": "camp",
+      "ms": 10135.40000000014,
+      "plots": [
+        "joseph"
+      ],
+      "towns": [
+        [
+          "joseph",
+          0
+        ]
+      ],
+      "phase": "camp_complete",
+      "active": "joseph",
+      "site": 2485,
+      "hero": 1,
+      "away": false,
+      "time": 0,
+      "left": 0,
+      "gold": 25,
+      "day": 0,
+      "log": [],
+      "heap": 162932500,
+      "memory": {
+        "geometries": 62,
+        "textures": 19
+      },
+      "atlasBytes": 5625000,
+      "bad": false,
+      "cam": {
+        "x": 2486.893632556781,
+        "y": 2486.8374263222304,
+        "z": 79.98775789413959,
+        "yaw": 0.47932607645711495,
+        "turn": 0,
+        "pitch": 0.66
+      },
+      "crews": [
+        [
+          "horse",
+          6
+        ],
+        [
+          "~camp_wain",
+          1
+        ],
+        [
+          "~camp_cover",
+          1
+        ],
+        [
+          "~camp_tumbril",
+          1
+        ],
+        [
+          "~millSpinCampWheel",
+          12
+        ],
+        [
+          "youngman1",
+          1
+        ],
+        [
+          "youngman0",
+          1
+        ],
+        [
+          "man2",
+          2
+        ],
+        [
+          "youngwoman2",
+          1
+        ],
+        [
+          "youngman2",
+          1
+        ],
+        [
+          "oldman1",
+          1
+        ],
+        [
+          "woman1",
+          1
+        ],
+        [
+          "man1",
+          1
+        ],
+        [
+          "lord",
+          1
+        ]
+      ]
+    },
+    {
+      "stage": "depart",
+      "ms": 17554.300000000047,
+      "plots": [
+        "joseph"
+      ],
+      "towns": [
+        [
+          "joseph",
+          0
+        ]
+      ],
+      "phase": "camp_complete",
+      "active": "joseph",
+      "site": 2485,
+      "hero": 1,
+      "away": true,
+      "time": 8.999999999999984,
+      "left": 176.00000000000003,
+      "order": "purse",
+      "gold": 20,
+      "day": 0,
+      "log": [
+        "left-home"
+      ],
+      "heap": 174409216,
+      "memory": {
+        "geometries": 64,
+        "textures": 19
+      },
+      "atlasBytes": 5625000,
+      "bad": false,
+      "cam": {
+        "x": 2479.709752277947,
+        "y": 2740.290247722053,
+        "z": 54,
+        "yaw": 0.47932607645711495,
+        "turn": 0,
+        "pitch": 0.66
+      },
+      "crews": [
+        [
+          "lord",
+          1
+        ],
+        [
+          "~ship",
+          1
+        ],
+        [
+          "~p_gold",
+          1
+        ]
+      ]
+    },
+    {
+      "stage": "border",
+      "ms": 4862.100000000093,
+      "plots": [
+        "rivergate"
+      ],
+      "towns": [
+        [
+          "rivergate",
+          177
+        ]
+      ],
+      "phase": "camp_complete",
+      "active": "rivergate",
+      "site": 2485,
+      "hero": 1,
+      "away": true,
+      "time": 96,
+      "left": 89,
+      "order": "purse",
+      "gold": 20,
+      "day": 1,
+      "log": [
+        "left-home"
+      ],
+      "crossing": 4601.60009765625,
+      "heap": 193106071,
+      "memory": {
+        "geometries": 7,
+        "textures": 18
+      },
+      "atlasBytes": 5625000,
+      "cam": {
+        "x": 2647,
+        "y": 2166.8,
+        "z": 54,
+        "yaw": -0.43,
+        "turn": 0,
+        "pitch": 0.66
+      },
+      "crews": [
+        [
+          "~ship",
+          1
+        ],
+        [
+          "lord",
+          1
+        ],
+        [
+          "~p_gold",
+          1
+        ]
+      ]
+    },
+    {
+      "stage": "visit",
+      "ms": 6906.699999999953,
+      "plots": [
+        "rivergate"
+      ],
+      "towns": [
+        [
+          "rivergate",
+          177
+        ]
+      ],
+      "phase": "camp_complete",
+      "active": "rivergate",
+      "site": 2485,
+      "hero": 1,
+      "away": true,
+      "time": 186.09999999999488,
+      "left": 0,
+      "order": "bought",
+      "gold": 20,
+      "day": 3,
+      "log": [
+        "left-home",
+        "visited"
+      ],
+      "crossing": 4601.60009765625,
+      "heap": 211089382,
+      "memory": {
+        "geometries": 37,
+        "textures": 20
+      },
+      "atlasBytes": 5625000,
+      "bad": false,
+      "cam": {
+        "x": 2500.5,
+        "y": 2500.5,
+        "z": 27,
+        "yaw": -0.43,
+        "turn": 0,
+        "pitch": 0.66
+      },
+      "crews": [
+        [
+          "bearded",
+          4
+        ],
+        [
+          "man",
+          19
+        ],
+        [
+          "woman",
+          18
+        ]
+      ]
+    },
+    {
+      "stage": "resumed",
+      "ms": 8483.200000000186,
+      "plots": [
+        "rivergate"
+      ],
+      "towns": [
+        [
+          "rivergate",
+          177
+        ]
+      ],
+      "phase": "camp_complete",
+      "active": "rivergate",
+      "site": 2485,
+      "hero": 1,
+      "away": true,
+      "time": 186.2,
+      "left": 0,
+      "order": "bought",
+      "gold": 20,
+      "day": 3,
+      "log": [
+        "left-home",
+        "visited"
+      ],
+      "heap": 190841086,
+      "memory": {
+        "geometries": 33,
+        "textures": 20
+      },
+      "atlasBytes": 5625000,
+      "cam": {
+        "x": 2500.556277558328,
+        "y": 2500.377289623794,
+        "z": 27,
+        "yaw": -0.43,
+        "turn": 0,
+        "pitch": 0.66
+      },
+      "crews": [
+        [
+          "bearded",
+          4
+        ],
+        [
+          "man",
+          19
+        ],
+        [
+          "woman",
+          18
+        ]
+      ]
+    },
+    {
+      "stage": "home border",
+      "ms": 4574.100000000093,
+      "plots": [
+        "joseph"
+      ],
+      "towns": [
+        [
+          "joseph",
+          0
+        ]
+      ],
+      "phase": "camp_complete",
+      "active": "joseph",
+      "site": 2485,
+      "hero": 1,
+      "away": true,
+      "time": 277.2,
+      "left": 89,
+      "order": "bought",
+      "gold": 20,
+      "day": 4,
+      "log": [
+        "left-home",
+        "visited",
+        "left-capital"
+      ],
+      "crossing": 5909.999755859375,
+      "heap": 192437767,
+      "memory": {
+        "geometries": 2,
+        "textures": 19
+      },
+      "atlasBytes": 5625000,
+      "cam": {
+        "x": 2486.893632556781,
+        "y": 2486.8374263222304,
+        "z": 79.98775789413959,
+        "yaw": 0.47932607645711495,
+        "turn": 0,
+        "pitch": 0.66
+      },
+      "crews": []
+    },
+    {
+      "stage": "returned",
+      "ms": 7544.300000000047,
+      "plots": [
+        "joseph"
+      ],
+      "towns": [
+        [
+          "joseph",
+          0
+        ]
+      ],
+      "phase": "camp_complete",
+      "active": "joseph",
+      "site": 2485,
+      "hero": 1,
+      "away": false,
+      "time": 367.20000000002045,
+      "left": 0,
+      "order": "landing",
+      "gold": 20,
+      "day": 6,
+      "log": [
+        "left-home",
+        "visited",
+        "left-capital",
+        "returned"
+      ],
+      "crossing": 5909.999755859375,
+      "heap": 232751323,
+      "memory": {
+        "geometries": 50,
+        "textures": 19
+      },
+      "atlasBytes": 5625000,
+      "bad": false,
+      "cam": {
+        "x": 2486.893632556781,
+        "y": 2486.8374263222304,
+        "z": 79.98775789413959,
+        "yaw": 0.47932607645711495,
+        "turn": 0,
+        "pitch": 0.66
+      },
+      "crews": [
+        [
+          "lord",
+          1
+        ],
+        [
+          "~cart",
+          1
+        ],
+        [
+          "horse",
+          7
+        ],
+        [
+          "farmer",
+          1
+        ],
+        [
+          "~p_logs",
+          1
+        ],
+        [
+          "~camp_wain",
+          1
+        ],
+        [
+          "~millSpinCampWheel",
+          12
+        ],
+        [
+          "~camp_cover",
+          1
+        ],
+        [
+          "~camp_tumbril",
+          1
+        ],
+        [
+          "youngman1",
+          1
+        ],
+        [
+          "youngman0",
+          1
+        ],
+        [
+          "man2",
+          2
+        ],
+        [
+          "youngwoman2",
+          1
+        ],
+        [
+          "youngman2",
+          1
+        ],
+        [
+          "oldman1",
+          1
+        ],
+        [
+          "woman1",
+          1
+        ],
+        [
+          "man1",
+          1
+        ]
+      ]
+    },
+    {
+      "stage": "unloaded",
+      "ms": 8993.699999999953,
+      "plots": [
+        "joseph"
+      ],
+      "towns": [
+        [
+          "joseph",
+          0
+        ]
+      ],
+      "phase": "camp_complete",
+      "active": "joseph",
+      "site": 2485,
+      "hero": 1,
+      "away": false,
+      "time": 380.30000000002343,
+      "left": 0,
+      "gold": 20,
+      "day": 6,
+      "log": [
+        "left-home",
+        "visited",
+        "left-capital",
+        "returned",
+        "unloaded"
+      ],
+      "crossing": 5909.999755859375,
+      "heap": 192723276,
+      "memory": {
+        "geometries": 50,
+        "textures": 19
+      },
+      "atlasBytes": 5625000,
+      "bad": false,
+      "cam": {
+        "x": 2486.893632556781,
+        "y": 2486.8374263222304,
+        "z": 79.98775789413959,
+        "yaw": 0.47932607645711495,
+        "turn": 0,
+        "pitch": 0.66
+      },
+      "crews": [
+        [
+          "lord",
+          1
+        ],
+        [
+          "~cart",
+          1
+        ],
+        [
+          "horse",
+          7
+        ],
+        [
+          "farmer",
+          1
+        ],
+        [
+          "~p_logs",
+          1
+        ],
+        [
+          "~camp_wain",
+          1
+        ],
+        [
+          "~millSpinCampWheel",
+          12
+        ],
+        [
+          "~camp_cover",
+          1
+        ],
+        [
+          "~camp_tumbril",
+          1
+        ],
+        [
+          "youngman1",
+          1
+        ],
+        [
+          "youngman0",
+          1
+        ],
+        [
+          "man2",
+          2
+        ],
+        [
+          "youngwoman2",
+          1
+        ],
+        [
+          "youngman2",
+          1
+        ],
+        [
+          "oldman1",
+          1
+        ],
+        [
+          "woman1",
+          1
+        ],
+        [
+          "man1",
+          1
+        ]
+      ]
+    }
+  ]
+}
