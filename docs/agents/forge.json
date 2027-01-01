@@ -1,8 +1,8 @@
 {
- "built": "2027-01-01T02:45:45Z",
- "checked": "2027-01-01T05:51:50Z",
+ "built": "2027-01-01T10:13:58Z",
+ "checked": "2027-01-01T10:13:58Z",
  "version": 2,
- "today": "2026-12-31",
+ "today": "2027-01-01",
  "sources": {
   "queues": {
    "read": 41,
@@ -25,7 +25,7 @@
  "totals": {
   "todo": 40,
   "late": 21,
-  "due7": 12,
+  "due7": 14,
   "delivered": 3,
   "queued": 17,
   "withdrawn": 174,
@@ -35,7 +35,7 @@
   "Gemini": {
    "todo": 15,
    "late": 6,
-   "due7": 8,
+   "due7": 9,
    "delivered": 0,
    "queued": 9,
    "done7": 2,
@@ -71,7 +71,7 @@
   "Grok": {
    "todo": 4,
    "late": 2,
-   "due7": 1,
+   "due7": 2,
    "delivered": 0,
    "queued": 0,
    "done7": 1,
