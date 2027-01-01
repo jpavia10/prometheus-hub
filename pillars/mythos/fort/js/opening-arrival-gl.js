@@ -1,6 +1,8 @@
 import { FOLK } from "./camp.js";
 import { BAYS, PARK, MARCH, onStack, onWagon, atWagon, goodsAt, personAt, stage, strikePlan, bundle, route, along } from "./camp-raising.js";
 import { campLife } from "./camp-life.js";
+import { movingNow } from "./camp-moving.js";
+import { freight } from "./freight.js";
 import { wagonAt, walkerAt, onWay } from "./camp-walkin.js";
 import { WHEELS, WHEEL_R, ROLLS, TORCH_AT } from "./camp-parts.js";
 /* Section 3 / Priority 1 — the refugees on the screen: the walk in, the unloading and the setting up of the camp.
@@ -106,6 +108,14 @@ function rooks(T, H, op, t, K) {
   }
 }
 
+/* the stockpile on its way into the first store: the cart, what lies on it, and the three who are at it. They are people of his town who have nothing else to do; while there are none, three from the fire */
+function moving(crowd, T, H, view, op, at, size, t, put, shown, now) {
+  const q = movingNow(crowd.realm, now); if (!q) return; const c = q.P.cartAt(q.u), X = at[0] + c.x, Y = at[1] + c.y, h = H(X, Y), S = Math.sin(c.yaw), C = Math.cos(c.yaw); if (!shown(crowd.S.project(X, h, Y), 500)) return;
+  T.push(T.kit("cart"), [X, h, Y, c.yaw], [0, .3, 0, 1]); T.push(T.under, [X, h, Y, .26], [.42, 0, 0, 0]); for (const [, u, v, e, kit, scale, i] of freight(q.P.onCart(q.u))) T.push(T.kit(kit), [X + C * u + S * v, h + e, Y - S * u + C * v, c.yaw], [0, fr((i || 0) * .618), 0, scale]);
+  const P = {}; for (const i of q.P.crew) { const s = personAt(q.P, i, q.u), x = at[0] + s.p[0], y = at[1] + s.p[1], man = crowd.part?.("campmove" + i, (p) => !p.w, () => true) || null, k = 1; P[i] = { x: s.p[0], y: s.p[1], h: H(x, y), a: s.a, k, go: s.go, act: s.act, ph: s.go ? s.walked * 26 : s.ph }; put(["man", "bearded", "farmer"][i], x, y, P[i].h, s.a, s.act, P[i].ph, fr(i * .41 + .2), CLOTH[(i * 4 + 1) % CLOTH.length], null, k, man); }
+  carried(T, H, view, q.P, q.u, (i) => P[i], at);
+}
+
 export function drawOpeningConvoy(crowd,T,size,big,t,put,shown) {
   const R=crowd?.realm, op=R?.opening;
   if (!op || op.established) return false;
@@ -117,6 +127,7 @@ export function drawOpeningConvoy(crowd,T,size,big,t,put,shown) {
   if (life) { /* the last tent is down and everybody has gone home: nothing of the camp is taken from before his eyes */
     const over=life.down.length===3&&life.gone.length===9&&life.down.every(d=>now0>d.t+strikePlan(op.plan,d.k).T)&&life.gone.every(g=>now0>g.t+40); if (over&&!life.packed&&!seen) life.packed=1; if (life.packed&&V.camp) { V.camp=false; V.dirty=true; }
     if (view) { const down={}; let busy=false; for (const d of life.down) { const P=strikePlan(op.plan,d.k), u=now0-d.t; down["tent"+d.k]=u<0?null:u<P.T&&u>=0?(busy=true,P.S(u)):false; } view.down=life.down.length?down:null; const key=life.down.map(d=>d.k+(now0>=d.t)+(now0>=d.t+strikePlan(op.plan,d.k).T)).join(); if (view.downKey!==key) { view.downKey=key; V.dirty=true; } if (busy&&V.camp&&seen) view.frame(at,H,null,0,{ stock:!!view.stock, tents:true, down }); } }
+  if (complete && op.journey && site) moving(crowd,T,H,view,op,at,size,t,put,shown,now0);
   if (complete && (!op.journey || !site || !V.camp || !seen)) return false;
   const ahead=op.elapsedSec-op.pathStart+(R.acc||0), K=op.walk, plan=op.plan, walking=op.phase==="wagons_pathing" && ahead<K.total, clock=complete?plan.T:Math.max(0,Math.min(plan.T,ahead-K.total)), now=walking||complete?null:goodsAt(plan,clock);
 
