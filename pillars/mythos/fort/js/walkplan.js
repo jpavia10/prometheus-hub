@@ -9,7 +9,7 @@
 import { MAT as M, Mesh, tone } from "./build.js";
 import { D4 } from "./plan.js";
 import { THINGS, furnishing, seatsOf, wallsOf, areaOf, rect, off, spot } from "./furnish.js";
-import { drawSet } from "./inside.js";
+import { drawSet } from "./inside.js"; import { sidesOf } from "./planrooms.js";
 import { DOOR, WINDOW } from "./ruler.js";
 import { Listener, Cover, sideOf, along, place, climb, stools, CELL, WALL, FLOOR, THICK, BACK, DARK } from "./indoors.js";
 const hyp = Math.hypot;
@@ -34,8 +34,11 @@ export function boxesIn(P) {
 }
 
 /* ---------- the stairs ---------- */
-/* as indoors.js knows a flight, with its own width. over: another one comes up under it */
-export const flightOf = (plan, s) => ({ id: plan.stairs.indexOf(s), f: s.f, x: s.x, z: s.z, a: s.a, L: s.L, w: s.w, y: plan.floors[s.f].y + SLAB, rise: s.rise, n: s.steps, t: s.L / s.steps, side: s.side, hole: s.hole, mid: !!s.mid, over: plan.stairs.some((q) => q.f === s.f - 1 && Math.abs(q.x - s.x) + Math.abs(q.z - s.z) < .05) });
+/* A stair of a plan turns: up along one wall to a landing in the corner, and back beside it. So both its ends are open to the same side, and which flight he is on is told by v (houseplan.js, laneOf). turn: it is one of these. rail: on which sides of the hole upstairs one can fall. over: another one comes up under it */
+export const flightOf = (plan, s) => ({ ...s, turn: true, id: plan.stairs.indexOf(s), y: plan.floors[s.f].y + SLAB, n: s.steps, t: s.run * 2 / s.steps, rail: sidesOf(plan, s.f + 1, s), solid: [plan.solid(s.f, s), plan.solid(s.f + 1, s)], fills: [plan.fills(s.f, s), plan.fills(s.f + 1, s)], over: plan.stairs.some((q) => q.f === s.f - 1 && Math.abs(q.x - s.x) + Math.abs(q.z - s.z) < .05) });
+/* may the middle of him be at u, v of it: in the middle of a flight, anywhere on the landing, and ZONE before its ends */
+export const onIt = (F, u, v) => u >= -F.L / 2 - ZONE && u <= F.L / 2 - .026 && Math.abs(v) <= F.w / 2 - .022 && (u > F.run - F.L / 2 + .012 || Math.abs(Math.abs(v) - (F.w - F.lane) / 2) <= F.lane / 2 - .022);
+/* which flight that is: 0 the first, 1 the second */ export const laneAt = (F, v) => (v * F.hand >= 0 ? 0 : 1);
 
 /* ---------- a floor ---------- */
 /* one wall of a room as indoors.js draws walls: a box of which only the side `only` is there, with its holes: [from, to, sill, top, what, how far the house's own wall stands out, stained] */
@@ -104,9 +107,9 @@ export function netFrom(G) {
   /* o: from the outer side of a wall to where the room begins */ const T = (E) => (E.outer ? THICK : HALF); for (const r of Q.rooms) for (const E of r.edges) line(E, -E.L / 2 - (E.outer ? THICK : 0), E.L / 2 + (E.outer ? THICK : 0), .001, T(E) - .001, WALL);
   for (const r of Q.rooms) for (const E of r.edges) for (const [a, b, , , what] of E.holes) if (what === "way") line(E, a + .006, b - .006, -HALF - .001, T(E) + CELL, FLOOR);
   for (let q = 0; q < G.n; q++) if (kind[q] === FLOOR) { const [x, z] = G.mid(q); if (Q.cover.at(x, z)) shut[q] = 1; if (Q.cover.tall(x, z)) tall[q] = 1; }
-  /* the stairs that go up from here, from the floor to where they are over his head; and the hole of those that come up */ for (const F of [...Q.ups, ...Q.downs]) { const down = Q.downs.includes(F), D = CELL * .4, w = F.w / 2; for (let u = down ? F.hole - .01 : -F.L / 2; u <= F.L / 2; u += D) for (let v = -w; v <= w + 1e-6; v += D) { const q = G.at(...place(F, u, v)); if (q < 0 || kind[q] !== FLOOR) continue; shut[q] = 1; if (!down && climb(F, u) > .16) tall[q] = 1; } }
+  /* the stairs that go up from here, and the hole of those that come up */ for (const F of [...Q.ups, ...Q.downs]) { const down = Q.downs.includes(F), D = CELL * .4, w = F.w / 2; for (let u = -F.L / 2; u <= F.L / 2; u += D) for (let v = -w; v <= w + 1e-6; v += D) { const q = G.at(...place(F, u, v)); if (q < 0 || kind[q] !== FLOOR) continue; shut[q] = 1; if (!down && climb(F, u, v) > .16) tall[q] = 1; } /* and what is walled up behind them */ for (const [x0, z0, x1, z1] of F.fills[+down]) for (let x = x0; x <= x1 + D; x += D) for (let z = z0; z <= z1 + D; z += D) { const q = G.at(Math.min(x, x1), Math.min(z, z1)); if (q >= 0 && kind[q] === FLOOR) shut[q] = tall[q] = 1; } }
   /* and how far it is from every square of a room to what is in his way: the walls between their doors, the furniture, the stairs */ const wide = G.wide = new Float32Array(G.n).fill(-1); for (let q = 0; q < G.n; q++) if (kind[q] === FLOOR) wide[q] = 9;
   const far = (r) => { const m = hyp(r.u, r.v) + .07; for (let z = r.z - m; z <= r.z + m; z += CELL) for (let x = r.x - m; x <= r.x + m; x += CELL) { const q = G.at(x, z); if (q < 0 || wide[q] < 0) continue; const [a, b] = G.mid(q); wide[q] = Math.min(wide[q], off(r, a, b)); } }, bar = (E, u0, u1) => { if (u1 - u0 < .002) return; const s = E.only, t = T(E), X = (E.x0 + E.x1) / 2, Z = (E.z0 + E.z1) / 2, u = (u0 + u1) / 2, o = t / 2, [x, z] = s === 0 ? [X - u, E.z1 - o] : s === 1 ? [E.x1 - o, Z + u] : s === 2 ? [X + u, E.z0 + o] : [E.x0 + o, Z - u]; far(rect(x, z, 0, s & 1 ? t : u1 - u0, s & 1 ? u1 - u0 : t)); };
   for (const r of Q.rooms) for (const E of r.edges) { let u = -E.L / 2 - T(E); for (const [a, b] of E.holes.filter((h) => h[4] !== "window").sort((a, b) => a[0] - b[0])) { bar(E, u, a); u = b; } bar(E, u, E.L / 2 + T(E)); }
-  for (const r of Q.cover.bodies) far(r); for (const F of Q.ups) far(rect(F.x, F.z, F.a, F.L, F.w)); for (const F of Q.downs) { const [x, z] = place(F, (F.hole + F.L / 2) / 2, 0); far(rect(x, z, F.a, F.L / 2 - F.hole, F.w)); }
+  for (const r of Q.cover.bodies) far(r); for (const F of flightsOf(Q)) { const [x0, z0, x1, z1] = F.solid[Q.downs.includes(F) ? 1 : 0]; far(rect((x0 + x1) / 2, (z0 + z1) / 2, 0, x1 - x0, z1 - z0)); }
 }

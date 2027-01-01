@@ -13,6 +13,7 @@ import { insideOf, cellsAt, wingsAt, BASE as INSIDE_BASE } from "../../../pillar
 import { inRoom } from "./navgrid.mjs";
 import { rect, spot } from "../../../pillars/mythos/fort/js/furnish.js";
 import { doorIn, readPlan } from "../../../pillars/mythos/fort/js/plan.js";
+import { endOf, heightOn, laneOf } from "../../../pillars/mythos/fort/js/houseplan.js";
 
 const isDarkColor = (c) => {
   if (typeof c === "string" && c.startsWith("#") && c.length >= 7) {
@@ -352,6 +353,23 @@ function extractStairFlight(subBoxes, yFloor) {
   };
 }
 
+/* A stair of a floor plan turns (houseplan.js): two flights side by side and a landing. It is taken from
+   the plan, since its ends lie next to each other and no row of boxes leads from one to the other. */
+function plannedStair(s, f, yFloor) {
+  const n = s.steps / 2, t = s.run / n, c = Math.cos(s.a), q = Math.sin(s.a), at = (u, v) => [s.x + u * c + v * q, s.z - u * q + v * c];
+  const steps = [0, 1].flatMap((k) => Array.from({ length: n }, (_, i) => {
+    const u = -s.L / 2 + ((k ? n - 1 - i : i) + 0.5) * t, v = laneOf(s, k), [cx, cz] = at(u, v), h = heightOn(s, u, v);
+    return { yTop: +(yFloor + h).toFixed(4), h: +h.toFixed(4), cx: +cx.toFixed(4), cz: +cz.toFixed(4) };
+  }));
+  const foot = endOf(s, 0), head = endOf(s, 1), P = [-1, 1].flatMap((a) => [-1, 1].map((b) => at(a * s.L / 2, b * s.w / 2))), xs = P.map((p) => p[0]), zs = P.map((p) => p[1]);
+  return {
+    planned: true, floor: f, x: s.x, y: yFloor, z: s.z, a: s.a, stepCount: steps.length, steps,
+    box: { x0: Math.min(...xs), x1: Math.max(...xs), y0: yFloor, y1: yFloor + s.rise, z0: Math.min(...zs), z1: Math.max(...zs), w: Math.max(...xs) - Math.min(...xs), d: Math.max(...zs) - Math.min(...zs), h: s.rise },
+    width: +s.lane.toFixed(4), rise: +(s.rise / s.steps).toFixed(4), run: +t.toFixed(4), slope: +(s.rise / s.steps / t).toFixed(3),
+    dir: [s.dx, s.dz], topDir: [-s.dx, -s.dz], bottomPos: [foot.x, foot.z], topPos: [head.x, head.z],
+  };
+}
+
 /* Probe the interior of a building (all floors, rooms, stairs, wells, and furniture obstacles). */
 export function probeInterior(spec) {
   let I = null;
@@ -430,7 +448,9 @@ export function probeInterior(spec) {
           /* The walls of a planned house are known from the outlines of its rooms: they stand between
              the rooms. Only what stands in a room can be in the way there */
           const isPlanWall = I.plan && !roomDefs.some((r) => inRoom(r, (box.x0 + box.x1) / 2, (box.z0 + box.z1) / 2));
-          if (!isThinBanner && !isPlanWall) {
+          /* and a stair of the plan, with the rail round its hole, is a stair and no furniture */
+          const isPlanStair = I.plan && I.plan.stairs.some((s) => (s.f === f || s.f === f - 1) && Math.hypot(s.x - x, s.z - z) < 0.01);
+          if (!isThinBanner && !isPlanWall && !isPlanStair) {
             items.push({ x, y, z, a, box });
           }
         }
@@ -454,6 +474,11 @@ export function probeInterior(spec) {
       if (Array.isArray(places)) uses = places;
     } catch (e) {
       drawError = String(e && e.message ? e.message : e);
+    }
+
+    if (I.plan) {
+      stairs.splice(0, stairs.length, ...I.plan.stairs.filter((s) => s.f === f).map((s) => plannedStair(s, f, yFloor)));
+      wells.splice(0, wells.length, ...I.plan.stairs.filter((s) => s.f === f - 1).map((s) => ({ floor: f, x: s.x, y: yFloor, z: s.z, a: s.a, box: plannedStair(s, f, yFloor).box })));
     }
 
     floors.push({

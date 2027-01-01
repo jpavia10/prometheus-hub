@@ -4,7 +4,6 @@ import { STAIR, WAY } from "../../../../pillars/mythos/fort/js/ruler.js";
 import { buildFloorNavGrid } from "../navgrid.mjs";
 
 const TOL = 1e-3;
-const MAX_SLOPE = (STAIR.rise / STAIR.run) * 1.2; // 20% tolerance over ideal rise/run ratio
 
 function landingBox(pos, dir, length, width) {
   const [px, pz] = pos;
@@ -38,8 +37,12 @@ export function checkStairs({ spec, interior }) {
     for (let si = 0; si < (fl.stairs || []).length; si++) {
       const st = fl.stairs[si];
 
+      /* a stair of a floor plan is measured by the ruler's line for homes */
+      const R = st.planned ? STAIR.home : STAIR;
+      const maxSlope = (R.rise / R.run) * 1.2; // 20% tolerance over ideal rise/run ratio
+
       /* 1. Stair width */
-      if (st.width + TOL < STAIR.w) {
+      if (st.width + TOL < R.w) {
         faults.push({
           check: 3,
           code: "stair_too_narrow",
@@ -48,14 +51,14 @@ export function checkStairs({ spec, interior }) {
           floor: f,
           stairIndex: si,
           measured: st.width,
-          required: STAIR.w,
+          required: R.w,
           at: [st.x, fl.yFloor, st.z],
-          message: `${spec.id} floor ${f} stair width ${st.width.toFixed(3)} is narrower than ruler ${STAIR.w}.`,
+          message: `${spec.id} floor ${f} stair width ${st.width.toFixed(3)} is narrower than ruler ${R.w}.`,
         });
       }
 
       /* 2. Stair slope (rise/run) */
-      if (st.slope > MAX_SLOPE + TOL || st.rise > STAIR.rise * 1.25 + TOL || st.run + TOL < STAIR.run * 0.8) {
+      if (st.slope > maxSlope + TOL || st.rise > R.rise * 1.25 + TOL || st.run + TOL < R.run * 0.8) {
         faults.push({
           check: 3,
           code: "stair_too_steep",
@@ -64,15 +67,15 @@ export function checkStairs({ spec, interior }) {
           floor: f,
           stairIndex: si,
           measured: { slope: st.slope, rise: st.rise, run: st.run },
-          required: { maxSlope: +MAX_SLOPE.toFixed(3), rise: STAIR.rise, run: STAIR.run },
+          required: { maxSlope: +maxSlope.toFixed(3), rise: R.rise, run: R.run },
           at: [st.x, fl.yFloor, st.z],
-          message: `${spec.id} floor ${f} stair slope ${st.slope.toFixed(2)} (rise ${st.rise.toFixed(3)} / run ${st.run.toFixed(3)}) exceeds ruler (${STAIR.rise}/${STAIR.run}).`,
+          message: `${spec.id} floor ${f} stair slope ${st.slope.toFixed(2)} (rise ${st.rise.toFixed(3)} / run ${st.run.toFixed(3)}) exceeds ruler (${R.rise}/${R.run}).`,
         });
       }
 
       /* 3. Free landing at bottom end (extends backwards from bottomPos along -dir) */
       const botDir = [-st.dir[0], -st.dir[1]];
-      const botLanding = landingBox(st.bottomPos, botDir, STAIR.landing, Math.min(STAIR.w, st.width));
+      const botLanding = landingBox(st.bottomPos, botDir, R.landing, Math.min(R.w, st.width));
       if (!nav.boxClear(botLanding)) {
         faults.push({
           check: 3,
@@ -81,15 +84,15 @@ export function checkStairs({ spec, interior }) {
           building: spec.id,
           floor: f,
           stairIndex: si,
-          required: STAIR.landing,
+          required: R.landing,
           at: [st.bottomPos[0], fl.yFloor, st.bottomPos[1]],
-          message: `${spec.id} floor ${f} stair lacks a clear ${STAIR.landing} landing at the bottom step (blocked by wall or furniture).`,
+          message: `${spec.id} floor ${f} stair lacks a clear ${R.landing} landing at the bottom step (blocked by wall or furniture).`,
         });
       }
 
       /* 4. Free landing at top end (extends forwards from topPos along +dir on upper floor if present) */
       const topNav = nextNav || nav;
-      const topLanding = landingBox(st.topPos, st.dir, STAIR.landing, Math.min(STAIR.w, st.width));
+      const topLanding = landingBox(st.topPos, st.topDir || st.dir, R.landing, Math.min(R.w, st.width));
       if (!topNav.boxClear(topLanding)) {
         faults.push({
           check: 3,
@@ -98,15 +101,15 @@ export function checkStairs({ spec, interior }) {
           building: spec.id,
           floor: f,
           stairIndex: si,
-          required: STAIR.landing,
+          required: R.landing,
           at: [st.topPos[0], fl.yFloor + interior.storey, st.topPos[1]],
-          message: `${spec.id} floor ${f} stair lacks a clear ${STAIR.landing} landing at the top step.`,
+          message: `${spec.id} floor ${f} stair lacks a clear ${R.landing} landing at the top step.`,
         });
       }
 
       /* 5. Reachable from the front door (or arrival well on upper floors) */
-      const entryX = st.bottomPos[0] + botDir[0] * (STAIR.landing * 0.5);
-      const entryZ = st.bottomPos[1] + botDir[1] * (STAIR.landing * 0.5);
+      const entryX = st.bottomPos[0] + botDir[0] * (R.landing * 0.5);
+      const entryZ = st.bottomPos[1] + botDir[1] * (R.landing * 0.5);
       if (!nav.reachable(entryX, entryZ, WAY)) {
         faults.push({
           check: 3,
