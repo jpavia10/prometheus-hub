@@ -46,6 +46,10 @@ His trailer plays once before a new town and fades into First Light; Skip and so
 
 Joseph approved 6-species roster 56/44. Integrated PR #450 onto fort202 main, restamped fort203 (428 Beacon held for Duet refit). Locked 600 untouched. Batch004 cleared for Neon.
 
+## 2026-12-31 · Duet · The Fort, the sun and moon switch
+
+One tap under the hour turns day into night through an eclipse and back, after Joseph's reel ("pretty much exact"). `js/eclipse.js` the picture, `js/daynight.js` the switch, `js/nightwatch.js` lanterns for the watch, `art/moon.webp` 29 kB. It sets the hour as the slider does; clock, speed and everything else are left alone. 14 tests. Handoff `docs/agents/handoffs/duet-sun-moon.md`. Not accepted by Joseph, not tried on his phone.
+
 ## 2026-12-31 · Sebastian · Claude PR #444 building times (fort202)
 
 Joseph approved longer times all buildings. Cottage ~62s, house ~68s, sawmill ~112s, warehouse ~131s, keep ~698s L1; builder beside 32%->91% (Claude claim). Early raid/hunger pacing risk, no phone timing. Integrated after 427. Joseph acceptance owed.
