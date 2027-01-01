@@ -10,8 +10,8 @@ Nothing changes in the live game with this pull request. The layer is switched o
 |---|---|
 | `pillars/mythos/fort/js/furnish.js` | The layer. No house is known here and nothing is drawn. `THINGS`: what there is. `ROOMS`: what a room of each use gets, the most needed first. `furnish(room)`: one room. `roomsOf(plan)`: **the one place where a plan comes in**. |
 | `pillars/mythos/fort/js/inside.js` | `drawSet(B, set, y, k, seatsOf)` draws what the layer set down with the pieces the game already has. `roomOf()` hands over today's rooms while the switch is on. |
-| `tools/fort/furniture.html` | A page for the phone: tap tiles to 0, 1, 2 or 3 storeys in any order, choose what the house is and how large a tile is, and see every floor furnished. |
-| `tools/fort/trial-plan.mjs`, `trial-draw.mjs` | Rooms to try it on. **Not** a floor plan for the game. |
+| `tools/fort/furniture.html` | A page for the phone: tap tiles to 0, 1, 2 or 3 storeys in any order, choose house, cottage or townhouse, its level and the side of its front door, and see every floor as the game has it: rooms, doors, windows and stairs of `houseplan.js`, furnished by this layer. Until 31 Dec it drew the trial plan. An address opens a certain house: `furniture.html?tiles=321/100&kind=A cottage&level=4&face=2`. |
+| `tools/fort/trial-plan.mjs`, `trial-draw.mjs` | Rooms to try it on: shapes and sizes a home never has. **Not** a floor plan for the game; only the tests use it now. |
 | `proofs/unit/mythos-fort-furnish.test.mjs` | 14 tests. |
 
 ## For Claude: what a room must say
