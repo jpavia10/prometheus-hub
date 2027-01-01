@@ -90,7 +90,11 @@
     "npc_0240"
    ],
    "identityCount": 40,
-   "portraitSlots": 200
+   "portraitSlots": 200,
+   "renderedSlots": 200,
+   "qaPassedSlots": 200,
+   "totalRenderedBytes": 6902254,
+   "status": "rendered_qa_passed"
   },
   {
    "batchId": "batch-007",

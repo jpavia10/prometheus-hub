@@ -2726,3 +2726,18 @@ Small fixes done (Claude, `claude/fort-quick`; **in a pull request; not merged, 
 - **"First build · Simulation running"** and "Simulation continues uninterrupted" are gone from the popup for a first building.
 
 Looked at and already right in the current build: the Opening Goals panel goes when the camp is finished.
+
+## Batch 006 approval and merge — 2027-01-01 (fort211)
+
+- **J-DIRECT:** Joseph approved Batch 006 merge and start Batch 007
+  (npc_0241-0280), then explicitly approved processing the reconciled
+  Batch 006 tree despite the execution-risk check.
+- Sebastian audit PASS 9/10: 200 portraits npc_0201-0240, 29 magical /
+  11 core, total 6,902,254 B, avg 34,511 B, max 43,442 B, manifest/hash
+  exact, tests 12/12, locked Batches 001-005 untouched.
+  Cumulative 1,200/2,500.
+- Shipped .webp.b64 (GitHub connector push is UTF-8 only); PR26 test
+  adapted to b64 decode as Batch 005. Index merged onto fort210 main,
+  Batch 005 rendered status preserved.
+- Sequence: Batch 006 fort211 lands before Claude #472/#470/#471.
+  Implementation is not owner acceptance.

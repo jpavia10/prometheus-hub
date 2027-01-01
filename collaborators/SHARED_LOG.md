@@ -1,3 +1,7 @@
+## 2027-01-01 · Sebastian · Neon PR26 Batch006 portraits (fort211)
+
+Joseph approved Batch006 merge and start Batch007, and explicitly approved processing reconciled tree despite execution-risk check. 200 portraits npc_0201-0240, 29 magical/11 core, avg 34.5KB max 43.4KB, cumulative 1200/2500. Shipped .webp.b64; test adapted to b64 decode. Audit PASS 9/10, tests 12/12. Lands before Claude #472/#470/#471. Joseph acceptance owed.
+
 ## 2026-12-31 · Sebastian · Duet PR #464 sun/moon eclipse (fort210)
 
 Joseph exact-reel directive. Cratered Moon slides over glowing Sun, eclipse vortex/stars, reverse to morning, drag Moon, reduced-motion slide, natural dusk/dawn sync, guard lanterns, clearer night fog. Merged onto fort209; daynight tests 14/14 rerun. Stamp/cache fort210. Joseph Galaxy visual/sound/smoothness acceptance owed.
