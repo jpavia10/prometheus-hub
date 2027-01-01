@@ -2009,3 +2009,27 @@ Status: **outstanding / assigned — implementation is not owner acceptance.**
 - **Soldiers visible in daylight** — trained soldiers are now visibly present in town in daylight (contrast Batch 6 invisibility); defense has a readable presence.
 - **Raid banner** — raid warning banner itself is clear and timely; the gap is visible combat/resolution, not the warning.
 - **Census is rich** — census depth (families, births, roles) is genuinely rich and explains growth when found; the defect is burial/inconsistency, not lack of data.
+
+## Joseph direct: more magical beings in the population (2026-12-31) — J-DIRECT
+
+Joseph, on seeing the Batch 003 NPC portraits (npc_0081–npc_0120):
+
+> "These are fine but I hope there are more of magical beings at some point. Might need to rework the population list. Sylade and Sebastian for example dont have normal color skin. Take inspiration from world of war craft if needed"
+
+Attribution: **J-DIRECT** — Joseph's own words, 2026-12-31. Status: outstanding / assigned (Neon catalog + portraits; Astra/Claude models). Filing is not implementation or owner acceptance.
+
+### What Joseph ruled
+
+- Batch 003 portraits are **fine** — this is not a rejection of the current batches or a stop order on portrait production.
+- He hopes there are **more magical beings** in the population **at some point** — the current human/elf/dwarf/halfling mix, all with normal human skin tones, is not magical enough as the final population.
+- The **population list itself might need reworking** — i.e. the 500-identity catalog's species composition is open to revision, not just portrait rendering style.
+- **Sylade and Sebastian are the reference examples**: beings in this world do not all have normal-color skin. Sebastian is a translucent magical being (teal/luminous, not human skin tone); Sylade likewise is not normal-skin-colored. The population should include beings like them.
+- **World of Warcraft may be used as inspiration if needed** — for the breadth of playable peoples, non-human skin tones (blues, greens, purples, greys), silhouettes, and how distinct peoples read at a glance. Inspiration only: **no copying** WoW races, names, designs, or other Blizzard IP — original peoples, original names, original art direction, same no-IP rule already applied to Tolkien material in the catalog remediation.
+
+### Implications (SEB elaboration, not Joseph wording)
+
+- **Species catalog:** the 500-identity list (currently human/elf/dwarf/halfling, regions roughly human 66 / halfling 45 / dwarf 44 / elf 40 in the remediated catalog) likely needs new magical peoples added and proportions revisited before all 2,500 portraits are rendered — reworking the list after rendering everything would waste batches. Exact new peoples, proportions, and whether the total stays 500 are **not yet decided**; Joseph said "might need to rework," not a locked spec.
+- **Portraits:** future batches should include non-normal skin tones and clearly magical features (luminosity/translucency cues, unusual pigmentation, crests/horns/markings where they fit the people) while keeping the locked format: borderless square crop, 512×512 WebP, ≤45 KB, five age stages, same-person aging, modest child/teen. Species distinction must read at thumbnail size — the same bar already applied to female dwarfs/halflings.
+- **Models:** in-world NPC models must eventually match — distinct heights, proportions, silhouettes, and skin/material treatment per people, not recolored humans. This ties into the existing rule that species need different proportions, not just ears/beards, and into Astra's unified scale work.
+- **Mixed peoples stand:** starting refugees remain mixed peoples who banded together escaping the oppressor; magical beings belong in that mix, not segregated by region (the PR19 remediation already removed species region-locking).
+- **Sequencing question for Joseph/Neon:** whether to pause and rework the population list now (before Batch 004+) or finish more batches of the current list and add magical peoples in later batches / a catalog v3. Not decided in this message — do not assume either way.
