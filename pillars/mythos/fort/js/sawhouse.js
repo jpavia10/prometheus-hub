@@ -8,7 +8,7 @@
    Where everything stands that moves: PITS and DECK (the sawyers and the trunk, trades.js), DECK in milliron.js (the trunks waiting, x -1.15 to -.53, z -.62 to -.25), DRIVE in milldrive.js (the gears). What has been sawn lies in a yard of its own, for which a place is left free (yardstock.js, placeOn): on the right in front at one and two, on the left in front at three and four; at five before the front.
    The pieces are those of carpentry.js. made.js hands it to the site */
 import { MAT as M, tone } from "./build.js"; import { DRIVE as D } from "./milldrive.js";
-import { TROD, SAWN, BARKY, shop, patch, chips, grass, boulder, pegs, hole, pad, post, beam, roof, hall, boards, dress, offcuts, dust, trunk, grinder, lamp, barrelAt, h1, BARK, PK, LG, IRON, STEEL, ROPE } from "./carpentry.js";
+import { TROD, SAWN, BARKY, shop, unit, patch, chips, grass, boulder, pegs, hole, pad, post, beam, roof, hall, boards, dress, offcuts, dust, trunk, grinder, lamp, barrelAt, h1, BARK, PK, LG, IRON, STEEL, ROPE } from "./carpentry.js";
 const pick = (l, ...a) => a[Math.min(a.length, l) - 1];
 /* the pits: the middle of each. How high the trunk lies over them */ export const PITS = (l) => (l < 3 ? [[-.02, .52]] : [[-.02, .52], [.96, .52]]), DECK = .30;
 const LOOK = [null,
@@ -22,9 +22,9 @@ const HALF = .49, FRONT = .76, MIDZ = .04, BACK = -.80;
 const HALLS = (l) => (l < 2 ? [[-.02, HALF, [MIDZ, FRONT]]] : l < 3 ? [[-.02, HALF, [BACK, MIDZ, FRONT]]] : l < 5 ? [[-.02, HALF, [BACK, MIDZ, FRONT]], [.96, HALF, [BACK, MIDZ, FRONT]]] : [[D.crank, .64, [BACK, .18, FRONT]]]);
 
 export function sawHouse(B, l, { live = false, site = false } = {}) {
-  const K = LOOK[l], X = shop(B, l, K, site); ground(X, l); HALLS(l).forEach((h, i) => sawHall(X, l, K, h, i)); deck(X, l);
-  if (l < 5) PITS(l).forEach(([x, z], i) => pit(X, x, z, i)); else frameSaw(X, live);
-  if (l < 3) slide(X); if (l < 2) shelter(X, l, K); if (l === 2) hut(X, l, K); yard(X, l); B.light(.35, .42, .5, 2.3, .62); if (l > 2) B.light(-.9, .42, .3, 1.8, .5);
+  const K = LOOK[l], X = shop(B, l, K, site); /* in the order they are built: the hall, the one beside it, the pits or the frame of saws, the hut, the deck and the slide; the yard last */ ground(unit(X, 9), l); HALLS(l).forEach((h, i) => sawHall(unit(X, i), l, K, h, i));
+  if (l < 5) PITS(l).forEach(([x, z], i) => pit(unit(X, 2), x, z, i)); else frameSaw(unit(X, 2), live);
+  if (l < 2) shelter(unit(X, 3), l, K); if (l === 2) hut(unit(X, 3), l, K); deck(unit(X, 4), l); if (l < 3) slide(unit(X, 4)); yard(unit(X, 9), l); B.light(.35, .42, .5, 2.3, .62); if (l > 2) B.light(-.9, .42, .3, 1.8, .5);
 }
 
 /* sawdust where the saw goes, bark where the trunks are rolled, and a trodden way between */
