@@ -240,6 +240,7 @@ export function installFortLiveUI({
   setMode,
   pickPiece,
   newTown,
+  watchFilm,
   goTo,
   wake,
   onOpeningChange,
@@ -669,6 +670,7 @@ export function installFortLiveUI({
           },
           "Show next task"
         ),
+        typeof watchFilm === "function" ? el("button", { type: "button", class: "act", onclick: () => watchFilm() }, "Watch the film") : null,
         el(
           "button",
           {

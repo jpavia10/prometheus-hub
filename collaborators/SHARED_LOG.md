@@ -1,3 +1,7 @@
+## 2026-12-31 · Duet · The Fort, Joseph's film before a new town
+
+His trailer plays once before a new town and fades into First Light; Skip and sound on the screen, a cut of its own for an upright phone, "Watch the film" on the town's page and in Realm. Saved towns never load it, and the town begins without it when it can't be had. `js/overture.js`, `tools/fort/film.mjs`, [what is where](../docs/agents/handoffs/duet-opening-film.md). No stamp raised.
+
 ## 2026-12-31 · Sebastian · Neon PR24 Batch004 portraits (fort204)
 
 Joseph approved merge queue. 200 portraits npc_0121-0160 magical peoples, avg 35.1KB max 43.5KB, cumulative 800/2500. Shipped b64 like prior batches. 428/trailer/sun-moon held for Duet.
