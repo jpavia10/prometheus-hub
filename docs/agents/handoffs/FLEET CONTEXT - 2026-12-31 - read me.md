@@ -481,7 +481,7 @@ truth on 2026-12-31, exact scope and internal qualifiers preserved.
 
 ## 4. Current merged / pending state (verify live before relying)
 
-Merged on main at fort190 refresh (2026-12-31 ~14:55 PST, main `a4f18390` PR #401; Pages deployment of fort189/190 lagging behind fort188 at refresh — verify live stamp before claiming on Joseph's phone):
+Merged on main at fort192 refresh (2026-12-31 ~16:00 PST, main `247b431c` PR #406; fort190 live stamp verified earlier, fort191/192 Pages deployment verify live stamp before claiming on Joseph's phone):
 - Hub entrance/password PR #333 live (privacy curtain, not server security;
   mobile/Joseph confirmation owed).
 - Neon PR #1–#12 as GitHub PR #359, #361–#368, #371, #373–#375; PR #377
@@ -508,9 +508,17 @@ Merged on main at fort190 refresh (2026-12-31 ~14:55 PST, main `a4f18390` PR #40
   raid outcome, roofs/patrols, toasts, Walk-as-Lord guard, first-build splash,
   stale-Realm removal, NPC pagination, sandbox isolation. Prior verification
   PR16 7/7, PR17 21/21 + audit 8/8; SwiftShader only, Galaxy owed.
+- Neon PR18 forest species/living expansion/ghost contrast merged PR #405
+  (fort191, tests 40/40); Neon PR19 v3 NPC catalog remediation merged
+  PR #406 (fort192, tests 11/11, re-audit PASS: 500 schema-v2 identities,
+  zero expanded-blocklist IP hits, name/gender/voice aligned, surname cycle
+  3/412, 2,500 WebP borderless-square-crop slots). Priority 5 sculptural
+  redo NOT claimed — Astra map/scale/inn, Claude houses cottage first.
 - Portraits: **40 actual portraits hash-verified** (npc_0001–0008 × 5 stages,
-  512×512 WebP + 9 contact sheets, all SHA-256 match); 2,460 remain. Held
-  under portraits-last.
+  512×512 WebP + 9 contact sheets, all SHA-256 match); 2,460 remain.
+  PR19 v3 merged fort192, so portrait rendering is UNPAUSED: Neon cleared
+  for Batch 001 (40×5 borderless square-crop WebP, verified dims/hashes/QA);
+  existing 40 count only if they match remediated identities/framing.
 
 ### Portrait framing ruling — borderless square crop (2026-12-31)
 
@@ -518,9 +526,9 @@ Merged on main at fort190 refresh (2026-12-31 ~14:55 PST, main `a4f18390` PR #40
 - **SEB recommendation, adopted by delegation:** **borderless square crop** for all NPC identity portraits (500 identities × 5 ages). No framed panels, no borders in the delivered portrait assets; consistent square crop, eye line, head scale, and background across age stages and identities.
 - Rationale: portraits render in-game UI (roster, sheets, inspectors) at small sizes; baked-in frames waste pixels, clash with UI chrome, and cannot be restyled. Framing can be added by UI if ever wanted; it cannot be removed from a baked asset. Alden's approved style sheet remains the style reference — crop the panels borderless, do not reproduce the sheet's frames/clothing/background uniformity across identities.
 - This supersedes Neon's unilateral `borderless_square_crop` recording in PR #19: the value stands, but authority is Joseph's delegation to Sebastian, not Neon's call.
-- Status: ruling final. Applies to Batch 001 completion and all subsequent portrait rendering, which remains paused until PR #19 catalog remediation passes re-audit. Crop dimensions/hash/QA recorded per portrait in assetMeta at render time.
+- Status: ruling final. Applies to Batch 001 completion and all subsequent portrait rendering, unpaused after PR #19 v3 re-audit PASS and fort192 merge. Crop dimensions/hash/QA recorded per portrait in assetMeta at render time.
 
-Open / pending at fort190 refresh:
+Open / pending at fort192 refresh:
 - **Governing document approval pending:** this brief carries the adopted
   distinctions (owner-approved / creative / delegated / provisional /
   superseded / acceptance), but Joseph has not yet approved the document
@@ -529,13 +537,13 @@ Open / pending at fort190 refresh:
 - PR #378 Beacon raid approach (adapt to PR #380, rebase, CI, merge).
 - PR #310 Beacon frozen; PR #279 Gemini Cycles 35–44 (checks failing; later
   cycles merged separately — do not confuse); PR #137 Astra thresholds draft
-  awaiting Joseph phone acceptance. Neon PR18 (Priority 5 visual redo/forest)
-  is next in Neon sequence; portraits remain last.
+  awaiting Joseph phone acceptance. Neon next: Batch 001 portraits;
+  Priority 5 sculptural redo remains Astra/Claude.
 - Economy `undefined`/payday defect is **fixed and merged**: counts/toast
   PR #392 (fort185), then phantom economy/automatic payday PR #394 (fort186).
   Dropdown click proof was headless; Joseph handset proof still owed.
-- Deployment: live stamp fort188 verified 2026-12-31 ~14:53 PST, fort189/190
-  merged PR #401 with Pages lagging; verify live
+- Deployment: live stamp fort190 verified 2026-12-31; fort191 PR #405 and
+  fort192 PR #406 merged, Pages deployment to verify; verify live
   stamp/files byte-match main before claiming anything is on Joseph's phone,
   and Joseph must close/reopen the installed app once for the service worker.
   Every hub build bumps service-worker cache, DEPLOY_STAMP, SHARED_LOG;
