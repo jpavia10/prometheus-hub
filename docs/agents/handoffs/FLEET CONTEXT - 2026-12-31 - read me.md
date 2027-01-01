@@ -810,3 +810,7 @@ wear decision, Arena calls, Odyssey coordinates, PR #132 keep/revert.
 ## Joseph direct screenshots — tents, lumber waits stone, temp storage nonexistent (2026-12-31 20:02–20:05 PST)
 
 - **J-DIRECT screenshots, outstanding/assigned, separate from Sebastian findings:** (1) "Raising the tents" camp/wagons/stockpiles https://drive.google.com/file/d/1JwosYSmjvXKi6xztghLOoTbHI48skg5d/view?usp=drivesdk; (2) lumber camp "waits for stone" despite 1,116 stone, Next check lumber, Materials all buildings, grid overlay, pop 9 https://drive.google.com/file/d/1H_W1o3CWFFrJoVNnFqAmvZ9thtsI3X0w/view?usp=drivesdk; (3) Joseph: temp storage nonexistent — lumber ghost waits stone at 1,119 stone, no visible temporary stockpile/carriers https://drive.google.com/file/d/11WZNP87ESW5B6JfBIl7mrypNJI4yCw7A/view?usp=drivesdk. Full labels/checksums/acceptance in feedback ledger. Implementation is not owner acceptance.
+
+## Joseph direct screenshot — stuff not near camp I set (2026-12-31 20:06 PST)
+
+- **J-DIRECT, outstanding/assigned, separate from Sebastian findings:** Joseph: stuff is not near the camp he set. Screenshot shows Lord Joseph label over empty terrain, "Your town" arrow away, distant striped tents/crates, lumber camp 30%, pop 9. Founding camp/wagon parking/temporary stockpile/Lord spawn/camera-Home focus must anchor together at Joseph's chosen site, with carriers visibly working from that stockpile. Screenshot https://drive.google.com/file/d/19Cey7X3Ee75Afs6bpwagY1FJxO67_u6i/view?usp=drivesdk. Full detail in feedback ledger; implementation is not owner acceptance.
