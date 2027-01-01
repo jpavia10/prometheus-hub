@@ -3,7 +3,7 @@
    So they can't say different things. Only words and numbers, for the tests; nothing here changes a rule. */
 import { TYPES } from "./pieces.js"; import { sequence } from "./raising.js"; import { sum, CALL } from "./goods.js"; import { used as usedGoods, haulSpeed } from "./haul.js";
 const WORDS = "no one two three four five six seven eight nine ten eleven twelve".split(" "), big = (n) => Math.round(n).toLocaleString("en-US");
-/* a small number is a word, a large one is digits */ export const say = (n) => (n >= 0 && n <= 12 && Number.isInteger(n) ? WORDS[n] : big(n)), Cap = (t) => (t ? t[0].toUpperCase() + t.slice(1) : t), many = (n, w) => `${say(n)} ${w}${n === 1 ? "" : "s"}`, and = (L) => (L.length > 1 ? `${L.slice(0, -1).join(", ")} and ${L[L.length - 1]}` : L[0] || "");
+export const CALLED = CALL; /* a small number is a word, a large one is digits */ export const say = (n) => (n >= 0 && n <= 12 && Number.isInteger(n) ? WORDS[n] : big(n)), Cap = (t) => (t ? t[0].toUpperCase() + t.slice(1) : t), many = (n, w) => `${say(n)} ${w}${n === 1 ? "" : "s"}`, and = (L) => (L.length > 1 ? `${L.slice(0, -1).join(", ")} and ${L[L.length - 1]}` : L[0] || "");
 /* all of them, as he would say it */ export const all = (n, w = "builder") => (n === 1 ? `your ${w}` : n === 2 ? `both ${w}s` : `all ${say(n)} ${w}s`);
 const label = (type) => (type === "beacon" ? "Beacon" : (TYPES[type] ? TYPES[type].label : type || "").toLowerCase()), LOTS = { farm: "the fields", quarry: "the quarry", road: "the road", street: "the street" };
 /* what a job is called in a sentence */ export function called(R, id, w = R.works[id]) { const b = R.about(id, w); return b ? LOTS[b.type] || `the ${label(b.type)}` : "the site"; }
@@ -37,18 +37,23 @@ const who = (L) => { const c = L.filter((h) => h.cart).length, n = L.length - c;
 /* ---------- a building works ---------- */
 /* the first good that is missing: they use them in this order, so it is what they stop for */ export const lacks = (w) => sequence(w).find((g) => (w.need && w.need[g] || 0) - (w.got && w.got[g] || 0) > .5) || "";
 const FALL = { up: "Going up", grow: "Being changed", down: "Coming down", move: "Being taken down, to go up again where you want it", lay: "Being laid", pull: "Being taken up" };
+/* What a site really waits for, in a few words. "Waits for stone" with a thousand stone in the store was not true (Joseph, 31 Dec 2026): it waited for somebody to bring it. So: how much of it is on its way, is being fetched, or that nobody has a hand free; and only when there is none, that it waits for the stuff itself. short: without the numbers, for the sign over the site */
+export function waitsFor(R, id, w, g, short = false) {
+  const H = R.haul; if (!g) return "Waits for a load"; const thing = CALL[g], amt = (h) => (h.drops && h.drops.length ? h.drops.reduce((a, d) => a + (d.id === id ? d.load?.[g] || 0 : 0), 0) : h.w === id && h.load ? h.load[g] || 0 : 0), L = H && H.hands ? H.hands.filter((h) => amt(h) > 0) : [], n = short ? "" : `, ${big(Math.floor(w.got && w.got[g] || 0))} of ${big(w.need && w.need[g] || 0)} there`;
+  if (L.some((h) => h.st === "carry" || h.st === "drop")) return `${Cap(thing)} on the way${n}`; if (L.some((h) => h.st === "go" || h.st === "load")) return `${Cap(thing)} being fetched${n}`; return H && R.res && R.res[g] >= 1 ? `Waits for a carrier${n}` : `Waits for ${thing}${n}`;
+}
 /* everything there is to say about one: k says which kind of waiting it is (held, line, load, walk, short, work), badge is the word over the site, line the sentence on the card and the page, more what else he may want to know,
    men who is at it, and left the seconds of work, only when they can be known: when nothing is missing and somebody is at it. brief: only the badge is wanted, and there may be hundreds */
 export function stateOf(R, id, w = R.works[id], brief = false) {
   const H = R.haul, need = w.need || {}, missing = H ? lacks(w) : "", pct = Math.floor(Math.max(0, Math.min(1, w.t / Math.max(1, w.T))) * 100), started = !H || !w.need || H.started(id, w), name = Cap(called(R, id, w)), o = { id, k: "work", pct, name, badge: `${pct}%`, line: "", more: "", men: w.hands || 0, left: 0, good: missing, doing: FALL[w.k] || "Going up" };
   const team = w.hands > 0 ? `${Cap(many(w.hands, "builder"))} ${w.hands === 1 ? "is" : "are"} at it.` : "";
   /* the Beacon has words of its own */ if (w.won && R.wonder && R.wonder.w === w) return { ...o, ...R.wonder.words(w) };
-  if (brief) return { ...o, ...(w.held ? { k: "held", badge: "Set aside" } : !w.hands && started ? { k: "line", badge: "Next in line" } : w.hands && w.eta > 0 ? { k: "walk", badge: "Builders coming" } : !w.hands || w.wait ? { k: w.hands ? "short" : "load", badge: missing ? `Waits for ${CALL[missing]}` : "Waits for a load" } : {}) };
+  if (brief) return { ...o, ...(w.held ? { k: "held", badge: "Set aside" } : !w.hands && started ? { k: "line", badge: "Next in line" } : w.hands && w.eta > 0 ? { k: "walk", badge: "Builders coming" } : !w.hands || w.wait ? { k: w.hands ? "short" : "load", badge: waitsFor(R, id, w, missing, true) } : {}) };
   const estHands = Math.max(1, Math.min(R.crew || 1, w.hands || (R.hands ? R.hands(w.T) : 1))), est = Math.ceil(Math.max(1, (w.T || 0) - (w.t || 0)) / Math.pow(estHands / Math.max(1, R.hands ? R.hands(w.T) : 1), .8)), estNote = w.T > 0 ? `Est. ${lasts(est)} of work.` : "";
   if (w.held) return { ...o, k: "held", badge: "Set aside", line: "Set aside. Nobody works on it until you say so.", more: estNote, est };
   if (!w.hands && started) return { ...o, k: "line", badge: "Next in line", line: `Waiting its turn. ${crewSay(R)}`, more: estNote, est };
   if (w.hands && w.eta > 0) return { ...o, k: "walk", badge: "Builders coming", line: `${Cap(many(w.hands, "builder"))} ${w.hands === 1 ? "is" : "are"} on the way.`, more: [missing ? bring(R, id, w, missing) : "", estNote].filter(Boolean).join(" "), est };
-  if (!w.hands || w.wait) { const n = Math.ceil((need[missing] || 0) - (w.got && w.got[missing] || 0)); return { ...o, k: w.hands ? "short" : "load", badge: missing ? `Waits for ${CALL[missing]}` : "Waits for a load", line: missing ? `Waiting for ${big(n)} ${CALL[missing]}. ${bring(R, id, w, missing)}` : "Waiting for the next load.", more: [w.hands ? `${Cap(many(w.hands, "builder"))} ${w.hands === 1 ? "stands" : "stand"} ready.` : "", estNote].filter(Boolean).join(" "), est }; }
+  if (!w.hands || w.wait) { const n = Math.ceil((need[missing] || 0) - (w.got && w.got[missing] || 0)); return { ...o, k: w.hands ? "short" : "load", badge: waitsFor(R, id, w, missing, true), line: missing ? `Waiting for ${big(n)} ${CALL[missing]}. ${bring(R, id, w, missing)}` : "Waiting for the next load.", more: [w.hands ? `${Cap(many(w.hands, "builder"))} ${w.hands === 1 ? "stands" : "stand"} ready.` : "", estNote].filter(Boolean).join(" "), est }; }
   const whole = !H || !w.need || H.reach(w) >= 1; if (whole) o.left = Math.ceil((w.T - w.t) / Math.pow(Math.max(1, w.hands) / R.hands(w.T), .8)); return { ...o, line: `${o.doing}, ${pct}%. ${team}`, more: whole ? `${Cap(lasts(o.left))} of work left.` : `${Cap(CALL[missing])} still to come. ${bring(R, id, w, missing)}` };
 }
 /* what keeps the carriers busy: worked out once for a moment, however many sites ask */
@@ -75,7 +80,7 @@ export function bring(R, id, w, g) {
 }
 /* all of them together, for the line under the stores: one is named, more are counted, and when some of them wait it says so */
 export function worksLine(R) {
-  const L = Object.entries(R.works); if (!L.length) return ""; if (L.length === 1) { const s = stateOf(R, ...L[0], true); return s.k === "load" || s.k === "short" ? `${s.name} ${/s$/.test(s.name) ? s.badge.replace("Waits", "wait") : s.badge.replace("W", "w")}` : `${s.name}, ${s.badge[0].toLowerCase()}${s.badge.slice(1)}`; }
+  const L = Object.entries(R.works); if (!L.length) return ""; if (L.length === 1) { const s = stateOf(R, ...L[0], true); return s.k === "load" || s.k === "short" ? `${s.name}: ${(s.good ? waitsFor(R, L[0][0], L[0][1], s.good) : s.badge).replace(/^./, (c) => c.toLowerCase())}` : `${s.name}, ${s.badge[0].toLowerCase()}${s.badge.slice(1)}`; }
   const S = L.map((e) => stateOf(R, ...e, true)), work = S.filter((s) => s.k === "work" || s.k === "walk").length, rest = L.length - work; return `${L.length} being built${!rest ? "" : work ? `, ${rest} waiting` : ", all waiting"}`;
 }
 

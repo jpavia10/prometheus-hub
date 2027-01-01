@@ -3,7 +3,7 @@ import { test } from "node:test"; import assert from "node:assert/strict"; impor
 const J = "../../pillars/mythos/fort/js/", read = (p) => readFileSync(new URL("../../" + p, import.meta.url), "utf8");
 test("toast sits above side rail and roost treats side as obstacle", () => {
   assert.match(read("pillars/mythos/fort/fort.css"), /#toast\{z-index:30\}/);
-  assert.match(read("pillars/mythos/fort/js/warn.js"), /"#army", "#side"/);
+  assert.match(read("pillars/mythos/fort/js/warn.js"), /side && q\.at === "above" && hits\(side\[1\]/); /* (how it behaves: mythos-fort-notice.test.mjs) */
 });
 test("casualty records carry age and role; adult threshold 14 is stated on person card", async () => {
   const { ADULT } = await import(J + "villagers.js"); assert.equal(ADULT, 14);

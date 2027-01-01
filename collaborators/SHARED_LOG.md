@@ -1,6 +1,18 @@
+## 2026-12-31 · Sebastian · Claude PR #462/#463 flashing + title page (fort209)
+
+Joseph directed title page and authorized low-effort glitch fixes. Notices stop flashing (root-cause perch measurement), site waits truth, Train soldiers drill, version readout; loading → Load/Start/Settings → film every time with Skip → town/camp choice. Merged onto fort208; targeted tests 58/58 rerun. Stamp/cache fort209. Joseph Galaxy acceptance owed; arrival/camp/stockpile still fix round.
+
 ## 2026-12-31 · Sebastian · Claude PR #457 cottage footings (fort208)
 
 Joseph approved Claude cottage work and higher prices. Dug stone footings/oak frame, cottage first, houses/townhouses same way, one-coat thatch, cleaner plaster. Reconciled onto fort207 main (Beacon/trailer/Batch005 preserved); stamp/cache fort208. Claude tests claimed 1,475 Fort set + focused reruns; phone speed not checked, finished home up to ~2x triangles close up. Joseph acceptance owed.
+
+## 2026-12-31 · Claude · The Fort, the way in (claude/fort-front-door)
+
+Joseph, 20:37: loading screen, then Start new fort / Load existing fort / Settings, then the film every time with Skip, then the town or the place for the camp; "why don't you own this whole thing?" New `js/front-door.js` on top of Duet's film (#456). The people walking in after he has chosen, and the camp built by hand, follow in a pull request of their own.
+
+## 2026-12-31 · Claude · The Fort, small fixes from the feedback file (claude/fort-quick)
+
+Notices no longer flash between top and bottom on a phone. A site says "Stone on the way" or "Waits for a carrier" instead of "Waits for stone" when there is stone. Train soldiers from an empty army. Dismiss says what it does. The version stands on the save page. A quieter building grid. Joseph allowed it at 20:24.
 
 ## 2026-12-31 · Claude · The Fort, homes that stand on something (claude/fort-cottage)
 

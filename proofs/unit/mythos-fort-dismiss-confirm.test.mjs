@@ -12,13 +12,13 @@ function makeWorld() {
   };
 }
 
-test("fort86: army.js confirms Send home with count, refund, Cancel, and toast", () => {
+test("fort86: army.js confirms dismissing with count, refund, Cancel, and toast", () => {
   const src = fs.readFileSync("pillars/mythos/fort/js/army.js", "utf8");
   assert.match(src, /export function dismissSummary/);
   assert.match(src, /confirmDismiss\(ids\)/);
-  assert.match(src, /Send \$\{s\.who\} home\?/);
-  assert.match(src, /Send them home/);
-  assert.match(src, /sent home\./);
+  assert.match(src, /Dismiss \$\{s\.who\} from the army\?/);
+  assert.match(src, /Yes, dismiss them/);
+  assert.match(src, /left the army\./);
   assert.doesNotMatch(src, /act\("Send home", \(\) => \{ R\.dismiss/);
 });
 
