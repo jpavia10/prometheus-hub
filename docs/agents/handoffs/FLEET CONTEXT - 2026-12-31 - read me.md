@@ -2,6 +2,8 @@
 
 > **Update 2026-12-31 evening (fort196):** Joseph approved and Sebastian merged Duet stack PR #396 (Claude houses one floor plan) → #397 (walk by plan) → #399 (small rooms) → #400 (phone plan page) in order onto fort195. Duet started Beacon ten stages/turning light as its own PR; raid warning left for Astra #378. Intro failure remains blocking priority; Joseph phone acceptance owed for houses/walking.
 
+
+> **Update 2026-12-31 night (fort197):** Joseph approved Batch 003 portraits; merged PR #426 (merge `a7f2617`) after Duet fort196 — npc_0081–0120, 200 portraits as .webp.b64, cumulative 600/2,500, manifest status rendered. Batch 004 relayed with Joseph magical-beings/population-rework direction (PR #418). Live stamp verify before claiming on Joseph's phone; intro failure still blocking.
 ## SUPERSEDED ARCHITECTURE — READ FIRST
 
 **Do not reason from the old multi-AI map.** Joseph directly raised redoing
@@ -716,6 +718,21 @@ wear decision, Arena calls, Odyssey coordinates, PR #132 keep/revert.
 
 - **SEB negatives, outstanding:** camera zoom makes the town vanish and strands Lord Joseph in the woods with no clear way back (continues Batch 10 camera-lost failure); only two builders cap construction throughput with the queue/bottleneck not visible or growable through guidance; iron starvation while the mine is unguided (no deficit-to-building path, same pattern as clothes/tools Batch 10); raid auto-won unseen and wall still stuck at 29/30 — no visible/controllable defensive gameplay and the missing wall segment still unexplained.
 - **SEB positives:** world map genuinely wows — the wider world reads as a place worth expanding into; queue toast naming the remedy turns a stall into an actionable step (the pattern deficits should follow); costs transparent before committing; 3x speed remains playable/readable once controls are discoverable; economy keeps compounding. Full detail in feedback ledger, Batch 11 section. Implementation is not owner acceptance.
+
+## Playtest Batches 21–22 logged (2026-12-31)
+
+- **SEB negatives, outstanding:** wall objective counting opaque — still 29/30 'lengths' with 50 wall tiles built and 3 more marked out; tiles vs lengths vs stretches never defined, player cannot tell how to finish (continuing Batches 9–11), and the new stretch sat unbuilt at night with idle builders and an invisible ghost; house #5 completed as a lone house in an empty field — auto-site sprawl lengthening carrier trips and worsening enclosure (Batches 19–20); stone hard-capped 3,599/3,600 (~65/min quarry halted) with the warehouse remedy (400 wood) still just out of reach at 289 wood — cap must surface its fix in guidance; house #5 blocked on beams (41/78, single sawyer) while labelled waiting for stone with ~3,568 in store — carrier/subtype label defect recurring (Batches 14, 17, 19–20).
+- **SEB positives:** construction queue panel diagnosis superb — materials delivered/needed per subtype per site explains every stall, needs surfacing in guidance not buried behind a waiting pill; migrants filled house #5 beds instantly (pop 25/25); iron/gold/food keep compounding (iron ~+13/min, gold ~389, food ~1,024). Full detail in feedback ledger, Batches 21–22 section. Implementation is not owner acceptance.
+
+## Playtest Batches 25–26 logged (2026-12-31)
+
+- **SEB negatives, outstanding:** town invisible — LOD/camera bug is now the #1 blocker: Zoom-in x4 no visible effect, Home x2 stuck on territory label ('94 pieces' over trees), Tour 'Your whole town' shows empty land while the sim runs underneath (iron 414 +15/min, gold 470, food 1,277, pop 25); only a page reload restored render (continuing Batch 11 zoom-vanish, Batch 24 placement-blind; same family as white-map-on-load). Caps halting production while relief waits on subtypes — stone 3,599/3,600 (~75/min halted), wood cap-halted (~47/min), warehouse waiting on beams then planks at 108 wood (Batches 15–24). Wall objective still 29/30, stairs not yet placed (Batches 9–11, 21–24).
+- **SEB positives:** reload render shows curved stone wall + gate tower with torches, working minimap, save intact (25 pop, iron 449, gold 482, food 1,196) — the built town reads well once visible; 'Good family has a wish — Hear her' event popup is good personal storytelling; stairs tool instruction 'Tap a wall, or beside one' is clear player language. Full detail in feedback ledger, Batches 25–26 section. Implementation is not owner acceptance.
+
+## Playtest Batches 27–28 logged (2026-12-31)
+
+- **SEB negatives, outstanding:** wall objective unstable — completed (Next: 'Train defenders before the raid arrives'), then flipped back to 29/30 with a toast that the wall needs stairs against it; stairs sit as a red invalid block in open ground not touching the wall and do not count, stairs functionality unproven (continuing Batches 9–11, 21–24). Army vanished unseen — 0 serving, previous 4 soldiers gone/died between sessions with no report noticed; retrained 3 spearmen at 48 wood each, eating scarce wood subtypes (continuing unseen-raid/defender-death family, Batches 3, 7, 11, 13–16). Wood producer still subtype-cap-halted (~47/min, wood 148–172) after warehouse doubled headline caps (Batches 12, 15–24).
+- **SEB positives:** warehouse built, caps doubled (wood/stone 7,200, iron 2,800) and working — stone flowing again (3,628 +75/min, later 3,874 +67/min), iron 466–474, gold ~491–494, food ~1,106–1,181, pop 25. Raid telegraphed properly: preparation objective, 'scouts seen raiders, two minutes off', Your-soldiers button. Town render excellent at this zoom — wall ring + south wall + gate, barracks yard torches/settlers, market stalls. Full detail in feedback ledger, Batches 27–28 section. Implementation is not owner acceptance.
 
 ## Playtest Batches 29–30 logged (2026-12-31)
 
