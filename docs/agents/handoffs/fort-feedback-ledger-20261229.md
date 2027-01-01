@@ -2115,3 +2115,22 @@ Status: **outstanding / assigned — implementation is not owner acceptance.**
 - **Costs transparent** — building/action costs are transparent before committing; the player can plan around real numbers instead of discovering them after placement.
 - **3x speed playable** — at 3x the game remains playable and readable, so faster time is a viable way through slow phases once the speed controls are discoverable in the main HUD (Batch 10: currently buried in dev cheats).
 - **Economy compounding** — the economy continues to compound as production chains come online (continuing Batch 9); growth rewards the buildings placed even where individual income causes remain abstract.
+
+## Sebastian playtest findings — Batches 25–26, continued play (2026-12-31)
+
+Attribution: **SEB** (continued browser playtest, fresh town `intro-playtest-dec31`; town render/LOD, storage caps, wall stairs).
+Status: **outstanding / assigned — implementation is not owner acceptance.**
+Note: filed at the detail level supplied in the batch summaries, expanded only in plain meaning with no invented repro steps. Items continuing earlier defects are cross-referenced rather than duplicated as new findings.
+
+### Negative findings
+
+1. **Town invisible — LOD/camera bug is the #1 blocker; only a reload restores render** — the town did not render at the current zoom: Zoom-in x4 had no visible effect, Home x2 stayed on the territory label 'Joseph's Fort 94 pieces' over trees, and Tour 'Your whole town' showed empty land, while the simulation kept running underneath (iron 414 +15/min, gold 470, food 1,277, pop 25). Buildings existed in the sim but were invisible, making stairs/wall precise placement impossible blind (continuing Batch 11 town-vanishes-at-zoom, Batch 20 auto-site sprawl, Batch 24 placement-at-zoom). A page reload restored the render — curved stone wall and gate tower with torches, house, working minimap, save intact — which proves the state was sound and the render/LOD layer was not; a player must never need a reload to see their own town. Zoom/Home/Tour must always recover a rendered town view (same family as the white-map-on-load defect).
+2. **Caps halting production while relief waits on subtypes** — stone sat at the cap (3,599/3,600, ~75/min halted) and wood production was cap-halted (~47/min) while the warehouse waited first for beams, then for planks (108 wood, subtype): capped production is silently discarded at the same time as the building that would relieve the cap stalls on a wood subtype (continuing Batches 15–16, 19–24 cap waste and subtype fragmentation). Cap guidance must arrive when the cap binds, and warehouse construction must not be starved by the very subtype caps it exists to relieve without that being named to the player.
+3. **Wall stairs still pending; objective still 29/30** — the stairs tool was selected with a clear instruction ('Tap a wall, or beside one'), but the stairs were not placed in these batches and the wall objective remained at 29/30 (continuing Batches 9–11, 21–24: lengths vs tiles vs stretches undefined, stairs requirement surfaced only via a random toast). Until the objective names its missing piece and placement works at a zoom where the town renders, the wall objective remains unfinishable by guidance alone.
+
+### Positive findings
+
+- **Reload render: wall, gate, torches, minimap** — once rendering restored, the curved stone wall and gate tower with torches read well, the minimap worked, and the save was intact (25 pop, iron 449, gold 482, food 1,196): the town the player built is worth seeing — the defect is the render layer hiding it, not the town itself.
+- **Save intact through the render failure** — economy and population survived the invisible-town state and the reload without loss; autosave/persistence remains reliable (continuing Batches 2–3, 6, 9).
+- **Wish event storytelling** — a 'Good family has a wish — Hear her' event popup appeared: named-family wishes are the kind of personal storytelling surface the census (Batch 18) promises, and worth preserving as systems connect.
+- **Stairs tool instruction clear** — 'Tap a wall, or beside one' is plain player language for the exact action needed; guidance text of this quality belongs in the objective/Next banner itself, not only in the tool.
