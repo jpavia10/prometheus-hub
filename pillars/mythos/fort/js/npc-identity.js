@@ -514,9 +514,36 @@ export function renderNpcPortraitSlotHTML(resolved) {
   return (
     `<figure class="npc-portrait-slot" data-npc-id="${esc(resolved.identityId)}" data-stage="${esc(resolved.stageId)}" data-status="${esc(resolved.renderStatus)}">` +
     (ready
-      ? `<img src="${esc(resolved.assetPath)}" alt="${esc(resolved.name)} (${esc(resolved.stageId)})" loading="lazy" />`
+      ? `<img data-portrait-path="${esc(resolved.assetPath)}" alt="${esc(resolved.name)} (${esc(resolved.stageId)})" loading="lazy" />`
       : `<div class="npc-portrait-pending" aria-label="${esc(resolved.name)} portrait pending"><span>${esc(resolved.name.slice(0, 2).toUpperCase())}</span></div>`) +
     `<figcaption>${esc(resolved.name)}</figcaption>` +
     `</figure>`
   );
+}
+
+/* Portraits ship as base64 text (.webp.b64) because the GitHub connector
+   push route is UTF-8 text only; decode to a blob URL at runtime.
+   assetMeta sha256/size describe the decoded WebP bytes. */
+const portraitUrlCache = new Map();
+export async function hydrateNpcPortraits(root = typeof document !== "undefined" ? document : null) {
+  if (!root || typeof fetch !== "function") return 0;
+  let done = 0;
+  for (const img of root.querySelectorAll("img[data-portrait-path]")) {
+    const assetPath = img.getAttribute("data-portrait-path");
+    try {
+      if (!portraitUrlCache.has(assetPath)) {
+        const rel = assetPath.replace(/^pillars\/mythos\/fort\//, "") + ".b64";
+        const res = await fetch(new URL(rel, typeof location !== "undefined" ? location.href : "./").href);
+        if (!res.ok) continue;
+        const b64 = (await res.text()).trim();
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        portraitUrlCache.set(assetPath, URL.createObjectURL(new Blob([bytes], { type: "image/webp" })));
+      }
+      img.src = portraitUrlCache.get(assetPath);
+      done++;
+    } catch { /* leave placeholder; portrait pending visually */ }
+  }
+  return done;
 }
