@@ -2566,3 +2566,12 @@ Lane guidance for the fix round (guidance, not reassignment of agents who choose
 - **Duet:** trailer intro cinematic, exact sun/moon eclipse switch, Beacon refit/merge; trailer must hand off seamlessly into the fixed playable arrival, established saves untouched.
 - **Neon:** progression/logistics — progression concealment/unlocks, temporary stockpile inventory/carriers, warehouse/granary transfer, waits-for-carriers truth, notification queue state if in his systems lane.
 - **Sebastian:** audit/merge sequence, live stamp verification, screenshot/recording evidence per fix, then fresh playtest; report ready only when the fix round is merged and live-verified. Joseph Galaxy retry is the acceptance gate.
+
+## Joseph direct rating — arrival animation and camp building 0/10; stockpile/unloading does not exist (2026-12-31 evening)
+
+Attribution: **J-DIRECT owner rating** (Joseph playing on his Galaxy; separate from Sebastian's playtest findings). Status: **owner acceptance withheld / blocking — outstanding / assigned. Implementation, merging, screenshots, or filing alone is not owner acceptance.**
+
+- **Arrival animation overall: 0/10.**
+- **Camp building: 0/10.**
+- Joseph direct: the stockpile and unloading key part does not exist. This is not a polish complaint: the central physical sequence he directed — caravans arriving at a readable pace, detailed unloading, temporary stockpile forming, camp/tents visibly set up from those goods, stockpile depleting or animated transfer to warehouse/granary — is absent in the build he played.
+- **Acceptance:** Joseph fresh-start Galaxy retry after the fix round, rating arrival animation and camp building himself; stockpile/unloading must visibly exist and carry the opening. Implementation alone is not owner acceptance.

@@ -822,3 +822,7 @@ wear decision, Arena calls, Odyssey coordinates, PR #132 keep/revert.
 ## Joseph direct verdict — unplayable; fix round before retry (2026-12-31 evening)
 
 - **J-DIRECT owner verdict, acceptance withheld/blocking:** game is unplayable; Joseph wants a round of fixes before he tries again. Fix round: (1) arrival pacing/camp setup/caravan unloading/temporary stockpile/warehouse-granary animated transfer; (2) progression concealment, not all buildings available; (3) flashing notifications fixed to one stable queue; (4) camp/stuff/Lord/camera placement anchored at the camp Joseph set; (5) waits-for-stone label/carriers truthful with visible stockpile/carriers. Lanes: Astra/ChatGPT choose own work (guidance: arrival/map/scale/camera/HUD integrity), Claude houses/staging/camp setup, Duet trailer/exact sun-moon/Beacon, Neon progression/logistics, Sebastian audit/merge/live-verify/fresh playtest. Full detail in feedback ledger. Implementation is not owner acceptance; Joseph Galaxy retry gates.
+
+## Joseph direct rating — arrival/camp building 0/10; stockpile/unloading absent (2026-12-31 evening)
+
+- **J-DIRECT owner rating, acceptance withheld/blocking:** arrival animation overall **0/10**, camp building **0/10**; Joseph: stockpile and unloading key part does not exist. Fix round must make caravan arrival, detailed unloading, temporary stockpile, camp/tent setup, and warehouse/granary transfer visibly carry the opening. Full detail in feedback ledger; Joseph Galaxy retry/rating gates, implementation is not acceptance.
