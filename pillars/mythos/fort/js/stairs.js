@@ -7,7 +7,7 @@ import { MAT as M, tone } from "./build.js"; import { laneOf } from "./houseplan
 const DARK = "#553c28", OLD = "#6d4d34", TREAD = "#a07c54", LOG = "#5b3f2a", RAIL = .118, h1 = (n) => { const s = Math.sin(n * 127.1) * 43758.5453; return s - Math.floor(s); };
 export const inStair = (B, s, y, fn) => B.at(s.x, y, s.z, s.a, fn);
 /* the steps: for each [u, height, lane], lowest first. The landing is the last of the first flight, and the last of the second is the floor above */
-export const stepsOf = (s) => { const n = s.steps / 2, t = s.run / n, r = s.rise / s.steps, L = []; for (let i = 0; i < n; i++) L.push([-s.L / 2 + (i + .5) * t, (i + 1) * r, 0]); for (let i = n - 1; i > 0; i--) L.push([-s.L / 2 + (i + .5) * t, s.rise - i * r, 1]); return { L, t, r, n }; };
+export const stepsOf = (s) => { const n = s.steps / 2, t = s.run / n, r = s.rise / s.steps, L = []; for (let i = 0; i < n; i++) L.push([-s.L / 2 + (i + .5) * t, (i + 1) * r, 0]); for (let i = n - 1; i >= 0; i--) L.push([-s.L / 2 + (i + .5) * t, s.rise - i * r, 1]); return { L, t, r, n }; };
 const shade = (c, k) => tone(c, k);
 
 export function stairUp(B, s, { cut = 9, plain = false } = {}) {
