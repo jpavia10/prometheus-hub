@@ -1,3 +1,7 @@
+## 2026-12-31 · Sebastian · Neon PR19 catalog remediation (fort192)
+
+500 identities schema v2, 2,500 anchors audited, zero expanded-blocklist IP hits, name/gender/voice aligned, surname period-48 broken (3/412), 216 bio openings, .webp borderless square crop (Joseph delegated). Portraits unpaused after merge; 40/2,500 rendered. Priority 5 sculptural redo NOT done.
+
 ## 2026-12-31 · Sebastian · Neon PR18 forest species + living expansion (fort191)
 
 Beech/cedar rendered species, Woods.expand saplings persist/grow/clear, ghost contrast/fog. Constants registered provisional (33); expSeq collision guard. Sculptural visual redo NOT done (Astra inn/map/scale, Claude houses). Galaxy/Joseph visual acceptance owed.
