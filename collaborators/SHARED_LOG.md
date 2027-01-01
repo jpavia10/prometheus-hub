@@ -1,3 +1,4 @@
+## 2026-12-31 · Sebastian · Duet PR #419 rendering slide-again (fort199)
 ## 2026-12-31 · Claude · The Fort, stairs that make sense
 
 Joseph on the first ones: "These stairs are not logical." Now a stair goes up along one wall, turns on a landing in the corner and goes on along the other (`stairs.js`, `houseplan.js`). Looking in from above, the walls behind stand whole. Follows #396, #397, #399 and #400 (fort196) and puts the stairs right everywhere: the view, the walk, the furniture, the inspector, the phone page. [What is where](../docs/agents/handoffs/claude-houses.md). No rule, number or stamp changed. Not accepted by Joseph yet.
@@ -8,7 +9,7 @@ Joseph on the first ones: "These stairs are not logical." Now a stair goes up al
 
 ## 2026-12-31 · Sebastian · Duet stack PR #396/#397/#399/#400 (fort196)
 
-Joseph approved merge in order. Claude houses from one floor plan (any mix 1-3 storeys, bedrooms upstairs), Duet walk-by-plan up every stair, smaller pieces for small rooms/no empty landing, phone furniture page shows game's real plan. Merged onto fort195 main; conflicts only SHARED_LOG/ledger union-resolved. Beacon ten stages started by Duet separately; raid warning left for Astra #378 (not in this stack). Joseph phone acceptance owed.
+Joseph approved sequence after PR429. still.js shader-ending match hardened so cached ground picture slides again (fort194 kingdoms edge color had disabled it; ~2.3s to ~0.4s per picture no-GPU, Duet claim). Preserved alongside PR429 haze change. Joseph phone timing owed.
 
 ## 2026-12-31 · Sebastian · ChatGPT PR #404 independent kingdoms opt-in (fort194)
 
