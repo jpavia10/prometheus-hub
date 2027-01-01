@@ -8,6 +8,33 @@ are preserved — not sanitized into vague suggestions, nothing silently omitted
 Status per item: outstanding / assigned / implemented / verified / owner-accepted.
 Implementation alone is NOT owner acceptance.
 
+## Joseph — Direct · 2027-01-01 10:05 PST · stone struggle until quarry (fort218)
+
+- J-DIRECT verbatim: "What do you recommend. We can also make them struggle
+  and set up the economy to force you to collect stone randomly on the map
+  until you save enough for a quarry"
+- Sebastian recommendation (separate): struggle, do NOT raise starting
+  stone. Audit: loose gathering invisible at 0.72/min per spare person
+  (1.44/min after sawmill; 50-125 min to the 180 stone three homes need =
+  stall, not struggle); quarry tile 24 wood / zero stone / 9.6 stone/min,
+  four tiles ~38/min nominal, but GOALS taught homes three goals before
+  quarry and the later quarry gift was 280 stone.
+- Joseph approved landing fort218 (process fresh clone).
+- Implemented fort218 (implemented, NOT owner-accepted): quarry4 goal
+  "Lay four tiles of quarry" between lumber camp and homes, gift 80 stone;
+  later eight-tile gift reduced 280 -> 80; loose rate .18 -> .30 provisional
+  opening.loose_stone_rate (1.2/min per spare person, registry count 44);
+  stone stores breakdown exposes gatherer count + rate; stone shortage hint:
+  "Stone comes from a quarry — tiles cost only wood — or slowly from loose
+  stone your spare people gather."
+- Simulation test: gift80 + four quarry tiles at half nominal efficiency
+  reaches 180 stone in ~2.6 min (asserted <=10); loose-only with 2 spare
+  folk still >=30 min, so quarry remains the relief. Starting stone and
+  building costs unchanged.
+- Still owed: visible loose-stone collectors (walk to scattered stones,
+  hand-cap 2, carry home) — rate is exposed but animation is not yet
+  physical. Joseph Galaxy re-play/rating decides acceptance.
+
 ## Joseph — Direct Galaxy feedback · 2027-01-01 09:24-09:27 PST · beams/planks before sawmill, wood math, opening refined wood
 
 - J-DIRECT verbatim: "I don't understand how beams and planks are being

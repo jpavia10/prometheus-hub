@@ -1,5 +1,17 @@
 # FLEET CONTEXT — 2026-12-31 — read me
 
+## JOSEPH DIRECT — 2027-01-01 10:05 PST — STONE STRUGGLE UNTIL QUARRY (fort218)
+
+- J-DIRECT: make them struggle, collect stone randomly until quarry.
+  Sebastian recommended struggle over raising starting stone; Joseph
+  approved landing fort218.
+- fort218: quarry4 goal before homes (gift 80), later quarry gift 280->80,
+  loose rate .18->.30 provisional opening.loose_stone_rate exposed in stone
+  breakdown with gatherer count, shortage hint names wood-only quarry tiles.
+  Starting stone/costs unchanged. 180 stone sim <=10 min with 4 tiles;
+  loose-only still slow. Visible collectors still owed.
+- Implemented, NOT owner-accepted. Joseph Galaxy re-play decides.
+
 ## JOSEPH DIRECT GALAXY FEEDBACK — 2027-01-01 09:24 PST — PRE-SAWMILL BEAMS/PLANKS, WOOD MATH, REFINED START (fort217)
 
 - J-DIRECT: beams/planks were being created before any sawmill, slow trickle

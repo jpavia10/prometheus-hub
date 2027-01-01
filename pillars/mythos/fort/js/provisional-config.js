@@ -75,6 +75,19 @@ const REGISTRY = Object.freeze({
     status: PROVISIONAL_STATUS,
     awaitsDecision: "Joseph playtest of camp walking pace",
   },
+  "opening.loose_stone_rate": {
+    /* Joseph, 1 Jan 2027: struggle for stone until a quarry, starting stone
+       NOT raised. Spare folk gather loose stone at this rate (x FINE=4, so
+       1.2 stone/min per spare person, up from .18/0.72). It supplements the
+       quarry, never replaces it: loose-only to 180 stone still takes
+       30-75 min. Exposed in the stone stores breakdown so it is not
+       invisible production; visible collectors remain owed. */
+    value: 0.30,
+    unit: "stone_per_spare_person_per_minute_xFINE",
+    section: "Section 3",
+    status: PROVISIONAL_STATUS,
+    awaitsDecision: "Joseph playtest of loose-stone struggle pace before quarry (fort218)",
+  },
   "opening.camp_build_cost": {
     value: Object.freeze({ logs: 10, planks: 16, beams: 6, stone: 8 }),
     unit: "materials",

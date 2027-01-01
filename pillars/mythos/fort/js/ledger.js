@@ -538,7 +538,7 @@ export function supplyAdvice(R, r) {
       if (!h.weaver) return start("weaver","weaver","A weaver makes cloth from wool or hemp. A tailor sews it.");
       if (!h.tailor) return start("tailor","tailor","A tailor sews the weaver’s cloth into clothes.");
       return stock.cloth >= 6 ? "Check cloth deliveries to the tailor." : "Bring wool or hemp to the weaver for cloth.";
-    case "stone": return h.quarry ? "Check the quarry crew and stone deliveries." : start("quarry","quarry","Lay a quarry for stone.");
+    case "stone": return h.quarry ? "Check the quarry crew and stone deliveries." : start("quarry","quarry","Stone comes from a quarry — tiles cost only wood — or slowly from loose stone your spare people gather.");
     case "wood": return h.lumber ? "Check the lumber crew and timber deliveries." : start("lumber","lumber camp","Build a lumber camp for timber.");
     case "food": return h.farm ? "Check the harvest and food deliveries." : start("farm","field","Sow fields for food.");
     case "gold": return h.market ? "Check the market for goods to sell." : start("market","market","Build a market to sell goods.");
@@ -585,7 +585,8 @@ export function storeBreakdown(R, r, opts = {}) {
     pushItem("lime", res.lime || 0, cap.lime || 0, undefined, false);
     for (const k of STONE_EXTRA) if ((res[k] || 0) >= 1) pushItem(k, res[k], cap[k] || 0, undefined, false);
     const extras = items.filter((it) => it.key !== "stone" && it.amount >= 1).map((it) => `${it.amount.toLocaleString("en-US")} ${it.label.toLowerCase()}`);
-    kinds = extras.length ? `${Math.floor(res.stone || 0).toLocaleString("en-US")} rough stone, ${extras.join(", ")}` : "";
+    const loose = R.looseStone && R.looseStone.people > 0 ? `${R.looseStone.people} ${R.looseStone.people === 1 ? "person" : "people"} gathering loose stone, +${R.looseStone.perMin.toFixed(1)}/min` : "";
+    kinds = [extras.length ? `${Math.floor(res.stone || 0).toLocaleString("en-US")} rough stone, ${extras.join(", ")}` : "", loose].filter(Boolean).join(". ");
   } else if (r === "food") {
     if (R.pantry) R.pantry();
     const larderEntries = Object.entries(R.larder || {}).filter(([, v]) => v >= 1).sort((a, b) => b[1] - a[1]);
