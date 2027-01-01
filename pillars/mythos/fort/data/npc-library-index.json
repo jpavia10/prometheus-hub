@@ -48,7 +48,11 @@
         "npc_0120"
       ],
       "identityCount": 40,
-      "portraitSlots": 200
+      "portraitSlots": 200,
+      "renderedSlots": 200,
+      "qaPassedSlots": 200,
+      "totalRenderedBytes": 7933618,
+      "status": "rendered_qa_passed"
     },
     {
       "batchId": "batch-004",
