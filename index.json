@@ -2,6 +2,20 @@
  "about": "Visual review sets (tools/review/shoot.py via .github/workflows/visual-review.yml). Newest first.",
  "sets": [
   {
+   "label": "astra-fort-hearthvale-geography-20270101-2110",
+   "repo": "jpavia10/prometheus-hub",
+   "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/53200113937",
+   "before": {
+    "ref": "main",
+    "commit": "f96b9303ddc4ce43e48582eda0e6c44cbc710895"
+   },
+   "after": {
+    "ref": "astra/fort-hearthvale-geography",
+    "commit": "20f3c3390c60bfc22c1218e203ff6a02e5d20d06"
+   },
+   "taken": "2027-01-01T21:15:34Z"
+  },
+  {
    "label": "duet-fort-builders-20270101-2049",
    "repo": "jpavia10/prometheus-hub",
    "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/53197666585",
