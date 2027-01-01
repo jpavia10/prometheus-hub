@@ -1,3 +1,12 @@
+## LATEST — fort228 ready food + settler cow (2027-01-01, Joseph direct, not owner-accepted)
+
+Joseph direct: founders don't need unrefined wheat (no way to refine it yet); later settlers bring livestock (a cow) to help food balance if player slow, not founding nine.
+
+Implemented: provision wagon grain25/barley15 replaced with ready-to-eat bread45/eggs15/cooked beans15/apples20/honey15/fish-meat20 (130 food, 6 larder kinds) + cheese18/smoked18; camp bays/unload/hand caps/staging renamed eggs/beans, ASFOOD eggs/beans kinds. Later live arrivals (villagers.came, never founding fill) lead a cow in when food tight (hungry, food rate negative, or food < 6/folk provisional): cow walks in arrival scene behind party, chronicle mentions her, Realm.livestock persists in save, census milk/food +0.55/min per cow grazing pasture (first on common), slaughterCow() yields meat24 into stores. Tests settler-arrival+first-light+camp-raising 31/31. Stamp/cache fort228. Not owner-accepted; Astra PR #476 rebase onto fort228.
+
+
+---
+
 ## LATEST — fort227 opening (2027-01-01, Sebastian covering, Joseph direct, not owner-accepted)
 
 # Astra — fort227 opening update (Sebastian covering, 2027-01-01)

@@ -447,7 +447,7 @@ export class OpeningFoundingController {
     if (this.stagingTransferredToStores || this.phase !== "camp_complete") return {};
     const moved = {};
     const stagingKey = { kind: "yard", id: "temp_staging" };
-    const commodities = ["logs", "wood", "stone", "food", "grain", "barley", "fruit", "honey", "meat", "cheese", "smoked", "clothes", "cloth", "tools", "iron", "gold", "planks", "beams", "firewood", "leaf"];
+    const commodities = ["logs", "wood", "stone", "food", "eggs", "beans", "fruit", "honey", "meat", "cheese", "smoked", "clothes", "cloth", "tools", "iron", "gold", "planks", "beams", "firewood", "leaf"];
     for (const c of commodities) {
       const qty = this.ledger.locationQty(stagingKey, c);
       if (qty > 0) {
@@ -641,7 +641,7 @@ export class OpeningFoundingController {
       }
     }
     const stagingTotals = {};
-    for (const c of ["logs", "stone", "food", "grain", "barley", "fruit", "honey", "meat", "cheese", "smoked", "clothes", "cloth", "tools", "wood", "iron", "gold", "planks", "beams", "firewood", "leaf"]) {
+    for (const c of ["logs", "stone", "food", "eggs", "beans", "fruit", "honey", "meat", "cheese", "smoked", "clothes", "cloth", "tools", "wood", "iron", "gold", "planks", "beams", "firewood", "leaf"]) {
       const q = this.ledger.locationQty({ kind: "yard", id: "temp_staging" }, c);
       if (q > 0) stagingTotals[c] = q;
     }

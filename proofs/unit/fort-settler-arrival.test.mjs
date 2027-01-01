@@ -66,3 +66,20 @@ test("reload neither farms supplies nor loses the travelling party", () => {
   assert.equal(p2.news.filter((e) => e.k === "came").length, 0, "no supplies farmed on reload");
   void r2;
 });
+
+test("later settlers bring a cow when food is tight, never at founding; she gives food and meat", () => {
+  const [r, p] = town(some());
+  assert.equal(r.livestock || 0, 0, "founding fill brings no cow");
+  r.res.food = 0; r.hungry = true; r.census();
+  const foodRate0 = r.rate.food;
+  p.family(p.L[0].h, 3);
+  assert.ok(p.news.some((e) => e.k === "came" && e.cow === 1), "arrival led a cow in");
+  assert.equal(r.livestock, 1);
+  assert.ok(p.arrivalScene.cow === 1, "cow walks in the arrival scene");
+  assert.ok(p.log.some(([, t]) => /cow/.test(t)), "chronicle mentions the cow");
+  r.census(); assert.ok(r.rate.food > foodRate0, "cow milk/food eases the balance");
+  const save = JSON.parse(JSON.stringify(r.save(T0)));
+  const [r2] = town(some(), save); assert.equal(r2.livestock, 1, "cow persists in save");
+  const foodBefore = r.res.food, meat = r.slaughterCow();
+  assert.ok(meat > 0 && r.livestock === 0 && r.res.food > foodBefore, "slaughter yields meat into stores");
+});

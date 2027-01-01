@@ -82,7 +82,7 @@ test("a legacy half-built camp keeps every remaining wagon unit in the stockpile
   const half = OpeningFoundingController.fromJSON(s, { world: world() });
   assert.equal(half.phase, "camp_complete"); assert.ok(half.wagons.every((w) => !Object.values(w.manifest).some((q) => q > 0)));
   assert.deepEqual(half.summary().remainingOnWagons, {});
-  for (const [g, n] of Object.entries({ logs: 154, planks: 147, beams: 128, stone: 66, food: 40, grain: 25, barley: 15, fruit: 20, honey: 10, meat: 20, cheese: 18, smoked: 18, clothes: 18, cloth: 18, firewood: 20, leaf: 180, iron: 12, gold: 25 }))
+  for (const [g, n] of Object.entries({ logs: 154, planks: 147, beams: 128, stone: 66, food: 45, eggs: 15, beans: 15, fruit: 20, honey: 15, meat: 20, cheese: 18, smoked: 18, clothes: 18, cloth: 18, firewood: 20, leaf: 180, iron: 12, gold: 25 }))
     assert.equal(half.ledger.locationQty({ kind: "yard", id: "temp_staging" }, g), n, g);
   assert.equal(half.ledger.checkConservation().ok, true); assert.equal(half.ledger.violations.length, 0);
 });

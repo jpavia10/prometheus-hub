@@ -49,10 +49,10 @@ test('A new town owns only what came off its wagons, including after a reload', 
   assert.deepEqual(r.w.camp,r.opening.depot());
   assert.ok(Math.hypot(r.w.camp[0]-2499.5,r.w.camp[1]-2494.5)<1.5);
   assert.equal(r.goal().id,'wood');
-  assert.equal(r.res.food,130) /* Joseph 1 Jan 2027: a varied table — bread40 + wheat25 + barley15 + apples20 + honey10 + fish/meat20 */;
+  assert.equal(r.res.food,130) /* Joseph 1 Jan 2027: a varied table — bread45 + eggs15 + cooked beans15 + apples20 + honey15 + fish/meat20, no unrefined grain */;
   assert.equal(r.res.cheese,18); assert.equal(r.res.smoked,18);
   assert.equal(r.res.clothes,18); assert.equal(r.res.cloth,18) /* spare clothes + blanket cloth for 12+ people */;
-  r.pantry(); assert.deepEqual(Object.fromEntries(Object.entries(r.larder).map(([k,v])=>[k,Math.round(v)])),{bread:40,wheat:25,barley:15,fruit:20,honey:10,fish:20});
+  r.pantry(); assert.deepEqual(Object.fromEntries(Object.entries(r.larder).map(([k,v])=>[k,Math.round(v)])),{bread:45,eggs:15,beans:15,fruit:20,honey:15,fish:20});
   assert.ok(r.kinds()>=5,'food variety kinds');
   assert.equal(r.res.firewood,20);
   assert.equal(r.res.leaf,180) /* Joseph 1 Jan 2027: founders bring a generous smokeleaf supply, unloaded by hand like the food */;

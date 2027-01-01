@@ -1,3 +1,9 @@
+## 2027-01-01 — Sebastian · fort228 ready food, settler cow
+
+Joseph direct: founders don't need unrefined wheat (no way to refine it yet); later settlers bring livestock (a cow) to help food balance if player slow, not founding nine.
+
+Implemented: provision wagon grain25/barley15 replaced with ready-to-eat bread45/eggs15/cooked beans15/apples20/honey15/fish-meat20 (130 food, 6 larder kinds) + cheese18/smoked18; camp bays/unload/hand caps/staging renamed eggs/beans, ASFOOD eggs/beans kinds. Later live arrivals (villagers.came, never founding fill) lead a cow in when food tight (hungry, food rate negative, or food < 6/folk provisional): cow walks in arrival scene behind party, chronicle mentions her, Realm.livestock persists in save, census milk/food +0.55/min per cow grazing pasture (first on common), slaughterCow() yields meat24 into stores. Tests settler-arrival+first-light+camp-raising 31/31. Stamp/cache fort228. Not owner-accepted; Astra PR #476 rebase onto fort228.
+
 ## 2027-01-01 — Sebastian · fort227 varied table, clothes/blankets, stockpile goal, 4x4 quarry
 
 Joseph direct: original settlers more variety of food; spare clothes/blankets at least 12 population, transported from temporary stockpile into each house as built, winter necessities, beyond threshold shortage prompts sheep/wool/cloth/tailor; opening goal temporary stockpile into proper places (lumber, sawmill, houses, granary, warehouse, quarry) all off ground, flexible order, completion visible; stone enough lumber+sawmill+4x4 quarry at least, not three houses.
