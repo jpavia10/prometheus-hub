@@ -2191,6 +2191,19 @@ Note: filed at the detail level supplied in the batch summaries, expanded only i
 - **Sawmill fire is the best event system** — fire #3 rendered with visible flames/smoke and 15 people running a bucket line from the well, consistently the strongest event in the game (continuing Batches 6, 16): visible people doing the physical task, exactly the specified simulation. Preserve as the template for raid combat visibility.
 - **A real fort town is forming** — at the render zoom the wall ring, gate, barracks, market, houses, and warehouse read as a genuine fortified settlement, pop 25, stone 4,072–4,179 (+74–79/min), iron ~479–482, gold ~536–538, food ~1,076–1,192, wood recovering to 326. The built result rewards the grind; the defects are guidance, state consistency, and camera/render reliability around it, not the town itself.
 
+## Joseph direct — cinematic trailer becomes the Fort intro cinematic (2026-12-31)
+
+Attribution: **J-DIRECT** (Joseph, 2026-12-31 18:43 PST: "I want that cinematic that you made to be the intro cinematic for this game it was really good.")
+Status: **outstanding / assigned — implementation is not owner acceptance. Filing only; do not implement/merge the cinematic integration yet.**
+
+- **The asset:** `workspace/your_files/mythos-fort-trailer.mp4` — the 54-second cinematic Mythos Fort trailer Joseph rated A+ ("giving me the chills") on 2026-12-30: mixed refugees arrive by wagons, found camp, grow a town, spread influence to neighboring lands, attract the corrupt king's attention, end as a fortified city under "MYTHOS FORT — Build. Endure. Become more powerful than them." Joseph now directs that this cinematic be the game's intro cinematic, not only a trailer.
+- **When it plays:** on new game / first launch, as the opening beat before playable founding — the emotional arrival the intro playtest found missing (Batch 1: dashboard hard-cut, stuff already on the map, no cinematic). It sets up the refugee story, then hands off to play.
+- **Skip and replay:** always skippable (visible skip control from the first seconds, no forced 54s watch), and replayable later from a menu/help surface so returning players can rewatch without starting a new town.
+- **Asset delivery:** ship a compressed streaming asset, not the current ~49MB file in the service-worker precache. Encode for phone playback (progressive/streaming, poster frame, sensible bitrate/resolution for the S24 Ultra), load on demand for new-game/first-launch and replay, and keep it out of the precache so install/update size and first load do not regress. Offline behavior must degrade gracefully (skip straight to playable arrival if the asset is unavailable).
+- **Transition into play:** the cinematic ends by transitioning into the PR #429 "First Light" playable arrival — wagons traveling the woodland track, clearing choice, visible unloading into stockpiles, tent raising — so film and game read as one continuous arrival, not a video followed by an unrelated dashboard. No full HUD/chrome over the cinematic; HUD reveals as play begins.
+- **Established saves:** never forced. Existing towns/saves load straight into the game as today; the cinematic is new-game/first-launch (plus voluntary replay) only, and must not reset, gate, or delay access to an established save.
+- **Acceptance:** Joseph plays a fresh start on his Galaxy: cinematic plays, skip works, replay works, transition into playable arrival is seamless, established save is untouched, and phone load/performance does not regress. Implementation or merging alone is not owner acceptance.
+
 ## Joseph approved: six-species magical roster for remaining identities (2026-12-31) — J-DIRECT
 
 Attribution: **J-DIRECT** — Joseph approved Neon's proposed catalog rework on 2026-12-31 ("Approve 6-species roster, proceed PR23 then Batch004"). The roster/counts below are Neon's proposal as approved by Joseph; approval is direction to proceed, not owner acceptance of rendered portraits.
@@ -2217,3 +2230,17 @@ Status: **approved / assigned Neon — PR #23 catalog rework first, then PR #24 
 - **Five-stage aging/greying:** child (8) → teenager (15) → young adult (24) → adult (40, full natural color/glow, zero premature greying) → old age (68, silver-white/frosted hair plus species-native weathering: Cinderkin horn ridges/patina, Ashkin mineral veining, Tuskkin ringed tusks, Aetherborn softer glow, Tidekin silvered fin edges). Child/teen modest, same person aging, thumbnail-readable at 128px.
 - **WebP discipline:** borderless 512×512, hard cap 45,000 B/portrait, average back from Batch 003's ~39.7 KB toward ~35 KB (start q=80, calmer painterly backdrops).
 - **Sequence:** PR #23 catalog rework for Sebastian audit, then PR #24 Batch 004. Priority 5 sculptural building mesh redo remains Astra/Claude work and is not claimed complete by this approval.
+
+## Joseph direct — full-quality intro cinematic on Drive for game integration (2026-12-31)
+
+Attribution: **J-DIRECT** — Joseph directed a full-quality upload so somebody can put the cinematic into the game properly.
+Status: **outstanding / assigned — source asset ready for integration; implementation is not owner acceptance.**
+
+- **Asset:** `Mythos Fort intro cinematic full quality.mp4`
+- **Drive ID:** `14ynfencrSxaxCJe3pEbXIrW_7NR62Bih`
+- **Drive link:** https://drive.google.com/file/d/14ynfencrSxaxCJe3pEbXIrW_7NR62Bih/view?usp=drivesdk
+- **Location:** Sebastian folder on Google Drive.
+- **Size:** 50543880 bytes.
+- **MD5:** `15c4bc23e9da1b67e3d4fd170bf3c9c7` — verify this checksum after downloading, before encoding or integrating.
+- **Use:** this is the full-quality source for the Fort intro cinematic directed in the cinematic-intro section above. Whoever integrates it should derive the compressed, phone-friendly streaming encode from this source (poster frame, on-demand load, visible skip, menu replay, graceful offline fallback, seamless handoff into playable arrival, established saves never forced) rather than shipping or service-worker-precaching the full-quality file as-is.
+- **Acceptance:** unchanged — Joseph fresh-start play on his Galaxy (plays, skips, replays, seamless handoff, established save untouched, no load/performance regression). Uploading, encoding, implementing, or merging alone is not owner acceptance.
