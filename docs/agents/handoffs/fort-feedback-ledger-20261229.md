@@ -1928,7 +1928,7 @@ Attribution: **J-DIRECT** (typed in Claude's chat, with a picture of #396's smal
 > Do the staging site is ok that seems like a good use of resources next
 
 - **Stairs.** What was wrong: one straight flight, as steep as a ladder (54 degrees), that ended in a corner and rose above the cut walls into the air. Now: up along one wall, a landing in the corner, on along the other, at 39 degrees, in every house, in the view from above and in the walk. Status: **rebuilt, in a pull request (`claude/fort-stairs`, contains #396, #397, #399, #400); not merged, not live, not accepted by Joseph.**
-- **Building site.** His go-ahead for the staging ground and the builders who use it (`claude/fort-builders`). Status: **outstanding / assigned Claude, after the stairs.**
+- **Building site.** His go-ahead for the staging ground and the builders who use it (`claude/fort-builders`). Status: **in a pull request (`claude/fort-staging`, on top of the stairs); not merged, not live, not accepted by Joseph.** It also answers part of "waits invisible" (Batches 2 to 5): when a load is missing, the builders walk to its empty place and wait there.
 
 ## Sebastian playtest findings — Batches 2–5, continued play (2026-12-31)
 

@@ -1,6 +1,6 @@
 # Claude · Building sites: a staging ground, and builders who use it
 
-For Sebastian to integrate. Joseph, 30 December, 11:24: "Construction staging and use needs improvements." Candidate, not accepted by Joseph.
+For Sebastian to integrate. Joseph, 30 December, 11:24: "Construction staging and use needs improvements." On 31 December, 16:08, he gave his go-ahead to finish it: "Do the staging site is ok that seems like a good use of resources next". Stands on the new houses (#415). Not accepted by Joseph yet.
 
 ## What he sees
 
@@ -11,10 +11,13 @@ For Sebastian to integrate. Joseph, 30 December, 11:24: "Construction staging an
 
 No delivery rule, cost, time or `haul.js` line is changed. A test builds the same house with and without anybody looking, and it takes the same number of steps.
 
+- **Timber looks like timber.** The stacks were dark blocks. Beams and planks are pale now, piece beside piece, with the ends the saw has left. They look the same in the store, on the cart and at the site.
+- **Trodden ground.** The earth under the stacks is bare, and no grass grows up through them or round the building while it goes up.
+
 ## Files
 
-New: `js/sitekit.js` (**add it to the shell list in `sw.js`**), `proofs/unit/mythos-fort-staging.test.mjs` (15 tests).
-Changed: `site.js`, `sites.js`, `site-worker.js`, `raising.js` (which wall plate is hoisted: not one behind the stacks), `army-gl.js` (poses 55 to 59, one block).
+New: `js/sitekit.js` (in the shell list of `sw.js`), `proofs/unit/mythos-fort-staging.test.mjs` (15 tests).
+Changed: `site.js`, `sites.js`, `site-worker.js`, `raising.js` (which wall plate is hoisted: not one behind the stacks), `army-gl.js` (poses 55 to 59, one block), `stockyard.js` and `traffic.js` (how a plank and a beam are drawn), `scene.js` (one condition: no tufts where a site says the ground is bare).
 
 ## Overlap
 
@@ -44,15 +47,13 @@ The whole Fort set: 1,205 tests. `mythos-fort-indoors.test.mjs` is killed on thi
 Pictures are in `artifacts/screenshots/builders/`.
 
 - **Cottage, footing and frame:** pieces still settle into place with nobody beside them (`after-close-up-builders.webp`, second to fourth frame). A cottage takes 21 seconds with two builders, which is five places of work for some 220 parts.
-- **Cottage and small house:** mortar and the trestles are set up, but there is seldom time to use them.
+- **Cottage and small house:** mortar and the trestles are set up, but there is seldom time to use them. With the new houses it is seldomer still: in the eleven buildings of the test one timber is cut and then carried to the wall. The test asked for more than three before the houses changed, and asks for one now.
 - **Cart unloading, every site:** the load still glides from the cart to the stack by itself in two seconds. The distance is short now, but no hands are on it (`before-after-cart-unloading.webp`).
-- **Town hall stacks:** beams and bricks are dark blocks with little depth (`before-after-hall-10-40-70-95.webp`).
 - **Town hall roof:** the rafters rise along the whole roof in about three seconds, with nobody up there.
 - **Upgrade from a one-tile house to an L:** the old house is gone by an eighth of the way through the job.
 - **Finished cottage:** the thatch changes when the site hands over to the finished model, and dark gaps show between its courses.
 - **At the store** they are gone at the door, all at once. Nobody opens it.
 - **Night:** they work without a lantern and are hard to see.
-- **Grass** grows up through the stacks.
 - **A street at the door:** the stacks lie across the street, so the crew crosses it.
 
 ## What I would rebuild, not patch

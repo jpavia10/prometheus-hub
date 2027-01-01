@@ -1,3 +1,7 @@
+## 2026-12-31 · Claude · The Fort, building sites with a staging ground
+
+Joseph: "Do the staging site is ok that seems like a good use of resources next". Every material has its own staked place beside the building, builders fetch each piece from there, and wait by the empty place when a load is missing. Timber looks like timber, the ground under it is trodden. [What is where, and what is still weak](../docs/agents/handoffs/claude-builders.md). On top of #415. No rule, cost, time or stamp changed. Not accepted by Joseph yet.
+
 ## 2026-12-31 · Claude · The Fort, stairs that make sense
 
 Joseph on the first ones: "These stairs are not logical." Now a stair goes up along one wall, turns on a landing in the corner and goes on along the other (`stairs.js`, `houseplan.js`). Looking in from above, the walls behind stand whole. Contains #396, #397, #399 and #400 with the stairs put right everywhere: the view, the walk, the furniture, the inspector, the phone page. [What is where](../docs/agents/handoffs/claude-houses.md). No rule, number or stamp changed. Not accepted by Joseph yet.
