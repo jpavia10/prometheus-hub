@@ -46,11 +46,11 @@ export class Crowd {
   part(role, ...likes) {
     const V=this.realm && this.realm.people;
     if(!V)return undefined;
-    if(this.cast===undefined || this.castOf!==V.stamp){
+    const castKey=V.stamp+":"+(V.arrivalScene && (this.realm.t||0)-V.arrivalScene.at<45 ? V.arrivalScene.at : ""); if(this.cast===undefined || this.castOf!==castKey){
       const old=this.cast, jobs=this.castJobs;
-      this.castOf=V.stamp;
+      this.castOf=castKey;
       this.cast=new Map();
-      this.free=new Set(V.L.filter(p=>p.m<=0 && V.age(p)>=4));
+      const arriving=V.arrivalScene && (this.realm.t||0)-V.arrivalScene.at<45 ? new Set(V.arrivalScene.ids) : null; this.free=new Set(V.L.filter(p=>p.m<=0 && V.age(p)>=4 && !(arriving&&arriving.has(p.id))));
       // A villager is the same object after a job change. An old part must
       // not keep the woodcutter from appearing at the mill after a transfer.
       this.castJobs=new Map();
@@ -103,6 +103,11 @@ export class Crowd {
     for (const k of ["sheep", "cow"]) { const l = B[k].list, A = l.A, Q = l.B; for (const m of B[k].meshes) m.visible = z < 16 && l.n > 0; if (z >= 16) for (let i = 0; i < l.n; i++) { const q = i * 4, sd = Q[q + 1], x = (A[q] + A[q + 2]) / 2, y = (A[q + 1] + A[q + 3]) / 2; if (!shown(V.project(x, Q[q], y), 40)) continue; for (let j = 0; j < (k === "sheep" ? 2 : 1); j++) { const s1 = fr(sd + j * .381), w = strolls(x, y, 1.1, s1, t, .25 + .5 * night); beast(T, V, this.L, k === "cow" ? s1 < .7 ? "cow" : "goat" : s1 < .12 ? "ram" : s1 < .3 ? "goat" : "sheep", w.x, w.y, w.a, w.act, w.ph, s1, size * (j ? .84 : 1)); } } }
     /* his own people, carrying what they make to the stores and going about */
     if (this.realm) { const R = this.realm, T0 = R.w.town(); if (this.town0 !== T0 || this.folk0 !== (R.folk >> 2)) { this.town0 = T0; this.folk0 = R.folk >> 2; this.due = this.trips ? t + 1.2 : t; } if (this.due !== undefined && (t >= this.due || t < this.due - 2)) { this.due = undefined; this.trips = errands(T0, (x, y) => { const k = R.look(x, y); return k === 0 || k === 4; }, Math.max(3, Math.min(40, Math.round(R.folk * .6))), R.looseStone ? R.looseStone.people : 0); /* what is made is really carried now (haul.js); only the visits are still by the clock */ if (R.haul && !R.instant) this.trips = this.trips.filter((e) => !e.load || e.gather); } if (night < .85) for (const [i, e] of (this.trips || []).entries()) { if (fr(e.sd * 41.3) > awake) continue; const man = e.load ? this.part("t" + i, (p) => p.w === e.b, idle) : this.part("t" + i, (p) => p.h === e.b && !p.w, (p) => p.h === e.b, (p) => !p.w); if (man === null) continue; const w = whereabouts(e, t), h = this.L.heightAt(w.x, w.y) + .02; if (!shown(V.project(w.x, h, w.y))) continue; const s2 = fr(e.sd * 57.3), who = e.load ? s2 < .5 ? "man" : s2 < .75 ? "bearded" : "farmer" : s2 < .5 ? "woman" : s2 < .8 ? "man" : "farmer"; put(who, w.x, w.y, h, Math.atan2(w.dx, w.dy), w.going ? w.full ? 6 : 1 : 0, w.going ? w.walked * 26 : t, e.sd, CLOTH[Math.floor(fr(e.sd * 23.9) * CLOTH.length)], w.full ? [e.load] : null, !e.load && fr(e.sd * 19.3) < .18 ? .66 : 1, man || null); } }
+    /* fort223: new settlers are seen arriving — party walks in from off-map
+       (wagon behind them by road, from the dock by boat), in lanes so nobody
+       overlaps, then unloads at their home. Supplies already booked once in
+       villagers.came(); this is the physical event the books summarize. */
+    if (V0 && V0.arrivalScene && this.realm) { const A = V0.arrivalScene, age = (this.realm.t || 0) - A.at; if (age >= 0 && age < 45) { const party = A.ids.map((id) => V0.by(id)).filter(Boolean); if (party.length) { const dest = V0.at(party[0]), centre = V0.camp || dest; let dx = dest[0] - centre[0], dy = dest[1] - centre[1]; const dl = Math.hypot(dx, dy) || 1; dx = dl > 1 ? dx / dl : 1; dy = dl > 1 ? dy / dl : 0; const walk = clamp(age / 35), ease = walk * walk * (3 - 2 * walk), dist = 16 * (1 - ease), px = -dy, py = dx, heading = Math.atan2(-dx, -dy); party.forEach((p, i) => { const lane = (i - (party.length - 1) / 2) * .42, back = Math.floor(i / 3) * .55, x = dest[0] + dx * (dist + back) + px * lane, y = dest[1] + dy * (dist + back) + py * lane, h = this.L.heightAt(x, y) + .02; if (!shown(V.project(x, h, y), 60)) return; const adult = V0.age(p) >= 14; put(adult ? (p.s ? "woman" : "man") : "woman", x, y, h, heading, walk < 1 ? 1 : 5, walk < 1 ? age * 7 + i : t * 2.4 + i, fr(p.id * .377), CLOTH[p.id % CLOTH.length], adult ? ["carrysack"] : null, adult ? 1 : .66, p); }); if (A.mode !== "boat") { const wx = dest[0] + dx * (dist + 1.6), wy = dest[1] + dy * (dist + 1.6), wh = this.L.heightAt(wx, wy); if (shown(V.project(wx, wh, wy), 60)) { T.push(T.kit("wagon"), [wx, wh, wy, heading], [0, .5, 0, big]); T.push(T.under, [wx, wh, wy, .30 * big], [.42, 0, 0, 0]); } } } } }
     /* active opening refugee convoy in 3D, or founded camp at chosen clearing (exact 9 settlers, 3 wagons) */
     const drewOpening = drawOpeningConvoy(this, T, size, big, t, put, shown);
     const campAt = CAMP.campOrigin(this.realm?.opening);

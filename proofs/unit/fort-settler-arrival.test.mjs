@@ -41,6 +41,7 @@ test("housing vacancy triggers travel, not instant fill; arrival unloads supplie
   assert.ok(came.length >= 1 && came[0].goods && came[0].goods.food > 0);
   assert.ok(r.res.food > food0, "arrival supplies in stores");
   assert.ok(p.log.some(([, t]) => /came by caravan/.test(t)), "chronicle says how they came");
+  assert.ok(p.arrivalScene && p.arrivalScene.mode === "caravan" && p.arrivalScene.ids.length >= 1 && p.arrivalScene.goods.food > 0, "visible walk-in scene carries party, mode and supplies");
 });
 
 test("a dock means they come by boat", () => {
