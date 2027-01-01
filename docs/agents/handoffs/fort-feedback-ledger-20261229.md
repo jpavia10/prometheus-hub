@@ -2590,6 +2590,56 @@ Attribution: **SEB independent playtest findings** (separate from Joseph direct 
 - **Screenshots:** https://drive.google.com/file/d/16AmLqZAeVTJkIGIyYSfusmMInPTI2Lhc/view?usp=drivesdk (906076 bytes, MD5 `df11c9122851a58b3c21e9be6a31d8e0`) and https://drive.google.com/file/d/122jvreFFNQalwccdQV3SE0m-yINn3PkC/view?usp=drivesdk (2205957 bytes, MD5 `be2fa4c46019ef7b52dae85a04b8ce71`).
 - **Acceptance:** Sebastian fresh playtest after fix round plus Joseph Galaxy retry/rating. Implementation alone is not owner acceptance.
 
+## Sebastian fresh playtest Batch 2 — raid ETA, gold drain, stockpile/warehouse, gate, queue, floors, beds, fog (2026-12-31 evening)
+
+Attribution: **SEB independent playtest findings** (separate from Joseph direct feedback above). Status: **outstanding / assigned — implementation, merging, screenshots, or filing is not owner acceptance. Joseph Galaxy retry after the fix round remains the acceptance gate.**
+
+Severe findings:
+
+- **Raid ETA lies / raid pacing:** raid warning ETA exceeded 10 minutes of real play while the raid was supposedly imminent — warning/countdown does not match raider travel/arrival, so the player cannot judge prep time. Combined with Batch 1 (raid about 8 minutes in at pop 9, no defense taught), early raid timing and ETA truth both need fixing: honest ETA from actual raider position/speed, warning only when arrival is genuinely near, prep window matched to slower building times.
+- **Gold drain / Train no-op:** gold drained silently during the opening with no visible cause (no payday, tax, or purchase event shown), and Train actions consumed/took gold or appeared to act while producing no soldier — a paid no-op. Every gold movement needs a visible physical cause and ledger entry; Train must either train (named person, time, equipment) or refuse with the blocking reason before taking anything.
+- **Stockpile → warehouse transport absent:** after warehouse construction, the founding temporary stockpile did not visibly deplete or transfer — no carriers moving goods stockpile → warehouse (or granary for food), matching Joseph's direct verdict that stockpile/unloading does not exist. Required: animated carrier transfer, stockpile visibly shrinking and disappearing, warehouse/granary visibly filling; HUD numbers follow the physical goods, never precede them.
+- **Gate instant:** gate construction completed instantly / without staged material delivery and builder work, breaking the physical construction law every other building now follows (staging ground, carried pieces, builders present). Gate (and wall segments) must stage, carry, and build piece by piece like houses.
+- **Queue component deadlock:** build queue stalls on component shortages (beams/planks) with no truthful explanation of what is missing, where it comes from, or who is fetching it — continuation of Batch 1 sawmill/beams chicken-and-egg. Queue must show delivered/needed per component, source building, carrier state, and ETA; opening manifests must not soft-lock.
+- **Floor dialog "null":** floors/building dialog renders literal "null" text to the player — dev placeholder leaking into UI. Audit all dialogs for null/undefined rendering; show real floor/room data or hide the row.
+- **Beds accounting:** bed counts do not reconcile with houses/population shown (beds claimed vs settlers housed mismatch), so housing pressure cannot be judged. Census, house cards, and HUD beds must agree, with who sleeps where.
+- **Fog / visual:** night/fog rendering washes the town to grey-brown murk; buildings, people, and stockpiles lose readability at normal zoom, compounding the camera-empty problem. Fog must read as atmosphere over a legible town, not erase it; lantern/window light should carry night readability.
+
+Positives to preserve:
+
+- **Farm:** field placement and crop growth read clearly and give the opening a working food path.
+- **Quarry:** quarry placement/output legible; stone income understandable.
+- **Cottage:** cottage build and proportions read as a home; good opening housing exemplar.
+- **Stairs:** visible stair flights and climbing read correctly in houses (Claude stairs work showing in play).
+- **Palisade:** palisade ring placement/enclosure reads as a real defensive perimeter.
+- **Warehouse:** warehouse building itself reads as storage; the missing piece is transport into it, not the building.
+- **Undo:** undo reliably reverses placement mistakes — keep it prominent in the opening.
+
+- **Screenshots:** https://drive.google.com/file/d/1t2eIg34UresTM3jahi8n1Fa3M7YQgOdM/view?usp=drivesdk (843744 bytes, MD5 `5ca08c87ab59f9adcf489113fad21b17`), https://drive.google.com/file/d/1AT8BbtVJC7JCpjYQWV0G6Ugn8tEv0RKF/view?usp=drivesdk (994053 bytes, MD5 `4fb05cabd373716a542c3764501a7b26`), https://drive.google.com/file/d/1BOrBXnAlraUDZ7TAcwwwGlN8evwxB-XK/view?usp=drivesdk (1382776 bytes, MD5 `f5c1413b74259d754e008dff3b017892`).
+- **Acceptance:** Sebastian fresh playtest after fix round plus Joseph Galaxy retry/rating. Implementation alone is not owner acceptance.
+
+## Sebastian fresh playtest Batch 3 — raid unresolved, gold/traders, market beams, beds, costs, UI stack, wall/gate (2026-12-31 evening)
+
+Attribution: **SEB independent playtest findings** (separate from Joseph direct feedback above). Status: **outstanding / assigned — implementation, merging, screenshots, or filing is not owner acceptance. Joseph Galaxy retry after the fix round remains the acceptance gate.**
+
+Severe findings:
+
+- **Raid unresolved:** the early raid still does not resolve into a readable outcome — no clear fight, result, casualties, loot, or report the player can act on. Combined with Batch 1 (raid about 8 minutes in at pop 9, no defense taught) and Batch 2 (ETA lies), raids need honest warning/ETA, visible approach and fight, and a truthful outcome report; no invisible resolution.
+- **Gold / traders drain:** gold keeps draining through trader/market activity with no visible physical cause the player can audit — no stall trade, caravan arrival, payday, or ledger entry explaining the movement. Every gold change needs a visible event and a ledger line; traders must physically arrive, trade at a stall, and depart.
+- **Market waits for beams (202):** market construction stalls "waits for beams" with 202 beams in stores — the waits-for label again contradicts stored inventory, with no carrier count, source, or ETA shown. Waits-for labels must name the real blocker (carrier, staging capacity, component subtype) with delivered/needed and who is fetching.
+- **Beds 9 with 3 homes:** after three homes stand, beds still read 9 — new houses are not registering beds/housing capacity, so housing pressure and migrant readiness cannot be judged. House completion must add its beds immediately and census/HUD/house cards must reconcile (continuation of Batch 2 beds accounting).
+- **Cost inflation:** building costs inflate/escalate beyond the card price during the opening, so the player cannot plan the camp → lumber → sawmill → homes chain against shown prices. Card price must equal charged price, or any escalation must be shown on the card before placement with its reason.
+- **UI stack / stamp absent:** notification and objective UI stacks/overlaps on phone width, and no build stamp (DEPLOY_STAMP) is visible anywhere in the UI, so neither player nor tester can confirm which build is live. One stable notification queue, no stacking over HUD/objectives, and a visible build stamp in help/about or HUD.
+- **Wall/gate proportion, enclosure cosmetic:** wall and gate proportions read wrong against houses/people (gate/wall scale and thickness do not match the settlement), and enclosure reads cosmetic — closing a ring does not visibly change safety/defense state or get credited truthfully. Wall/gate must match unified scale, and enclosure must be a real, legible state (counted, credited in defense, shown to the player).
+
+Positives to preserve:
+
+- **Treasury goal chain:** the treasury/objective chain guides the opening sequence clearly when it updates truthfully — keep the chain, fix its inputs.
+- **Market ghost:** market placement ghost reads clearly as a market footprint/silhouette — good placement exemplar; the stall is in delivery truth, not the ghost.
+
+- **Screenshot:** https://drive.google.com/file/d/1WLL-Z38xSygYCkdUlLgWBGE7U7K9btzZ/view?usp=drivesdk (267346 bytes, MD5 `d9c54859403198d8a0ece85c1aca89ef`).
+- **Acceptance:** Sebastian fresh playtest after fix round plus Joseph Galaxy retry/rating. Implementation alone is not owner acceptance.
+
 ## Joseph direct — the cottage looks lazy; all buildings may change and cost more; the staging must be seen (2026-12-31 19:29 to 20:22 PST, to Claude)
 
 Attribution: **J-DIRECT** (typed in Claude's chat, about the cottage of #427 and #444).
