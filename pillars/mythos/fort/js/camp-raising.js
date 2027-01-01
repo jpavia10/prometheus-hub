@@ -7,10 +7,10 @@ const hyp = Math.hypot, PI = Math.PI, clamp = (v, a = 0, b = 1) => (v < a ? a : 
 export const WALK = 1.1, LADEN = 1; /* tiles a second, empty-handed and with a load */
 
 /* ---------- the plan of the ground ---------- */
-export const RING = .158, BANNER = [.52, -.74], TORCHES = [[-.60, -.56], [1.02, -.20]];
+export const RING = .158, BANNER = [.56, -.90], TORCHES = [[-.60, -.56], [1.02, -.20]];
 /* side: where its canvas is laid out before it is drawn over the ridge */
-export const TENTS = [{ x: -1.25, y: -.92, yaw: .66, side: 1 }, { x: .0, y: -1.68, yaw: .03, side: 1 }, { x: 1.27, y: -.98, yaw: -.60, side: -1 }];
-export const TENT = { w: .66, l: .84, h: .415 };
+/* The middle one is the founder's: a little larger and better made than the others, with the banner by its door (Joseph, 31 Dec 2026, 21:28). w, l, h: how wide, how long and how high */
+export const TENTS = [{ x: -1.27, y: -.92, yaw: .66, side: 1, w: .66, l: .84, h: .400 }, { x: -.02, y: -1.74, yaw: .03, side: 1, w: .86, l: .91, h: .432, own: 1 }, { x: 1.30, y: -.98, yaw: -.60, side: -1, w: .66, l: .84, h: .400 }];
 /* where the wagons stop: turned away from the camp, so that their tails are to the stacks. len: half of it */
 export const PARK = [{ x: 1.06, y: 2.60, yaw: .74, len: .49 }, { x: -.20, y: 2.55, yaw: .80, len: .35 }, { x: -1.42, y: 2.50, yaw: .84, len: .35 }];
 /* The stockpile, a row of staked places on trodden earth. x: the middle of each; c, r: how many lie side by side and how many behind one another; u, v, h: how much room one takes, and how high. one: how many units a thing that is seen stands for */
@@ -69,7 +69,7 @@ export function onWagon(w, g, k, load = {}) {
 
 /* ---------- ways round what stands there ---------- */
 const box = (x, y, yaw, w, l) => ({ x, y, c: Math.cos(yaw), s: Math.sin(yaw), w: w / 2, l: l / 2 });
-const SOLID = [...TENTS.map((t) => box(t.x, t.y, t.yaw, TENT.w, TENT.l)), box((ROW.x1 + ROW.pass[1]) / 2, ROW.y, 0, ROW.x1 - ROW.pass[1], .56), box((ROW.x0 + ROW.pass[0]) / 2, ROW.y, 0, ROW.pass[0] - ROW.x0, .56), box(0, 0, 0, .36, .36),
+const SOLID = [...TENTS.map((t) => box(t.x, t.y, t.yaw, t.w, t.l)), box((ROW.x1 + ROW.pass[1]) / 2, ROW.y, 0, ROW.x1 - ROW.pass[1], .56), box((ROW.x0 + ROW.pass[0]) / 2, ROW.y, 0, ROW.pass[0] - ROW.x0, .56), box(0, 0, 0, .36, .36),
   ...PARK.map((p) => box(p.x + Math.sin(p.yaw) * .30, p.y + Math.cos(p.yaw) * .30, p.yaw, .34, p.len * 2 + .60))];
 /* does the straight way from a to b go through it */
 const hits = (q, a, b, m = .005) => {
@@ -156,11 +156,11 @@ export function raisingPlan(loads) {
 
   /* ---- a tent, by two of them. First its canvas, off the wagon ---- */
   const roll = (m, k) => {
-    const s = TENTS[k].side, u = s * (TENT.w / 2 + .27); D.go(m, D.behind(1, m % 2 ? .8 : -.8)); const at = D.turnAt(1, [m], .7), c = D.load([m], "roll", 1, at + .3, { roll: k }); D.act(m, .9, TAKE, { once: 1, face: PARK[1].yaw }); D.part("rolls", k, c.t0);
-    D.go(m, atTent(k, u, -TENT.l / 2 - .16), { v: LADEN, act: CARRY }); D.part("tent" + k, "roll", D.lands(c, t[m] + .45, [[...atTent(k, u, -TENT.l / 2), .03, TENTS[k].yaw]])); D.act(m, .8, PUT, { once: 1, face: TENTS[k].yaw });
+    const s = TENTS[k].side, u = s * (TENTS[k].w / 2 + .27); D.go(m, D.behind(1, m % 2 ? .8 : -.8)); const at = D.turnAt(1, [m], .7), c = D.load([m], "roll", 1, at + .3, { roll: k }); D.act(m, .9, TAKE, { once: 1, face: PARK[1].yaw }); D.part("rolls", k, c.t0);
+    D.go(m, atTent(k, u, -TENTS[k].l / 2 - .16), { v: LADEN, act: CARRY }); D.part("tent" + k, "roll", D.lands(c, t[m] + .45, [[...atTent(k, u, -TENTS[k].l / 2), .03, TENTS[k].yaw]])); D.act(m, .8, PUT, { once: 1, face: TENTS[k].yaw });
   };
   const tent = ([a, b], k) => {
-    const q = TENTS[k], s = q.side, w = TENT.w / 2, l = TENT.l / 2, at = (u, v) => atTent(k, u, v), yaw = (u, v) => q.yaw + Math.atan2(u, v), P = (n, t0, t1) => D.part("tent" + k, n, t0, t1);
+    const q = TENTS[k], s = q.side, w = q.w / 2, l = q.l / 2, at = (u, v) => atTent(k, u, v), yaw = (u, v) => q.yaw + Math.atan2(u, v), P = (n, t0, t1) => D.part("tent" + k, n, t0, t1);
     /* two beams for the posts and two poles for the ridge, off the stack */
     for (const [m, g, e] of [[a, "beams", -1], [b, "logs", 1]]) {
       D.go(m, D.front(g)); const c = D.take([m], "yard", g, 2, "shoulder", { face: PI }); fetched(g, 2); D.go(m, at(-s * .52, e * l * .5), { v: LADEN, act: CARRY });

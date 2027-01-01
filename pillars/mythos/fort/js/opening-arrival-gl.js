@@ -95,11 +95,15 @@ function carried(T, H, view, plan, t, P, at) {
 /* the stacks as they are drawn here while the camp is being founded, and by stockyard.js afterwards: the same places */
 export function stacks(goods, emit) { for (const g in goods) { const b = BAYS[g]; if (!b) continue; const m = Math.ceil(goods[g] / (b.one || 1) - 1e-6); for (let j = 0; j < m; j++) emit(b.kit, ...onStack(g, j), g === "food" ? j * 1.7 : 0, fr(j * .618)); } }
 
-/* rooks go up out of the wood when the first of them come out of it */
+/* Rooks go up out of the trees beside the track when the first of them come by. Where there are no trees there are no rooks */
 const FLOCK = 13;
 function rooks(T, H, op, t, K) {
-  const s = K.at(0, t) - 13.4; if (s < 0 && t < 1) return; const t0 = Math.max(.6, t - s / K.V[0]), [x0, y0] = op.entryPoint;
-  for (let i = 0; i < FLOCK; i++) { const u = (t - t0 - fr(i * .618) * 1.3) / 7.5; if (u <= 0 || u >= 1) continue; const e = i % 2 ? 1 : -1, a = .7 + .9 * fr(i * .37) * e + .2, d = u * u * 7 + u * 6, side = Math.sin(u * 5 + i) * .5, x = x0 + .5 + fr(i * .71) * 2.5 + Math.sin(a) * d * .55 + side, y = y0 + e * (1.7 + 2 * fr(i * .29)) + Math.cos(a) * d * .5 * e, h = H(x, y) + 1.05 + u * 4.2 + .1 * Math.sin(t * 3 + i); T.push(T.kit("hawkfly" + (Math.floor(t * (9 + i % 3) + i) & 3)), [x, h, y, Math.atan2(Math.sin(a) * .55 + Math.cos(u * 5 + i) * .05, Math.cos(a) * .5 * e)], [0, fr(i * .3), 0, .74]); }
+  const s0 = K.s0[3] + 1.2; if (!K.perch) { const at = []; for (let d = 0; d < 5; d += 1.4) { const [x, y] = onWay(K.W[0], s0 + d); for (const q of op.world?.trees?.(x, y, 3.4) || []) if (q.k !== "shrub" && !at.some((o) => o.x === q.x && o.y === q.y)) at.push({ x: q.x, y: q.y, d: d }); } K.perch = at; } if (!K.perch.length) return;
+  for (let i = 0; i < FLOCK; i++) {
+    const q = K.perch[(i * 5) % K.perch.length], t0 = .9 + (1.2 + q.d) / K.V[0] * .8 + fr(i * .618) * 1.1, u = (t - t0) / 7; if (u <= 0 || u >= 1) continue;
+    /* up and on ahead of them, each in its own curve */ const [ax, ay] = onWay(K.W[0], s0 + q.d + 3), dir = Math.atan2(ax - q.x, ay - q.y) + (fr(i * .37) - .5) * 1.3, d = u * 5 + u * u * 8, side = Math.sin(u * 4 + i) * .6, x = q.x + Math.sin(dir) * d + Math.cos(dir) * side, y = q.y + Math.cos(dir) * d - Math.sin(dir) * side, h = H(x, y) + .95 + u * 1.7 + .07 * Math.sin(t * 3 + i);
+    T.push(T.kit("hawkfly" + (Math.floor(t * (9 + i % 3) + i) & 3)), [x, h, y, dir + .5 * Math.cos(u * 4 + i)], [0, fr(i * .3), 0, .74]); T.push(T.under, [x, H(x, y), y, .07], [.5 * (1 - u), 0, 0, 0]);
+  }
 }
 
 export function drawOpeningConvoy(crowd,T,size,big,t,put,shown) {

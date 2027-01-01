@@ -2,7 +2,7 @@
    drifts over the camp while they set it up. Positions come from the walk and the chosen clearing (camp-walkin.js, camp-raising.js). No duplicate movie world, no advancing the town here.
    Joseph, 31 Dec 2026: the caravans "literally raced in". Half of that was the camera: it never goes as fast as a man walks now. */
 import { onWay } from "./camp-walkin.js";
-import { PARK, TENTS, TENT } from "./camp-raising.js";
+import { PARK, TENTS } from "./camp-raising.js";
 const ease = t => (t=Math.min(1,Math.max(0,t)), t*t*(3-2*t));
 const mix = (a,b,u) => a+(b-a)*u;
 /* From where he chose to where they come from it goes dark for a moment, as between two pictures: to fly over the land would be the very haste he did not like. Seconds: dark at the first, light again at the second */
@@ -112,7 +112,7 @@ export function markClearing(canvas,S,site,dark=0) {
   /* where each wagon will stand, and the three tents */
   const stand=(a,b,yaw,w,l,fill)=>quad([[-w,-l],[w,-l],[w,l],[-w,l]].map(([u,v])=>[a+u*Math.cos(yaw)+v*Math.sin(yaw),b-u*Math.sin(yaw)+v*Math.cos(yaw)]),fill,false);
   for (const [i,bay] of site.wagonBays.entries()) stand(bay.x,bay.y,bay.yaw||0,.19,PARK[i%3].len,"#4f2c1c73");
-  for (const q of TENTS) stand(x+.5+q.x,y+.5+q.y,q.yaw,TENT.w/2,TENT.l/2,"#e9dcb82e");
+  for (const q of TENTS) stand(x+.5+q.x,y+.5+q.y,q.yaw,q.w/2,q.l/2,"#e9dcb82e");
   const [u,v]=project(x+.5,y+.5);
   g.translate(u,v);g.fillStyle="#271c10";g.strokeStyle=edge;g.lineWidth=1.8;
   g.beginPath();g.arc(0,0,17,0,Math.PI*2);g.fill();g.stroke();

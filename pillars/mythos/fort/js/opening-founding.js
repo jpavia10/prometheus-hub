@@ -22,7 +22,7 @@
 import { getProvisional, PROVISIONAL_STATUS } from "./provisional-config.js";
 import { OriginLedger } from "./origin-ledger.js";
 import { PARK, ROW, raisingPlan } from "./camp-raising.js";
-import { trek, wagonAt, onWay } from "./camp-walkin.js";
+import { trek, wagonAt, findTrack } from "./camp-walkin.js";
 
 export const OPENING_SCHEMA_VERSION = 2;
 
@@ -323,7 +323,8 @@ export class OpeningFoundingController {
   }
   get walk() {
     const J = this.journey, s = this.selectedSite; if (!J || !s) return null;
-    return (this._walk ||= trek(this.entryPoint, [s.x + .5, s.y + .5], { speed: J.speed, reach: J.reach, bend: J.bend }));
+    const at = [s.x + .5, s.y + .5]; s.track ||= findTrack(this.world, at) || findTrack(null, at); /* (a town from before tonight has none yet) */
+    return (this._walk ||= trek(s.track, at, { speed: J.speed }));
   }
 
   campCenter() {
@@ -349,15 +350,9 @@ export class OpeningFoundingController {
       return site;
     }
     if(trees.length) site.advantages.push("Timber nearby");
-    /* The way in, as they will walk it: dry, not steep, nothing built on it, and round as many trees as can be helped */
-    const shut = (x, y) => { const a = Math.floor(x), b = Math.floor(y); return this.world?.wet?.(a,b) || this.world?.steep?.(a,b) || this.world?.name?.(a,b); };
-    let best = null;
-    for (const bend of [.42, .62, .26, .85]) {
-      const K = trek(this.entryPoint, [site.x+.5, site.y+.5], { speed: this.journey.speed, reach: this.journey.reach, bend }); let wood = 0, ok = true;
-      for (const i of [0, 2]) { const w = K.W[i]; for (let s = Math.max(K.s0[i], 16.5); s < w.L && ok; s += .5) { const p = onWay(w, s); if (shut(...p)) ok = false; else wood += this.world?.trees?.(p[0], p[1], .5)?.length || 0; } }
-      if (ok && (!best || wood < best.wood)) best = { bend, wood }; if (best && !best.wood) break;
-    }
-    if (!best) { site.valid = false; site.reasons.push("The wagons need a clear path."); } else site.bend = best.bend;
+    /* The way in, as they will walk it: dry, not steep, nothing built on it, and between the trees (camp-walkin.js) */
+    site.track = findTrack(this.world, [site.x+.5, site.y+.5]);
+    if (!site.track) { site.valid = false; site.reasons.push("The wagons need a clear path."); }
     return site;
   }
 
@@ -406,7 +401,7 @@ export class OpeningFoundingController {
     this.selectedSite = evaluation;
     this.pathStart = this.elapsedSec;
     this._walk = null;
-    if (this.journey) { this.journey.bend = evaluation.bend; this.journey.unloadTime = 0; }
+    if (this.journey) this.journey.unloadTime = 0;
     this.phase = "wagons_pathing";
     for (let i = 0; i < this.wagons.length; i++) {
       const bay = evaluation.wagonBays[i % evaluation.wagonBays.length];

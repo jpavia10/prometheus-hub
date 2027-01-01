@@ -43,7 +43,7 @@ export class CampView {
   /* what the wheels have left in the grass, as far as each wagon has come. s: how far along its way each is */
   ruts(at, H, walk, s) {
     this.settle(at, H); walk.W.slice(0, 3).forEach((w, i) => {
-      const id = "ruts" + i; let p = this.L.get(id); if (!p || p.walk !== walk) { const from = 15, P = []; for (let d = from; d <= w.L - PARK[i].len * .6; d += .22) { const q = onWay(w, d); P.push([q[0] - at[0], q[1] - at[1]]); } let L = []; p = this.part(id, "w" + (this.turns = (this.turns || 0) + 1), (B) => { L = drawRuts(B, this.g, P, i ? .158 : .176); }, false); p.ruts = L.map((d) => d + from); p.walk = walk; }
+      const id = "ruts" + i; let p = this.L.get(id); if (!p || p.walk !== walk) { const from = Math.max(0, walk.s0[i] - 1), P = []; for (let d = from; d <= w.L - PARK[i].len * .6; d += .22) { const q = onWay(w, d); P.push([q[0] - at[0], q[1] - at[1]]); } let L = []; p = this.part(id, "w" + (this.turns = (this.turns || 0) + 1), (B) => { L = drawRuts(B, this.g, P, i ? .158 : .176); }, false); p.ruts = L.map((d) => d + from); p.walk = walk; }
       let n = 0; const rear = s[i] - PARK[i].len * .6; while (n < p.ruts.length && p.ruts[n] <= rear) n++; p.geo?.setDrawRange(0, n * 12); this.see(p, n > 0);
     });
   }

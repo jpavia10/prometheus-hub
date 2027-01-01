@@ -18,10 +18,10 @@ const REGISTRY = Object.freeze({
     awaitsDecision: "Joseph approval on starting wagon count and capacities after playable opening slice",
   },
   "opening.journey": {
-    /* speed: of the first wagon, a horse at a walk beside people (they walk 1.1). reach: a clearing farther from the lane than this is walked to from there, not from the woods.
+    /* speed: of the first wagon, a horse at a walk beside people (they walk 1.1). How far they are seen coming is as far as their track through the woods is long (camp-walkin.js).
        How long unloading and setting up take follows from what is on the wagons and how fast people walk (camp-raising.js): 75 seconds for this load, the last piece down after 68 */
-    value: Object.freeze({ speed: .85, reach: 17 }),
-    unit: "tiles per second, tiles",
+    value: Object.freeze({ speed: .85 }),
+    unit: "tiles per second",
     section: "Section 3",
     status: PROVISIONAL_STATUS,
     awaitsDecision: "Joseph playtest of the woodland approach and unloading pace",

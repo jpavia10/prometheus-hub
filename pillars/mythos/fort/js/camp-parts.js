@@ -2,7 +2,7 @@
    the people are. Nothing is made smaller and let grow (Joseph, 31 Dec 2026: "the tents grew"). camp-gl.js puts this on the screen; the finished camp is the same drawing with everything done.
    B: a Mesh (build.js). g(x, y): how much higher or lower the ground is there than in the middle of the camp. S(stage): how far that stage is, 0 to 1 */
 import { MAT as M, tone } from "./build.js";
-import { TENTS, TENT, PARK, KERBS, SHED, ROW, BANNER, TORCHES, RING } from "./camp-raising.js";
+import { TENTS, PARK, KERBS, SHED, ROW, BANNER, TORCHES, RING } from "./camp-raising.js";
 const PI = Math.PI, clamp = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v), soft = (v) => ((v = clamp(v)), v * v * (3 - 2 * v)), mix = (a, b, k) => a + (b - a) * k, h1 = (n) => { const s = Math.sin(n * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); };
 const OAK = { m: M.PLANK, c: "#7a5638", ao: 1 }, DARK = { m: M.PLANK, c: "#5b412b", ao: 1 }, ASH = { m: M.PLANK, c: "#a07a50", ao: 1 }, FRESH = { m: M.BARE, c: "#c79a5e", ao: 1 }, ROPE = { m: M.BARE, c: "#cdb483", ao: 1 }, IRON = { m: M.METAL, c: "#4a4642", ao: 1 }, BARK = "#8a6a4c", UP = [[0, 1, 0], [0, 1, 0], [0, 1, 0], [0, 1, 0]];
 /* ---------- cloth ---------- */
@@ -15,11 +15,11 @@ function sheet(B, rows, c, o = {}) {
 const tri = (B, P, c, both = .74) => { const uv = P.map((p) => [2 + p[0] * 2, 2 + p[1] * 2]); B.poly(P, { m: M.CLOTH, c, uv, ao: 1 }); B.poly(P.slice().reverse(), { m: M.CLOTH, c: tone(c, both), uv: uv.slice().reverse(), ao: 1 }); };
 /* a roll of it, along x */
 const bolt = (B, x0, x1, y, z, r, c) => { B.log([x0, y, z], [x1, y, z], r, { m: M.CLOTH, c, end: tone(c, .82) }); };
-const CANVAS = ["#ddd0ae", "#c99a68", "#d3cbb2"], COVER = "#d6c8a6", SEAMS = [1, .965, 1.02, .955];
+const CANVAS = ["#ddd0ae", "#ece2c6", "#cdb58c"], MADDER = "#9c3527", GILT = { m: M.METAL, c: "#c79a3c", ao: 1 }, COVER = "#d6c8a6", SEAMS = [1, .965, 1.02, .955];
 
 /* ---------- a tent ---------- */
 export function drawTent(B, g, S, k) {
-  const q = TENTS[k], s = q.side, w = TENT.w / 2, l = TENT.l / 2, h = TENT.h, c = CANVAS[k], cs = Math.cos(q.yaw), sn = Math.sin(q.yaw), mid = g(q.x, q.y);
+  const q = TENTS[k], s = q.side, w = q.w / 2, l = q.l / 2, h = q.h, c = CANVAS[k], cs = Math.cos(q.yaw), sn = Math.sin(q.yaw), mid = g(q.x, q.y);
   B.at(q.x, mid, q.y, q.yaw, () => {
     const G = (u, v) => g(q.x + cs * u + sn * v, q.y - sn * u + cs * v) - mid;
     /* the two posts and the ridge, lashed together on the ground, and stood up in one */
@@ -34,17 +34,20 @@ export function drawTent(B, g, S, k) {
       const n = B.lod ? 8 : 16, zs = B.lod ? 2 : 4, z1 = -l - .012 + (2 * l + .024) * un, cuts = new Set(); for (let i = 0; i <= n; i++) cuts.add(all * i / n); cuts.add(rem / 2); cuts.add(rem); if (d > sl) cuts.add(rem + sl); const E = [...cuts].filter((v) => v >= 0 && v <= all + 1e-9).sort((x, y) => x - y).filter((v, i, L) => !i || v - L[i - 1] > 1e-5), rows = [];
       for (const e of E) { const [x, y, up2] = at(e), r = []; for (let j = 0; j <= zs; j++) { const v = mix(-l - .012, z1, j / zs), dip = up2 && Math.abs(x) < W - .01 ? Math.sin(j / zs * PI) * -.006 : 0; r.push([s * x, y + (up2 ? G(s * W, v) * clamp(Math.abs(x) / W) : G(s * x, v)) + dip, v]); } rows.push(r); }
       sheet(B, rows, c, { tones: SEAMS, out: s });
+      /* the founder's has a broad madder border sewn round it, and a strip of it along the ridge */
+      if (q.own) { const edge = (j, v) => rows.map((r) => r[j].map((x, i) => x + (i === 2 ? v : 0))); for (const [j, v] of [[0, 0], [zs, -.075]]) { const a = edge(j, v), b = edge(j, v + .075), up = rows.map((r, i) => { const p = r[j], o = rows[Math.min(rows.length - 1, i + 1)][j], m = rows[Math.max(0, i - 1)][j], L = Math.hypot(o[0] - m[0], o[1] - m[1]) || 1; return [-(o[1] - m[1]) / L * .0042 * s, (o[0] - m[0]) / L * .0042 * s]; }), off = (A) => A.map((p, i) => [p[0] - up[i][0] * s * s, p[1] + Math.abs(up[i][1]) + .0012, p[2]]); sheet(B, off(a).map((p, i) => [p, off(b)[i]]), MADDER, { out: s }); } }
       /* the two ends hang from it as it goes over: half a gable each side */
       for (const z of [l + .006, -l - .006]) for (const side of [1, -1]) {
         const near = side === s, tie = z > 0 ? soft(S(side > 0 ? "door1" : "door0")) : 0, e = near ? Math.min(d, sl) : d - sl; if (e < .01) continue; const [px, py] = at(rem + (near ? e : sl + e)), P = near ? [[side * W, G(side * W, z), z], [px * s, py, z], [px * s, 0, z]] : [[0, h + .006, z], [px * s, py, z], [0, py, z]];
         if (e < sl - 1e-6) { tri(B, side * (z > 0 ? 1 : -1) * (near ? 1 : -1) > 0 ? P : P.slice().reverse(), tone(c, .93)); continue; }
         /* tied back: the free edge is gathered to the side */
         const fold = .020 * tie, T = [0, h + .004, z], O = [side * W, G(side * W, z), z], I = [side * .245 * tie, .012 * tie, z + fold], Mid = [side * .185 * tie, h * mix(.5, .43, tie), z + fold * 1.6], f = side * (z > 0 ? 1 : -1) > 0;
-        for (const L of [[O, Mid, I], [O, T, Mid]]) tri(B, f ? L.slice().reverse() : L, tone(c, L[1] === T ? .95 : .90)); if (tie > .5) B.fine(() => B.bar([side * .18, h * .43, z + .03], [side * .245, h * .40, z + .006], .008, ROPE));
+        for (const L of [[O, Mid, I], [O, T, Mid]]) tri(B, f ? L.slice().reverse() : L, q.own && L[1] !== T ? MADDER : tone(c, L[1] === T ? .95 : .90)); if (tie > .5) B.fine(() => B.bar([side * .18, h * .43, z + .03], [side * .245, h * .40, z + .006], .008, ROPE));
       }
       /* the lines they haul it by */
       if (S("lines") > 0 && S("lines") < 1) for (const z of [-l * .62, l * .62]) { const [px, py] = at(all), H = [-s * (w + .26), .185, z], lead = [s * px, py, z]; if (d < sl) { B.bar(lead, [0, h + .02, z], .006, ROPE); B.bar([0, h + .02, z], H, .006, ROPE); } else B.bar(lead, H, .006, ROPE); B.bar(H, [-s * (w + .33), .012, z + .03], .006, ROPE); }
     }
+    if (q.own && S("beams")) for (const z of [-l + .02, l - .02]) { const [x, y] = top(h + .034); B.fine(() => B.blob(x, y + lie, z, .017, { ...GILT, tiny: 1, sq: 1, bump: 0 })); }
     /* pegs, and the loops they hold the hem by */
     const peg = (x, z, k2, dx, dz) => { const y = G(x, z), out = .052 * (1 - .62 * k2); B.bar([x + dx * .012, y + out, z + dz * .012], [x - dx * .012, y - .012, z - dz * .012], .0125, ASH); };
     for (let i = 0; i < 6; i++) { const k2 = S("peg" + i); if (!k2) continue; const e = i < 3 ? -s : s, z = (i % 3 - 1) * (l - .05) * (i < 3 ? 1 : -1), x = e * (w + .05); peg(x, z, k2, e, 0); B.fine(() => B.bar([e * W, G(e * W, z) + .016, z], [x + e * .006, G(x, z) + .020, z], .0055, ROPE)); }
