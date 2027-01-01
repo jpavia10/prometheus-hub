@@ -1,7 +1,7 @@
 /* What the builders are doing, and what each building works waits for (Joseph's homework FD-23, from Muse's round of 24 Dec 2026: "Waiting, 11%", a time that didn't fit, "Both builders busy" when he had asked for three,
    "0 builders" at night with no reason). Every word about them comes from here: the badge over a site, the line under the stores, the page of everything being built, the card, and what he hears when he gives the word.
    So they can't say different things. Only words and numbers, for the tests; nothing here changes a rule. */
-import { TYPES } from "./pieces.js"; import { sequence } from "./raising.js"; import { sum, CALL } from "./goods.js"; import { used as usedGoods, haulSpeed } from "./haul.js";
+import { TYPES } from "./pieces.js"; import { sequence } from "./raising.js"; import { madeOf } from "./made.js"; import { sum, CALL } from "./goods.js"; import { used as usedGoods, haulSpeed } from "./haul.js";
 const WORDS = "no one two three four five six seven eight nine ten eleven twelve".split(" "), big = (n) => Math.round(n).toLocaleString("en-US");
 /* a small number is a word, a large one is digits */ export const say = (n) => (n >= 0 && n <= 12 && Number.isInteger(n) ? WORDS[n] : big(n)), Cap = (t) => (t ? t[0].toUpperCase() + t.slice(1) : t), many = (n, w) => `${say(n)} ${w}${n === 1 ? "" : "s"}`, and = (L) => (L.length > 1 ? `${L.slice(0, -1).join(", ")} and ${L[L.length - 1]}` : L[0] || "");
 /* all of them, as he would say it */ export const all = (n, w = "builder") => (n === 1 ? `your ${w}` : n === 2 ? `both ${w}s` : `all ${say(n)} ${w}s`);
@@ -115,6 +115,8 @@ export function craftAt(w,job){
     if(model.startsWith("big_warehouseyard:"))return "Hoisting the loading bay beam";
     return "Hoisting the wall plate";
   }
+  const own=madeOf(model)?.craft?.[phase.name];
+  if(own)return own;
   return phase.name==="frame" && job.lifts?.length && model ? "Raising the timber frame" : craft[phase.name];
 }
 

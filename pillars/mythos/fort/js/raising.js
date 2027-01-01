@@ -137,7 +137,8 @@ export function matchBill(parts,ST,box,finish){
   if(roof>frame){
     // Split timber can cover a roof when there are no sawn planks.
     const cover=(need.planks||0)+(need.rooftile||0);
-    const share=Math.max(.19,Math.min(.43,cover/wood));
+    // A building that still gets a fence, a porch or a yard after its roof says how much of the work that is (made.js, late).
+    const share=Math.max(box.late||.19,Math.min(.43,cover/wood));
     spans.push([roof,finish-(finish-base)*share]);
   }
   spans.push([parts.length,finish]);
