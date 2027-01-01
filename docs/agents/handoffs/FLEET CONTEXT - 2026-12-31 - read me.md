@@ -1,3 +1,9 @@
+## 2027-01-01 — URGENT builder fix merged, Astra ready (fort225, PR #475)
+
+- Duet PR #475 merged (1dd0e973) on fort224. Fort222 `this.hands` count shadowed Realm.hands(), so nothing ordered got built (0%, card dead, redraw stopped). Renamed to `this.workers`; no rules/prices/counts changed.
+- PR evidence: cottage stands within 150s vs 0% after 10 min; regression test added; Fort set 26 red reported, one new fort222 villagers red (`they stay who they are`) outstanding. Not phone-tried, NOT owner-accepted; Joseph Galaxy close/reopen + build order decides.
+- Stamp/cache fort225. Astra: read docs/agents/handoffs/astra-pre-handoff-cleanup-20270101.md, then choose terrain/scale/inn/Lord Joseph work. Terrain NOT approved, world redevelopment NOT complete. Open PRs: #378 Beacon hooks adapt (Astra), #137 Joseph phone. Claude camp full non-overlap/wagon dismantle still owed; Neon Batch008 relayed.
+
 
 ## 2027-01-01 — Gemini Cycle 90 Athenaeum mobile integrated (fort224)
 

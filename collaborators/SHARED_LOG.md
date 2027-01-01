@@ -1,3 +1,9 @@
+## 2027-01-01 — URGENT builder fix merged (fort225, PR #475)
+
+- Duet PR #475 merged by Sebastian (merge 1dd0e973) on fort224 main. Fort222 stored the workforce count as `this.hands`, shadowing Realm.hands() (builders per job); ordering any building threw `this.hands is not a function`, sites stayed 0%, cards would not open and redraw stopped. Fix renames count to `this.workers`; no rule, price or count changes, fort222 workforce-from-actual-people stays.
+- PR evidence: cottage 0% after ten minutes town time on fort222, stands within 150 seconds with fix; new fort-pre-astra-bundle test fails on fort222. Whole Fort set reported 26 red vs 30 at fort221 / 71 at fort222; one red new since fort221 is fort222's own villagers `they stay who they are`, left for follow-up. Not tried on phone.
+- Stamp/cache bumped fort224->fort225 in this follow-up; ledger, fleet brief and Astra handoff updated. Astra ready: terrain/scale/inn/Lord Joseph lane clean, terrain not approved, world redevelopment not complete. Not owner-accepted; Joseph Galaxy close/reopen + fresh-save build decides.
+
 
 ## 2027-01-01 — Gemini Cycle 90 Athenaeum mobile integrated (fort224)
 

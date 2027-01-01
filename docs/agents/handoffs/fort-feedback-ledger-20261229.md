@@ -1,3 +1,9 @@
+## 2027-01-01 — URGENT builder hands shadow fix (fort225, PR #475)
+
+- Defect (Duet PR #475, merged Sebastian merge 1dd0e973): fort222 workforce count `this.hands` shadowed Realm.hands(); any ordered building stayed 0%, card would not open, redraw stopped, every town hit. Fix: count renamed `this.workers`; no rule/price/count change.
+- Evidence from PR: cottage stands within 150 seconds vs 0% after ten minutes on fort222; regression test added. Whole Fort set 26 red reported (fort221 30, fort222 71); one new-since-fort221 red is fort222 villagers `they stay who they are`, outstanding follow-up, not PR #475. Phone not tried.
+- Status: implemented fort225, NOT owner-accepted. Joseph Galaxy close/reopen, confirm HUD fort225, order a building and watch builders finish it. Astra handoff updated; Astra ready for terrain/scale/inn/Lord Joseph, terrain not approved.
+
 
 ## 2027-01-01 — Gemini Cycle 90 Athenaeum mobile integrated (fort224)
 
