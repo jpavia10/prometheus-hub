@@ -1,7 +1,7 @@
 /* The construction clock follows the order in which the building account
    draws down its materials. Neither drawing a site nor opening its card can
    advance the simulation. The worker and main thread get identical inputs. */
-import { sum, USE } from "./goods.js";
+import { sum, USE } from "./goods.js"; import { madeOf } from "./made.js";
 const foundation = ["stone","ashlar","brick","lime"];
 const framing = ["logs","beams","planks","rooftile"];
 const first = [...foundation,...framing];
@@ -10,7 +10,7 @@ export const sequence = w => w?.bond ? courses : USE;
 
 // Only the freestanding, player-owned yards have an open lifting face.
 // Custom extensions, subdivision jobs and old unbonded saves retain their order.
-export const yardFrame = q => !!(q?.bond && q.carried && q.bill &&
+export const yardFrame = q => !!(q?.bond && !madeOf(q.plain?.key) && q.carried && q.bill &&
   /^big_(sawmill|lumber|warehouse)yard:[1-5]$/.test(q.plain?.key) &&
   !q.plain.list && !q.plain.draw && !/[a-z]/.test(q.plan));
 
@@ -120,7 +120,7 @@ function remap(parts,spans,finish){
 // framing and covering, preserving the builder's order within each trade.
 export function matchBill(parts,ST,box,finish){
   const need=box.bill, total=need&&sum(need);
-  if (!total || box.plain || /[a-z]/.test(box.plan) || !parts.length) return;
+  if (!total || box.plain && !box.made || /[a-z]/.test(box.plan) || !parts.length) return;
   const masonry=foundation.reduce((n,g)=>n+(need[g]||0),0);
   const wood=framing.reduce((n,g)=>n+(need[g]||0),0);
   if(!masonry || !wood || !box.bond && masonry!==(need.stone||0))return;

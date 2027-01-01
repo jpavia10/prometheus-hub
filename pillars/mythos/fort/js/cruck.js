@@ -4,7 +4,7 @@
    homes.js keeps the order, the openings (houseplan.js), the roof and the windows. Everything here is drawn in the frame of its wall: u along it, y up from the floor, z out of it.
    X, what it gets from there: { K how the level looks, l, oak, plaster, part, hole, weave, site, L0, L1, h3, oi, oj, seed, H storey, BASE, T plate } */
 import { MAT as M, tone } from "./build.js";
-const PI = Math.PI, hyp = Math.hypot;
+const PI = Math.PI, hyp = Math.hypot, fr1 = (v) => v - Math.floor(v);
 /* the stones stand this high over the floor; the sill on them; how far stones and timbers stand out from the wall's line, and the clay back from it */
 export const FOOT = .066, SILL = .028, PROUD = .020, OUT = .012, BACK = .012;
 /* how high the three courses lie: the first in the trench, its head just out of the ground */ const COURSES = [[-.066, -.014, .125], [-.014, .028, .092], [.028, FOOT, .105]];
@@ -104,3 +104,22 @@ export function hearth(B, x, z, toward, X, key) {
 }
 /* a course of a chimney: two stones side by side, and the next course the other way about */
 export function course(B, x, y, z, w, h, k, X) { const c = (q) => tone(STONES[Math.floor(X.h3(k * 1.7, q * 3.1, 5) * 6.99)], .94 + .16 * X.h3(k, q, 9)), s = k & 1, v = w * (.42 + .16 * X.h3(k, 2, 4)); for (const q of [0, 1]) { const a = q ? v : 0, b = q ? w : v, m = (a + b) / 2 - w / 2, o = .003 * X.h3(k, q, 1); B.box(x + (s ? 0 : m), y, z + (s ? m : 0), (s ? w : b - a) - .002 + o, h - .002, (s ? b - a : w) - .002 + o, { m: M.STONE, c: c(q), ao: 1, taper: .0025 }); } }
+/* a panel of clay from a to b, set back by IN, with an opening H [x0, x1, y0, y1] in it or none */
+export function panel(B, IN, a, b, y0, y1, H, o) { const q = (x0, x1, v0, v1, z = -IN) => B.poly([[x0, v0, z], [x1, v0, z], [x1, v1, z], [x0, v1, z]], { ...o, uv: [[x0, v0], [x1, v0], [x1, v1], [x0, v1]], ao: o.ao || 1 }); if (!H) return q(a, b, y0, y1); const [x0, x1, v0, v1] = H, dz = -IN - .03; q(a, x0, y0, y1); q(x1, b, y0, y1); if (v0 > y0) q(x0, x1, y0, v0); q(x0, x1, v1, y1);
+    const side = (P, ao) => B.poly(P, { ...o, uv: [[0, 0], [.03, 0], [.03, .1], [0, .1]], ao }); side([[x0, v0, -IN], [x0, v0, dz], [x0, v1, dz], [x0, v1, -IN]], .6); side([[x1, v0, dz], [x1, v0, -IN], [x1, v1, -IN], [x1, v1, dz]], .7); side([[x0, v1, dz], [x1, v1, dz], [x1, v1, -IN], [x0, v1, -IN]].reverse(), .45); side([[x0, v0, -IN], [x1, v0, -IN], [x1, v0, dz], [x0, v0, dz]], .9); }
+/* what is inside a plastered wall: upright stakes between the posts, and sticks woven through them from the bottom up. No one sees it again once the clay is on */
+export function sticksIn(B, w, { part, h3, oi, oj, grain = 1, T }, H, open, key, at0, n, lo) { const at = [w.x, w.z], rows = Math.round((H - T - lo) / (.027 * grain)), rh = (H - T - lo) / rows, z = -.031, shut = (x, y) => open.some((o) => Math.abs(x - o.c) < o.w / 2 && y > o.y0 - .002 && y < o.y1 + .002), WO = ["#c9a873", "#b08f5e", "#d6b884", "#9d7d50", "#bd9a66"];
+    for (let q = 0; q < n; q++) { const a = at0(q), bw = at0(q + 1) - a, m = Math.max(2, Math.round(bw / (.055 * grain))), st = bw / m; part("stakes", key + q * .01, "drop", () => { for (let k = 0; k < m; k++) { const x = a + st * (k + .5), P = []; let y = lo; for (const o of open) if (Math.abs(x - o.c) < o.w / 2 + .004) { if (o.y0 > y) P.push([y, o.y0]); y = o.y1; } if (H - T > y) P.push([y, H - T]); for (const [c, d] of P) B.box(x, c, z, .011, d - c, .009, { c: "#a3855a", ao: 1, skip: "tb" }); } }, { w: 1 / n, at, row: q });
+      for (let r = 0; r < rows; r++) { const y = lo + rh * r, k0 = h3(q + (w.i - oi) * 7, r, w.f + w.s); part("wattle", key + q * .01 + r * .0001, "weave", () => { for (let k = 0; k < m; k++) { const x0 = a + st * k, x1 = a + st * (k + 1), xm = (x0 + x1) / 2; if (shut(xm, y + rh / 2)) continue; const s = (k + r) & 1 ? 1 : -1, z0 = z + .008 * -s * (k ? 1 : .2), z1 = z + .008 * s * .2, h = rh * 1.04, c = tone(WO[Math.floor(k0 * 4.99)], .92 + .16 * fr1(k0 * 7 + k * .3)), F = (x2, x3, za, zb) => { B.poly([[x2, y, za], [x3, y, zb], [x3, y + h * .55, zb + .004], [x2, y + h * .55, za + .004]], { c, ao: [.5, .5, 1, 1] }); B.poly([[x2, y + h * .55, za + .004], [x3, y + h * .55, zb + .004], [x3, y + h, zb - .004], [x2, y + h, za - .004]], { c, ao: [1, 1, .72, .72] }); }; void z0; void z1; F(x0, xm, z - .009 * s, z + .009 * s); F(xm, x1, z + .009 * s, z - .009 * s); } }, { w: 2.2 / (n * rows), at, row: q * 100 + r }); } } }
+
+/* ---- for a building that is no home (made.js): the same footing, oak and clay along any straight stretch of wall ---- */
+/* a stretch of wall: its middle x, z on the ground; f the side it looks to (0 +z, 1 +x, 2 -z, 3 -x); from u0 to u1 along it; le, ri: does it end at a corner there. y: its floor over the ground */
+export const stretch = (x, z, f, u0, u1, { le = true, ri = true, s = 1, y = .05, n = 0 } = {}) => ({ x, z, f, u0, u1, le, ri, s, y, i: n, j: f, g: 0, joinR: false });
+/* what all of it is drawn with. K: how it looks { oak, wall, foot: { m, c }, bay, oaken }; part comes from the mesh: on a site every piece is told, otherwise only drawn */
+const IN = .012, rnd = (a, b, c) => { const v = Math.sin(a * 127.1 + b * 311.7 + c * 74.7) * 43758.5453; return v - Math.floor(v); };
+export function tools(B, l, K, { site = false, H = .56, BASE = .05, T = .026, stages } = {}) {
+  const part = (stage, key, how, fn, o) => { if (B.part) B.part(stages.indexOf(stage), key, how, o); fn(); if (B.part) B.part(-1); }, X = { K, l, oak: { m: M.PLANK, c: K.oak, ao: 1 }, plaster: { m: M.PLASTER, c: K.wall }, part, site, L0: B.lod === 0, L1: B.lod <= 1, h3: rnd, oi: 0, oj: 0, seed: l * 3.1, H, BASE, T };
+  X.hole = (...a) => panel(B, IN, ...a); X.weave = (w, H, open, key, at0, n, lo = T) => sticksIn(B, w, { ...X, grain: 1 }, H, open, key, at0, n, lo); return X;
+}
+/* one stretch, whole: the trench (on a site), the stones, the oak, the sticks and the clay. open: its openings [{ c, w, y0, y1, door }] */
+export function raise(B, w, X, open, key, { clay = true } = {}) { B.at(w.x, w.y, w.z, w.f * PI / 2, () => { if (w.s === 1) { if (X.site) trench(B, w, X, key); footing(B, w, X, key, open.find((o) => o.door)); } if (clay) wall(B, w, X, open, key); }); }
