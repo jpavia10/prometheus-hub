@@ -21,7 +21,7 @@
         "laugh lines at the eyes"
       ],
       "shortBio": "Left the steep lanes of Mossvale behind when the guild charter was revoked, aiming to raise a stout timber roof for their kin.",
-      "status": "queued_for_batch_002_render",
+      "status": "rendered",
       "stages": {
         "child": {
           "stage": "child",
@@ -223,7 +223,7 @@
         "neat side-parted hair"
       ],
       "shortBio": "Brought salvaged timber-pegs and weaver patterns out of Coldwater so the next generation can learn in peace.",
-      "status": "queued_for_batch_002_render",
+      "status": "rendered",
       "stages": {
         "child": {
           "stage": "child",
@@ -425,7 +425,7 @@
         "neat side-parted hair"
       ],
       "shortBio": "When the road tolls around Cedarhill tripled, gathered kin and salvaged every usable bowyer tool.",
-      "status": "queued_for_batch_002_render",
+      "status": "rendered",
       "stages": {
         "child": {
           "stage": "child",
@@ -627,7 +627,7 @@
         "laugh lines at the eyes"
       ],
       "shortBio": "Arrived from Larkspur Downs with calloused hands, a keen eye for wool spinning, and little patience for idle boasts.",
-      "status": "queued_for_batch_002_render",
+      "status": "rendered",
       "stages": {
         "child": {
           "stage": "child",
@@ -829,7 +829,7 @@
         "steady gaze"
       ],
       "shortBio": "Known for plainspoken patience during long midwife jobs, a trait honed through rough seasons in Deepdale.",
-      "status": "queued_for_batch_002_render",
+      "status": "rendered",
       "stages": {
         "child": {
           "stage": "child",
@@ -1031,7 +1031,7 @@
         "freckled bridge"
       ],
       "shortBio": "Left the steep lanes of Barleyfield behind when the guild charter was revoked, aiming to weave warm cloaks for every child.",
-      "status": "queued_for_batch_002_render",
+      "status": "rendered",
       "stages": {
         "child": {
           "stage": "child",
@@ -1233,7 +1233,7 @@
         "warm hazel eyes"
       ],
       "shortBio": "Sold an old plow in Mossvale to buy winter wool for the trek, trusting chandler craft to earn a living anew.",
-      "status": "queued_for_batch_002_render",
+      "status": "rendered",
       "stages": {
         "child": {
           "stage": "child",
@@ -1435,7 +1435,7 @@
         "soft sandy hair"
       ],
       "shortBio": "Packed salt pork, dry tinder, and a stonecutter kit in Redford Vale before setting out for the frontier clearing.",
-      "status": "queued_for_batch_002_render",
+      "status": "rendered",
       "stages": {
         "child": {
           "stage": "child",
@@ -1637,7 +1637,7 @@
         "warm hazel eyes"
       ],
       "shortBio": "Brought a notebook of cart repair tallies from Chalkhill and dreams of the day they can settle in a peaceful valley free of levies.",
-      "status": "queued_for_batch_002_render",
+      "status": "rendered",
       "stages": {
         "child": {
           "stage": "child",
@@ -1839,7 +1839,7 @@
         "broad square jaw"
       ],
       "shortBio": "Built a reputation in Birchwood for careful field surveying and plain dealing, though still worries about spoiled grain stores.",
-      "status": "queued_for_batch_002_render",
+      "status": "rendered",
       "stages": {
         "child": {
           "stage": "child",
@@ -2041,7 +2041,7 @@
         "deep-set grey eyes"
       ],
       "shortBio": "Keeps apothecary blades oiled and wrapped in linen from Alderford, ready to work at first light.",
-      "status": "queued_for_batch_002_render",
+      "status": "rendered",
       "stages": {
         "child": {
           "stage": "child",
@@ -2243,7 +2243,7 @@
         "curly copper hair"
       ],
       "shortBio": "After a lean harvest in Silverpine Reach, chose the frontier clearing over another winter under regime bailiffs.",
-      "status": "queued_for_batch_002_render",
+      "status": "rendered",
       "stages": {
         "child": {
           "stage": "child",
@@ -2445,7 +2445,7 @@
         "calloused palms"
       ],
       "shortBio": "Once supplied the market square in Highgate with herbalist wares; now plans to open a busy stall beside the town square.",
-      "status": "queued_for_batch_002_render",
+      "status": "rendered",
       "stages": {
         "child": {
           "stage": "child",
@@ -2647,7 +2647,7 @@
         "soft sandy hair"
       ],
       "shortBio": "Brings vigilant grit from Elderbrook, pairing field surveying with a stubborn hope to settle in a peaceful valley free of levies.",
-      "status": "queued_for_batch_002_render",
+      "status": "rendered",
       "stages": {
         "child": {
           "stage": "child",
@@ -2849,7 +2849,7 @@
         "calloused palms"
       ],
       "shortBio": "Still keeps a sprig of dried thyme from Barleyfield in their coat pocket while working toward a new hearth.",
-      "status": "queued_for_batch_002_render",
+      "status": "rendered",
       "stages": {
         "child": {
           "stage": "child",
@@ -3051,7 +3051,7 @@
         "cropped dark hair"
       ],
       "shortBio": "Fled the hearth-tax collectors of Hazelwood before winter set in, determined to weave warm cloaks for every child.",
-      "status": "queued_for_batch_002_render",
+      "status": "rendered",
       "stages": {
         "child": {
           "stage": "child",
@@ -3253,7 +3253,7 @@
         "calloused palms"
       ],
       "shortBio": "Left behind a shuttered shopfront in Hazelwood, bringing hide tanning and wound bandaging to whoever needs a steady hand.",
-      "status": "queued_for_batch_002_render",
+      "status": "rendered",
       "stages": {
         "child": {
           "stage": "child",
@@ -3455,7 +3455,7 @@
         "pale blue eyes"
       ],
       "shortBio": "Spent twelve winters in Beechwood practicing rope twisting before the tax wardens closed the local hall.",
-      "status": "queued_for_batch_002_render",
+      "status": "rendered",
       "stages": {
         "child": {
           "stage": "child",
@@ -3657,7 +3657,7 @@
         "braided auburn hair"
       ],
       "shortBio": "Left the flooded lowlands of Cedarhill after the dikes went unmended, seeking solid ground for mason work.",
-      "status": "queued_for_batch_002_render",
+      "status": "rendered",
       "stages": {
         "child": {
           "stage": "child",
@@ -3859,7 +3859,7 @@
         "dimpled chin"
       ],
       "shortBio": "Came out of Silverpine Reach with three families sharing one cart, offering fletcher labor in exchange for a roof.",
-      "status": "queued_for_batch_002_render",
+      "status": "rendered",
       "stages": {
         "child": {
           "stage": "child",
@@ -4061,7 +4061,7 @@
         "earnest dark-green eyes"
       ],
       "shortBio": "Arrived from Reedmarsh with a dry-witted smile, sharp orchardist instincts, and hands ready for roof thatching.",
-      "status": "queued_for_batch_002_render",
+      "status": "rendered",
       "stages": {
         "child": {
           "stage": "child",
@@ -4263,7 +4263,7 @@
         "sharp dark eyes"
       ],
       "shortBio": "Sold an old plow in Copperbrook to buy winter wool for the trek, trusting cheesemaker craft to earn a living anew.",
-      "status": "queued_for_batch_002_render",
+      "status": "rendered",
       "stages": {
         "child": {
           "stage": "child",
@@ -4465,7 +4465,7 @@
         "small scar on left brow"
       ],
       "shortBio": "Guided a handcart full of wound bandaging gear from Ironhollow, stopping only to help a neighbor mend a wheel.",
-      "status": "queued_for_batch_002_render",
+      "status": "rendered",
       "stages": {
         "child": {
           "stage": "child",
@@ -4667,7 +4667,7 @@
         "pale blue eyes"
       ],
       "shortBio": "Always sets aside a share of orchardist earnings against river flooding the lower meadows, a lesson learned the hard way in Birchwood.",
-      "status": "queued_for_batch_002_render",
+      "status": "rendered",
       "stages": {
         "child": {
           "stage": "child",
@@ -4869,7 +4869,7 @@
         "quiet upright posture"
       ],
       "shortBio": "Packed salt pork, dry tinder, and a herbalist kit in Elderbrook before setting out for the frontier clearing.",
-      "status": "queued_for_batch_002_render",
+      "status": "rendered",
       "stages": {
         "child": {
           "stage": "child",
@@ -5071,7 +5071,7 @@
         "bright chestnut eyes"
       ],
       "shortBio": "A plainspoken craftsperson out of Pinecrest who traded a leased cottage for a fresh start at the clearing.",
-      "status": "queued_for_batch_002_render",
+      "status": "rendered",
       "stages": {
         "child": {
           "stage": "child",
@@ -5273,7 +5273,7 @@
         "cropped dark hair"
       ],
       "shortBio": "Left the crowded tenements of Millford Bend for open timberland where wagon driving and hide tanning still earn fair bread.",
-      "status": "queued_for_batch_002_render",
+      "status": "rendered",
       "stages": {
         "child": {
           "stage": "child",
@@ -5475,7 +5475,7 @@
         "freckled bridge"
       ],
       "shortBio": "First to volunteer when a roof leaks or a cart axle snaps\u2014habits picked up working as a wheelwright in Larkspur Downs.",
-      "status": "queued_for_batch_002_render",
+      "status": "rendered",
       "stages": {
         "child": {
           "stage": "child",
@@ -5677,7 +5677,7 @@
         "curly copper hair"
       ],
       "shortBio": "Trained from youth in cart repair along the river roads of Blackthorn Heath, seeking a valley free of conscription.",
-      "status": "queued_for_batch_002_render",
+      "status": "rendered",
       "stages": {
         "child": {
           "stage": "child",
@@ -5879,7 +5879,7 @@
         "cropped dark hair"
       ],
       "shortBio": "In Frostford, earned respect as a vigilant miller who stood by neighbors when grain grew scarce.",
-      "status": "queued_for_batch_002_render",
+      "status": "rendered",
       "stages": {
         "child": {
           "stage": "child",
@@ -6081,7 +6081,7 @@
         "curly copper hair"
       ],
       "shortBio": "Left the crowded tenements of Oldmill for open timberland where mortar mixing and wound bandaging still earn fair bread.",
-      "status": "queued_for_batch_002_render",
+      "status": "rendered",
       "stages": {
         "child": {
           "stage": "child",
@@ -6283,7 +6283,7 @@
         "fine flour-dusted cuffs"
       ],
       "shortBio": "Walked six days from Windmill Rise through late-autumn rain to bring forester hands to a free settlement.",
-      "status": "queued_for_batch_002_render",
+      "status": "rendered",
       "stages": {
         "child": {
           "stage": "child",
@@ -6485,7 +6485,7 @@
         "keen green eyes"
       ],
       "shortBio": "Brings vigilant grit from Fernhollow, pairing ledger tallying with a stubborn hope to see a full granary before first snow.",
-      "status": "queued_for_batch_002_render",
+      "status": "rendered",
       "stages": {
         "child": {
           "stage": "child",
@@ -6687,7 +6687,7 @@
         "bright chestnut eyes"
       ],
       "shortBio": "A practical scribe from Coldwater who measures twice, speaks plainly, and values a dry roof above gold.",
-      "status": "queued_for_batch_002_render",
+      "status": "rendered",
       "stages": {
         "child": {
           "stage": "child",
@@ -6889,7 +6889,7 @@
         "rounded expressive cheeks"
       ],
       "shortBio": "Neighbors in Lindenwold relied on this vigilant glassblower whenever timber framing work came due.",
-      "status": "queued_for_batch_002_render",
+      "status": "rendered",
       "stages": {
         "child": {
           "stage": "child",
@@ -7091,7 +7091,7 @@
         "silver-grey braid"
       ],
       "shortBio": "Trained from youth in bee tending along the river roads of Alderford, seeking a valley free of conscription.",
-      "status": "queued_for_batch_002_render",
+      "status": "rendered",
       "stages": {
         "child": {
           "stage": "child",
@@ -7293,7 +7293,7 @@
         "fine flour-dusted cuffs"
       ],
       "shortBio": "Hopes the clearing will spare their household from cattle straying into deep woods while giving room to see a full granary before first snow.",
-      "status": "queued_for_batch_002_render",
+      "status": "rendered",
       "stages": {
         "child": {
           "stage": "child",
@@ -7495,7 +7495,7 @@
         "narrow observant eyes"
       ],
       "shortBio": "Brings methodical grit from Cloverfield, pairing fletching with a stubborn hope to open a busy stall beside the town square.",
-      "status": "queued_for_batch_002_render",
+      "status": "rendered",
       "stages": {
         "child": {
           "stage": "child",
@@ -7697,7 +7697,7 @@
         "short chestnut hair"
       ],
       "shortBio": "Left Sunridge with an empty purse but a head full of wagon driving and tool sharpening that no bailiff can confiscate.",
-      "status": "queued_for_batch_002_render",
+      "status": "rendered",
       "stages": {
         "child": {
           "stage": "child",
@@ -7899,7 +7899,7 @@
         "ink-stained fingertips"
       ],
       "shortBio": "A curious craftsperson out of Deepdale who traded a leased cottage for a fresh start at the clearing.",
-      "status": "queued_for_batch_002_render",
+      "status": "rendered",
       "stages": {
         "child": {
           "stage": "child",

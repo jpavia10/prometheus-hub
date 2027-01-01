@@ -10,6 +10,8 @@
 import { Mesh, MAT } from "../../../pillars/mythos/fort/js/build.js";
 import { model } from "../../../pillars/mythos/fort/js/draw.js";
 import { insideOf, cellsAt, wingsAt, BASE as INSIDE_BASE } from "../../../pillars/mythos/fort/js/inside.js";
+import { inRoom } from "./navgrid.mjs";
+import { rect, spot } from "../../../pillars/mythos/fort/js/furnish.js";
 import { doorIn, readPlan } from "../../../pillars/mythos/fort/js/plan.js";
 
 const isDarkColor = (c) => {
@@ -374,7 +376,21 @@ export function probeInterior(spec) {
   for (let f = 0; f < I.floors; f++) {
     const yFloor = I.base + f * I.storey + 0.012;
     let roomDefs = [];
-    if (planMatch) {
+    if (I.plan) {
+      /* A house with a floor plan (houseplan.js): its rooms, its doors and the places where its stairs
+         are left stand in the plan, and not in the middle of every tile */
+      roomDefs = I.plan.floors[f].rooms.map((r) => {
+        const xs = r.outline.map((p) => p[0]), zs = r.outline.map((p) => p[1]);
+        return {
+          x0: Math.min(...xs), x1: Math.max(...xs), z0: Math.min(...zs), z1: Math.max(...zs),
+          outline: r.outline, use: r.use, gaps: r.doors.filter((d) => !d.out),
+          starts: [
+            ...r.doors.filter((d) => d.out && !f).map((d) => [d.x + d.nx * 0.08, d.z + d.nz * 0.08]),
+            ...r.stairs.filter((t) => t.down).map((t) => spot(rect(t.x, t.z, t.a, t.L, t.w), t.L / 2 + 0.08, 0)),
+          ],
+        };
+      });
+    } else if (planMatch) {
       const inset = spec.type === "townhouse" ? 0.075 : 0.10;
       const d = doorIn(planMatch[1], +planMatch[2]);
       roomDefs = cellsAt(planMatch[1], f, inset).map((c) => ({
@@ -411,7 +427,10 @@ export function probeInterior(spec) {
           wells.push({ floor: f, x, y, z, a, box });
         } else if (box.h > 0.025) {
           const isThinBanner = Math.min(box.w, box.d) < 0.02 && box.y0 > yFloor + 0.015;
-          if (!isThinBanner) {
+          /* The walls of a planned house are known from the outlines of its rooms: they stand between
+             the rooms. Only what stands in a room can be in the way there */
+          const isPlanWall = I.plan && !roomDefs.some((r) => inRoom(r, (box.x0 + box.x1) / 2, (box.z0 + box.z1) / 2));
+          if (!isThinBanner && !isPlanWall) {
             items.push({ x, y, z, a, box });
           }
         }

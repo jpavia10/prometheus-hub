@@ -1,5 +1,7 @@
 # FLEET CONTEXT — 2026-12-31 — read me
 
+> **Update 2026-12-31 evening (fort196):** Joseph approved and Sebastian merged Duet stack PR #396 (Claude houses one floor plan) → #397 (walk by plan) → #399 (small rooms) → #400 (phone plan page) in order onto fort195. Duet started Beacon ten stages/turning light as its own PR; raid warning left for Astra #378. Intro failure remains blocking priority; Joseph phone acceptance owed for houses/walking.
+
 ## SUPERSEDED ARCHITECTURE — READ FIRST
 
 **Do not reason from the old multi-AI map.** Joseph directly raised redoing
@@ -682,3 +684,35 @@ wear decision, Arena calls, Odyssey coordinates, PR #132 keep/revert.
 
 - **SEB negatives, outstanding:** reload white map ~20s with blank minimap; population 9 → 19 with no visible arrival (no-pop-in violation); no wall/gate guidance after barracks; barracks cost/pacing heavy and soldiers invisible once trained; market 'waits for stone' with 1,513 stone in store.
 - **SEB positives:** fire bucket line is the best moment yet (visible people doing the task — the specified simulation working); barracks handsome; save intact across reload; town life improving. Full detail in feedback ledger, Batch 6 section. Implementation is not owner acceptance.
+
+## Playtest Batch 7 logged (2026-12-31)
+
+- **SEB negatives, outstanding:** guided wall square/loop can run through buildings and the objective counts wall lengths, not actual enclosure; raid combat still invisible even with soldiers, and a defender died off-screen (learned from report, not seen); population growth (9 → 19) is explained only by digging into census families/births, with census inconsistencies remaining — growth must surface in play and numbers must reconcile.
+- **SEB positives:** market stalls read as a real market; soldiers visible in daylight; raid banner clear/timely; census is rich (families/births/roles). Full detail in feedback ledger, Batch 7 section. Implementation is not owner acceptance.
+
+## Joseph direct: more magical beings (2026-12-31) — J-DIRECT
+
+- Joseph on Batch 003 portraits: "These are fine but I hope there are more of magical beings at some point. Might need to rework the population list. Sylade and Sebastian for example dont have normal color skin. Take inspiration from world of war craft if needed"
+- Meaning: current batches are fine (no stop/rejection), but the final population must include more magical beings with non-normal skin tones — Sylade/Sebastian are the reference examples. The 500-identity population list's species composition is open to rework, not just portrait style.
+- WoW is inspiration for breadth of peoples, non-human skin tones, and at-a-glance silhouettes **only** — no copying WoW races/names/designs or other IP; original peoples and names, same no-IP rule as the Tolkien catalog remediation.
+- Implications: catalog species/proportions likely revised before all 2,500 portraits render; future portrait batches include magical peoples within the locked format (borderless 512×512 WebP ≤45 KB, five ages, thumbnail-readable species distinction); in-world models need matching proportions/silhouettes/materials, not recolored humans; mixed-peoples refugee start stands. Exact peoples/proportions and sequencing (rework now vs later batches) are **not yet decided** — Joseph said "might need to rework." Full detail in feedback ledger, magical-beings section. Implementation is not owner acceptance.
+
+## Playtest Batch 8 logged (2026-12-31)
+
+- **SEB negatives, outstanding:** wall objective demands impossible sprawl for the young town's stage/footprint; gate placement blocked with no snap to/replace of a wall tile; 'send home' label disbands soldiers instead of recalling them to garrison; night too dark to read town/ghosts; market income abstract with no visible trade causing the gold.
+- **SEB positives:** wall ring preview shows perimeter + cost before committing; market ledger accounting clear; confirmation step prevents accidental commits; night fort payoff — lit walled settlement against the dark reads as a place worth defending. Full detail in feedback ledger, Batch 8 section. Implementation is not owner acceptance.
+
+## Playtest Batch 9 logged (2026-12-31)
+
+- **SEB negatives, outstanding:** wall stuck at 29/30 with north arc built, south open, and gate unresolved — enclosure counting/missing-segment/gate seating still opaque; night too long and time-speed controls never taught; supplies deficits appear with no guidance on cause or fix; minimap blank (recurrence from fresh start/reload).
+- **SEB positives:** replacement soldier trained through the barracks flow after the defender loss; completed north wall arc looks great as a real fortification; resources compounding as production chains come online. Full detail in feedback ledger, Batch 9 section. Implementation is not owner acceptance.
+
+## Playtest Batch 10 logged (2026-12-31)
+
+- **SEB negatives, outstanding:** camera lost in fog and go-back/home control fails to return to town (no reliable recovery; compounds blank minimap); wall still 29/30 after building south segments — count does not move and missing segment is never highlighted; time-speed controls buried in dev cheats instead of labelled main-HUD player controls; clothes/tools supply chains unguided (deficit with no Next-objective path to the producing building/worker). Batch 9 was already filed in PR #422 — this section adds only Batch 10, no duplication.
+- **SEB positives:** build search fast/reliable (confirmed again); hour/time panel clear once found; dawn productive — work resumes and town reads alive, so the day phase payoff works. Full detail in feedback ledger, Batch 10 section. Implementation is not owner acceptance.
+
+## Playtest Batch 11 logged (2026-12-31)
+
+- **SEB negatives, outstanding:** camera zoom makes the town vanish and strands Lord Joseph in the woods with no clear way back (continues Batch 10 camera-lost failure); only two builders cap construction throughput with the queue/bottleneck not visible or growable through guidance; iron starvation while the mine is unguided (no deficit-to-building path, same pattern as clothes/tools Batch 10); raid auto-won unseen and wall still stuck at 29/30 — no visible/controllable defensive gameplay and the missing wall segment still unexplained.
+- **SEB positives:** world map genuinely wows — the wider world reads as a place worth expanding into; queue toast naming the remedy turns a stall into an actionable step (the pattern deficits should follow); costs transparent before committing; 3x speed remains playable/readable once controls are discoverable; economy keeps compounding. Full detail in feedback ledger, Batch 11 section. Implementation is not owner acceptance.
