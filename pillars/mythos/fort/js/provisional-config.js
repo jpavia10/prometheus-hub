@@ -51,13 +51,13 @@ const REGISTRY = Object.freeze({
          camp8+lumber26). The sawmill logs171 are the lumber camp first work.
          PROVISIONAL amounts/capacity await Joseph playtest. */
       Object.freeze({ kind: "timber_wagon", label: "Timber & Sawn Wood Wagon", presentationNote: "Placeholder wagon model — awaits Claude/Astra 3D wagon asset", capacity: 461, manifest: Object.freeze({ logs: 164, planks: 163, beams: 134 }) }),
-      Object.freeze({ kind: "provision_wagon", label: "Provisions & Bedding Wagon", presentationNote: "Placeholder wagon model — awaits Claude/Astra 3D wagon asset", capacity: 140, manifest: Object.freeze({ food: 120, firewood: 20 }) }),
+      Object.freeze({ kind: "provision_wagon", label: "Provisions & Bedding Wagon", presentationNote: "Placeholder wagon model — awaits Claude/Astra 3D wagon asset", capacity: 320, manifest: Object.freeze({ food: 120, firewood: 20, leaf: 180 }) /* Joseph 1 Jan 2027: original settlers bring a generous smokeleaf supply; existing comforts system (pipe policy, evening morale, slow mornings, curing barn) consumes/trades it, no modern drug framing */ }),
       Object.freeze({ kind: "stone_tool_wagon", label: "Stone & Tools Wagon", presentationNote: "Placeholder wagon model — awaits Claude/Astra 3D wagon asset", capacity: 120, manifest: Object.freeze({ stone: 74, iron: 12, gold: 25 }) }),
     ]),
     unit: "wagon_templates",
     section: "Section 3",
     status: PROVISIONAL_STATUS,
-    awaitsDecision: "Joseph 1 Jan 2027 directed more starting refined wood, costs unchanged: timber load covers camp + lumber L1 + sawmill L1 beams/planks exactly (beams134/planks163); sawmill logs171 come from lumber camp. Stone covers camp, lumber and sawmill exactly. Joseph to playtest loads, wagon capacity 461 and unloading pace.",
+    awaitsDecision: "Joseph 1 Jan 2027 directed more starting refined wood, costs unchanged: timber load covers camp + lumber L1 + sawmill L1 beams/planks exactly (beams134/planks163); sawmill logs171 come from lumber camp. Stone covers camp, lumber and sawmill exactly. Joseph to playtest loads, wagon capacity 461 and unloading pace. Provision wagon also carries leaf180 generous smokeleaf (Joseph 1 Jan 2027).",
   },
   "opening.camp_cart": {
     /* Logs and beams are cart-only (Joseph hand caps). One handcart, slid on and off, never shouldered.

@@ -132,6 +132,46 @@ const SPECIES_CUE_RE = Object.freeze({
 const IMMODEST_MINOR_RE = /\b(seductive|sensual|cleavage|revealing|bikini|lingerie|nude|shirtless|provocative|sultry)\b/i;
 const SHA256_RE = /^[0-9a-f]{64}$/;
 
+/* Rendered identities (Batches 001-007) available for persistent assignment to
+   living villagers, split by the manifest gender so a person's portrait matches
+   who they are. Neon extends this pool as later batches render; assignment must
+   never reuse an identity held by another living person until the pool is spent. */
+export const RENDERED_NPC_POOL = Object.freeze({
+  male: Object.freeze([1,3,5,7,9,11,13,15,17,20,22,26,27,31,33,37,38,40,42,44,45,47,48,50,51,53,56,60,61,66,67,68,76,77,78,79,81,83,85,86,88,93,95,97,98,99,100,101,102,106,111,113,114,115,121,122,125,126,128,130,132,133,134,135,138,140,143,145,146,147,149,150,153,154,156,157,160,161,164,166,169,170,174,175,179,182,185,186,188,189,190,191,193,194,198,199,200,201,204,205,207,208,210,212,213,214,215,216,219,220,221,222,223,224,226,228,229,232,233,234,237,238,239,241,242,246,247,253,254,255,258,260,265,266,267,269,271,272,273,274,276,277,278,280]),
+  female: Object.freeze([2,4,6,8,10,12,14,16,18,19,21,23,24,25,28,29,30,32,34,35,36,39,41,43,46,49,52,54,55,57,58,59,62,63,64,65,69,70,71,72,73,74,75,80,82,84,87,89,90,91,92,94,96,103,104,105,107,108,109,110,112,116,117,118,119,120,123,124,127,129,131,136,137,139,141,142,144,148,151,152,155,158,159,162,163,165,167,168,171,172,173,176,177,178,180,181,183,184,187,192,195,196,197,202,203,206,209,211,217,218,225,227,230,231,235,236,240,243,244,245,248,249,250,251,252,256,257,259,261,262,263,264,268,270,275,279]),
+});
+export const npcIdOf = (n) => `npc_${String(n).padStart(4, "0")}`;
+/* Pick a rendered identity for a new person: deterministic from their town id,
+   gender-matched, skipping identities already held by the living. */
+export function assignNpcIdentity(personId, female, taken = new Set()) {
+  const pool = female ? RENDERED_NPC_POOL.female : RENDERED_NPC_POOL.male;
+  let start = Math.abs((personId * 2654435761) >>> 0) % pool.length;
+  for (let k = 0; k < pool.length; k++) { const n = pool[(start + k) % pool.length]; if (!taken.has(n)) return n; }
+  return pool[start]; /* pool spent: reuse is honest last resort, Neon renders more */
+}
+/* Age-aware biography: the same identity read at the age they entered town and
+   the age they are now. A one-year-old has no trade, skills or history of their
+   own; a fifteen-year-old who arrived at one grew up here, while one who arrived
+   at fifteen brings a childhood from elsewhere. Life events recorded in town
+   (birth, arrival, marriage, work, loss) are appended as they accumulate. */
+export function ageAwareBio(rec, age, entryAge = age, lifeEvents = []) {
+  if (!rec) return "";
+  const a = Math.max(0, Math.floor(age)), ea = Math.max(0, Math.floor(entryAge));
+  const first = String(rec.name || "").split(" ")[0];
+  const fam = rec.family ? String(rec.family) : "";
+  const skills = Array.isArray(rec.skills) ? rec.skills.slice(0, 3).join(", ") : "";
+  const grewHere = ea < 13 && a >= 13;
+  let text;
+  if (a < 4) text = `${first} is ${a < 1 ? "not yet one" : a} and knows the town by its sounds and faces. ${fam ? `Family: ${fam}. ` : ""}No trade or skills yet — everything is still ahead.`;
+  else if (a < 13) text = `${first}, ${a}, is a child of ${rec.originRegion}. ${grewHere || ea < a ? "Growing up in this town, " : ""}${fam ? `family: ${fam}. ` : ""}Old enough for chores and errands, too young for a trade.`;
+  else if (a < 18) text = `${first}, ${a}, ${grewHere ? "grew up here after arriving as a small child" : `came to town at ${ea} with a childhood already lived in ${rec.originRegion}`}. Apprenticing toward ${rec.tradeArchetype}${skills ? `; early skills: ${skills}` : ""}. ${rec.shortBio || ""}`;
+  else if (a < 55) text = `${rec.shortBio || `${first} of ${rec.originRegion}.`} ${ea < a ? `Came to town at ${ea}; now ${a}. ` : ""}Trade: ${rec.tradeArchetype}${skills ? `; skills: ${skills}` : ""}.${fam ? ` Family: ${fam}.` : ""}${rec.desires ? ` Wants: ${Array.isArray(rec.desires) ? rec.desires[0] : rec.desires}.` : ""}`;
+  else text = `${first}, ${a}, has lived ${ea < a ? `in this town since age ${ea}` : "a long life"}${rec.originRegion ? `, out of ${rec.originRegion}` : ""}. ${rec.shortBio || ""} A lifetime of ${rec.tradeArchetype} behind them${skills ? ` (${skills})` : ""}; now an elder whose memory is part of the town.`;
+  const ev = (lifeEvents || []).filter(Boolean).slice(-4);
+  if (ev.length) text += ` In this town: ${ev.join("; ")}.`;
+  return text.replace(/\s+/g, " ").trim();
+}
+
 /* Map a villager's numeric age in years to one of the 5 canonical portrait stages */
 export function resolveAgeStage(ageYears) {
   const age = Math.max(0, Number(ageYears) || 0);

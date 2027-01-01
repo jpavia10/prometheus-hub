@@ -24,7 +24,9 @@ export const BAYS = {
   logs: { x: 1.045, c: 20, r: 1, u: .0215, v: .45, h: .0205, kit: "ys_log" }, beams: { x: 1.435, c: 11, r: 1, u: .0215, v: .45, h: .0206, kit: "ys_beam" },
   planks: { x: .675, c: 6, r: 1, u: .0325, v: .45, h: .0148, kit: "ys_plank" }, firewood: { x: .43, c: 5, r: 2, u: .0305, v: .215, h: .0262, kit: "ys_billet" },
   food: { x: .075, c: 4, r: 3, u: .108, v: .125, h: .078, kit: "camp_sack", one: 10 }, gold: { x: -.235, y: 1.10, c: 1, r: 2, u: .09, v: .14, h: .052, kit: "p_coffer", one: 25 },
-  iron: { x: -.375, y: 1.10, c: 4, r: 3, u: .037, v: .078, h: .021, kit: "p_iron" }, stone: { x: -1.26, c: 5, r: 5, u: .070, v: .088, h: .046, kit: "p_stone" },
+  iron: { x: -.375, y: 1.10, c: 4, r: 3, u: .037, v: .078, h: .021, kit: "p_iron" },
+  /* smokeleaf bales under the sheet with the food, where they keep dry (Joseph, 1 Jan 2027: the founders bring a generous supply) */
+  leaf: { x: -.56, c: 2, r: 2, u: .085, v: .125, h: .060, kit: "camp_sack", one: 10 }, stone: { x: -1.26, c: 5, r: 5, u: .070, v: .088, h: .046, kit: "p_stone" },
   /* nobody brought any, but a town without a warehouse may come to have some */
   brick: { x: -1.64, c: 4, r: 8, u: .037, v: .055, h: .0176, kit: "ys_brick" }, ashlar: { x: -1.86, c: 4, r: 6, u: .052, v: .078, h: .029, kit: "yard_ashlar" },
 };
@@ -67,6 +69,7 @@ export function onWagon(w, g, k, load = {}) {
   }
   if (g === "food") return [(k % 2 - .5) * .122, -.20 + Math.floor(k / 2) % 4 * .118, .112 + Math.floor(k / 8) * .078];
   if (g === "firewood") return [(k % 7 - 3) * .0290, -.235, .190 + Math.floor(k / 7) * .0262];
+  if (g === "leaf") return [(k % 2 - .5) * .122, .02 + Math.floor(k / 2) % 3 * .11, .112 + Math.floor(k / 6) * .060];
   if (g === "gold") return [.055, .215, .112 + k * .05];
   if (g === "iron") return [-.055 + (k % 4 - 1.5) * .037, .215, .112 + Math.floor(k / 4) * .021];
   return [(k % 3 - 1) * .078, -.245 + Math.floor(k / 3) % 6 * .070, .112 + Math.floor(k / 18) * .046];
@@ -177,8 +180,8 @@ both(who, w, g, n, how) { this.lift(who, w, g, n, how); this.bring(who, (k) => t
 
 /* How much is taken at a time, and how it is held: Joseph's hand caps (carry-caps.js) hold here too. Two stones, four boards, a sack;
    logs and beams never by hand at all — they slide on and off the one handcart. Nothing is taken from under something else */
-export const LOTS = { logs: CART.lotLogs, beams: CART.lotBeams, planks: 4, stone: 2, food: 1, firewood: 6, iron: 2, gold: 1 }; const HOW = { logs: "cart", beams: "cart", stone: "arms", planks: "shoulder", food: "sack", firewood: "arms", iron: "arms", gold: "arms" };
-const UNIT = (g) => BAYS[g].one || 1, EACH = [[0, "planks"], [1, "food"], [1, "firewood"], [2, "stone"], [2, "iron"], [2, "gold"]];
+export const LOTS = { logs: CART.lotLogs, beams: CART.lotBeams, planks: 4, stone: 2, food: 1, firewood: 6, iron: 2, gold: 1, leaf: 1 }; const HOW = { logs: "cart", beams: "cart", stone: "arms", planks: "shoulder", food: "sack", firewood: "arms", iron: "arms", gold: "arms", leaf: "sack" };
+const UNIT = (g) => BAYS[g].one || 1, EACH = [[0, "planks"], [1, "food"], [1, "firewood"], [1, "leaf"], [2, "stone"], [2, "iron"], [2, "gold"]];
 
 export function raisingPlan(loads) {
   const D = new Day(loads), t = D.t, left = loads.map((l) => ({ ...l })), held = {}; /* left: nobody has been sent for it yet; held: kept back on the stacks for somebody */

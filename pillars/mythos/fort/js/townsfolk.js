@@ -1,7 +1,7 @@
 import { detailArtNode, getLoadedManifest, villagerEntityId } from "./detailpanel.js";
 /* The people of the town on the screen: tap one and see who it is, follow them, or open the whole list (Joseph, 23 Dec: "I should be able to tap all the
    different villagers too"). Who they are and how they do is villagers.js; where they stand this moment is what crowd.js and sites.js put in S.hits. */
-import { TYPES } from "./pieces.js"; import { bedsRow } from "./ledger.js";
+import { TYPES } from "./pieces.js"; import { bedsRow } from "./ledger.js"; import { npcIdOf, resolveAgeStage, ageAwareBio, hydrateNpcPortraits } from "./npc-identity.js";
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v, COAT = ["#8a4a3a", "#3f5f7a", "#9a7a3c", "#587046", "#9c8f74", "#6a4a78", "#7c5c44", "#4c7068"];
 const MOOD = (v) => v >= .8 ? ["Happy", "good"] : v >= .6 ? ["Content", "good"] : v >= .4 ? ["Uneasy", "mid"] : ["Unhappy", "bad"], WELL = (v) => v >= 80 ? ["Strong", "good"] : v >= 55 ? ["Fair", "good"] : v >= 30 ? ["Weak", "mid"] : ["Very weak", "bad"];
 const face = (p, V) => { const a = V.age(p), o = V.look(p), kid = a < 14, infant = a < 4, c = COAT[o.coat % COAT.length], old = a > 55, hair = old ? "#cfc8bc" : ["#3a2a1e", "#6b4526", "#20191a", "#94602e", "#54402c"][p.id % 5], k = infant ? .64 : kid ? .80 : 1; return `<svg viewBox="0 0 40 40" aria-hidden="true"><g transform="translate(20 40) scale(${k}) translate(-20 -40)"><path d="M5 40c0-9 6-14 15-14s15 5 15 14z" fill="${c}"/>${p.s && !infant ? `<path d="M10 27V16C10 8 14 5 20 5s10 3 10 11v11l-5-3H15z" fill="${hair}"/>` : ""}<circle cx="20" cy="17" r="7.500" fill="#d9ad86"/><path d="${p.s ? "M12.500 15c1-6 4-7.500 7.500-7.500s6.500 1.500 7.500 7.500c-3-1-5-3-6-4.500-1.500 2.500-5 4-9 4.500z" : "M12.500 15c0-6 3-8 7.500-8s7.500 2 7.500 8c-1-2-2-3-3-3.500H15.500c-1 .500-2 1.500-3 3.500z"}" fill="${hair}"/>${!p.s && a >= 16 && o.who === "bearded" ? `<path d="M13 18c0 6 3 9 7 9s7-3 7-9c-2 3-4 3-7 3s-5 0-7-3z" fill="${hair}"/>` : ""}</g></svg>`; };
@@ -20,10 +20,30 @@ export class Townsfolk {
     const { el, V, C } = this, c = this.$("#card"); const going = this.follow && this.eye === p; this.choose(null); this.eye = p; this.follow = going; this.at = this.S.time; const age = V.age(p), home = V.block(p.h), work = p.w && p.w !== "crew" ? V.block(p.w) : null, N = V.needs(p).sort((a, b) => (a.v - b.v) * 1.0 || b.w - a.w), want = N.filter((n) => n.v < 1).slice(0, 3), place = (b, t) => { const q = el("button", { type: "button", class: "chip place", onclick: () => { this.goTo(b.x + .5, b.y + .5, Math.max(this.S.cam.z, 34)); this.choose({ x: b.x, y: b.y }); } }, el("span", {}, el("b", {}, TYPES[b.type].label), el("small", {}, t))); return q; };
     const li = (n) => el("li", { class: n.v > 0 ? "mid" : "bad" }, el("b", {}, n.t), el("span", {}, n.d)), av = C.faces ? C.faces.bust(C.T, V.look(p).who, C.T.town.clothOf(p)) : el("i", { class: "face" }); const kin = V.kin(p);
     c.replaceChildren(el("div", { class: "r" }, detailArtNode(el, { entity: villagerEntityId(p, V), label: V.name(p), manifest: getLoadedManifest(), fallbackNode: av }), el("div", {}, el("h3", {}, V.name(p)), el("p", {}, `${age < 1 ? "Born this year" : `Age ${age}`} · ${age < 14 ? "Child" : "Adult"} · ${V.trade(p)}`)), el("button", { type: "button", class: "ib x", "aria-label": "Close", onclick: () => this.choose(null) }, this.icon("M6 6l12 12M18 6L6 18"))),
-      el("p", { class: "habit" }, V.habit(p)), ...(C.R.court && C.R.court.memory(p) ? [el("p", { class: "none" }, C.R.court.memory(p))] : []), el("div", { class: "meters" }, this.meter("Happiness", V.happy(p), MOOD(V.happy(p))), this.meter("Health", p.hp / 100, WELL(p.hp))),
+      el("p", { class: "habit" }, V.habit(p)), el("div", { class: "npc-life", "data-npc-life": p.id }), ...(C.R.court && C.R.court.memory(p) ? [el("p", { class: "none" }, C.R.court.memory(p))] : []), el("div", { class: "meters" }, this.meter("Happiness", V.happy(p), MOOD(V.happy(p))), this.meter("Health", p.hp / 100, WELL(p.hp))),
       el("ul", { class: "needs" }, ...(want.length ? want.slice(0, 1).map(li) : [el("li", { class: "good" }, el("b", {}, "Has everything a person could want."))])), ...(want.length > 1 ? [el("details", { class: "more" }, el("summary", {}, `${want.length - 1} more ${want.length > 2 ? "wishes" : "wish"}`), el("ul", { class: "needs" }, ...want.slice(1).map(li)))] : []),
       el("div", { class: "kin" }, ...(home ? [place(home, "Home")] : []), ...(work ? [place(work, "Work")] : []), ...kin.map(([q, w]) => this.chip(q, w, true))),
-      el("div", { class: "acts" }, el("button", { type: "button", class: "act go", "aria-pressed": String(this.follow), onclick: () => { if (this.follow) { this.follow = false; this.show(p); } else { this.follow = true; this.find(p); this.follow = true; this.show(p); } } }, this.follow ? "Stop following" : "Follow"))); c.hidden = false; c.classList.add("person"); if (go) this.find(p); else this.clear(c); this.wake(400); void C;
+      el("div", { class: "acts" }, el("button", { type: "button", class: "act go", "aria-pressed": String(this.follow), onclick: () => { if (this.follow) { this.follow = false; this.show(p); } else { this.follow = true; this.find(p); this.follow = true; this.show(p); } } }, this.follow ? "Stop following" : "Follow"))); c.hidden = false; c.classList.add("person"); this.life(p, age); if (go) this.find(p); else this.clear(c); this.wake(400); void C;
+  }
+  /* portrait at the age they are now + age-aware biography (Neon identity assets).
+     Identity assignment is persistent on the person (villagers.js); the manifest
+     batch loads lazily, portrait stage follows current age as they grow older. */
+  async life(p, age) {
+    const host = this.$("#card .npc-life"); if (!host || !p.npc) return;
+    const npcId = npcIdOf(p.npc), stage = resolveAgeStage(age);
+    try {
+      const batch = String(Math.ceil(p.npc / 40)).padStart(3, "0");
+      const res = await fetch(new URL(`../data/npc-batch-${batch}-manifest.json`, import.meta.url).href);
+      if (!res.ok) return;
+      const manifest = await res.json();
+      const rec = (manifest.identities || []).find((x) => x.id === npcId);
+      if (!rec || this.eye !== p || !host.isConnected) return;
+      const slot = rec.stages[stage] || rec.stages.adult;
+      const img = this.el("img", { class: "npc-portrait", alt: `${this.V.name(p)} at ${age}`, "data-portrait-path": slot.assetPath });
+      img.style.cssText = "width:96px;height:96px;object-fit:cover;border-radius:10px;float:left;margin:0 10px 6px 0";
+      host.replaceChildren(img, this.el("p", { class: "bio" }, ageAwareBio(rec, age, p.ea ?? age, p.ev || [])));
+      hydrateNpcPortraits(host);
+    } catch { /* portrait pending; card still truthful without it */ }
   }
   /* the card must not lie over the one it is about */
   clear(c) { const h = this.hit(), S = this.S; if (!h) return; const s = S.project(h[1], h[2], h[3]), box = c.getBoundingClientRect(), top = box.top; if (innerWidth > 760) { /* beside the card, not under it */ if (s[0] < box.left - 40) return; const d = (s[0] - box.left * .55) / S.cam.z; this.goTo(S.cam.x + S.right[0] * d, S.cam.y + S.right[2] * d, S.cam.z, .45); return; } const want = Math.max(150, (120 + top) / 2 + 20); if (s[1] < top - 46 && s[1] > 150) return; const d = (want - s[1]) / S.cam.z / S.sp; this.goTo(S.cam.x + S.fwd[0] * d, S.cam.y + S.fwd[2] * d, S.cam.z, .45); }

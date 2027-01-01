@@ -1,3 +1,10 @@
+## 2027-01-01 — Portraits live in game + founding smokeleaf (fort226)
+
+- **J-DIRECT:** portraits/age progression in game (click a person, portrait at their current age), use the NPC assets, age-aware metadata/biography (entry age 1 vs 15 differ); original settlers bring generous smokeleaf. Joseph approved push fort226.
+- Sebastian first cut on fort225 main: persistent gender-matched identity (Batches 001-007 pool, no living duplicates), entry age + life events saved, old-save migration assign-once; person card portrait at current age stage + ageAwareBio. Provision wagon leaf180 (capacity 320, provisional flagged), leaf bay/bales/unloading/staging transfer wired, first-light asserts leaf180 in stores. Realm untouched — fort225 builder fix (`this.workers`) intact.
+- Tests: portrait-age+settler 10/10, first-light+opening 11/11, camp-raising 20/20, npc-library 5/5; villagers 7/8 known fort222 red. Stamp/cache fort226. Not owner-accepted; Joseph Galaxy decides.
+- Neon prompt ready (portrait hardening, camp overlap/wagons, stockpile transport, carrier/raid truth, worst-50 background repair, Batch008). Claude almost out, Duet waits, Astra PR #476 map lane — do not collide.
+
 ## 2027-01-01 — URGENT builder fix merged, Astra ready (fort225, PR #475)
 
 - Duet PR #475 merged (1dd0e973) on fort224. Fort222 `this.hands` count shadowed Realm.hands(), so nothing ordered got built (0%, card dead, redraw stopped). Renamed to `this.workers`; no rules/prices/counts changed.

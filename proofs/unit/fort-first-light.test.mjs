@@ -51,6 +51,7 @@ test('A new town owns only what came off its wagons, including after a reload', 
   assert.equal(r.goal().id,'wood');
   assert.equal(r.res.food,120);
   assert.equal(r.res.firewood,20);
+  assert.equal(r.res.leaf,180) /* Joseph 1 Jan 2027: founders bring a generous smokeleaf supply, unloaded by hand like the food */;
   assert.equal(r.res.stone,66);
   assert.equal(r.res.gold,25);
   assert.equal(r.res.iron,12);

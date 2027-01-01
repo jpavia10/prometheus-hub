@@ -1,3 +1,7 @@
+## 2027-01-01 — Sebastian · fort226 portraits in game, age-aware bio, founding smokeleaf
+
+Joseph direct: click a person and see their portrait at the age they are now; biography knows entry age (1 vs 15 differ); founders bring generous smokeleaf (leaf180). Persistent identity Batches 001-007, entry age + life events saved/migrated, person-card portrait+bio, leaf bay/bales/unloading/staging wired (first-light leaf180 asserted). On fort225 main, realm untouched, builder fix intact. Tests 10/10 + 11/11 + 20/20 + 5/5; villagers known fort222 red. Stamp/cache fort226. Not owner-accepted.
+
 ## 2027-01-01 — URGENT builder fix merged (fort225, PR #475)
 
 - Duet PR #475 merged by Sebastian (merge 1dd0e973) on fort224 main. Fort222 stored the workforce count as `this.hands`, shadowing Realm.hands() (builders per job); ordering any building threw `this.hands is not a function`, sites stayed 0%, cards would not open and redraw stopped. Fix renames count to `this.workers`; no rule, price or count changes, fort222 workforce-from-actual-people stays.

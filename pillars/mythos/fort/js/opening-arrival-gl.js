@@ -47,7 +47,7 @@ const PI = Math.PI, fr = (x) => x - Math.floor(x), clamp = (v, a = 0, b = 1) => 
 const near = (a, b, k) => { let d = (b - a) % (2 * PI); if (d > PI) d -= 2 * PI; if (d < -PI) d += 2 * PI; return a + d * k; };
 const BODIES = ["camp_wain", "camp_cover", "camp_tumbril"], MAN = .262;
 /* one bundle as it is carried: how many side by side */
-const WIDE = { logs: 8, beams: 8, planks: 2, stone: 2, firewood: 3, iron: 2, food: 1, gold: 1 };
+const WIDE = { logs: 8, beams: 8, planks: 2, stone: 2, firewood: 3, iron: 2, food: 1, gold: 1, leaf: 1 };
 /* the models this needs, so that they can be made while the loading picture is up */
 export const KITS = [...BODIES, "cart", "millSpinCampWheel", "camp_hood", "camp_fold", "camp_roll0", "camp_roll1", "camp_roll2", "camp_rollhood", "camp_sack", "camp_torch", "camp_standard", "camp_stick", "hawkfly0", "hawkfly1", "hawkfly2", "hawkfly3", ...new Set(Object.values(BAYS).map((b) => b.kit))];
 export const FIGURES = ["woman", "man", "farmer", "bearded", "horse", "hammer", "hoe"];
