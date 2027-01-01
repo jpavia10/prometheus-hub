@@ -37,10 +37,20 @@ function rubble(B,c) {
   B.box(0,0,0,.035,.026,.036,{m:MAT.RUBBLE,c,ao:1,taper:.007});
   B.fine(()=>B.box(.004,.022,.003,.015,.006,.016,{m:MAT.RUBBLE,c,ao:.8,taper:.003}));
 }
+export function sawn(B,w,h,l,c,end) {
+  B.box(0,0,0,w,h,l,{m:MAT.BARE,c,ao:1});
+  for(const s of [-1,1]) {
+    const z=s*(l/2+.0005), q=[[-w/2,.0006,z],[w/2,.0006,z],[w/2,h-.0006,z],[-w/2,h-.0006,z]];
+    B.poly(s>0?q:q.reverse(),{m:MAT.BARE,c:end,ao:1});
+  }
+}
 export const yardModels = {
   yard_ore(B) { rubble(B,"#8a5743"); },
   yard_coal(B) { rubble(B,"#403d39"); },
-  yard_planks(B) { B.box(0,0,0,.027,.0096,.237,{c:"#e5b77b",ao:1}); },
+  // Sawn timber one can tell from a block: a hair of air between the pieces, and
+  // the pale ends the saw has left. The same in the store, on a cart and at a
+  // building site. Logs keep the bark of their tree (traffic.js, timber.js).
+  yard_planks(B) { sawn(B,.0262,.0092,.236,"#cdb083","#e4cda6"); },
   yard_firewood(B) { B.box(0,0,0,.022,.018,.131,{c:"#714829",ao:1,taper:.003}); },
   yard_brick(B) { B.box(0,0,0,.034,.018,.05,{c:"#b35936",ao:1,taper:.001}); },
   yard_ashlar(B) { B.box(0,0,0,.048,.028,.071,{c:"#c3bca6",ao:1,taper:.002}); }

@@ -57,14 +57,12 @@ export function slot(g,i) {
   return [x+(c-(cols-1)/2)*pitch,z+(Math.floor(j/span)%rows-(rows-1)/2)*d,(cols>5?.021:0)+h*rise];
 }
 
-/* at a building site timber has ends one can see (yardkit.js) */
-const AT_SITE = { logs: "site_log", beams: "site_beam", planks: "site_plank" };
 export function stage(goods, emit) {
   for (const g in goods) {
     if (!pads[g]) continue;
-    const q = gauge(g), kit = AT_SITE[g] || q.kit, scale = AT_SITE[g] ? 1 : q.scale;
+    const {kit,scale} = gauge(g);
     for (let i=0; i<Math.min(g==="ashlar"?144:g==="brick"?432:560,whole(goods[g])); ++i)
-      emit(AT_SITE[g] ? kit + (i * 7 + (i >> 3) * 5) % 3 : kit, ...slot(g,i),scale,i);
+      emit(kit, ...slot(g,i),scale,i);
   }
 }
 
