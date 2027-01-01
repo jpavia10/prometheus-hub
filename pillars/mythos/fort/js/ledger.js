@@ -517,6 +517,35 @@ export function winterFoodForecast(R, { V = null, now = Date.now() } = {}) {
 }
 
 /* full single-resource breakdown for hover tooltip and phone tap popover: cap, kinds, rate/min, last-5m, structured sub-items with icons, and physical locations */
+// The same guidance is available beside a rejected payment and inside stores.
+// Never infer a stoppage from a small balance alone.
+export function supplyAdvice(R, r) {
+  if (!R || R.free) return "";
+  const h=R.has || {}, stock=R.res || {};
+  const planned = type => R.w?.town?.().some(b=>b.type===type && R.works?.[b.id]?.k==="up");
+  const start = (type,name,hint) => planned(type) ? `Check the ${name} under construction.` : hint;
+  switch (r) {
+    case "iron":
+      if (!h.mine) return start("mine","mine","Build a mine for iron.");
+      if (!h.forge) return start("forge","forge","Check the mine crew. A forge smelts ore into bars.");
+      return "Check the mine crew and forge deliveries of ore and fuel.";
+    case "tools":
+      if (!h.smithy) return start("smithy","blacksmith","A blacksmith makes tools from iron.");
+      if (stock.iron < 12) return supplyAdvice(R,"iron");
+      return "Check the blacksmith’s workers and iron deliveries.";
+    case "clothes":
+      if (!h.tailor && stock.cloth >= 6) return start("tailor","tailor","A tailor sews your cloth into clothes.");
+      if (!h.weaver) return start("weaver","weaver","A weaver makes cloth from wool or hemp. A tailor sews it.");
+      if (!h.tailor) return start("tailor","tailor","A tailor sews the weaver’s cloth into clothes.");
+      return stock.cloth >= 6 ? "Check cloth deliveries to the tailor." : "Bring wool or hemp to the weaver for cloth.";
+    case "stone": return h.quarry ? "Check the quarry crew and stone deliveries." : start("quarry","quarry","Lay a quarry for stone.");
+    case "wood": return h.lumber ? "Check the lumber crew and timber deliveries." : start("lumber","lumber camp","Build a lumber camp for timber.");
+    case "food": return h.farm ? "Check the harvest and food deliveries." : start("farm","field","Sow fields for food.");
+    case "gold": return h.market ? "Check the market for goods to sell." : start("market","market","Build a market to sell goods.");
+    default: return "";
+  }
+}
+
 export function storeBreakdown(R, r, opts = {}) {
   const res = R.res || {}, cap = R.cap || {}, n = Math.floor(res[r] || 0), c = Math.floor(cap[r] || 0);
   const title = cap1(r);
@@ -609,8 +638,10 @@ export function storeBreakdown(R, r, opts = {}) {
     }
   }
   const winterFood = r === "food" ? winterFoodForecast(R, opts) : null;
+  const advice = !capWaste.active && n === 0 && rateValue <= 0 ? supplyAdvice(R,r) : "";
   const lines = [
     summary,
+    ...(advice ? [advice] : []),
     ...(capWaste.active ? [`${capWaste.headline} — ${capWaste.suggestion}`] : []),
     ...(winterFood && winterFood.showInDropdown ? [`${winterFood.headline}. ${winterFood.caravanLine}`] : []),
     ...(kinds ? [kinds] : []),
@@ -619,13 +650,13 @@ export function storeBreakdown(R, r, opts = {}) {
     recent,
   ];
   const sig = JSON.stringify({
-    r, n, c, status, rate: displayRate, recent,
+    r, n, c, status, rate: displayRate, recent, advice,
     cw: capWaste.active ? [capWaste.headline, capWaste.detail] : null,
     wf: winterFood && winterFood.showInDropdown ? [winterFood.headline, winterFood.caravanLine] : null,
     items: items.map((i) => [i.key, i.amount, i.cap]),
     locs: locations.map((l) => [l.key, l.amount, l.cap, l.detail]),
   });
-  return { resource: r, title, amount: n, cap: c, pct, status, summary, kinds, rate, displayRate, rateValue, rateClass, displayRateClass, recent, recentMinutes: m, recentItems, items, locations, capWaste, winterFood, lines, text: lines.join("\n"), sig };
+  return { resource: r, title, amount: n, cap: c, pct, status, summary, advice, kinds, rate, displayRate, rateValue, rateClass, displayRateClass, recent, recentMinutes: m, recentItems, items, locations, capWaste, winterFood, lines, text: lines.join("\n"), sig };
 }
 
 /* Crafted phone-first store breakdown DOM builder used by #store-pop in army.js */
@@ -711,7 +742,8 @@ export function renderStorePop(el, faces, info, { onOpenCarriers = null, carrier
     el("span", {}, "Carriers & delivery queue"),
     el("em", {}, carrierSummary ? `${carrierSummary.label} ›` : "Inspect ›")
   ) : null;
-  return [capBlock, wasteBlock, winterBlock, itemsGrid, locBlock, recentBlock, treasuryBtn, carrierBtn].filter(Boolean);
+  const tip = info.advice ? el("p", { class: "sp-alert-tip" }, info.advice) : null;
+  return [capBlock, wasteBlock, winterBlock, tip, itemsGrid, locBlock, recentBlock, treasuryBtn, carrierBtn].filter(Boolean);
 }
 
 /* and under it, across the page: whether it is full and what then, and the two or three reasons it has risen or fallen lately */
@@ -769,6 +801,8 @@ export function homesRow(el, R) {
   return [
     el("h3", {}, "Home storage"),
     el("p", { class: "homesay" }, `Across ${t.count} ${t.count === 1 ? "home" : "homes"}: Food ${fmt("food")}, Firewood ${fmt("firewood")}, Spare clothes ${fmt("clothes")}, Water ${fmt("water")}, Tools ${fmt("tools")}, Blankets ${fmt("blankets")}.`),
+    ...["clothes","tools"].filter(g => t.cap[g] > 0 && t.have[g] < 1 && !(R.res?.[g] >= 1) && !R.free)
+      .map(g => el("p", {class:"homesay"}, `No spare ${g}. ${supplyAdvice(R,g)}`)),
     el("div", { class: "homes-grid", role: "list", "aria-label": "Home storage totals" },
       ...HOME_GOODS.map((g) => el("span", { class: "homes-pill", role: "listitem", "data-good": g, "aria-label": `${HOME_LABELS[g]} ${fmt(g)}` },
         ic(g), el("span", {}, HOME_LABELS[g]), el("b", {}, fmt(g))))),
