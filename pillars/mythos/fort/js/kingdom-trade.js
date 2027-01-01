@@ -2,6 +2,7 @@
    foreign stock, on a trip, or in a Fort haul pile. Never two at once.
    The existing influence clock is 60 simulation seconds per day.
    Quantities, prices, stop durations and margins are provisional. */
+import { drawColumn } from "./campaign-border.js";
 import { DAY, xy } from "./kingdom-council.js";
 import { ANCHORAGE, CHANNEL, PASSES } from "./kingdom-land.js";
 import { assignWork, localXY } from "./kingdom-settlement.js";
@@ -105,7 +106,62 @@ export function makeTrade(council,R){
     q.paid=q.cost;q.phase="unloading";q.at=R.t;
     return true;
   }
-  return {advance,refusal,buy};
+  // A trade visit carries a purse out. Spend it only when the travellers
+  // actually reach a surplus. Untracked old gold never creates a new batch.
+  function quote(r){
+    const good=r.map.p.focus;
+    return {good,units:count,cost:Math.max(1,PRICE[good]-Math.floor(r.land.influence/30))};
+  }
+  function pack(r,state){
+    const {good,units,cost}=quote(r);
+    if(R.free||!(R.res.gold>=cost)||state.order)return false;
+    const id="expedition:"+r.land.id+":"+R.t;
+    const q=state.order={id,landId:r.land.id,good,units,cost,tracked:[],phase:"purse",cargo:{gold:cost}};
+    let left=cost;
+    const ledger=R.originLedger;
+    if(ledger)for(const kind of ["treasury","warehouse"]){
+      const fromLocation={kind,id:"main"},qty=Math.min(left,ledger.locationQty(fromLocation,"gold"));
+      if(qty<=0)continue;
+      ledger.recordTransfer({commodity:"gold",qty,fromLocation,toLocation:{kind:"offmap_transit",id},carrierId:id,tick:R.t});
+      q.tracked.push({kind,qty});left-=qty;
+    }
+    R.res.gold-=cost;
+    return true;
+  }
+  function refund(state){
+    const q=state.order;
+    if(q?.phase!=="purse")return;
+    for(const {kind,qty} of q.tracked)R.originLedger?.recordTransfer({commodity:"gold",qty,
+      fromLocation:{kind:"offmap_transit",id:q.id},toLocation:{kind,id:"main"},carrierId:q.id,tick:R.t});
+    R.res.gold+=q.cost;state.order=null;
+  }
+  function exchange(r,state){
+    const q=state.order;
+    if(q?.phase!=="purse"||q.landId!==r.land.id)return;
+    const {c,land}=r;
+    const reserve=q.good==="food"?Math.ceil(c.population/6)*3:10;
+    if(c.stock[q.good]<reserve+q.units||land.resentment>=50)return;
+    for(const {qty} of q.tracked)R.originLedger?.recordConsumption({commodity:"gold",qty,
+      fromLocation:{kind:"offmap_transit",id:q.id},sink:"trade_export",sinkRef:{landId:land.id},tick:R.t});
+    c.stock[q.good]-=q.units;c.stock.gold+=q.cost;
+    c.chronicle.push({day:c.day,event:"sale",good:q.good,units:q.units,gold:q.cost});
+    q.cargo={[shipment(q.good)]:q.units};q.phase="bought";
+    council.controller.applyInfluenceAction(land.id,"trade_dependence",1,{day:c.day});
+  }
+  function unload(r,state){
+    const q=state.order;
+    if(!q||q.landId!==r.land.id)return;
+    if(q.phase==="purse"){refund(state);return;}
+    if(q.phase==="bought"){q.phase="landing";q.at=R.t;}
+    if(R.t<q.at+transfer||blocked(r))return;
+    const heap=R.haul.heap(...drop[r.map.p.gate],{...q.cargo});
+    if(!heap)return;
+    R.originLedger?.recordCreation({commodity:shipment(q.good),qty:q.units,originType:"trade_exchange",
+      originRef:{landId:q.landId,trip:q.id},location:{kind:"yard",id:heap.id},tick:R.t});
+    state.chronicle.push({event:"unloaded",landId:q.landId,at:R.t});
+    state.order=null;
+  }
+  return {advance,refusal,buy,quote,pack,refund,exchange,unload};
 }
 
 // Trace exactly one continuous trip between the issuing capital, the
@@ -146,7 +202,7 @@ export function travelPosition(campaign){
   const j=campaign.passage;
   if(!j)return null;
   const t=clip((campaign.R.t-j.at)/j.duration),out=j.direction==="out";
-  return projectTrip(position(campaign.destination,out?1-t:t,out,j.cargo));
+  return projectTrip(position(campaign.destination,out?1-t:t,out,campaign.state.order?.cargo||j.cargo));
 }
 export function* trafficAt(campaign,active){
   const {R,council}=campaign;
@@ -155,6 +211,9 @@ export function* trafficAt(campaign,active){
     const p=track(r,R.t);
     if(p&&p.foreign===!!active)yield projectTrip(p);
   }
+  const order=campaign.state.order;
+  if(order?.phase==="landing"&&!active)
+    yield position(campaign.foreign.get(order.landId),1,false,order.cargo,clip((R.t-order.at)/transfer),false);
   const party=travelPosition(campaign);
   if(party&&party.foreign===!!active)yield {...party,hero:true};
   for(const q of R.otherLands.inTransit){
@@ -174,6 +233,7 @@ export function* trafficAt(campaign,active){
 export function drawTravellers(campaign,traffic,T,K,big,active=null){
   const S=traffic.S,z=S.cam.z,now=campaign.R.t;
   if(z<1.7) return;
+  if(!active)drawColumn(campaign.R,T,K,big);
   for(const trip of trafficAt(campaign,active)){
     const {x,y,dx,dy,sea,travel,unload,cargo,goods}=trip;
     const h=sea ? -1.2 : traffic.deck(x,y)+.01;
@@ -207,4 +267,22 @@ export function drawTravellers(campaign,traffic,T,K,big,active=null){
       T.push(T.kit("p_"+good),[cargo[0]+(u*dy+v*dx)*k,deck+up*k,cargo[1]+(-u*dx+v*dy)*k,a],[0,.4,0,k]);
     }
   }
+}
+
+// A read-only view for the Market, the town log and the follow camera.
+// The ship or wagon on screen and the offer in the atlas share one manifest.
+export function merchantAt(r,now){
+  const q=r?.c.convoy;
+  if(!q)return null;
+  const p=track(r,now),owner=r.land.id,mode=q.mode==="ship"?"Ship":"Caravan";
+  const {phase}=q,home=!p.foreign;
+  const left=Math.max(0,Math.ceil(q.at+({offering:stay,unloading:transfer}[phase]??q.days*DAY)-now));
+  const etaText=phase==="offering"?"Here now":phase==="unloading"&&left===0?"Waiting":
+    Math.floor(left/60)+"m "+String(left%60).padStart(2,"0")+"s";
+  const statusLabel=phase==="outbound"?(home?"Approaching home":"Travelling to the border"):
+    phase==="offering"?"For sale · "+q.cost+" gold":phase==="unloading"?
+    (left?"Unloading":"Clear the landing"):"Returning to "+r.land.name;
+  const subtitle=mode+" · "+Object.entries(p.goods).map(([k,n])=>n+" "+k).join(", ");
+  return {kind:"merchant",owner,name:r.land.name,subtitle,status:phase,statusLabel,
+    etaText,etaMs:left*1000,actionable:phase==="offering",position:home?p:null};
 }

@@ -7,6 +7,7 @@ import { OppressorRegimeController } from "./oppressor-regime.js";
 import { DeepEconomyLedger } from "./deep-economy-research.js";
 import { OtherLandsController } from "./other-lands-influence.js";
 import { getProvisional } from "./provisional-config.js";
+import { muster, column } from "./campaign-border.js";
 import { FIRST_RATING, MUSTER, RECOVERY, drawRaid, headline, castFire } from "./raid-trial.js";
 import { outputKey, roomForOutput, bindOutput, outputReceipts, restoreOutput } from "./production.js";
 import { linkPits } from "./extraction.js";
@@ -234,7 +235,9 @@ export class Realm {
     if (save) this.restore(save); else if (this.w.town().length > 0) this.opening.markEstablished(); this.opening.syncAssignments(this.assignments); this.census(); if (save) this.away(now);
   }
   rnd() { this.seed = (Math.imul(this.seed, 1664525) + 1013904223) >>> 0; let h = this.seed; h = Math.imul(h ^ (h >>> 15), 2246822519); h ^= h >>> 13; return (h >>> 0) / 4294967296; }
-  say(type, o = {}) { if (this.pact) this.pact.hear(type, o); if (this.foe) this.foe.hear(type, o); if (this.annals) this.annals.hear(type, o); this.events.push({ type, ...o }); if (this.events.length > 200) this.events.shift(); }
+  say(type, o = {}) {
+    if(this.onDamage && (type==="forced"||type==="fire"))this.onDamage(type,o);
+    if (this.pact) this.pact.hear(type, o); if (this.foe) this.foe.hear(type, o); if (this.annals) this.annals.hear(type, o); this.events.push({ type, ...o }); if (this.events.length > 200) this.events.shift(); }
 
   /* ---- the town's books ---- */
   /* ---- builders (Joseph, 23 Dec: "building and deconstructing requires a builder to do it, so that it takes time") ----
@@ -998,7 +1001,10 @@ export class Realm {
   }
   raids() {
     this.settle();
-    if(this.peace || this.free && !this.army)return;
+    if(this.peace || this.free && !this.army){
+      if(this.campaign)this.campaign.approach=null;
+      return;
+    }
     const C=this.centre();
     if(!C){this.raid.at=Math.max(this.raid.at,this.t+420);return}
     const live=this.men.some(m=>m.side && m.hp>0 && m.raid);
@@ -1015,6 +1021,12 @@ export class Realm {
         if(computeDefenseRating(this).defenseScore>=FIRST_RATING)this.raid.at=this.t+MUSTER;
       }
     }
+    if(this.campaign && this.t<this.raid.at && this.raid.at-this.t<=MUSTER &&
+        this.campaign.approach?.due!==this.raid.at && this.triedAt!==this.raid.at){
+      this.triedAt=this.raid.at;
+      const plan=drawRaid(computeDefenseRating(this),()=>this.rnd());
+      muster(this,C,plan,Math.max(2,Math.min(plan.ceiling,Math.round(plan.size*(this.foe?this.foe.fewer():1)))));
+    }
     if(this.t<this.raid.at){
       if(!this.raid.said && this.raid.at-this.t<this.warned().in){
         this.raid.said=1;this.say("scouts",{in:Math.ceil(this.raid.at-this.t),by:this.warned().by});
@@ -1022,10 +1034,14 @@ export class Realm {
       return;
     }
     const reading=computeDefenseRating(this);
-    const plan=drawRaid(reading,()=>this.rnd());
+    const approach=this.campaign?.approach?.due===this.raid.at?this.campaign.approach:null;
+    if(this.campaign)this.campaign.approach=null;
+    const plan=approach?.plan||drawRaid(reading,()=>this.rnd());
     const n=++this.raid.n;
-    const size=Math.max(2,Math.min(plan.ceiling,Math.round(plan.size*(this.foe?this.foe.fewer():1))));
-    /* with peace in the camp these are strangers from farther off (peace.js) */ const far0 = this.pact && this.pact.lair && this.pact.still(); if (far0) this.pact.strange++; this.raid.at = this.t + plan.delay * (this.pact && this.pact.lair ? this.pact.slow() : 1); this.raid.said = 0; let far = 0; for (const b of this.w.town()) far = Math.max(far, hyp(b.x - C[0], b.y - C[1])); let at = null; /* they come from their camp, if it stands (lair.js). It lies over his border, minutes away on foot, so the raid begins where their road comes near the town */ if (this.lair && this.lair.on && !far0 && plan.story==="bandits") at = this.nearing(this.route(this.lair.x + 5, this.lair.y, C[0], C[1], 1, 0, 0), C, Math.min(far + 34, 330)); for (let k = 0; k < 40 && !at; k++) { const a = this.rnd() * 6.28, d = Math.min(far + 34, 330), x = C[0] + Math.cos(a) * d, y = C[1] + Math.sin(a) * d, q = this.q(x, y); if (q >= 0 && this.map()[q] === 0 && this.route(x, y, C[0], C[1], 1, 0, 0)) at = [x, y]; } if (!at) { /* walled in all round with no gate: they give up and look elsewhere */ this.raid.at = this.t + 420; return; } const led = far0 || plan.story!=="bandits" || !reading.proposed.chiefLikely ? false : this.foe ? this.foe.rides(n) : n % 4 === 0; if (this.foe) this.foe.start(led); if (led && this.lair && this.lair.on) this.men = this.men.filter((m) => !(m.lair && m.u === "chief")); /* he can only be in one place */ for (let i = 0; i < size; i++) { const u = plan.story==="wizard" && !i ? "hunter" : plan.story==="revolt" ? "raider" : i === 0 && led ? "chief" : i % (led && this.foe && this.foe.trick === "blades" ? 2 : 3) === (led && this.foe && this.foe.trick === "blades" ? 1 : 2) ? "hunter" : "raider", m = this.man(u, 1, at[0] + (this.rnd() - .5) * 3, at[1] + (this.rnd() - .5) * 3); m.raid = n; if(plan.story==="wizard" && !i)m.sorcerer=true; if (far0 || plan.story==="revolt") m.far = 1; this.prowl(m); } this.siege = { story:plan.story,startedWith:this.defendersReady(),ceiling:plan.ceiling,raidNum: n, n: size, down: 0, took: {}, wonBack: {}, gold: 0, lost: [], mended: [], hit: [], from: [Math.round(at[0]), Math.round(at[1])] }; this.say("raid", { word:headline(plan.story,size),n: size, x: at[0], y: at[1], ...(far0 ? { far: 1 } : {}), ...(led && this.foe ? { chief: this.foe.name, word: this.foe.word(size) } : {}) }); }
+    const size=approach?.army.length||Math.max(2,Math.min(plan.ceiling,Math.round(plan.size*(this.foe?this.foe.fewer():1))));
+    /* with peace in the camp these are strangers from farther off (peace.js) */ const far0 = this.pact && this.pact.lair && this.pact.still(); if (far0) this.pact.strange++; this.raid.at = this.t + plan.delay * (this.pact && this.pact.lair ? this.pact.slow() : 1); this.raid.said = 0; let far = 0; for (const b of this.w.town()) far = Math.max(far, hyp(b.x - C[0], b.y - C[1])); let at = approach?column(approach,this.t).slice(0,2):null;
+    if(at&&!this.route(...at,C[0],C[1],1,0,0))at=null;
+    /* they come from their camp, if it stands (lair.js). It lies over his border, minutes away on foot, so the raid begins where their road comes near the town */ if (!at && this.lair && this.lair.on && !far0 && plan.story==="bandits") at = this.nearing(this.route(this.lair.x + 5, this.lair.y, C[0], C[1], 1, 0, 0), C, Math.min(far + 34, 330)); for (let k = 0; k < 40 && !at; k++) { const a = this.rnd() * 6.28, d = Math.min(far + 34, 330), x = C[0] + Math.cos(a) * d, y = C[1] + Math.sin(a) * d, q = this.q(x, y); if (q >= 0 && this.map()[q] === 0 && this.route(x, y, C[0], C[1], 1, 0, 0)) at = [x, y]; } if (!at) { /* walled in all round with no gate: they give up and look elsewhere */ this.raid.at = this.t + 420; return; } const led = far0 || plan.story!=="bandits" || !reading.proposed.chiefLikely ? false : this.foe ? this.foe.rides(n) : n % 4 === 0; if (this.foe) this.foe.start(led); if (led && this.lair && this.lair.on) this.men = this.men.filter((m) => !(m.lair && m.u === "chief")); /* he can only be in one place */ for (let i = 0; i < size; i++) { const u = plan.story==="wizard" && !i ? "hunter" : plan.story==="revolt" ? "raider" : i === 0 && led ? "chief" : i % (led && this.foe && this.foe.trick === "blades" ? 2 : 3) === (led && this.foe && this.foe.trick === "blades" ? 1 : 2) ? "hunter" : "raider", m = this.man(u, 1, at[0] + (this.rnd() - .5) * 3, at[1] + (this.rnd() - .5) * 3); m.raid = n; if(approach)m.marchId=approach.army[i].id; if(plan.story==="wizard" && !i)m.sorcerer=true; if (far0 || plan.story==="revolt") m.far = 1; this.prowl(m); } this.siege = { story:plan.story,startedWith:this.defendersReady(),ceiling:plan.ceiling,raidNum: n, n: size, down: 0, took: {}, wonBack: {}, gold: 0, lost: [], mended: [], hit: [], from: [Math.round(at[0]), Math.round(at[1])] }; this.say("raid", { word:headline(plan.story,size),n: size, x: at[0], y: at[1], ...(far0 ? { far: 1 } : {}), ...(led && this.foe ? { chief: this.foe.name, word: this.foe.word(size) } : {}) }); }
   /* the first place on a way that is no further than d from C */
   nearing(way, C, d) { if (!way) return null; let a = [this.lair.x + 5, this.lair.y]; for (const b of way) { const L = hyp(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.ceil(L)); for (let i = 0; i <= n; i++) { const x = a[0] + (b[0] - a[0]) * i / n, y = a[1] + (b[1] - a[1]) * i / n; if (hyp(x - C[0], y - C[1]) <= d) return [x, y]; } a = b; } return a.slice(0, 2); }
   /* where a raider heads: a store to rob, or home with what they took */

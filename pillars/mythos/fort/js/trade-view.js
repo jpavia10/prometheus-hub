@@ -311,6 +311,10 @@ export function computeTradeView(R, { journeys = null, now = Date.now() } = {}) 
 
   if (journeys && typeof journeys.list === "function") {
     for (const c of journeys.list()) {
+      if (c.kind === "merchant") {
+        schedule.push(c);
+        continue;
+      }
       const leftMs = Math.max(0, Number(c.left ?? c.eta ?? 0));
       const carts = Array.isArray(c.carts) ? c.carts.length : 0;
       const totals = {};
@@ -507,6 +511,9 @@ export function renderTradeViewSheet(el, faces, data, opts = {}) {
 
   /* Footer actions */
   const foot = el("div", { class: "acts tv-acts" });
+  if (opts.onOpenAtlas) {
+    foot.append(el("button", {type:"button", class:"act", onclick:opts.onOpenAtlas}, "Trade routes"));
+  }
   if (onOpenBazaar && data.tradersHere > 0) {
     foot.append(el("button", { type: "button", class: "act go", onclick: onOpenBazaar }, "Meet visiting traders"));
   }

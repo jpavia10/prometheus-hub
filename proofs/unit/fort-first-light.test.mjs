@@ -26,14 +26,19 @@ test('A new town owns only what came off its wagons, including after a reload', 
   until(r, 'unloading_and_building');
   for(let i=0;i<5;i++)r.advance(1);
   const yard = {kind:'yard', id:'temp_staging'};
+  // A cart has to reach the pile before any of its logs count as staged.
+  assert.equal(r.opening.ledger.locationQty(yard,'logs'),0);
+  assert.equal(r.opening.campBuildProgressSec,0);
+  for(let i=0;i<150&&!r.opening.ledger.locationQty(yard,'logs');i++)r.step(.1);
   const staged = r.opening.ledger.locationQty(yard,'logs');
   assert.ok(staged > 0 && staged < 164);
-  assert.equal(r.opening.campBuildProgressSec,0);
+  const progress=r.opening.campBuildProgressSec;
   r = resume(r);
+  assert.equal(r.opening.campBuildProgressSec,progress);
   assert.equal(r.opening.ledger.locationQty(yard,'logs'), staged);
   /* as many trips as hands need: the tents go up while they still unload */
   for(let i=0;i<160;i++)r.step(.1);
-  assert.ok(r.opening.campBuildProgressSec > 0);
+  assert.ok(r.opening.campBuildProgressSec > progress);
   for(let i=0;i<1100&&!r.opening.wagons.every(w=>w.state==='parked_empty');i++)r.step(.1);
   assert.equal(r.opening.phase,'unloading_and_building');
   assert.ok(r.opening.wagons.every(w=>w.state==='parked_empty'));

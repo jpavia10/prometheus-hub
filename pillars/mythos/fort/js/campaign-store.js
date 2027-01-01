@@ -60,6 +60,28 @@ function validateRealm(realm,slot) {
       !c.convoy.people?.every(p=>ids.has(p))||!(c.convoy.days>0)||!Number.isFinite(c.convoy.at)||
       !(c.convoy.units>=0)||!Object.hasOwn(c.stock,c.convoy.good)))fail("has an invalid shipment");
   }
+  const a=state.approach;
+  if(a&&(![0,1].includes(a.road)||!Number.isFinite(a.d)||!(a.due>a.at)||!Number.isFinite(a.due)||
+    !a.plan||!Number.isFinite(a.plan.delay)||!Array.isArray(a.army)||a.army.length<2||
+    a.army.length>a.plan.ceiling||a.army.some(m=>!m?.id)))fail("has an invalid approach");
+  const front=realm.front;
+  if(front){
+    const ids=new Set((realm.raiders||[]).filter(row=>row[6]).map(row=>row[0]));
+    if(!Number.isFinite(realm.raid?.at)||!Array.isArray(front.orders)||
+      new Set(front.orders.map(m=>m.id)).size!==front.orders.length||
+      front.orders.some(m=>!Number.isSafeInteger(m.id)||!ids.has(m.id)||
+        (m.hx!==undefined&&![m.hx,m.hy].every(Number.isFinite))))fail("has invalid marching orders");
+  }
+  const q=state.order;
+  if(q && (!known.has(q.landId)||!["purse","bought","landing"].includes(q.phase)||
+    !["wood","iron","food","stone"].includes(q.good)||!Number.isSafeInteger(q.cost)||q.cost<1||
+    !Number.isSafeInteger(q.units)||q.units<1||!Array.isArray(q.tracked)||!q.cargo||
+    q.tracked.some(t=>!["treasury","warehouse"].includes(t.kind)||!(t.qty>0))||
+    q.tracked.reduce((n,t)=>n+t.qty,0)>q.cost||
+    Object.keys(q.cargo).length!==1||(q.phase==="purse"?q.cargo.gold!==q.cost:
+      q.cargo[q.good==="wood"?"logs":q.good]!==q.units)||
+    (q.phase==="landing"?(!Number.isFinite(q.at)||state.active!==HOME||state.journey):
+      (state.journey?.landId||state.active)!==q.landId)))fail("has an invalid purchase");
   const j=state.journey;
   if(j && (!known.has(j.landId)||!["out","back"].includes(j.direction)||
       !Array.isArray(j.people)||!Array.isArray(j.army)||!j.cargo||!Object.values(j.cargo).every(n=>Number.isFinite(n)&&n>=0)||
@@ -104,6 +126,10 @@ export function migrateCampaign(source,slot){
 
 export function campaignStore(storage,guest=false,slot="home"){
   if(!SLOTS.includes(slot))fail("slot does not exist");
+  // The owner's optional sync has a single remote file. Never share it
+  // with guest accounts, alternate campaigns or experimental saves.
+  const syncEnabled=!guest&&slot==="home";
+  const syncKey=k=>k==="fort-sync-key"||k==="fort-sync-memo";
   const key=campaignKey(guest,slot),prefix=key.slice(0,-"current".length);
   let raw=storage.getItem(key);
   const data=raw===null?{version:VERSION,revision:0,fort:null,realm:null}:JSON.parse(raw);
@@ -118,19 +144,19 @@ export function campaignStore(storage,guest=false,slot="home"){
     raw=text;Object.assign(data,next);
   }
   return {
-    slot,temporary:!!storage.temporary, vaultName:prefix+"backups",
+    slot,syncEnabled,temporary:!!storage.temporary, vaultName:prefix+"backups",
     get travelling(){return !!data.realm?.campaign?.journey;},
     get active(){return data.realm?.campaign?.active||HOME;},
     get revision(){return data.revision;},
-    get hasLegacy(){return !guest&&!!(storage.getItem(SAVE)||storage.getItem(KEY));},
-    legacy(){return {v:1,fort:JSON.parse(storage.getItem(KEY)),realm:JSON.parse(storage.getItem(SAVE))};},
+    get hasLegacy(){return syncEnabled&&!!(storage.getItem(SAVE)||storage.getItem(KEY));},
+    legacy(){if(!syncEnabled)fail("cannot import from this slot");return {v:1,fort:JSON.parse(storage.getItem(KEY)),realm:JSON.parse(storage.getItem(SAVE))};},
     getItem(k){
       if(k===KEY||k===SAVE){const v=k===KEY?data.fort:data.realm;return v?JSON.stringify(v):null;}
-      if(k==="fort-sync-key"||k==="fort-sync-memo")return storage.getItem(k);
+      if(syncKey(k))return syncEnabled?storage.getItem(k):null;
       return storage.getItem(prefix+k);
     },
     setItem(k,v){
-      if(k==="fort-sync-key"||k==="fort-sync-memo"){storage.setItem(k,v);return;}
+      if(syncKey(k)){if(!syncEnabled)fail("cannot sync this slot");storage.setItem(k,v);return;}
       if(k===KEY){const fort=JSON.parse(v);validateFort(fort);replace(fort,data.realm);}
       else if(k===SAVE){
         const realm=JSON.parse(v);realm.campaign??=newState(slot==="sandbox");
@@ -140,7 +166,7 @@ export function campaignStore(storage,guest=false,slot="home"){
     removeItem(k){
       if(k===KEY)replace(null,data.realm);
       else if(k===SAVE)replace(data.fort,null);
-      else if(k==="fort-sync-key"||k==="fort-sync-memo")storage.removeItem(k);
+      else if(syncKey(k)){if(syncEnabled)storage.removeItem(k);}
       else storage.removeItem(prefix+k);
     },
     replaceTown(map,realm){

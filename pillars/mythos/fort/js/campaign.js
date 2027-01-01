@@ -9,6 +9,7 @@ const cameraOf=({x,y,z,yaw,pitch})=>({x,y,z,yaw,pitch});
 export class Campaign {
   constructor(R,storage){
     this.R=R;
+    R.onDamage=(reason,{x,y,b})=>this.remember(b?[b]:R.w.get(x,y).filter(b=>b.type==="gate"),reason);
     this.state=R.campaign??=newState(storage.slot==="sandbox");
     this.council=new Council(R.otherLands,R.t);
     this.trade=makeTrade(this.council,R);
@@ -51,10 +52,12 @@ export class Campaign {
   }
   // Passengers and cargo stay on the manifest until the other end of
   // the route. Leaving the atlas or loading the game cannot reset a leg.
-  start(id,cam){
+  start(id,cam,order=false){
     const r=this.foreign.get(id), back=this.active!==HOME;
     if(!this.founded||this.passage||!r||(back&&this.active!==id))return false;
     if(!back&&(this.R.siege||this.R.hero?.m?.spent>0))return false;
+    if(back&&order)return false;
+    if(!back&&(this.state.order||order&&!this.trade.pack(r,this.state)))return false;
     if(!back)this.state.home.camera=cameraOf(cam);
     this.state.journey={landId:id,at:this.R.t,duration:r.land.travelDays*DAY,
       direction:back?"back":"out",mode:r.map.p.gate==="sea"?"ship":"caravan",
@@ -69,7 +72,11 @@ export class Campaign {
     const {R,state}=this, j=this.passage;
     this.council.advance(R.t);
     if(this.founded)this.trade.advance(R.t);
-    if(!j)return;
+    if(!j){
+      const order=state.order;
+      if(order?.phase==="landing")this.trade.unload(this.foreign.get(order.landId),state);
+      return;
+    }
     const next=homeSide(j,R.t)?HOME:j.landId;
     if(this.active!==next){
       if(R.siege&&next!==HOME)return;
@@ -81,7 +88,9 @@ export class Campaign {
       return "cross";
     }
     if(this.remaining>0)return;
-    if(this.active!==HOME){
+    if(this.active===HOME)this.trade.unload(this.destination,state);
+    else{
+      this.trade.exchange(this.destination,state);
       R.otherLands.visitLand(j.landId,{day:Math.floor(R.t/DAY)});
       const v=state.visits[j.landId]??={count:0};
       v.count++;v.arrived=R.t;
@@ -94,10 +103,11 @@ export class Campaign {
   // Keep the complete footprint and all extension data for reconstruction.
   // A blueprint is a recipe, never an automatic placement or free material.
   remember(blocks,reason){
-    const known=new Set(this.state.blueprints.map(r=>r.block.id));
-    for(const b of blocks)if(!known.has(b.id)){
-      this.state.blueprints.push({block:structuredClone(b),reason,at:this.R.t});
-      known.add(b.id);
+    for(const b of blocks){
+      const entry={block:structuredClone(b),reason,at:this.R.t};
+      const i=this.state.blueprints.findIndex(r=>r.block.id===b.id);
+      if(i<0)this.state.blueprints.push(entry);
+      else this.state.blueprints[i]=entry;
     }
   }
 }

@@ -37,7 +37,13 @@ export function assignWork(c) {
   }
 }
 export function establish(c,land,map,xy) {
-  if(c.settlement) return;
+  if(c.settlement){
+    // Repair the founding charter's hall across the north road, including
+    // campaigns already written by fort212–215. Preserve all other sites.
+    const hall=c.settlement.buildings.find(b=>b.type==="townhall");
+    if(hall?.x===ORIGIN&&hall.y===ORIGIN-6)hall.x-=3;
+    return;
+  }
   const id=land.id;
   c.geography=id+"-1";
   c.chronicle=[{day:c.day,event:"charter",population:c.population}];
@@ -52,7 +58,7 @@ export function establish(c,land,map,xy) {
     return key;
   };
   const main={rivergate:"market",lantern_vale:"chapel",ironwood:"barracks",glass_reach:"manor"}[id];
-  add("townhall",0,-6);
+  add("townhall",-3,-6);
   add(main,7,-5);
   add("inn",-5,-3);
   add("well",2,2);

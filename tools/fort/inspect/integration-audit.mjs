@@ -159,11 +159,17 @@ export function runFinalIntegrationAudit() {
   const prov = auditProvisionalRegistry();
   const satireDefault = getProvisional("oppressor.satire_explicitness");
   if (
-    prov.count === 41 &&
-    ["approach", "distance", "speed", "unload"].every(k => {
-      const v = getProvisional("opening.journey")?.[k];
-      return Number.isFinite(v) && v > 0;
-    }) &&
+    prov.count === 43 &&
+    // Distance comes from the chosen track. Actual walking, handling and
+    // cart trips determine unloading time in the walk-in camp.
+    [
+      ["opening.journey", ["speed"]],
+      ["opening.camp_pace", ["walk", "laden"]],
+      ["opening.camp_cart", ["carts", "lotLogs", "lotBeams", "capacity", "slideSecPerPiece", "pushSpeed"]],
+    ].every(([section, keys]) => keys.every(key => {
+      const value = getProvisional(section)?.[key];
+      return Number.isFinite(value) && value > 0;
+    })) &&
     prov.unflaggedCount === 0 &&
     satireDefault === "subtle_archetype" &&
     PROVISIONAL_STATUS === "PROVISIONAL — NOT JOSEPH-APPROVED"
@@ -198,7 +204,9 @@ export function runFinalIntegrationAudit() {
   const pop9CampOk =
     opening.summary().startingPopulation === 9 &&
     opening.refugees.length === 9 &&
-    opening.phase === "convoy_arriving" &&
+    opening.phase === "site_selection" &&
+    opening.wagons.length === 3 &&
+    opening.refugees.every(p => p.state === "riding_convoy") &&
     opening.established === false;
   const handCapsOk =
     HAND_CAP.stone === 2 &&
