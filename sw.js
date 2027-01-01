@@ -228,7 +228,7 @@ var SHELL = [
   "./pillars/mythos/fort/art/trees-n.webp", "./pillars/mythos/fort/guest.webmanifest",
   "./pillars/mythos/fort/js/bench.js", "./pillars/mythos/fort/js/blacksmith.js", "./pillars/mythos/fort/js/bloomery.js",
   "./pillars/mythos/fort/js/burner.js", "./pillars/mythos/fort/js/cottages.js", "./pillars/mythos/fort/js/detailpanel.js",
-  "./pillars/mythos/fort/js/floors.js", "./pillars/mythos/fort/js/freight.js",
+  "./pillars/mythos/fort/js/overture.js", "./pillars/mythos/fort/js/floors.js", "./pillars/mythos/fort/js/freight.js",
   "./pillars/mythos/fort/js/homestores.js", "./pillars/mythos/fort/js/inspect.js", "./pillars/mythos/fort/js/ironwork.js",
   "./pillars/mythos/fort/js/manor.js", "./pillars/mythos/fort/js/minework.js", "./pillars/mythos/fort/js/plates.js",
   "./pillars/mythos/fort/js/raising.js", "./pillars/mythos/fort/js/roundhouse.js",
