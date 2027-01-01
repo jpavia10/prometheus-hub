@@ -1912,3 +1912,29 @@ Status: **outstanding / assigned opening fix — implementation is not owner acc
 ### Fix direction / acceptance
 
 Hide all chrome (resources, Army/Remove/Towns/right rail, toasts queued) until camp founded; start on truly empty clearing (no piles/wagons/stores), camera on woods/path, refugees+wagons travel in with supplies, one-tap clearing confirm, unload visibly builds one temporary stockpile, tents/camp raise progressively, stores stay 0 until camp_complete then equal unloaded totals, HUD fades in after with one objective (lumber camp). Established saves unchanged. Acceptance: phone-viewport click-path screenshots/video fresh start → camp founded, then Joseph Galaxy acceptance. Merged/tests do not count.
+
+## Sebastian playtest findings — Batches 2–5, continued play (2026-12-31)
+
+Attribution: **SEB** (continued browser playtest after intro batch, per Joseph direction to keep playing and continuously update this document with negative and positive findings).
+Status: **outstanding / assigned — implementation is not owner acceptance.** Joseph asked whether this is all logged; as of this append, yes for the items below. Earlier batches/intro findings are in the sections above.
+
+### Negative findings
+
+1. **Ghost on camp** — placement/build ghost renders over/through the camp, obscuring what is actually there.
+2. **Objectives lie** — objective text/state does not match the real game state; player is told to do things already done, not yet possible, or not actually required.
+3. **Waits invisible** — workers/buildings wait (for materials, hauling, assignment) with no visible reason on the map or panel; stalls read as the game doing nothing.
+4. **Night** — night state hurts readability/playability; scene/UI too dark or unclear to keep playing confidently.
+5. **Dev jargon** — developer terminology exposed to the player (ids, coordinates, internal state names) instead of plain game language.
+6. **Raiders offscreen** — raiders act/threaten from offscreen with no readable approach, warning position, or outcome the player can follow.
+7. **Fields no farmers** — fields exist without visible farmers working them; production, if any, is not shown as people doing the task.
+8. **Census mismatch** — census/population counts disagree between panels/HUD/visible people; numbers cannot be trusted at a glance.
+9. **Granary pacing** — granary unlock/build/use pacing is off relative to food need and objective flow; arrives too late, too early, or without a clear reason to build it when prompted.
+10. **Army menu** — army menu is confusing/unusable in play; raising, seeing, and commanding soldiers is not readable from the menu.
+11. **Settlers dev catalog** — settlers/people view reads as a developer catalog rather than the town's people; identity/role/state not presented as a player-facing roster.
+12. **Walk yurt empty** — walking/looking inside a yurt shows an empty interior; entering a home does not show lived-in space, people, or furniture.
+13. **Zoom no people** — at normal zoom levels people are effectively invisible/too small to read; the town does not read as inhabited while playing.
+14. **Quarry grass** — quarry area renders with grass/ground treatment that reads wrong for a worked quarry; extraction site does not look worked.
+
+### Positive findings
+
+- None recorded in Batches 2–5 summaries provided to filing; positive intro findings (camp tents/fire art, fresh-town minimap, loading art) are in the intro section above. Add positives here as continued play produces them, per Joseph's continuous-update direction.
