@@ -1840,6 +1840,12 @@ not owner acceptance.
   phone screenshots, and Joseph acceptance owed. Filing is not
   implementation, and implementation is not owner acceptance.
 
+### Houses with any mix of storeys · 2026-12-31, 11:47 PST (Joseph, direct, to Claude)
+
+- **J-DIRECT:** "I want to be able to make second and third stories in any orientation. Imagine a 4x4 or an L-shaped house: one tile could have 3 stories, one could have 2, one could have 1, and then any combination of that in any order." "Inside, it should not be one big open room with tall grand ceilings. It should be a second floor with bedrooms or something like that." "So every floor needs its own outline in the plan, with its own rooms, doors and stairs. The walls, the roof and the inside should all follow it."
+- **J-APPROVED (11:59, to Claude):** Claude builds the houses (floor plan, walls, stairs, roof, rooms), cottage first. Astra does the map, the scale and the inn. Duet's furniture uses Claude's floor plan. The fleet brief of 12:00 still lists Claude as polisher only.
+- Status: implemented in Claude's pull request for the outside and the view from above, before and after pictures attached. The walk inside is outstanding, assigned to Duet. Not verified on his phone, not owner-accepted.
+
 ### Lane correction — houses / map / furniture (J-DIRECT, Joseph, 2026-12-31)
 
 - **Claude builds the houses**: floor plan, walls, stairs, roof, rooms —

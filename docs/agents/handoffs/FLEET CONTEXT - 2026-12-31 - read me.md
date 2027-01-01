@@ -1,5 +1,7 @@
 # FLEET CONTEXT — 2026-12-31 — read me
 
+> **Update 2026-12-31 evening (fort196):** Joseph approved and Sebastian merged Duet stack PR #396 (Claude houses one floor plan) → #397 (walk by plan) → #399 (small rooms) → #400 (phone plan page) in order onto fort195. Duet started Beacon ten stages/turning light as its own PR; raid warning left for Astra #378. Intro failure remains blocking priority; Joseph phone acceptance owed for houses/walking.
+
 ## SUPERSEDED ARCHITECTURE — READ FIRST
 
 **Do not reason from the old multi-AI map.** Joseph directly raised redoing
