@@ -814,3 +814,19 @@ wear decision, Arena calls, Odyssey coordinates, PR #132 keep/revert.
 ## Joseph direct screenshot — stuff not near camp I set (2026-12-31 20:06 PST)
 
 - **J-DIRECT, outstanding/assigned, separate from Sebastian findings:** Joseph: stuff is not near the camp he set. Screenshot shows Lord Joseph label over empty terrain, "Your town" arrow away, distant striped tents/crates, lumber camp 30%, pop 9. Founding camp/wagon parking/temporary stockpile/Lord spawn/camera-Home focus must anchor together at Joseph's chosen site, with carriers visibly working from that stockpile. Screenshot https://drive.google.com/file/d/19Cey7X3Ee75Afs6bpwagY1FJxO67_u6i/view?usp=drivesdk. Full detail in feedback ledger; implementation is not owner acceptance.
+
+## Joseph direct screenshot — notification flashing top to bottom; stranded town/Lord (2026-12-31 20:09 PST)
+
+- **J-DIRECT, outstanding/assigned, severe UI/camera, separate from Sebastian findings:** Joseph: notification flashing top to bottom repeatedly. Screenshot: clipped "…mber camp. 200 wood came" notification, Next build three homes 0 of 3, pop 9, Your town/Lord Joseph stranded over empty terrain, distant striped tents/crates. General notification queue/render bug plus camp/camera/spawn anchoring failure. Screenshot https://drive.google.com/file/d/15iRzkxuIIuPfGICMphwwRnfYwxIcbTq-/view?usp=drivesdk. Full detail in feedback ledger; implementation is not owner acceptance.
+
+## Joseph direct verdict — unplayable; fix round before retry (2026-12-31 evening)
+
+- **J-DIRECT owner verdict, acceptance withheld/blocking:** game is unplayable; Joseph wants a round of fixes before he tries again. Fix round: (1) arrival pacing/camp setup/caravan unloading/temporary stockpile/warehouse-granary animated transfer; (2) progression concealment, not all buildings available; (3) flashing notifications fixed to one stable queue; (4) camp/stuff/Lord/camera placement anchored at the camp Joseph set; (5) waits-for-stone label/carriers truthful with visible stockpile/carriers. Lanes: Astra/ChatGPT choose own work (guidance: arrival/map/scale/camera/HUD integrity), Claude houses/staging/camp setup, Duet trailer/exact sun-moon/Beacon, Neon progression/logistics, Sebastian audit/merge/live-verify/fresh playtest. Full detail in feedback ledger. Implementation is not owner acceptance; Joseph Galaxy retry gates.
+
+## Joseph direct rating — arrival/camp building 0/10; stockpile/unloading absent (2026-12-31 evening)
+
+- **J-DIRECT owner rating, acceptance withheld/blocking:** arrival animation overall **0/10**, camp building **0/10**; Joseph: stockpile and unloading key part does not exist. Fix round must make caravan arrival, detailed unloading, temporary stockpile, camp/tent setup, and warehouse/granary transfer visibly carry the opening. Full detail in feedback ledger; Joseph Galaxy retry/rating gates, implementation is not acceptance.
+
+## Sebastian fresh Batch 1 confirms Joseph verdict (2026-12-31 evening)
+
+- **SEB findings, separate from Joseph direct, outstanding/assigned:** stamp not visible in UI; arrival rushed/cut miniature wagons to parked; tents/stockpiles grow with no builders/carrying/depletion; sawmill/beams component chicken-and-egg; camera empty/stranded; raid about 8 min at pop 9 with no defense; tribute trivializes opening. Screenshots https://drive.google.com/file/d/16AmLqZAeVTJkIGIyYSfusmMInPTI2Lhc/view?usp=drivesdk and https://drive.google.com/file/d/122jvreFFNQalwccdQV3SE0m-yINn3PkC/view?usp=drivesdk. Full detail in feedback ledger; implementation is not owner acceptance.
