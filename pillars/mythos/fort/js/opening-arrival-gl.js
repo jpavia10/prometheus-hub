@@ -1,3 +1,5 @@
+import { unloadTrip } from "./opening-founding.js";
+import { FOLK, THINGS, WAGONS } from "./camp.js";
 /* Section 3 / Priority 1 — Live 3D Renderer for Opening Refugee Convoy,
    Unloading Staging Piles, Named Settlers, and Validated Clearing Preview.
    Uses the existing WebGL2 instanced pipeline (T.kit, T.crew, T.under, crowd.put)
@@ -37,175 +39,100 @@ function fr(x) {
   return x - Math.floor(x);
 }
 
-/* Draw the active opening convoy (wagons, pulling horses, 9 named settlers,
-   3D staging cargo piles, and clearing footprint preview markers).
-   Returns true if the opening convoy was drawn (suppressing static camp.js). */
-export function drawOpeningConvoy(crowd, T, size, big, t, put, shown) {
-  const R = crowd?.realm;
-  const op = R?.opening;
-  if (!op || op.established || op.phase === "camp_complete") return false;
+const wagons = ["bolster","wagon","tipper"];
+const goods = [
+  ["logs","s_logs",.24,.16,32], ["beams","s_beams",.64,.22,16],
+  ["planks","s_planks",1.11,.21,16], ["stone","s_stone",.27,.99,16],
+  ["food","p_food",1.23,.91,12], ["firewood","s_logs",.70,1.13,10],
+  ["iron","s_iron",.30,1.47,12], ["gold","p_coffer",1.43,1.57,25]
+];
+const mix=(x,y,u)=>x+(y-x)*u;
+const unit=x=>Math.max(0,Math.min(1,x));
 
-  const V = crowd.S;
-  const L = crowd.L;
-  const H = (x, y) => L.heightAt(x, y);
-  const k = big;
-
-  /* 1. Draw the 3 physical refugee wagons + 2 horses per wagon */
-  for (let i = 0; i < op.wagons.length; i++) {
-    const w = op.wagons[i];
-    const [wx, wy] = w.pos;
-    const h = H(wx, wy);
-    if (!shown(V.project(wx, h, wy), 220)) continue;
-
-    let dx = 1, dy = 0;
-    if (w.targetBay && w.state === "pathing_to_site") {
-      const tx = w.targetBay.x - wx, ty = w.targetBay.y - wy;
-      const d = Math.hypot(tx, ty) || 1;
-      dx = tx / d;
-      dy = ty / d;
-    }
-    const moving = w.state === "approaching" || w.state === "pathing_to_site";
-    const yaw = Math.atan2(dx, dy);
-    const sd = fr(i * 0.37 + 0.17);
-
-    /* Wagon rig + ground shadow */
-    T.push(T.kit("wagon"), [wx, h, wy, yaw + (moving ? Math.sin(t * 3 + i * 5) * 0.01 : 0)], [0, sd, 0, k]);
-    T.push(T.under, [wx, h, wy, 0.32 * k], [0.42, 0, 0, 0]);
-
-    /* 2 pulling horses ahead of each wagon */
-    const front = 0.46 * k;
-    for (const side of [-1, 1]) {
-      const hx = wx + dx * front + dy * side * 0.085 * k;
-      const hy = wy + dy * front - dx * side * 0.085 * k;
-      const hh = H(hx, hy);
-      T.push(
-        T.crew("horse"),
-        [hx, hh, hy, yaw],
-        [moving ? 13 : 12, t * 3.0 + i * 7 + side, sd + side * 0.2, size * 0.96],
-        HORSE_COATS[(i * 2 + (side > 0 ? 1 : 0)) % HORSE_COATS.length]
-      );
-      T.push(T.under, [hx, hh, hy, 0.15 * k], [0.38, 0, 0, 0]);
+/* Stock comes from the same ledger as the wagon cargo. Once founded, the
+   remaining camp stock shrinks with spending until a warehouse takes over. */
+function stockpile(R,T,site,H,k,complete) {
+  if (complete && R.has?.warehouse) return;
+  const op=R.opening, st=site.stagingArea;
+  for (const [commodity,model,x,y,batch] of goods) {
+    const n=complete ? Math.min(R.res[commodity] || 0, op.ledger.locationQty({kind:"warehouse",id:"main"},commodity))
+      : op.ledger.locationQty({kind:"yard",id:st.id},commodity);
+    if (!n) continue;
+    for(let i=0;i<Math.ceil(n/batch);i++){
+      const food = commodity==="food", sc = food ? 1.48 : .94;
+      const X=st.x0+x+(food?i%3*.13:0),Y=st.y0+y+(food?Math.floor(i/3)%3*.13:i%2*.34);
+      const lift=food?Math.floor(i/9)*.09:Math.floor(i/2)*.107;
+      T.push(T.kit(model),[X,H(X,Y)+lift,Y,.08],[0,.27,0,k*sc]);
+      if (!lift) T.push(T.under,[X,H(X,Y),Y,.17*k],[.36,0,0,0]);
     }
   }
+}
 
-  /* 2. Draw all 9 named founding refugees visibly accounted for */
-  const site = op.selectedSite || op.previewSite;
-  for (let i = 0; i < op.refugees.length; i++) {
-    const ref = op.refugees[i];
-    const w = op.wagons[i % Math.max(1, op.wagons.length)];
-    if (!w) continue;
-    const sd = fr(i * 0.377 + 0.13);
-    const models = SPECIES_MODEL[ref.species] || SPECIES_MODEL.human;
-    const who = models[i % models.length];
-    const sc = SPECIES_SCALE[ref.species] || 1.0;
-    const col = CLOTH[i % CLOTH.length];
+export function drawOpeningConvoy(crowd,T,size,big,t,put,shown) {
+  const R=crowd?.realm, op=R?.opening;
+  if (!op || op.established) return false;
+  const complete=op.phase==="camp_complete";
+  const V=crowd.S, H=(x,y)=>crowd.L.heightAt(x,y), k=big;
+  const site=op.selectedSite||op.previewSite;
+  const progress=unit(op.campBuildProgressSec/op.campBuildRequiredSec);
+  const build=op.phase==="unloading_and_building";
+  if(complete && (!op.journey || !site || !V.camp ||
+    !shown(V.project(site.x+.5,H(site.x,site.y),site.y+.5),6*V.cam.z))) return false;
 
-    let rx = w.pos[0], ry = w.pos[1], act = 12, yaw = Math.PI * 0.5, gear = null, ph = t * 2.2 + sd * 30;
-
-    if (op.phase === "convoy_arriving" || op.phase === "wagons_pathing") {
-      if (i < op.wagons.length) {
-        /* Wagon driver seated on wagon box */
-        rx = w.pos[0] + 0.16 * k;
-        ry = w.pos[1];
-        act = 12;
-      } else {
-        /* Escorting settlers walking alongside wagons */
-        const side = i % 2 === 0 ? 1 : -1;
-        const offset = 0.75 + (i % 3) * 0.35;
-        rx = w.pos[0] - 0.35 + ((i % 3) - 1) * 0.25;
-        ry = w.pos[1] + side * offset;
-        act = 1;
-        ph = t * 5.2 + i * 2.1;
-      }
-    } else if (op.phase === "site_selection") {
-      /* Settlers standing/scouting near their wagons while player picks the clearing */
-      const ang = (i / Math.max(1, op.refugees.length)) * Math.PI * 2;
-      rx = w.pos[0] + Math.cos(ang) * 1.1;
-      ry = w.pos[1] + Math.sin(ang) * 1.1;
-      yaw = ang + Math.PI;
-      act = i % 3 === 0 ? 11 : 0;
-    } else if (op.phase === "unloading_and_building" && site) {
-      const stageX = site.stagingArea.x0 + 1.0;
-      const stageY = site.stagingArea.y0 + 1.0;
-      if (i < 4) {
-        /* Unloaders visibly shuttling cargo from wagons to temp_staging */
-        const trip = fr(t * 0.28 + sd) * 2;
-        const going = trip <= 1;
-        const u = going ? trip : 2 - trip;
-        rx = w.pos[0] + (stageX - w.pos[0]) * u;
-        ry = w.pos[1] + (stageY - w.pos[1]) * u;
-        yaw = Math.atan2(stageX - w.pos[0], stageY - w.pos[1]) + (going ? 0 : Math.PI);
-        act = going ? 6 : 1;
-        gear = going ? ["carrylog"] : null;
-        ph = t * 5.8 + i * 3;
-      } else {
-        /* Builders visibly raising the camp around the chosen clearing footprint */
-        const ang = ((i - 4) / Math.max(1, op.refugees.length - 4)) * Math.PI * 2;
-        rx = site.x + 0.5 + Math.cos(ang) * 1.45;
-        ry = site.y + 0.5 + Math.sin(ang) * 1.45;
-        yaw = Math.atan2(site.x + 0.5 - rx, site.y + 0.5 - ry);
-        act = 4; // hammering/building
-        gear = ["hammer"];
-        ph = t * 6.2 + sd * 20;
-      }
+  for(const [i,w] of op.wagons.entries()){
+    const [x,y]=w.pos,h=H(x,y);
+    if(!shown(V.project(x,h,y),250)) continue;
+    const moving=w.state==="approaching"||w.state==="pathing_to_site";
+    const yaw=mix(w.heading??Math.PI/2, WAGONS[i%3][2],unit(progress*4));
+    const dx=Math.sin(yaw),dy=Math.cos(yaw),sd=fr(i*.37+.17);
+    const rig=wagons[i%3], roll=moving ? Math.sin(t*3+i*5)*.01 : 0;
+    T.push(T.kit(rig),[x,h,y,yaw+roll],[0,sd,0,k]);
+    T.push(T.under,[x,h,y,.32*k],[.42,0,0,0]);
+    // Visible layers on the open timber and stone wagons come off on delivery.
+    const layers=Math.ceil(3*(1-w.unloadProgress));
+    if(i!==1)for(let j=0;j<layers;j++){
+      const load=i===2?"s_stone":["s_logs","s_beams","s_planks"][j];
+      T.push(T.kit(load),[x,h+(.128+.058*j)*k,y,yaw+roll],[0,.28,0,k*.74]);
     }
-
-    const rh = H(rx, ry);
-    if (shown(V.project(rx, rh, ry), 140)) {
-      put(who, rx, ry, rh, yaw, act, ph, sd, col, gear, sc);
+    for (const side of [-1,1]){
+      const hx=x+(dx*.46+dy*side*.096)*k, hy=y+(dy*.46-dx*side*.096)*k;
+      T.push(T.crew("horse"),[hx,H(hx,hy),hy,yaw],
+        [moving?13:12,t*3+i*7+side,sd+side*.2,size*.96],HORSE_COATS[(i*2+(side>0?1:0))%4]);
+      T.push(T.under,[hx,H(hx,hy),hy,.15*k],[.38,0,0,0]);
     }
   }
-
-  /* 3. Draw 3D staging cargo piles as supplies unload into temp_staging */
-  if (site && (op.phase === "unloading_and_building" || op.phase === "site_selection")) {
-    const sx = site.stagingArea.x0 + 0.5;
-    const sy = site.stagingArea.y0 + 0.5;
-    const stagingKey = { kind: "yard", id: "temp_staging" };
-    const piles = [
-      ["logs", "s_logs", 0, 0],
-      ["stone", "s_stone", 1, 0],
-      ["food", "p_food", 0, 1],
-    ];
-    for (const [commodity, rigName, ox, oy] of piles) {
-      const qty = op.ledger ? op.ledger.locationQty(stagingKey, commodity) : 0;
-      if (qty > 0 && typeof T.kit === "function") {
-        const px = sx + ox;
-        const py = sy + oy;
-        const ph = H(px, py);
-        const s = Math.min(1.2, 0.55 + Math.min(1, qty / 60) * 0.65) * k;
-        T.push(T.kit(rigName), [px, ph, py, 0.3], [0, 0.2, 0, s]);
-        T.push(T.under, [px, ph, py, 0.24 * s], [0.35, 0, 0, 0]);
+  if(site && (build||complete)) stockpile(R,T,site,H,k,complete);
+  for(const [i,ref] of op.refugees.entries()){
+    const wi=i%op.wagons.length, w=op.wagons[wi], row=Math.floor(i/op.wagons.length);
+    const sd=fr(i*.377+.13), model=(SPECIES_MODEL[ref.species]||SPECIES_MODEL.human)[i%2];
+    let yaw=w.heading??Math.PI/2, gear, act=w.state==="approaching"||w.state==="pathing_to_site"?1:0;
+    const side=[-.26,.32,-.36][row%3], tail=[.26,-.04,-.44][row%3];
+    let x=w.pos[0]+Math.sin(yaw)*tail+Math.cos(yaw)*side;
+    let y=w.pos[1]+Math.cos(yaw)*tail-Math.sin(yaw)*side;
+    if((build||complete)&&site){
+      const trip = op.journey ? unloadTrip(op.journey,wi) : {fraction:fr(t*.3),going:true,trip:0};
+      if (!progress && row===trip.trip) {
+        const X=site.stagingArea.x0+.34+row*.45,Y=site.stagingArea.y0+.43+wi*.54;
+        yaw=Math.atan2(X-x,Y-y)+(trip.going?0:Math.PI);
+        x=mix(x,X,trip.fraction); y=mix(y,Y,trip.fraction);
+        act=trip.going?6:1;
+        if(trip.going) gear=[wi===0?"carrylog":"carrysack"];
+      }
+      if(progress>0) {
+        const [fx,fy,face,rest]=FOLK[i%FOLK.length];
+        const [,a,b]=THINGS[1+wi%3], angle=row*2.094+.4;
+        const reach=unit(progress*8), settle=unit((progress-.81)*6);
+        const X=site.x+.5+mix(a+Math.sin(angle)*.61,fx,settle);
+        const Y=site.y+.5+mix(b+Math.cos(angle)*.61,fy,settle);
+        yaw=settle===1?face:reach<1?Math.atan2(X-x,Y-y):angle+Math.PI;
+        x=mix(x,X,reach);y=mix(y,Y,reach);
+        act=settle===1?rest:reach<1||settle>0?1:4;
+        if(act===4)gear=["hammer"];
       }
     }
+    const h=H(x,y);
+    if(shown(V.project(x,h,y),125))put(model,x,y,h,yaw,act,t*(act===1||act===6?5.8:3.4)+i*2.1,sd,
+      CLOTH[i%CLOTH.length],gear,SPECIES_SCALE[ref.species]||1);
   }
-
-  /* 4. Draw 3D ground footprint / staging / wagon-bay preview rings during site_selection */
-  if (op.phase === "site_selection" && op.previewSite) {
-    const ps = op.previewSite;
-    const fp = ps.footprint;
-    const st = ps.stagingArea;
-    const pulse = 0.55 + 0.25 * Math.sin(t * 4);
-    const tint = ps.valid ? pulse : -pulse;
-    for (let dy = 0; dy < fp.h; dy++) {
-      for (let dx = 0; dx < fp.w; dx++) {
-        const tx = fp.x0 + dx + 0.5;
-        const ty = fp.y0 + dy + 0.5;
-        T.push(T.under, [tx, H(tx, ty) + 0.03, ty, 0.45], [0, tint, 0, 0]);
-      }
-    }
-    for (let dy = 0; dy < st.h; dy++) {
-      for (let dx = 0; dx < st.w; dx++) {
-        const tx = st.x0 + dx + 0.5;
-        const ty = st.y0 + dy + 0.5;
-        T.push(T.under, [tx, H(tx, ty) + 0.03, ty, 0.34], [0, tint * 0.8, 0, 0]);
-      }
-    }
-    for (const bay of ps.wagonBays || []) {
-      const tx = bay.x + 0.5;
-      const ty = bay.y + 0.5;
-      T.push(T.under, [tx, H(tx, ty) + 0.03, ty, 0.38], [0, tint * 0.65, 0, 0]);
-    }
-  }
-
   return true;
 }
