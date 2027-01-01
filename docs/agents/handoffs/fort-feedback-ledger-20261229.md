@@ -2266,3 +2266,11 @@ Attribution: **J-DIRECT** (typed in Claude's chat, with a picture of #396's smal
 
 - **Stairs.** What was wrong: one straight flight, as steep as a ladder (54 degrees), that ended in a corner and rose above the cut walls into the air. Now: up along one wall, a landing in the corner, on along the other, at 39 degrees, in every house, in the view from above and in the walk. Status: **rebuilt, in a pull request (#415). fort196 (#396, #397, #399, #400) went in before it with the straight stairs, so the game has those until #415 is merged. Not accepted by Joseph.**
 - **Building site.** His go-ahead for the staging ground and the builders who use it (`claude/fort-builders`). Status: **outstanding / assigned Claude, after the stairs.**
+## Joseph direct — building takes longer, in every building (2026-12-31 18:21 PST, to Claude)
+
+Attribution: **J-DIRECT** (typed in Claude's chat). Claude had asked: "Do you want building to take longer, so that somebody carries and sets every piece? I'd say yes, starting with the cottage at about a minute so you can judge it."
+
+> Yes for all buildings though.
+
+- **Approved by this:** longer building times for all buildings. A cottage about a minute, the largest a quarter of an hour. Nothing else in the economy.
+- Status: **built, in a pull request (`claude/fort-hands`, on top of #415 and #427); not merged, not live, not accepted by Joseph.** To watch in play: early goals, raids and hunger go by the clock, and the clock did not slow down with the builders.
