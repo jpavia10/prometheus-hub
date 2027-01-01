@@ -1929,3 +1929,124 @@ Attribution: **J-DIRECT** (typed in Claude's chat, with a picture of #396's smal
 
 - **Stairs.** What was wrong: one straight flight, as steep as a ladder (54 degrees), that ended in a corner and rose above the cut walls into the air. Now: up along one wall, a landing in the corner, on along the other, at 39 degrees, in every house, in the view from above and in the walk. Status: **rebuilt, in a pull request (`claude/fort-stairs`, contains #396, #397, #399, #400); not merged, not live, not accepted by Joseph.**
 - **Building site.** His go-ahead for the staging ground and the builders who use it (`claude/fort-builders`). Status: **outstanding / assigned Claude, after the stairs.**
+
+## Sebastian playtest findings — Batches 2–5, continued play (2026-12-31)
+
+Attribution: **SEB** (continued browser playtest after intro batch, per Joseph direction to keep playing and continuously update this document with negative and positive findings).
+Status: **outstanding / assigned — implementation is not owner acceptance.** Joseph asked whether this is all logged; as of this append, yes for the items below. Earlier batches/intro findings are in the sections above.
+
+### Negative findings
+
+1. **Ghost on camp** — placement/build ghost renders over/through the camp, obscuring what is actually there.
+2. **Objectives lie** — objective text/state does not match the real game state; player is told to do things already done, not yet possible, or not actually required.
+3. **Waits invisible** — workers/buildings wait (for materials, hauling, assignment) with no visible reason on the map or panel; stalls read as the game doing nothing.
+4. **Night** — night state hurts readability/playability; scene/UI too dark or unclear to keep playing confidently.
+5. **Dev jargon** — developer terminology exposed to the player (ids, coordinates, internal state names) instead of plain game language.
+6. **Raiders offscreen** — raiders act/threaten from offscreen with no readable approach, warning position, or outcome the player can follow.
+7. **Fields no farmers** — fields exist without visible farmers working them; production, if any, is not shown as people doing the task.
+8. **Census mismatch** — census/population counts disagree between panels/HUD/visible people; numbers cannot be trusted at a glance.
+9. **Granary pacing** — granary unlock/build/use pacing is off relative to food need and objective flow; arrives too late, too early, or without a clear reason to build it when prompted.
+10. **Army menu** — army menu is confusing/unusable in play; raising, seeing, and commanding soldiers is not readable from the menu.
+11. **Settlers dev catalog** — settlers/people view reads as a developer catalog rather than the town's people; identity/role/state not presented as a player-facing roster.
+12. **Walk yurt empty** — walking/looking inside a yurt shows an empty interior; entering a home does not show lived-in space, people, or furniture.
+13. **Zoom no people** — at normal zoom levels people are effectively invisible/too small to read; the town does not read as inhabited while playing.
+14. **Quarry grass** — quarry area renders with grass/ground treatment that reads wrong for a worked quarry; extraction site does not look worked.
+
+### Positive findings — CORRECTION (2026-12-31)
+
+Correction: an earlier filing of this section wrongly said no positives were recorded in Batches 2–5. Positives **did** exist in every batch report; the error was in filing, not in play. The verified positives are:
+
+**Batch 2 (lumber → sawmill → 3 homes):**
+- Build menu itself is clean: categories, icons, cost, 'Next' tag, plain-English description, consistent 'Place it / Build it here' flow.
+- Construction staging reads well once started: foundation → posts → scaffold frame → finished thatched house with lit windows and chimney smoke — genuinely charming.
+- Building detail panel logistics transparency is excellent depth: delivered/needed, cart capacity, round-trip time, builders, upkeep.
+- Resource tooltips break down subtypes (timber/beams/planks) and daily flows.
+- Objectives panel + Next banner keep direction when not contradicting themselves; autosave ('Saved on this computer') always visible; minimap, season/clock, census work.
+
+**Batch 3 (3rd house → fields → granary):**
+- Guidance chain resumed after houses: Next banner → sow fields → build granary, one clear step at a time; clicking Next jumps straight to the correct build item with ghost ready — best flow so far.
+- Field painting (drag tiles + confirm) is intuitive.
+- 3rd-house completion reward and 'Houses Built' popup are clear.
+- Census panel design is handsome and readable (portraits, roles, morale bars) — data consistency is the defect, not the design.
+- Resource tooltip ledgers ('Last 5m…') are genuinely excellent accounting.
+- Daylight village (thatched houses, chimney smoke, sawmill, plowed strips) looks like a real settlement forming; autosave persistent.
+
+**Batch 4 (granary, Army, Realm, well, hauling):**
+- Hauling/production finally visible in daylight: horse cart parked at the granary site during construction, settlers walking between houses/sawmill/fields, chimney smoke.
+- Fields sprouted into lush green crop rows — best visual payoff yet; granary finished as a proper thatched storehouse; well built with little roof.
+- Village at 1pm genuinely looks like a settlement: 3 houses, sawmill, lumber shed, granary, well, crop fields.
+- Build search ('well water' → Well, Spring, Aqueduct…) is fast and forgiving; Next-banner chain continues reliably (fields → granary → quarry); resource ledgers remain excellent.
+- Raid report format (strength, losses, loot, advice) is a good template once combat is visible/controllable.
+
+**Batch 5 (quarry, Town news/trade, zoom, Walk as Joseph):**
+- Town news/Chronicle is charming and clear (raid, tribute, traders entries with actions like 'Meet the trading party'); trade UI clean (goods, prices, buy 1/5/20, sell prices, fair-dealing note).
+- Quarry painting is the same smooth drag+confirm as fields; objective chain advanced quarry → 'Build a barracks' (defense finally guided).
+- Wheat fields turning golden is a lovely payoff.
+- Walk-mode Joseph/yurt/camel models and lighting look good (spawn location/context is the defect, not the models).
+- Resource ledgers credit sources by name (e.g. 'the quarry +96').
+
+### Continuous-update rule (J-DIRECT, 2026-12-31)
+
+Keep playing and continuously update this feedback document as negative **or positive** findings arrive; do not rely on a prompt relay. Every future batch appends both negatives and positives here (and a summary line in the fleet brief), verified in repo + Drive. Never record 'no positives' unless the batch report itself says none — check the report before filing.
+
+## Sebastian playtest findings — Batch 6, continued play (2026-12-31)
+
+Attribution: **SEB** (continued browser playtest, fresh town `intro-playtest-dec31`).
+Status: **outstanding / assigned — implementation is not owner acceptance.**
+
+### Negative findings
+
+1. **Reload white map ~20s, minimap blank** — reloading leaves a white/blank map for about 20 seconds and the minimap stays blank; no readable loading state tying the wait to progress.
+2. **Population 9 → 19 with no arrival** — population jumped from 9 to 19 without any visible arrival (no wagon/boat/caravan/migration beat), violating the no-pop-in law: people must physically arrive or be born in households.
+3. **No wall/gate guidance** — after barracks, no objective/guidance introduces walls or a gate; defense progression dead-ends without teaching enclosure.
+4. **Barracks cost/pacing, soldiers invisible** — barracks cost and build pacing are heavy for this stage, and once trained, soldiers are not visibly present/readable in town.
+5. **Market waits for stone with 1,513 in store** — market construction stalls 'waits for stone' despite 1,513 stone in stores; same invisible-logistics pattern as lumber/house/granary.
+
+### Positive findings
+
+- **Fire bucket line is the best moment yet** — villagers forming a bucket line to fight fire is exactly the visible, physical, people-doing-the-task simulation Joseph specified; preserve and build on it.
+- **Barracks is handsome** — building reads well and looks good once standing.
+- **Save intact** — reload preserved the town/save correctly (white-map wait aside).
+- **Life improving** — town life/readability is improving as systems come online; daylight settlement, crops, hauling, and bucket line show the intended direction working when staged visibly.
+
+## Sebastian playtest findings — Batch 7, continued play (2026-12-31)
+
+Attribution: **SEB** (continued browser playtest, fresh town `intro-playtest-dec31`; market completion, wall/gate probe, raid with soldiers, population-growth explanation).
+Status: **outstanding / assigned — implementation is not owner acceptance.**
+
+### Negative findings
+
+1. **Wall square loop runs through buildings; objective counts lengths, not enclosure** — the guided wall square/loop can be laid through standing buildings, and the objective counts wall lengths placed rather than whether the town is actually enclosed. A player can satisfy the counter without a working enclosure, and is not taught to route the wall around the settlement or check for gaps. Enclosure truth (closed ring, gate replacing a wall tile, road through gate) must be what the objective measures and shows.
+2. **Raid combat still invisible; a defender died off-screen** — even with soldiers trained, the raid resolves without visible combat the player can watch or direct, and a defender's death is learned from the report rather than seen. Combat remains a banner/report event, not gameplay; who fought, where, and why someone died is not readable on the map.
+3. **Population growth explanation is buried in census; inconsistencies remain** — the 9 → 19 jump (Batch 6) is explained only by digging into the census (families/births), with no arrival/birth beat surfaced in play, and census figures still contain inconsistencies between panels. Growth must be visible as it happens (births in households, arrivals by road/boat/caravan) and census numbers must reconcile everywhere they appear.
+
+### Positive findings
+
+- **Market stalls** — completed market reads as a real market with stalls; trade has a visible home in town.
+- **Soldiers visible in daylight** — trained soldiers are now visibly present in town in daylight (contrast Batch 6 invisibility); defense has a readable presence.
+- **Raid banner** — raid warning banner itself is clear and timely; the gap is visible combat/resolution, not the warning.
+- **Census is rich** — census depth (families, births, roles) is genuinely rich and explains growth when found; the defect is burial/inconsistency, not lack of data.
+
+## Joseph direct: more magical beings in the population (2026-12-31) — J-DIRECT
+
+Joseph, on seeing the Batch 003 NPC portraits (npc_0081–npc_0120):
+
+> "These are fine but I hope there are more of magical beings at some point. Might need to rework the population list. Sylade and Sebastian for example dont have normal color skin. Take inspiration from world of war craft if needed"
+
+Attribution: **J-DIRECT** — Joseph's own words, 2026-12-31. Status: outstanding / assigned (Neon catalog + portraits; Astra/Claude models). Filing is not implementation or owner acceptance.
+
+### What Joseph ruled
+
+- Batch 003 portraits are **fine** — this is not a rejection of the current batches or a stop order on portrait production.
+- He hopes there are **more magical beings** in the population **at some point** — the current human/elf/dwarf/halfling mix, all with normal human skin tones, is not magical enough as the final population.
+- The **population list itself might need reworking** — i.e. the 500-identity catalog's species composition is open to revision, not just portrait rendering style.
+- **Sylade and Sebastian are the reference examples**: beings in this world do not all have normal-color skin. Sebastian is a translucent magical being (teal/luminous, not human skin tone); Sylade likewise is not normal-skin-colored. The population should include beings like them.
+- **World of Warcraft may be used as inspiration if needed** — for the breadth of playable peoples, non-human skin tones (blues, greens, purples, greys), silhouettes, and how distinct peoples read at a glance. Inspiration only: **no copying** WoW races, names, designs, or other Blizzard IP — original peoples, original names, original art direction, same no-IP rule already applied to Tolkien material in the catalog remediation.
+
+### Implications (SEB elaboration, not Joseph wording)
+
+- **Species catalog:** the 500-identity list (currently human/elf/dwarf/halfling, regions roughly human 66 / halfling 45 / dwarf 44 / elf 40 in the remediated catalog) likely needs new magical peoples added and proportions revisited before all 2,500 portraits are rendered — reworking the list after rendering everything would waste batches. Exact new peoples, proportions, and whether the total stays 500 are **not yet decided**; Joseph said "might need to rework," not a locked spec.
+- **Portraits:** future batches should include non-normal skin tones and clearly magical features (luminosity/translucency cues, unusual pigmentation, crests/horns/markings where they fit the people) while keeping the locked format: borderless square crop, 512×512 WebP, ≤45 KB, five age stages, same-person aging, modest child/teen. Species distinction must read at thumbnail size — the same bar already applied to female dwarfs/halflings.
+- **Models:** in-world NPC models must eventually match — distinct heights, proportions, silhouettes, and skin/material treatment per people, not recolored humans. This ties into the existing rule that species need different proportions, not just ears/beards, and into Astra's unified scale work.
+- **Mixed peoples stand:** starting refugees remain mixed peoples who banded together escaping the oppressor; magical beings belong in that mix, not segregated by region (the PR19 remediation already removed species region-locking).
+- **Sequencing question for Joseph/Neon:** whether to pause and rework the population list now (before Batch 004+) or finish more batches of the current list and add magical peoples in later batches / a catalog v3. Not decided in this message — do not assume either way.
