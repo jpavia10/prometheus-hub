@@ -8,28 +8,28 @@
    Where everything stands that moves: PITS and DECK (the sawyers and the trunk, trades.js), DECK in milliron.js (the trunks waiting, x -1.15 to -.53, z -.62 to -.25), DRIVE in milldrive.js (the gears). What has been sawn lies in a yard of its own, for which a place is left free (yardstock.js, placeOn): on the right in front at one and two, on the left in front at three and four; at five before the front.
    The pieces are those of carpentry.js. made.js hands it to the site */
 import { MAT as M, tone } from "./build.js"; import { DRIVE as D } from "./milldrive.js";
-import { TROD, SAWN, BARKY, shop, patch, chips, grass, boulder, pegs, hole, pad, post, knee, beam, roof, hall, boards, dress, offcuts, dust, trunk, grinder, lamp, barrelAt, h1, BARK, FIELD, PK, LG, IRON, STEEL, ROPE, HP, PI } from "./carpentry.js";
+import { TROD, SAWN, BARKY, shop, patch, chips, grass, boulder, pegs, hole, pad, post, beam, roof, hall, boards, dress, offcuts, dust, trunk, grinder, lamp, barrelAt, h1, BARK, PK, LG, IRON, STEEL, ROPE } from "./carpentry.js";
 const pick = (l, ...a) => a[Math.min(a.length, l) - 1];
 /* the pits: the middle of each. How high the trunk lies over them */ export const PITS = (l) => (l < 3 ? [[-.02, .52]] : [[-.02, .52], [.96, .52]]), DECK = .30;
 const LOOK = [null,
-  { round: 1, oak: "#b5946a", roof: "straw", c: "#b6975a", H: .70, rise: .47 },
-  { round: 1, oak: "#b5946a", roof: "straw", c: "#bd9f60", H: .70, rise: .47 },
-  { oak: "#b2926a", roof: "shake", c: "#b59e80", H: .74, rise: .46 },
-  { oak: "#a98962", roof: "tile", c: "#a5593c", H: .78, rise: .47, pad: "#b4a892" },
+  { round: 1, oak: "#b5946a", roof: "straw", c: "#b6975a", H: .76, rise: .47 },
+  { round: 1, oak: "#b5946a", roof: "straw", c: "#bd9f60", H: .76, rise: .47 },
+  { oak: "#b2926a", roof: "shake", c: "#b39c7c", H: .79, rise: .46 },
+  { oak: "#a98962", roof: "tile", c: "#a5593c", H: .82, rise: .47, pad: "#b4a892" },
   { oak: "#9f7f5a", roof: "slate", c: "#66707c", H: 1.14, rise: .56, pad: "#bdb29c" }];
-const HALF = .49, FRONT = .93, MIDZ = .04, BACK = -.80;
+const HALF = .49, FRONT = .76, MIDZ = .04, BACK = -.80;
 /* the halls of a level: [middle, half, frames along z] */
 const HALLS = (l) => (l < 2 ? [[-.02, HALF, [MIDZ, FRONT]]] : l < 3 ? [[-.02, HALF, [BACK, MIDZ, FRONT]]] : l < 5 ? [[-.02, HALF, [BACK, MIDZ, FRONT]], [.96, HALF, [BACK, MIDZ, FRONT]]] : [[D.crank, .64, [BACK, .18, FRONT]]]);
 
 export function sawHouse(B, l, { live = false, site = false } = {}) {
-  const K = LOOK[l], X = shop(B, l, K, site); ground(X, l); HALLS(l).forEach((h, i) => sawHall(X, l, K, h, i)); deck(X, l, live);
+  const K = LOOK[l], X = shop(B, l, K, site); ground(X, l); HALLS(l).forEach((h, i) => sawHall(X, l, K, h, i)); deck(X, l);
   if (l < 5) PITS(l).forEach(([x, z], i) => pit(X, x, z, i)); else frameSaw(X, live);
   if (l < 3) slide(X); if (l < 2) shelter(X, l, K); if (l === 2) hut(X, l, K); yard(X, l); B.light(.35, .42, .5, 2.3, .62); if (l > 2) B.light(-.9, .42, .3, 1.8, .5);
 }
 
 /* sawdust where the saw goes, bark where the trunks are rolled, and a trodden way between */
 function ground(X, l) { const { B, part } = X, E = TROD, far = B.lod === 2, at = (k, x, z, fn) => part("dressing", k, "drop", fn, { at: [x, z], w: .5 }); if (l < 5) PITS(l).forEach(([x, z], i) => at(1 + i, x, z + .3, () => patch(B, x + .02, z + .02, .60, .38, 0, SAWN, E, 3 + i * 4, .0052))); else at(1, D.crank, .9, () => patch(B, D.crank + .05, .50, .80, .36, 0, SAWN, E, 3, .0052)); if (!far) at(4, -.9, -.1, () => { patch(B, -.90, -.22, .50, .38, .1, BARKY, E, 8, .0046); chips(B, -.90, -.18, .46, 26, 12, ["#7d5d3f", "#6a4c34", "#90704d", "#a98a62"], 1.3); }); if (l < 3 && !far) at(5, -1, .5, () => patch(B, -1.02, .54, .46, .22, 0, "#a5875f", E, 15, .0048));
-  grass(B, [[-1.47, -.92, .05], [-.62, -.96, .05], [.55, -.95, .05], [1.46, -.95, .06], [1.47, .05, .05], [1.46, .96, .05], [.46, .985, .04], [-.62, .985, .04], [-1.46, .94, .06], [-1.47, .10, .05], [-1.30, -.80, .04]], l + 20); }
+  grass(B, [[-1.43, -.92, .05], [-.62, -.96, .05], [.55, -.95, .05], [1.43, -.93, .05], [1.43, .05, .05], [1.43, .94, .05], [.46, .985, .04], [-.62, .985, .04], [-1.43, .94, .05], [-1.44, .10, .05], [-1.30, -.80, .04]], l + 20); }
 
 /* ---------- the hall over the saw ---------- */
 function sawHall(X, l, K, [x, half, W], i) {
@@ -37,7 +37,7 @@ function sawHall(X, l, K, [x, half, W], i) {
   /* no beam across the front, where a man stands on the trunk: a collar high up, and two bent braces that meet it */
   const R = hall(X, { axis: 1, mid: x, half, share: i ? -1 : 0, W, H: K.H, rise: K.rise, key, w: l > 4 ? .070 : .060, T: .046, tie: W.map((_, k) => (k === n - 1 ? 2 : 1)), arch: W.map((_, k) => (k === n - 1 || l > 2 && k === n - 2 ? 1 : 0)), knees: () => 1, roof: { kind: K.roof, c: K.c, e: .085, v: .09, gap: .18 } }), top = (up = -.030) => (u) => K.H + K.rise * (1 - Math.min(1, Math.abs(u) / half)) + up;
   /* the back of it is boarded, for what has to dry slowly, with a loft */ if (l > 1) { const m = W[n - 2], c = pick(l, 0, "#a5845a", "#a08058", "#93724c", "#8a6a48"), y0 = l > 3 ? .26 : .03; if (l > 3) for (const [x0, z0, x1, z1, skip] of [[x + half, a, x - half, a], [x - half, a, x - half, m], [x + half, m, x + half, a, i === 0 && HALLS(l).length > 1]]) if (!skip) part("footing", key + 30 + x0, "lay", () => { const L = Math.hypot(x1 - x0, z1 - z0), t = Math.atan2(-(z1 - z0), x1 - x0); B.at((x0 + x1) / 2, 0, (z0 + z1) / 2, t, () => { B.box(0, -.15, 0, L, .15 + y0, .075, { m: l > 4 ? M.ASHLAR : M.RUBBLE, c: l > 4 ? "#cbbfa6" : "#b6aa94", skip: "b", ao: .95 }); B.fine(() => B.box(0, y0 - .004, 0, L + .01, .018, .095, { m: M.ASHLAR, c: "#cfc4ac", bottom: 1 })); }); }, { at: [(x0 + x1) / 2, (z0 + z1) / 2], row: 3, w: 4 });
-    for (const y of [y0 + .10, K.H - .14]) { for (const [A, C] of [[[x - half, y, a], [x + half, y, a]], [[x - half, y, a], [x - half, y, m]], ...(i || HALLS(l).length < 2 ? [[[x + half, y, a], [x + half, y, m]]] : [])]) beam(X, A, C, .028, .028, key + 40 + y, 3, { sawn: 1, toil: .5 }); }
+    for (const y of [y0 + .10, K.H - .14]) { for (const [A, C] of [[[x - half, y, a], [x + half, y, a]], [[x - half, y, a], [x - half, y, m]], ...(i || HALLS(l).length < 2 ? [[[x + half, y, a], [x + half, y, m]]] : [])]) beam(X, A, C, .028, .028, key + 40 + y, 3, { sawn: 1, toil: .5, near: 1 }); }
     boards(X, x + half, a - .036, x - half, a - .036, y0, K.H - .02, key + 10, { c, w: .07 }); boards(X, x - half - .036, a, x - half - .036, m, y0, K.H - .05, key + 11, { c, w: .07, far: 1 }); if (i || HALLS(l).length < 2) boards(X, x + half + .036, m, x + half + .036, a, y0, K.H - .05, key + 12, { c, w: .07, far: 1 });
     boards(X, x + half, a - .020, x - half, a - .020, K.H - .03, K.H, key + 13, { top: top(), peak: 1, c, w: .07 });
     /* the wall toward the saw has a door, and over it the loft is open: one sees what dries there */ boards(X, x - half, m - .030, x - .13, m - .030, .02, K.H - .05, key + 14, { c: tone(c, .9), w: .07 }); boards(X, x + .13, m - .030, x + half, m - .030, .02, K.H - .05, key + 15, { c: tone(c, .9), w: .07 });
@@ -50,20 +50,21 @@ function sawHall(X, l, K, [x, half, W], i) {
 /* ---------- the pit, and the trunk's two trestles over it ---------- */
 function pit(X, x, z, i) {
   const { B, part, L0, L1 } = X, O = LG(BARK[0]), P = PK("#a98a60"), K = 60 + i * 10, D0 = DECK - .05; if (X.site) part("ground", 9 + i, "sink", () => { /* dug out, and the earth thrown to the back */ B.poly([[x - .46, .006, z + .12], [x + .46, .006, z + .12], [x + .46, .006, z - .12], [x - .46, .006, z - .12]], { m: M.SOIL, c: "#2a1e14", ao: .5 }); for (let k = 0; k < 7; k++) B.blob(x - .40 + k * .135, 0, z - .25, .085 + .03 * h1(k + i), { m: M.SOIL, c: tone("#a17c56", .86 + .25 * h1(k * 3)), sq: .5, half: 1, seed: k, tiny: 1 }); }, { at: [x, z + .2], row: 2, run: 9, w: 3, until: "roof" });
+  /* its sides are held by field stones, or they would fall in under the trestles */ if (L0) for (const s of [-1, 1]) for (let k = 0; k < 7; k++) { const u = x - .42 + k * .14, j = k + (s > 0 ? 20 : 0) + i * 50; part("footing", K + s * .1 + k * .01, "lay", () => boulder(B, u, z + s * .158, .066 + .012 * h1(j), .034 + .014 * h1(j * 3), j + 11, undefined, .05, 0, k % 3 ? 1 : 0), { at: [u, z + s * .3], row: 1, run: k, w: .9 }); }
   part("sill", K, "lower", () => { B.poly([[x - .46, .012, z + .115], [x + .46, .012, z + .115], [x + .46, .012, z - .115], [x - .46, .012, z - .115]], { m: M.SOIL, c: "#1f1710", ao: .45 }); for (const s of [-1, 1]) B.box(x, -.02, z + s * .130, .97, .052, .036, { ...P, skip: "b" }); for (const s of [-1, 1]) B.box(x + s * .470, -.02, z, .036, .052, .24, { ...P, skip: "b" }); if (L0) for (const s of [-1, 1]) B.box(x, .006, z + s * .104, .90, .020, .016, PK("#6d5338")); }, { at: [x, z + .3], row: i, w: 3 });
   for (const s of [-1, 1]) part("frame", K + s, "tilt", () => { const u = x + s * .38; if (B.lod === 2) { B.box(u, 0, z, .09, D0 + .02, .26, { ...O, taper: .02, skip: "b" }); return; } B.log([u, D0, z - .19], [u, D0, z + .19], .028, { c: BARK[1] }); for (const q of [-1, 1]) for (const e of [-1, 1]) B.bar([u + e * .105, 0, z + q * .155], [u + e * .010, D0 - .006, z + q * .110], .030, O); if (L0) for (const q of [-1, 1]) B.bar([u - .070, .09, z + q * .145], [u + .070, .09, z + q * .145], .018, O); }, { lift: 1, row: 6, at: [x + s * .38, z + .25], w: 2.4, ang: 0 });
-  dress(X, 30 + i, x, z + .3, () => { dust(B, x + .06, z + .30, .105, 4 + i); dust(B, x - .28, z - .27, .085, 7 + i); dust(B, x + .30, z - .26, .070, 9 + i); chips(B, x, z + .28, .36, L1 ? 22 : 0, 40 + i, ["#f0dbae", "#e2c48e", "#d6b57d"]); }, { w: .8 });
+  dress(X, 30 + i, x, z + .3, () => { dust(B, x + .08, z + .29, .13, 4 + i); dust(B, x - .28, z - .27, .10, 7 + i, 1); dust(B, x + .30, z - .26, .08, 9 + i, 1); chips(B, x, z + .28, .36, L1 ? 22 : 0, 40 + i, ["#f0dbae", "#e2c48e", "#d6b57d"]); }, { w: .8 });
 }
 
 /* ---------- the trunks: where they lie, and how they come up to the saw ---------- */
-function deck(X, l, live) {
-  const { B, part, L0, L1 } = X, O = LG(BARK[1]), x0 = -1.05, x1 = -.63, D1 = X.oak; for (const [i, x] of [x0, x1].entries()) { part("frame", 70 + i, "lower", () => { if (L0) { B.log([x, .034, -.70], [x, .034, -.17], .036, { c: BARK[i] }); } else B.box(x, 0, -.435, .062, .070, .53, { ...O, skip: "b" }); }, { lift: 1, row: 7, at: [x, -.2], w: 1.6 }); if (L1) part("frame", 72 + i, "tilt", () => { for (const z of [-.675, -.205]) B.box(x + (i ? .05 : -.05), -.04, z, .030, z < -.5 ? .38 : .17, .034, { ...D1, skip: "b", taper: .004 }); }, { lift: 1, row: 8, at: [x, -.2], w: 1 }); }
-  if (L0) for (const s of [-1, 1]) part("frame", 74 + s, "lower", () => B.bar([-1.14, .05, s > 0 ? -.19 : -.69], [-.55, .05, s > 0 ? -.19 : -.69], .030, O), { lift: 1, row: 8, at: [-.84, -.2], w: .8 }); void l; void live;
+function deck(X, l) {
+  const { B, part, L0, L1 } = X, O = LG(BARK[1]), x0 = -1.05, x1 = -.63, D1 = X.oak; if (L0) for (const [i, [x, z]] of [[x0, -.66], [x1, -.66], [x0, -.22], [x1, -.22]].entries()) part("footing", 70 + i, "lay", () => boulder(B, x, z, .070, .022, i + 31, undefined, .05, 0, 1), { at: [x, -.2], row: 2, run: i, w: 1 }); for (const [i, x] of [x0, x1].entries()) { part("frame", 70 + i, "lower", () => { if (L0) { B.log([x, .034, -.70], [x, .034, -.17], .036, { c: BARK[i] }); } else B.box(x, 0, -.435, .062, .070, .53, { ...O, skip: "b" }); }, { lift: 1, row: 7, at: [x, -.2], w: 1.6 }); if (L1) part("frame", 72 + i, "tilt", () => { for (const z of [-.675, -.205]) B.box(x + (i ? .05 : -.05), -.04, z, .030, z < -.5 ? .38 : .17, .034, { ...D1, skip: "b", taper: .004 }); }, { lift: 1, row: 8, at: [x, -.2], w: 1 }); }
+  if (L0) for (const s of [-1, 1]) part("frame", 74 + s, "lower", () => B.bar([-1.14, .05, s > 0 ? -.19 : -.69], [-.55, .05, s > 0 ? -.19 : -.69], .030, O), { lift: 1, row: 8, at: [-.84, -.2], w: .8 });
 }
 function slide(X) { /* two rails on props, with rollers across, rising to the trestles: a trunk is drawn up it with a rope */
   const { B, part, L0, L1, look } = X, a = [-1.46, .045], b = [-.56, .252], z = PITS(1)[0][1], y = (x) => a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]), R = (s) => z + s * .085; for (const s of [-1, 1]) part("frame", 80 + s, "lower", () => { if (L0) B.log([a[0], a[1], R(s)], [b[0], b[1], R(s)], .027, { c: BARK[s + 1] }); else B.bar([a[0], a[1], R(s)], [b[0], b[1], R(s)], .048, LG(BARK[1])); }, { lift: 1, row: 9, at: [-1, .68], w: 2 }); if (!L1) return;
   for (const x of [-1.02, -.64]) part("frame", 82 + x, "tilt", () => { for (const s of [-1, 1]) B.bar([x, -.01, R(s) + s * .045], [x, y(x) - .012, R(s)], .034, LG(BARK[2])); if (L0) B.bar([x, y(x) * .45, R(-1) - .03], [x, y(x) * .45, R(1) + .03], .020, LG(BARK[0])); }, { lift: 1, row: 8, at: [x, .7], w: 1.2 });
-  if (L0) part("frame", 85, "drop", () => { for (let i = 0; i < 6; i++) { const x = -1.38 + i * .145; B.log([x, y(x) + .030, R(-1) - .035], [x, y(x) + .030, R(1) + .035], .015, { c: "#b39a78", end: "#dcb47a" }); } }, { lift: 1, row: 10, at: [-1, .7], w: 1.5 }); void look;
+  if (L0) part("frame", 85, "drop", () => { for (let i = 0; i < 6; i++) { const x = -1.38 + i * .145; B.log([x, y(x) + .030, R(-1) - .035], [x, y(x) + .030, R(1) + .035], .015, { c: "#b39a78" }); } }, { lift: 1, row: 10, at: [-1, .7], w: 1.5 }); void look;
 }
 
 /* ---------- beside it ---------- */
@@ -101,4 +102,3 @@ function frameSaw(X, live) {
 /* where people stand, and the scaffold: along the sides of the halls, before the fronts, beside the deck and the slide, round the hut */
 export function feetOf(l) { const F = [], H = HALLS(l); H.forEach(([x, h, W], i) => { const a = W[0], b = W[W.length - 1], n = Math.max(1, Math.round((b - a) / .9)); for (let k = 0; k < n; k++) { const z = a + (b - a) * (k + .5) / n, L = (b - a) / n; if (!i) F.push({ x: x - h, z, a: -1, b: 0, len: L }); if (i === H.length - 1) F.push({ x: x + h, z, a: 1, b: 0, len: L }); } for (const s of [-1, 1]) F.push({ x: x + s * h * .94, z: b, a: 0, b: 1, len: .16 }); if (l > 1) F.push({ x, z: a, a: 0, b: -1, len: 2 * h }); }); F.push({ x: -.84, z: -.19, a: 0, b: 1, len: .5 }); if (l < 3) F.push({ x: -1.0, z: .62, a: 0, b: 1, len: .7 }, { x: 1.03, z: l < 2 ? -.34 : -.25, a: 0, b: 1, len: .6 }); return F; }
 export const strawy = (l) => l < 3;
-void FIELD; void boulder; void knee; void HP; void PI;

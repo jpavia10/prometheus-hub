@@ -28,7 +28,7 @@ const handsaw = (B, x, y, z, a, L = .16) => B.fine(() => B.at(x, y, z, a, () => 
 /* ---------- the lumber yard ---------- */
 /* It is drawn in lumbercamp.js, piece by piece, so that a site can put it up in the same pieces. Here is only what lies about in a camp of somebody else's: in Joseph's own there is what has really been felled (yardstock.js) */
 BIG.lumberyard = (B, l) => lumberCamp(B, l, { live: true });
-BIG.lumber = (B, l) => { lumberCamp(B, l); const bz = -.06; B.wares(() => { B.mid(() => { trunk(B, .013, .225, bz, .565, .050, 1); trunk(B, .527, .225, bz, .445, .050, 1); }); pile(B, -1.205, -.392, .66, pick(l, 3, 4, 5, 5, 6), HP, { n: pick(l, 4, 4, 4, 5, 5), k: 3 }); pile(B, -.185, .64, .80, pick(l, 1, 1, 2, 2, 2), 0, { n: 3, k: 8, r: .036 }); if (l > 1) planks(B, .52, .88, .40, .14, pick(l, 0, 2, 3, 4, 5), 0, 1); block(B, -.92, .50, .3); if (l > 2) cordwood(B, -1.24, .78, .34, .20, .18, 0, 3); }); };
+BIG.lumber = (B, l) => { lumberCamp(B, l); const bz = -.06; B.wares(() => { B.mid(() => { trunk(B, .013, .225, bz, .565, .050, 1); trunk(B, .527, .225, bz, .445, .050, 1); }); pile(B, -1.205, -.392, .66, pick(l, 3, 3, 4, 4, 4), HP, { n: 4, k: 3 }); pile(B, -.185, .64, .80, pick(l, 1, 1, 1, 1, 1), 0, { n: 3, k: 8, r: .036 }); if (l > 1) planks(B, .52, .88, .40, .14, pick(l, 0, 2, 3, 4, 5), 0, 1); block(B, -.92, .50, .3); if (l > 3) cordwood(B, -1.24, .78, .34, .20, .18, 0, 3); }); };
 
 /* ---------- the workshop: the wheelwright, who makes everything that rolls ---------- */
 /* a wheel with spokes let into a turned nave, standing or lying */
