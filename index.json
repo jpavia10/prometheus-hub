@@ -2,6 +2,20 @@
  "about": "Visual review sets (tools/review/shoot.py via .github/workflows/visual-review.yml). Newest first.",
  "sets": [
   {
+   "label": "astra-fort-single-active-world-20270101-1025",
+   "repo": "jpavia10/prometheus-hub",
+   "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/53125341781",
+   "before": {
+    "ref": "main",
+    "commit": "fa8856f331f349f785d18f0889e4ecb698fa5a0a"
+   },
+   "after": {
+    "ref": "astra/fort-single-active-world",
+    "commit": "dd02ea070be77b35a5e545fb6a55f66da0f20f83"
+   },
+   "taken": "2027-01-01T10:30:03Z"
+  },
+  {
    "label": "duet-fort-sun-moon-20270101-0526",
    "repo": "jpavia10/prometheus-hub",
    "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/53092784184",
