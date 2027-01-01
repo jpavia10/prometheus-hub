@@ -46,19 +46,41 @@ The whole Fort set: 1,205 tests. `mythos-fort-indoors.test.mjs` is killed on thi
 
 Pictures are in `artifacts/screenshots/builders/`.
 
-- **Cottage, footing and frame:** pieces still settle into place with nobody beside them (`after-close-up-builders.webp`, second to fourth frame). A cottage takes 21 seconds with two builders, which is five places of work for some 220 parts.
-- **Cottage and small house:** mortar and the trestles are set up, but there is seldom time to use them. With the new houses it is seldomer still: in the eleven buildings of the test one timber is cut and then carried to the wall. The test asked for more than three before the houses changed, and asks for one now.
 - **Cart unloading, every site:** the load still glides from the cart to the stack by itself in two seconds. The distance is short now, but no hands are on it (`before-after-cart-unloading.webp`).
-- **Town hall roof:** the rafters rise along the whole roof in about three seconds, with nobody up there.
 - **Upgrade from a one-tile house to an L:** the old house is gone by an eighth of the way through the job.
 - **Finished cottage:** the thatch changes when the site hands over to the finished model, and dark gaps show between its courses.
 - **At the store** they are gone at the door, all at once. Nobody opens it.
 - **Night:** they work without a lantern and are hard to see.
 - **A street at the door:** the stacks lie across the street, so the crew crosses it.
 
-## What I would rebuild, not patch
+## Rebuilt: whose hands put it there (31 December, evening)
 
-The clock in `site.js`: `plot()` gives every part its moment first, and `crewDays()` then fits people to moments that are already fixed. That is why parts move with nobody there, and no patch cures it. Turn it round: one list of tasks, where an armful of parts goes in when somebody sets it down. With today's building times each armful would be large, so it needs either longer times or more builders, and that is Joseph's decision. `sites.js` can stay as it is.
+I asked Joseph whether building should take longer, so that somebody carries and sets every piece. His answer: "Yes for all buildings though."
+
+**The times.** `unhurried()` in `js/gangs.js`. A small building takes three and a half times as long as before. Of what was over a minute, the rest takes not quite twice as long. The largest take a quarter of an hour. Benches, lamps, walls, roads and fields are as quick as they were. No cost, no income and no other number is changed. In seconds, at level 1, 3 and 5, with the crew it asks for and its materials there:
+
+| Building | Before | Now |
+|---|---|---|
+| Cottage | 18, 36, 65 | 62, 125, 220 |
+| House | 19, 42, 83 | 68, 145, 254 |
+| Lumber camp | 23, 73, 115 | 80, 234, 315 |
+| Sawmill | 32, 91, 172 | 112, 269, 424 |
+| Warehouse | 37, 127, 280 | 131, 338, 627 |
+| Barracks | 69, 212, 420 | 226, 500, 894 |
+| Keep | 317, 420, 420 | 698, 894, 894 |
+
+Mortar still saves a fifth of it.
+
+**The clock turned round.** Before, every part had its moment first and people were fitted in afterwards. Now the work is cut into turns (`gangs.js`): one stretch of wall, one man, with the time to walk to the stack and back. `crewDays()` in `site.js` hands the turns out in order. The parts of a turn move only once he is there (`follow()`). When the crew is larger or smaller than planned for, the site is planned again and goes on from where it is (`again()` in `sites.js`, `takeOver()` in `site.js`).
+
+| 17 buildings, 40,575 pieces | Before | Now |
+|---|---:|---:|
+| Go up with a man at work within a step | 32% | 91% |
+| Turns that begin with a piece he has brought | 63% | 91% |
+
+Practically every piece goes up while somebody is at work on that stretch. The 9% are in the middle of the largest buildings, where he stands at the wall and reaches farther than a step.
+
+Two things moved with it. Walls of stone and cob share the masons' time with the footing, or they would shoot up (`matchBill` in `raising.js`). The rope lifts faster, 0.45 of a tile a second and not 0.32.
 
 ## Numbers still fixed to today's size
 

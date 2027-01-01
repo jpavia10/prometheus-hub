@@ -125,7 +125,10 @@ export function matchBill(parts,ST,box,finish){
   const wood=framing.reduce((n,g)=>n+(need[g]||0),0);
   if(!masonry || !wood || !box.bond && masonry!==(need.stone||0))return;
   const footing=parts.findIndex(t=>t.stage===ST.footing);
-  const frame=parts.findIndex(t=>t.stage===ST.sill || t.stage===ST.frame);
+  // Walls of stone or cob are masons' work like the footing under them:
+  // the timber begins with the first piece that is neither.
+  const laid=t=>t.how==="lay" || t.how==="cob";
+  const frame=parts.findIndex(t=>t.stage>=ST.sill && !laid(t));
   if(footing<0 || frame<=footing)return;
   const roof=parts.findIndex(t=>t.stage===ST.roof);
   const base=.04+.96*masonry/total;
