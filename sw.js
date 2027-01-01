@@ -232,7 +232,7 @@ var SHELL = [
   "./pillars/mythos/fort/js/homestores.js", "./pillars/mythos/fort/js/inspect.js", "./pillars/mythos/fort/js/ironwork.js",
   "./pillars/mythos/fort/js/manor.js", "./pillars/mythos/fort/js/minework.js", "./pillars/mythos/fort/js/plates.js",
   "./pillars/mythos/fort/js/raising.js", "./pillars/mythos/fort/js/roundhouse.js",
-  "./pillars/mythos/fort/js/stockyard.js", "./pillars/mythos/fort/js/stores.js",
+  "./pillars/mythos/fort/js/stockyard.js", "./pillars/mythos/fort/js/stores.js", "./pillars/mythos/fort/js/daynight.js", "./pillars/mythos/fort/js/eclipse.js", "./pillars/mythos/fort/js/nightwatch.js", "./pillars/mythos/fort/art/moon.webp",
   "./pillars/mythos/fort/js/winding.js",
   "./pillars/mythos/fort/js/kingdom-atlas.js",
   "./pillars/mythos/fort/js/kingdom-chart.js",
