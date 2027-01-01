@@ -814,3 +814,7 @@ wear decision, Arena calls, Odyssey coordinates, PR #132 keep/revert.
 ## Joseph direct screenshot — stuff not near camp I set (2026-12-31 20:06 PST)
 
 - **J-DIRECT, outstanding/assigned, separate from Sebastian findings:** Joseph: stuff is not near the camp he set. Screenshot shows Lord Joseph label over empty terrain, "Your town" arrow away, distant striped tents/crates, lumber camp 30%, pop 9. Founding camp/wagon parking/temporary stockpile/Lord spawn/camera-Home focus must anchor together at Joseph's chosen site, with carriers visibly working from that stockpile. Screenshot https://drive.google.com/file/d/19Cey7X3Ee75Afs6bpwagY1FJxO67_u6i/view?usp=drivesdk. Full detail in feedback ledger; implementation is not owner acceptance.
+
+## Joseph direct screenshot — notification flashing top to bottom; stranded town/Lord (2026-12-31 20:09 PST)
+
+- **J-DIRECT, outstanding/assigned, severe UI/camera, separate from Sebastian findings:** Joseph: notification flashing top to bottom repeatedly. Screenshot: clipped "…mber camp. 200 wood came" notification, Next build three homes 0 of 3, pop 9, Your town/Lord Joseph stranded over empty terrain, distant striped tents/crates. General notification queue/render bug plus camp/camera/spawn anchoring failure. Screenshot https://drive.google.com/file/d/15iRzkxuIIuPfGICMphwwRnfYwxIcbTq-/view?usp=drivesdk. Full detail in feedback ledger; implementation is not owner acceptance.
