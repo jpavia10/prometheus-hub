@@ -202,7 +202,7 @@ test('the camera follows only the active delivery and never books its cargo twic
   const R={works:{site:w},haul,about:()=>({type:'warehouse'})};
   const j=plot(spec('warehouse'),null,w.T),snap=JSON.stringify(R);
   assert.match(craftAt(w,j),/Holding/);
-  assert.deepEqual(buildReadout(R,'site',j),['Waits for beams','63% · 20 of 120 beams delivered']);
+  assert.deepEqual(buildReadout(R,'site',j),['Beams on the way','63% · 20 of 120 beams delivered']);
   assert.equal(incomingLoad(haul,'site'),cart);
   assert.deepEqual(buildReadout(R,'site',j,cart),['Cart on the way','63% · 20 of 120 beams delivered']);
   assert.equal(JSON.stringify(R),snap);

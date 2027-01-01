@@ -195,12 +195,17 @@ export class Voice {
     if (e.parentNode !== home || (!d && e.nextElementSibling)) home.append(e);
     if (!e.classList.contains("on")) return;
     if (d) { e.dataset.at = "page"; this._markReachable(e); return; }
-    const r = e.getBoundingClientRect();
+    const B = this.boxes(true).filter(([k]) => k !== "#toast.on");
+    /* Its width depends on where it stands, and where it stands on what its width reaches. Measured where it happened to be, it found room below when it was above and above when it was below, four times a second (Joseph, 31 Dec 2026: "the notification is flashing from top to bottom repeatedly").
+       So it is always measured as it lies at the bottom, and it looks for a place again only when the line is another one or something has opened, closed or moved */
+    const key = (this.up && this.up.id || "") + "|" + innerWidth + "x" + innerHeight + "|" + (document.body.dataset.mode || "") + "|" + B.map(([k, b]) => k + [b.left, b.top, b.right, b.bottom].map((v) => Math.round(v / 4)).join()).join(";");
+    if (this.nest && this.nest.key === key && this.nest.at === e.dataset.at) { this._markReachable(e); return; }
+    e.dataset.at = "above"; const size = e.getBoundingClientRect(), r = { width: size.width, height: e.offsetHeight || size.height };
     if (!r.width) { e.dataset.at = ""; if (typeof requestAnimationFrame === "function" && !this._raf) { this._raf = true; requestAnimationFrame(() => { this._raf = false; this.perch(); }); } return; }
-    const B = this.boxes(true);
-    const low = B.filter(([k]) => ["#card", "#tray", "#dock", "#army", "#side"].includes(k)).map((b) => b[1]);
+    const low = B.filter(([k]) => ["#card", "#tray", "#dock", "#army"].includes(k)).map((b) => b[1]);
     const high = B.filter(([k]) => ["#warn", "#stores", "#store-pop", "#pills", "#goal", "#works", "#alarm", "#storm", "#top", "#saved"].includes(k)).map((b) => b[1]);
-    const q = roost(r.width, r.height, innerWidth, innerHeight, low, high, document.body.dataset.mode === "build");
+    const find = (L) => roost(r.width, r.height, innerWidth, innerHeight, L, high, document.body.dataset.mode === "build");
+    /* the buttons at the side are in its way only where it would lie on them: they end far above the bottom */ let q = find(low); const side = B.find(([k]) => k === "#side"); if (side && q.at === "above" && hits(side[1], (innerWidth - r.width) / 2, innerHeight - q.up - r.height, (innerWidth + r.width) / 2, innerHeight - q.up)) q = find([...low, side[1]]);
     if (e.dataset.at !== q.at) e.dataset.at = q.at;
     const up = q.at === "above" ? q.up + "px" : "";
     if (e.style.getPropertyValue("--up") !== up) e.style.setProperty("--up", up);
@@ -209,7 +214,7 @@ export class Voice {
       e.dataset.at = "top";
       e.style.setProperty("--up", "");
     }
-    this._markReachable(e);
+    this.nest = { key, at: e.dataset.at }; this._markReachable(e);
   }
   _markReachable(e) {
     if (!this.up || !this.up.entry || !this.up.entry.hasAction) return;
