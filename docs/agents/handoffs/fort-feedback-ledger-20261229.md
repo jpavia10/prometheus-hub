@@ -1935,6 +1935,39 @@ Status: **outstanding / assigned — implementation is not owner acceptance.** J
 13. **Zoom no people** — at normal zoom levels people are effectively invisible/too small to read; the town does not read as inhabited while playing.
 14. **Quarry grass** — quarry area renders with grass/ground treatment that reads wrong for a worked quarry; extraction site does not look worked.
 
-### Positive findings
+### Positive findings — CORRECTION (2026-12-31)
 
-- None recorded in Batches 2–5 summaries provided to filing; positive intro findings (camp tents/fire art, fresh-town minimap, loading art) are in the intro section above. Add positives here as continued play produces them, per Joseph's continuous-update direction.
+Correction: an earlier filing of this section wrongly said no positives were recorded in Batches 2–5. Positives **did** exist in every batch report; the error was in filing, not in play. The verified positives are:
+
+**Batch 2 (lumber → sawmill → 3 homes):**
+- Build menu itself is clean: categories, icons, cost, 'Next' tag, plain-English description, consistent 'Place it / Build it here' flow.
+- Construction staging reads well once started: foundation → posts → scaffold frame → finished thatched house with lit windows and chimney smoke — genuinely charming.
+- Building detail panel logistics transparency is excellent depth: delivered/needed, cart capacity, round-trip time, builders, upkeep.
+- Resource tooltips break down subtypes (timber/beams/planks) and daily flows.
+- Objectives panel + Next banner keep direction when not contradicting themselves; autosave ('Saved on this computer') always visible; minimap, season/clock, census work.
+
+**Batch 3 (3rd house → fields → granary):**
+- Guidance chain resumed after houses: Next banner → sow fields → build granary, one clear step at a time; clicking Next jumps straight to the correct build item with ghost ready — best flow so far.
+- Field painting (drag tiles + confirm) is intuitive.
+- 3rd-house completion reward and 'Houses Built' popup are clear.
+- Census panel design is handsome and readable (portraits, roles, morale bars) — data consistency is the defect, not the design.
+- Resource tooltip ledgers ('Last 5m…') are genuinely excellent accounting.
+- Daylight village (thatched houses, chimney smoke, sawmill, plowed strips) looks like a real settlement forming; autosave persistent.
+
+**Batch 4 (granary, Army, Realm, well, hauling):**
+- Hauling/production finally visible in daylight: horse cart parked at the granary site during construction, settlers walking between houses/sawmill/fields, chimney smoke.
+- Fields sprouted into lush green crop rows — best visual payoff yet; granary finished as a proper thatched storehouse; well built with little roof.
+- Village at 1pm genuinely looks like a settlement: 3 houses, sawmill, lumber shed, granary, well, crop fields.
+- Build search ('well water' → Well, Spring, Aqueduct…) is fast and forgiving; Next-banner chain continues reliably (fields → granary → quarry); resource ledgers remain excellent.
+- Raid report format (strength, losses, loot, advice) is a good template once combat is visible/controllable.
+
+**Batch 5 (quarry, Town news/trade, zoom, Walk as Joseph):**
+- Town news/Chronicle is charming and clear (raid, tribute, traders entries with actions like 'Meet the trading party'); trade UI clean (goods, prices, buy 1/5/20, sell prices, fair-dealing note).
+- Quarry painting is the same smooth drag+confirm as fields; objective chain advanced quarry → 'Build a barracks' (defense finally guided).
+- Wheat fields turning golden is a lovely payoff.
+- Walk-mode Joseph/yurt/camel models and lighting look good (spawn location/context is the defect, not the models).
+- Resource ledgers credit sources by name (e.g. 'the quarry +96').
+
+### Continuous-update rule (J-DIRECT, 2026-12-31)
+
+Keep playing and continuously update this feedback document as negative **or positive** findings arrive; do not rely on a prompt relay. Every future batch appends both negatives and positives here (and a summary line in the fleet brief), verified in repo + Drive. Never record 'no positives' unless the batch report itself says none — check the report before filing.
