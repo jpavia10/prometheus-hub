@@ -6,8 +6,16 @@
 import { MAKES, HOLDS } from "./realm.js";
 import { TYPES } from "./pieces.js";
 import { DAY } from "./hours.js";
+import { getProvisional } from "./provisional-config.js";
 
 export const DAY_MIN = DAY / 60; /* 25 real minutes per game day, matching ledger.js */
+
+/* Payday in a sentence, for the notice. It used to be taken without a word (Sebastian, 31 Dec 2026: "gold drained silently") */
+export function paydaySay(e) {
+  const paid = Math.round(e.wagesPaid || 0), back = Math.round(e.backToTreasury || 0), owed = Math.round(e.cycleUnpaid || 0), many = e.people === 1 ? "one person" : `${e.people} people`;
+  if (owed > 0) return `Payday: ${paid ? `${fmtGold(paid)} gold paid, but ${fmtGold(owed)} is still owed` : `no gold for wages. You owe ${fmtGold(owed)}`}, and people are unhappy about it.`;
+  return paid > 0 ? `Payday: ${fmtGold(paid)} gold in wages for ${many}${back > 0 ? `, ${fmtGold(back)} back in rent and tax` : ""}.` : "";
+}
 
 const MORE = (l) => 1 + 0.55 * (Math.max(1, l || 1) - 1);
 const grown = (s) => 1 + 0.28 * (Math.max(1, s || 1) - 1);
@@ -138,6 +146,20 @@ export function computeTreasuryView(R) {
       note: estPerMin > 0 ? `Recent rate from ledger (${recentMinutes}m window)` : "Paid periodically while the captain serves",
     });
   }
+  /* the wages of everyone with work, paid out of this treasury every few days (deep-economy-research.js) */
+  const eco = R?.deepEconomy;
+  if (eco && eco.workers && eco.workers.size > 0) {
+    const every = getProvisional("economy.payday_interval_days"), last = eco.paydayHistory && eco.paydayHistory.at(-1);
+    const due = [...eco.workers.values()].reduce((n, w) => n + w.wagePerCycle + w.arrears, 0), left = Math.max(1, (eco.lastPaydayDay || 0) + every - Math.floor((R.t || 0) / 60));
+    const cost = last ? last.cyclePaid - last.cycleRents - last.cycleTaxes : due;
+    upkeepSources.push({
+      key: "wages",
+      label: "Wages",
+      perMin: Math.round((cost / every) * 10) / 10,
+      perDay: Math.round((cost / every) * DAY_MIN),
+      note: `${fmtGold(due)} gold for ${eco.workers.size} ${eco.workers.size === 1 ? "person" : "people"}, next in ${left} min`,
+    });
+  }
   const hasSeraiGuests = Boolean(R?.traders && typeof R.traders.here === "function" && R.traders.here().length > 0);
   if (hasSeraiGuests) {
     upkeepSources.push({
@@ -160,7 +182,8 @@ export function computeTreasuryView(R) {
   const grossIncomePerMin = Math.round(buildingGoldPerMin * 10) / 10;
   const recentDrainPerMin = Math.round((recentOutTotal / recentMinutes) * 10) / 10;
   const liveRateGold = R?.rate && Number.isFinite(R.rate.gold) ? Number(R.rate.gold) : null;
-  const netPerMin = Math.round((liveRateGold !== null ? liveRateGold : (buildingGoldPerMin - recentDrainPerMin)) * 10) / 10;
+  /* R.rate knows what buildings bring in, not what payday takes out: "Steady" stood here while the wages emptied the chest */ const wages = upkeepSources.find((u) => u.key === "wages")?.perMin || 0;
+  const netPerMin = Math.round((liveRateGold !== null ? liveRateGold - wages : (buildingGoldPerMin - recentDrainPerMin)) * 10) / 10;
   const netPerDay = Math.round(netPerMin * DAY_MIN);
 
   /* 5. Projected balance by day (Day 1, Day 3, Day 7) */
