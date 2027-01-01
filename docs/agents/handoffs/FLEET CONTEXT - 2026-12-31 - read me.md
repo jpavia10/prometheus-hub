@@ -481,7 +481,7 @@ truth on 2026-12-31, exact scope and internal qualifiers preserved.
 
 ## 4. Current merged / pending state (verify live before relying)
 
-Merged on main at fort193 refresh (2026-12-31, main `ad13d7fa` PR #408; live stamp fort192 verified, fort193 Pages deployment verify live stamp before claiming on Joseph's phone):
+Merged on main at fort194 refresh (2026-12-31, main `0ae6bca` PR #410; live stamp lagging Pages deployment at last check — verify live stamp before claiming on Joseph's phone):
 - Hub entrance/password PR #333 live (privacy curtain, not server security;
   mobile/Joseph confirmation owed).
 - Neon PR #1–#12 as GitHub PR #359, #361–#368, #371, #373–#375; PR #377
@@ -523,6 +523,16 @@ Merged on main at fort193 refresh (2026-12-31, main `ad13d7fa` PR #408; live sta
   UTF-8 only (binary test proved base64 text stored); manifest hashes describe
   decoded bytes, test verifies decoded dims/size/sha. 200/2,500 done, 2,300
   remain; Joseph cleared Neon to start Batch 002.
+- ChatGPT PR #404 independent kingdoms merged as **fort194 via PR #410**,
+  Joseph-approved **opt-in `?kingdoms=1` only, NOT default**: southwest
+  diagonal coast / NE mountains map, four independent computer kingdoms with
+  local economic simulation, functional merchant trade (physical cargo haul
+  pile, influence, unsold return), separate save namespace, original
+  map/save untouched. Screenshots stripped; invented constants registered
+  provisional (registry 33 -> 40, 0 unflagged); kingdom tests 9/9, audit/UI
+  19/19. Foreign realms 2D strategic only, ~11% SwiftShader perf regression;
+  Galaxy/Joseph acceptance required before any default flip. PR #404 closed
+  superseded.
 
 ### Portrait framing ruling — borderless square crop (2026-12-31)
 
@@ -532,7 +542,7 @@ Merged on main at fort193 refresh (2026-12-31, main `ad13d7fa` PR #408; live sta
 - This supersedes Neon's unilateral `borderless_square_crop` recording in PR #19: the value stands, but authority is Joseph's delegation to Sebastian, not Neon's call.
 - Status: ruling final. Applies to Batch 001 completion and all subsequent portrait rendering, unpaused after PR #19 v3 re-audit PASS and fort192 merge. Crop dimensions/hash/QA recorded per portrait in assetMeta at render time.
 
-Open / pending at fort193 refresh:
+Open / pending at fort194 refresh:
 - **Governing document approval pending:** this brief carries the adopted
   distinctions (owner-approved / creative / delegated / provisional /
   superseded / acceptance), but Joseph has not yet approved the document
@@ -546,8 +556,8 @@ Open / pending at fort193 refresh:
 - Economy `undefined`/payday defect is **fixed and merged**: counts/toast
   PR #392 (fort185), then phantom economy/automatic payday PR #394 (fort186).
   Dropdown click proof was headless; Joseph handset proof still owed.
-- Deployment: live stamp fort192 verified 2026-12-31; fort193 PR #408
-  merged, Pages deployment to verify; verify live
+- Deployment: fort194 PR #410 merged 2026-12-31; Pages deployment/live
+  stamp to verify (crawl lagged at fort191); verify live
   stamp/files byte-match main before claiming anything is on Joseph's phone,
   and Joseph must close/reopen the installed app once for the service worker.
   Every hub build bumps service-worker cache, DEPLOY_STAMP, SHARED_LOG;
