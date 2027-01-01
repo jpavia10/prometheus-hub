@@ -66,6 +66,11 @@ export class Sites {
     const at = groundFor(y, way, own, (x, z) => { const X = Math.floor(x), Z = Math.floor(z), n = this.L.name(X, Z); return (!n || n === "grass" || n === "meadow") && !own(x, z) && !this.worn(X, Z) && !this.R.promised(X, Z, id); }, (x, z) => !own(x, z) && !bare(this.L.name(Math.floor(x), Math.floor(z))), OUTER.some((g) => w.need && w.need[g] > 0));
     P.set(id, { y, at }); return at;
   }
+  /* is it trodden bare there: where the stacks lie, and a step round what is going up. No grass grows through either (scene.js, tufts) */
+  bare(x, z) {
+    for (const [id, j] of this.jobs) { const q = j.job && j.job.box; if (q && !j.tiles) { const p = q.plan.split("/"); if (x > q.x0 - .22 && x < q.x0 + p[0].length + .22 && z > q.y0 - .22 && z < q.y0 + p.length + .22) return true; } const g = this.grounds && this.grounds.get(id); if (!g) continue; const [X, Z, a, b] = g.at, dx = x - X, dz = z - Z, u = b * dx - a * dz, v = a * dx + b * dz; if (Math.abs(u) < .80 && v > -.78 && v < .98) return true; }
+    return false;
+  }
   /* where the stacks of a site lie, how much lower or higher that is than the building, and which tiles round it are roads: nothing is set up on those */
   ground4(q, y) { const way = []; for (let j = -3; j <= 3; j++) for (let i = -3; i <= 3; i++) { const x = Math.floor(y[0]) + i, z = Math.floor(y[1]) + j, n = this.L.name(x, z); if (n && n !== "grass" && n !== "meadow" || this.worn(x, z)) way.push(x + "," + z); } return { x: y[0], y: y[1], a: y[2], b: y[3], h: this.L.heightAt(y[0], y[1]) + .007 - this.ground(q), way, stop: y[4] || null }; }
   /* the old roads across the land have no pieces of their own: they are only where the ground is worn (scene.js) */
@@ -86,7 +91,7 @@ export class Sites {
   /* the sums are in: the site takes the place of what stood there */
   settle(j, job) {
     const S = this.S, { b } = j, g = this.ground(job.box), geo = toGeometry(job.mesh); geo.setAttribute("aT", new THREE.Float32BufferAttribute(job.T, 4)); geo.setAttribute("aP", new THREE.Float32BufferAttribute(job.V, 4)); const A = new THREE.InstancedBufferAttribute(new Float32Array([job.ox, g, job.oz, 0]), 4), B = new THREE.InstancedBufferAttribute(new Float32Array([0, hash2(b.x, b.y, 7), 0, 1]), 4); B.setUsage(THREE.DynamicDrawUsage); geo.setAttribute("iA", A); geo.setAttribute("iB", B); geo.instanceCount = 1; { const P = job.mesh.p; let h = 0; for (let i = 1; i < P.length; i += 3) if (P[i] > h) h = P[i]; j.high = h + .5; }
-    const mesh = (scene, mat, order) => { const m = new THREE.Mesh(geo, mat); m.frustumCulled = false; m.matrixAutoUpdate = false; m.renderOrder = order; scene.add(m); return m; }; Object.assign(j, { job, geo, B, g, p: undefined, ask: null, meshes: job.mesh.idx.length ? [mesh(S.main, S.M.site, 1), mesh(S.shade, S.M.siteD, 0)] : [] }); this.spot(j);
+    const mesh = (scene, mat, order) => { const m = new THREE.Mesh(geo, mat); m.frustumCulled = false; m.matrixAutoUpdate = false; m.renderOrder = order; scene.add(m); return m; }; Object.assign(j, { job, geo, B, g, p: undefined, ask: null, meshes: job.mesh.idx.length ? [mesh(S.main, S.M.site, 1), mesh(S.shade, S.M.siteD, 0)] : [] }); S.tuftMap?.clear(); this.spot(j);
   }
   drop(id) { const j = this.jobs.get(id); if (!j) return; this.leave(j, j.w.t >= j.w.T - .01); this.grounds?.delete(id); for (const m of j.meshes) m.parent.remove(m); if (j.plan) { j.plan.parent.remove(j.plan); j.plan.geometry.dispose(); } if (j.geo) j.geo.dispose(); if (this.far) this.far.postMessage({ n: j.n, gone: 1 }); this.jobs.delete(id); for (const t of j.tiles || [j.b]) this.S.touch(t.x, t.y); this.rehide(); this.spot(j); }
   /* the picture is painted afresh where this job is */ spot(j) { const q = j.job ? j.job.box : (j.ask && (j.ask[0] || j.ask[1])); if (!q) { this.S.dirty = this.S.shadowDirty = true; return; } const p = q.plan.split("/"); this.S.spot(q.x0, q.y0, p[0].length, p.length, j.high || 6); }

@@ -29,6 +29,8 @@ export const YARD_KITS={
   ys_plank(B){sawn(B,.0302,.0126,.44,"#dcb67c","#efd3a0");},
   ys_billet(B){sawn(B,.0275,.0255,.205,"#8f6a47","#dcb27a",.005);},
   ys_brick(B){B.box(0,0,0,.034,.0172,.050,{m:M.BARE,c:"#b4583a",ao:1});},
+  /* what lies at a building site, as thick and as long as its stack there wants it (stockyard.js, freight.js): one sees piece beside piece, and the pale ends of what has been cut */
+  /* no two alike: three tones of each */ ...Object.fromEntries([["#a88c6a","#8f7556","#b89a76"],["#b59468","#a6845a","#c2a47a"],["#cdb083","#bd9e70","#d8be94"]].flatMap((K,g)=>K.map((c,i)=>[["site_log","site_beam","site_plank"][g]+i,g?(B)=>{const [w,h,l]=g>1?[.0258,.0090,.235]:[.0164,.0166,.236];sawn(B,w,h,l,c,["#d9bd90","#cfae7e","#e2cba4"][i]);}:(B)=>B.log([0,.0102,-.1025],[0,.0102,.1025],.0102,{c,end:["#d8b784","#c9a672","#e0c496"][i]})]))),
   /* an open crate for what is small or flat; its own height is one layer of the yard. What it holds stands in it */
   ys_crate(B){const w=.142,d=.140,h=.094,C={m:M.PLANK,c:"#e0bd8c"},P={m:M.PLANK,c:"#b58d60"};B.box(0,0,0,w,.012,d,P);for(const e of [-1,1]){for(let i=0;i<3;i++){B.box(0,.012+i*.028,e*(d/2-.005),w,.022,.010,C);B.box(e*(w/2-.005),.012+i*.028,0,.010,.022,d-.02,C);}for(const f of [-1,1])B.box(e*(w/2-.014),.010,f*(d/2-.014),.012,h-.012,.012,P);}},
   ["ys_yard"+PILE]:frame(PILE), ["ys_yard"+FULL]:frame(FULL),

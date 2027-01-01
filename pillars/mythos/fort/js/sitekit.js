@@ -113,7 +113,13 @@ export function groundFor(yard, way, own, clear, other, outer) {
 }
 
 /* ---------- what is set up on it ---------- */
-const OAK = { m: M.PLANK, c: "#7a5638", ao: 1 }, PALE = { m: M.PLANK, c: "#c39a62", ao: 1 }, EARTH = { m: M.SOIL, c: "#6a553c", ao: 1 };
+const OAK = { m: M.PLANK, c: "#7a5638", ao: 1 }, PALE = { m: M.PLANK, c: "#c39a62", ao: 1 }, EARTH = { m: M.SOIL, c: "#dcbf8c", ao: 1 }, TROD = { m: M.SOIL, c: "#ffeab4", ao: 1 };
+/* the ground they have walked bare, round the stacks and to the wall: an uneven patch, and crumbs of it where it frays out into the grass. w, d: half its width and depth */
+export function drawTrodden(B, w, d, seed = 1) {
+  const n = 26, r = (i) => { const s = Math.sin((i % n) * 12.9 + seed * 7.1) * 43758.5; return .90 + .16 * (s - Math.floor(s)); }, P = Array.from({ length: n }, (_, i) => { const a = i / n * Math.PI * 2, c = Math.cos(a), s = Math.sin(a), k = Math.pow(Math.pow(Math.abs(c), 3.2) + Math.pow(Math.abs(s), 3.2), -1 / 3.2) * r(i); return [c * w * k, .0035, s * d * k]; });
+  for (let i = 0; i < n; i++) B.poly([[0, .0045, 0], P[(i + 1) % n], P[i]], TROD);
+  for (let i = 0; i < n; i += 2) { const p = P[i], k = 1.05 + .10 * r(i * 5 + 3), q = .020 + .030 * (r(i * 3 + 1) - .9) / .16, O = Array.from({ length: 6 }, (_, j) => { const a = j * Math.PI / 3 + i; return [p[0] * k + Math.cos(a) * q * 1.5, .003, p[2] * k + Math.sin(a) * q]; }); B.poly(O.reverse(), TROD); }
+}
 /* one place, staked out before anything comes: beaten earth between boards on edge. Empty, it says what is missing. In its own middle */
 export function drawBay(B, q, long) {
   const w = q.w + .026, d = q.d + .022; B.box(0, -.03, 0, w * 2, .036, d * 2, EARTH);

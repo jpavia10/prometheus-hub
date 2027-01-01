@@ -4,7 +4,7 @@
    both stays. One only in the old house is taken down, last up first down. One only in the new house is put up, in a crew's order. So a new wing opens the
    wall and the roof where it joins and leaves the rest alone. Each part has a moment, a way of moving, and someone at it (cues). realm.js keeps the time. */
 import { matchBill, platesFor, yardFrame, openBays, orderFrame, yardLift, timeFrame } from "./raising.js";
-import { staging, onStacks, drawBay, drawTrestles, drawBanker, drawTrough, drawReady, goodAt, fits, wet, armful, benchOf, HEAVY, waysOf } from "./sitekit.js";
+import { staging, onStacks, drawBay, drawTrodden, drawTrestles, drawBanker, drawTrough, drawReady, goodAt, fits, wet, armful, benchOf, HEAVY, waysOf } from "./sitekit.js";
 import { Mesh, MAT as M, tone } from "./build.js"; import { home, STAGES, FLOOR } from "./homes.js"; import { Crafted } from "./crafted.js"; import { model, placed } from "./draw.js"; import { piecesOf } from "./estate.js"; import { readPlan, cellsOf, doorIn, D4, sizeOf, yardOf } from "./plan.js";
 const PI = Math.PI, HP = PI / 2, clamp = (v, a, b) => v < a ? a : v > b ? b : v, hyp = Math.hypot, fr = (v) => v - Math.floor(v), ease = (k) => 1 - (1 - k) ** 3;
 const ST = Object.fromEntries(STAGES.map((s, i) => [s, i])), HOW = { sink: 0, drop: 1, lower: 2, tilt: 3, lift: 4, swing: 5, daub: 6, slide: 7, set: 8, lay: 9, cob: 10, weave: 11, tackle: 12, sling: 13 };
@@ -223,6 +223,7 @@ export function plot(now, was, secs, free = () => true) {
   const spanOf = stage ? Object.fromEntries(Object.entries(stage.goods).map(([g, q]) => [g, q.span])) : {};
   const furnish = () => {
     const Y = stage.yard, turn = Math.atan2(Y.a, Y.b), y0 = Y.h, on = (B, x, z, yaw, fn) => { const p = L(x, z); B.at(p[0], y0, p[1], yaw, () => fn(B)); }, at = (u, v) => [Y.x + Y.b * u + Y.a * v, Y.z - Y.a * u + Y.b * v];
+    /* first of all they tread it bare */ { let u0 = 9, u1 = -9, v0 = 9, v1 = -9; for (const g in stage.goods) { const b = stage.goods[g].bay; if (b) { u0 = Math.min(u0, b.u - b.w); u1 = Math.max(u1, b.u + b.w); v0 = Math.min(v0, b.v - b.d); v1 = Math.max(v1, b.v + b.d); } } if (u1 > u0) thing(-1, .992, "drop", turn, (B) => on(B, ...at((u0 + u1) / 2, (v0 + v1) / 2), turn, (B) => drawTrodden(B, (u1 - u0) / 2 + .15, (v1 - v0) / 2 + .15, Y.x + Y.z))); }
     for (const g in stage.goods) { const q = stage.goods[g], b = q.bay; if (b) thing(-1, Math.min(.972, q.span[1] + .004), "drop", turn, (B) => on(B, ...at(b.u, b.v), turn, (B) => drawBay(B, b, b.w > .1 && b.d > .1))); }
     const P = stage.prep; if (!P) return; const while_ = (T) => { let a = 9, b = -9; for (const g in stage.goods) if (T.includes(g)) { a = Math.min(a, stage.goods[g].span[0]); b = Math.max(b, stage.goods[g].span[1]); } return b > a ? [Math.max(.006, a - 3 / secs), Math.min(.968, b)] : null; }, s = P.s, v = P.v, put = (t, u, w, fn, how = "drop") => t && thing(t[0], t[1], how, turn, (B) => on(B, ...at(s * u, v + w), turn, fn));
     put(while_(["logs", "beams", "planks"]), 1.16, -.10, drawTrestles); put(while_(["stone", "ashlar", "brick"]), 1.09, .30, drawBanker);
