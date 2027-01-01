@@ -2383,3 +2383,7 @@ Astra ironworks `1e2c59e` reconciled with fort149 Watch construction and fort150
 - Neon PR15 reconciled onto fort185: invented household/worker removed, automatic payday (contract bug fixed so gold actually moves), physical named envoy (15g provisional, travel/arrival influence/return, founding-gated), live systems persist v2 + migration.
 - King attribution corrected: Joseph approved only Rumors 100 / Inspectors 300 / Armed Force 800; Tax/Tribute/Threats provisional, not Joseph-approved.
 - Registry 22 -> 27 provisional constants (wage/rent/tax/envoy). Joseph device acceptance owed; no 3D envoy walker yet.
+
+## 2026-12-31 · Duet · The Fort, the Beacon: ten stages and the light (not finished)
+
+FD-35, started again at Joseph's word ("Start the Beacon"). `js/beacon.js` the building, `js/rising.js` how it goes up, `js/wonder.js` the rules and every word, `js/lantern.js` the light. Built from what the town can spare; no cost, cap or carrying number of anything else changed. No raid code: the raid warning comes with Astra's hooks (#378), and `wonder.js` `hits()` is where it asks. Kept by `army.js` beside the town's own record. No stamp raised.
