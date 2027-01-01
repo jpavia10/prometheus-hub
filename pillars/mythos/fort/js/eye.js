@@ -17,9 +17,27 @@ const reachOf = (g) => { let r = g.userData.reach; if (r) return r; let a = 0, h
 const STRETCHED = /^(wallSeg|wallCap|stairs|stairFoot|fenceArm|hedgeArm|palisadeArm|aqueductArm)/; let ta = new Float32Array(4096), tb = new Float32Array(4096);
 const NEARBY = 7.5, SOFT = new Set(["pasture", "orchard", "meadow", "garden"]);
 const SKY_VERT = /* glsl */`in vec2 aQ; out vec2 vQ; void main(){ vQ=aQ; gl_Position=vec4(aQ,.99999,1.); }`;
-const SKY_FRAG = /* glsl */`uniform vec3 uRx, uRy, uRz, uTop; uniform float uDull; in vec2 vQ; out vec4 o; void main(){ vec3 d=normalize(uRz+uRx*vQ.x+uRy*vQ.y); float u=max(d.y,0.); vec3 c=mix(uHaze,uTop,1.-exp(-u*3.4)); float s=max(dot(d,uSun),0.); vec3 g=uSunCol*(pow(s,900.)*7.+pow(s,60.)*.20+pow(s,7.)*.07)*(1.-uDull*.9); c+=g;
+const SKY_FRAG = /* glsl */`uniform vec3 uRx, uRy, uRz, uTop; uniform float uDull,uKingdoms; in vec2 vQ; out vec4 o; void main(){ vec3 d=normalize(uRz+uRx*vQ.x+uRy*vQ.y); float u=max(d.y,0.); vec3 c=mix(uHaze,uTop,1.-exp(-u*3.4)); float s=max(dot(d,uSun),0.); vec3 g=uSunCol*(pow(s,900.)*7.+pow(s,60.)*.20+pow(s,7.)*.07)*(1.-uDull*.9); c+=g;
   if(d.y>.0){ vec2 p=d.xz/(d.y+.10); vec2 q=p*.035+uFocus*.0009+vec2(uTime*.0016,uTime*.0007); float n=texture(tNoise,q).g*.55+texture(tNoise,q*2.7+.3).g*.28+texture(tNoise,q*6.9-.2).g*.17; float cover=mix(.56,.30,uDull), k=smoothstep(cover,cover+.17,n)*smoothstep(.0,.16,d.y); float lit=.62+.55*smoothstep(cover+.30,cover,n); vec3 w=(uSky*.85+uSunCol*(.30+.5*pow(s,5.)))*lit*mix(1.,.62,uDull); c=mix(c,w,k*.88);
     if(uGlowy>.35){ vec2 t=d.xz/(d.y+.35)*46.; vec2 f=floor(t); float r=h21(f+3.7); vec2 e=fract(t)-.5-(vec2(h21(f),h21(f+9.1))-.5)*.6; c+=vec3(.9,.94,1.)*smoothstep(.985,1.,r)*exp(-dot(e,e)*130.)*(.5+.5*sin(uTime*2.+r*900.))*smoothstep(.35,.9,uGlowy)*(1.-k)*(1.-uDull)*1.3; } }
+  // The setting sun and thin upper banks moving over Westhaven.
+  float evening=uKingdoms*(1.-smoothstep(.14,.36,uSun.y))*smoothstep(.1,.5,-uSun.x)*(1.-uDull*.92);
+  if(evening>.001){
+    float height=max(0.,d.y);
+    vec3 horizon=vec3(1.26,.36,.10), rose=vec3(.58,.18,.18), plum=vec3(.048,.067,.158);
+    vec3 col=mix(horizon,rose,smoothstep(0.,.24,height));
+    col=mix(col,plum,smoothstep(.12,.49,height));
+    vec2 uv=vec2(dot(d.xz,vec2(.7071)),height*3.8)/(.27+height);
+    uv*=vec2(.24,.47);uv.x+=uTime*.0008;
+    float veil=texture(tNoise,uv).g*.62+texture(tNoise,uv*2.63).r*.23+texture(tNoise,uv*6.3).g*.15;
+    float band=smoothstep(.42,.60,veil)*smoothstep(.017,.13,height);
+    col=mix(col,vec3(.095,.050,.104),band*.78);
+    col+=vec3(.7,.228,.092)*exp(-abs(veil-.455)*55.)*smoothstep(.04,.22,height);
+    float chord=length(d-uSun);
+    col+=vec3(1.,.45,.095)*(.31*exp(-chord*5.)+1.6*exp(-chord*21.));
+    col+=vec3(7.,4.3,1.)*(1.-smoothstep(.028,.031,chord))*(1.-.7*band);
+    c=mix(c,col,evening);
+  }
   float g1=dot(c,vec3(.30,.59,.11)); c=mix(vec3(g1),c,.92); c*=uExpo; c=(c*(2.51*c+.03))/(c*(2.43*c+.59)+.14); c=pow(clamp(c,0.,1.),vec3(1./2.2)); o=vec4(c+(h21(gl_FragCoord.xy)-.5)/255.,1.); }`;
 export class Eye {
   constructor(S) {
@@ -33,7 +51,11 @@ export class Eye {
   /* after them: how much is covered, and which way is up */
   set() {
     const S = this.S, U = S.U, p = this.pitch, cp = Math.cos(p), sp = Math.sin(p), f = this.f, a = this.at, D = [f[0] * cp, sp, f[2] * cp]; S.hw = (FAR + BACK) * .46; S.hd = (FAR + BACK) / 2; S.up = [-f[0] * sp, cp, -f[2] * sp]; S.vdir = [-D[0], -D[1], -D[2]]; this.D = D; const cam = this.cam; cam.fov = this.fov; cam.aspect = S.w / S.h; cam.position.set(...a); cam.up.set(0, 1, 0); cam.lookAt(a[0] + D[0], a[1] + D[1], a[2] + D[2]); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
-    const t = Math.tan(this.fov * Math.PI / 360), R = S.right, k = S.sky, dull = S.storm ? S.storm.cover : 0; this.u.uRx.value.set(R[0] * t * cam.aspect, 0, R[2] * t * cam.aspect); this.u.uRy.value.set(S.up[0] * t, S.up[1] * t, S.up[2] * t); this.u.uRz.value.set(...D); this.u.uDull.value = dull; const night = k.glow || 0; /* the haze is the color of the air low down: the sky's, with some of the sun's in it */ const air = k.sky.map((v, i) => (v * [.84, .92, 1.06][i] + k.sunCol[i] * (.10 + .04 * (2 - i))) * (1 - .30 * night)); U.uHaze.value.set(...air); this.u.uTop.value.set(...k.sky.map((v, i) => v * [.42, .66, 1.12][i] * (1 - .35 * night))); U.uEye.value.set(a[0], a[1], a[2], HAZE); U.uEyeP.value = 2 * t / (S.h * S.dpr) * 1.7;
+    const t = Math.tan(this.fov * Math.PI / 360), R = S.right, k = S.sky, dull = S.storm ? S.storm.cover : 0; this.u.uRx.value.set(R[0] * t * cam.aspect, 0, R[2] * t * cam.aspect); this.u.uRy.value.set(S.up[0] * t, S.up[1] * t, S.up[2] * t); this.u.uRz.value.set(...D); this.u.uDull.value = dull; const night = k.glow || 0; /* the haze is the color of the air low down: the sky's, with some of the sun's in it */ const air = k.sky.map((v, i) => (v * [.84, .92, 1.06][i] + k.sunCol[i] * (.10 + .04 * (2 - i))) * (1 - .30 * night)); if(S.land.world?.kingdoms && k.day && k.sun[0]<-.1) {
+      const glow=clamp((.36-k.sun[1])/.22,0,1)*(1-.92*dull);
+      for(let i=0;i<3;i++) air[i]+=([.86,.24,.075][i]-air[i])*glow;
+    }
+    U.uHaze.value.set(...air); this.u.uTop.value.set(...k.sky.map((v, i) => v * [.42, .66, 1.12][i] * (1 - .35 * night))); U.uEye.value.set(a[0], a[1], a[2], HAZE); U.uEyeP.value = 2 * t / (S.h * S.dpr) * 1.7;
   }
   /* the ground under what he sees: from a little behind him to where the haze ends, and no wider than that. Behind him lay as much again, and to his sides more */
   ground() { const S = this.S, c = S.cam, k = { x: c.x, y: c.y, hw: S.hw, hd: S.hd }, grid = Object.getPrototypeOf(S).grid, over = 210 * 6 / 16 * S.cp / S.sp, hd = (FAR + 3 - over) / 2, half = Math.min(1.2, spread(this.fov, S.w / S.h, Math.abs(this.pitch) < .3 ? .3 : 1.2)); S.hw = Math.min(k.hw, FAR * Math.tan(half) + 1.5); S.hd = hd; c.x = this.at[0] + this.f[0] * (FAR - hd); c.y = this.at[2] + this.f[2] * (FAR - hd); /* cells of half a tile: nobody can tell them from quarters, and there are four times fewer */ const z = c.z; c.z = 16; const g = grid.call(S, S.hw, S.hd); Object.assign(c, { x: k.x, y: k.y, z }); S.hw = k.hw; S.hd = k.hd; return g; }

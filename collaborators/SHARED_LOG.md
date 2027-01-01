@@ -1,3 +1,7 @@
+## 2026-12-31 · Sebastian · ChatGPT PR #404 independent kingdoms opt-in (fort194)
+
+Joseph approved merge as opt-in ?kingdoms=1 after fort193, NOT default. Southwest diagonal coast / NE mountains map, four independent computer kingdoms with local economic simulation, functional merchant trade (physical cargo haul pile, influence, unsold return), separate save namespace, original map/save untouched. 16 MB screenshots stripped from repo; invented constants registered provisional (registry 33 -> 40, 0 unflagged). Foreign realms 2D strategic only; ~11% SwiftShader perf regression, Galaxy/Joseph acceptance owed before any default flip. Governing-document approval still Joseph pending.
+
 ## 2026-12-31 · Sebastian · Neon PR20 Batch 001 portraits (fort193)
 
 Joseph approved Batch 001 (QA pass 8.5/10) and merge after fort192, then Batch 002. 200 borderless square-crop 512x512 WebP portraits (npc_0001-0040 x 5 ages), manifest/index hashes verified. Female dwarf/halfling species distinction weak in bust crop — strengthen in later batches. Priority 5 sculptural redo remains Astra/Claude work.
@@ -2388,6 +2392,11 @@ Astra ironworks `1e2c59e` reconciled with fort149 Watch construction and fort150
 - King attribution corrected: Joseph approved only Rumors 100 / Inspectors 300 / Armed Force 800; Tax/Tribute/Threats provisional, not Joseph-approved.
 - Registry 22 -> 27 provisional constants (wage/rent/tax/envoy). Joseph device acceptance owed; no 3D envoy walker yet.
 
+## 2026-12-31 — Fort fort195: Neon PR21 Batch 002 NPC portraits (Sebastian QA pass, Joseph approved)
+- 200 borderless square-crop 512x512 WebP portraits (npc_0041-0080 x 5 ages) shipped as .webp.b64 text + existing decode loader; hashes/sizes/manifest verified, cumulative 400/2,500.
+- Greying fix landed; female dwarf/halfling species cues improved, still subtle at small size. Priority 5 sculptural redo remains Astra/Claude, not claimed.
+
 ## 2026-12-31 · Duet · The Fort, the Beacon: ten stages and the light (not finished)
 
 FD-35, started again at Joseph's word ("Start the Beacon"). `js/beacon.js` the building, `js/rising.js` how it goes up, `js/wonder.js` the rules and every word, `js/lantern.js` the light. Built from what the town can spare; no cost, cap or carrying number of anything else changed. No raid code: the raid warning comes with Astra's hooks (#378), and `wonder.js` `hits()` is where it asks. Kept by `army.js` beside the town's own record. No stamp raised.
+

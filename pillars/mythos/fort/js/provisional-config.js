@@ -232,6 +232,14 @@ const REGISTRY = Object.freeze({
     status: PROVISIONAL_STATUS,
     awaitsDecision: "Joseph lock on inter-land influence progression stages",
   },
+  /* PR #404 — Independent kingdoms (opt-in ?kingdoms=1 only) */
+  "kingdoms.trade_prices": { value: Object.freeze({ food: 5, wood: 4, iron: 12, stone: 6 }), unit: "gold_per_lot", section: "PR404", status: PROVISIONAL_STATUS, awaitsDecision: "Joseph approval on foreign merchant prices after playing opt-in kingdoms" },
+  "kingdoms.trade_lot_units": { value: 10, unit: "units_per_lot", section: "PR404", status: PROVISIONAL_STATUS, awaitsDecision: "Joseph approval on merchant lot size" },
+  "kingdoms.trade_stay_days": { value: 1, unit: "game_days", section: "PR404", status: PROVISIONAL_STATUS, awaitsDecision: "Joseph approval on merchant offer stay duration" },
+  "kingdoms.trade_transfer_seconds": { value: 12, unit: "seconds", section: "PR404", status: PROVISIONAL_STATUS, awaitsDecision: "Joseph approval on cargo unloading transfer time" },
+  "kingdoms.starting_endowment": { value: Object.freeze({ food: 85, wood: 28, stone: 25, iron: 16, gold: 60, focus_bonus: 48 }), unit: "stock_units", section: "PR404", status: PROVISIONAL_STATUS, awaitsDecision: "Joseph approval on neighbouring kingdom starting endowments" },
+  "kingdoms.labour_ratio": { value: 0.62, unit: "share_of_population", section: "PR404", status: PROVISIONAL_STATUS, awaitsDecision: "Joseph approval on foreign kingdom labour allocation ratio" },
+  "kingdoms.count": { value: 4, unit: "kingdoms", section: "PR404", status: PROVISIONAL_STATUS, awaitsDecision: "Joseph call on neighbouring kingdom count and names" },
 });
 
 const overrides = new Map();

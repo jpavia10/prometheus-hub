@@ -127,11 +127,12 @@ function makeFakeEnv() {
   return { doc, el, sheet, lastSheet, sheetDlg, splashHost, toasts, toast, storage, memStore };
 }
 
-test("PR #17: First-build unlock splash fires on real building completion and never pauses simulation", () => {
+test("PR #17: First-build unlock splash fires on real building completion and never pauses simulation", (t) => {
   const env = makeFakeEnv();
   const W = { towns: { joseph: [] } };
   const C = { R: { res: { gold: 160 }, folk: 9, t: 0 }, storage: env.storage };
   const ui = installFortLiveUI({ C, W, S: { hour: 8, wx: "dry" }, el: env.el, $: (s) => env.doc.getElementById(s.slice(1)), sheet: env.sheet, toast: env.toast, doc: env.doc });
+  t.after(() => ui.destroy());
 
   assert.equal(env.splashHost.hidden, true, "splash starts hidden");
 
@@ -153,15 +154,16 @@ test("PR #17: First-build unlock splash fires on real building completion and ne
   const lumRes2 = ui.onBuildingCompleted({ type: "lumber" });
   assert.equal(lumRes2.triggeredSplash, false);
 
-  ui.destroy();
+
 });
 
-test("PR #17: Replacing C.R (new town) updates live sheets with zero stale-Realm closure", () => {
+test("PR #17: Replacing C.R (new town) updates live sheets with zero stale-Realm closure", (t) => {
   const env = makeFakeEnv();
   const W = { towns: { joseph: [] } };
   const realm1 = { res: { gold: 160 }, folk: 9, t: 0 };
   const C = { R: realm1, storage: env.storage };
   const ui = installFortLiveUI({ C, W, S: { hour: 9, wx: "dry" }, el: env.el, $: (s) => env.doc.getElementById(s.slice(1)), sheet: env.sheet, toast: env.toast, doc: env.doc });
+  t.after(() => ui.destroy());
 
   ui.openEconomySheet();
   assert.match(collectText({ children: env.lastSheet.nodes }), /160/);
@@ -178,7 +180,7 @@ test("PR #17: Replacing C.R (new town) updates live sheets with zero stale-Realm
   const thText = collectText({ children: env.lastSheet.nodes });
   assert.match(thText, /12/, "Town Hall sheet must read new Realm population");
 
-  ui.destroy();
+
 });
 
 test("PR #17: NPC roster supports pagination, HTML/XSS escaping, and async manifest re-render", async () => {
