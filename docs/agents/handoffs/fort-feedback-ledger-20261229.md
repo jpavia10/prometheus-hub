@@ -2546,3 +2546,23 @@ Attribution: **J-DIRECT screenshot** (Joseph playing on his Galaxy; separate fro
 - **Fix direction:** one stable notification surface/queue, each event once, no top-to-bottom flashing/repainting, no clipping over title/HUD; Home/Your town and camera anchored to the camp/town Joseph set, Lord Joseph spawned/visible there, objective guidance pointing at the actual build area.
 - **Screenshot:** https://drive.google.com/file/d/15iRzkxuIIuPfGICMphwwRnfYwxIcbTq-/view?usp=drivesdk (ID `15iRzkxuIIuPfGICMphwwRnfYwxIcbTq-`, 163956 bytes, MD5 `b25a7ba6fff45425cb7752de910e2139`).
 - **Acceptance:** Joseph fresh-start Galaxy play through lumber camp → build three homes with stable notifications, no flashing, and camera/Lord/camp co-located. Implementation alone is not owner acceptance.
+
+## Joseph direct verdict — game is unplayable; round of fixes before he tries again (2026-12-31 evening)
+
+Attribution: **J-DIRECT owner verdict** (Joseph playing on his Galaxy; separate from Sebastian's playtest findings). Status: **owner acceptance withheld / blocking — outstanding / assigned. Implementation, merging, screenshots, or filing alone is not owner acceptance. Joseph will not retry until a round of fixes lands.**
+
+Fix round required before Joseph tries again, from his direct feedback and screenshots above:
+
+1. **Arrival pacing / camp setup / unloading / stockpile:** trailer intro into a readable playable arrival; caravans do not race in; detailed unloading animation for all caravans; tents/camp visibly set up by people, never growing; visible temporary stockpile forms, depletes, and disappears, or animated automatic transfer to warehouse and granary as appropriate.
+2. **Progression concealment:** normal play must not show all buildings available now; unlock through town size, prerequisite buildings/levels especially Town Hall, and supply chains; locked content concealed/non-revealing placeholder; full catalog only in developer sandbox.
+3. **Flashing notifications:** nine-people-moved-in and lumber/200-wood notifications flashing all over/top-to-bottom repeatedly; one stable notification queue/surface, each event once, no clipping/repainting/obscuring play.
+4. **Camp / stuff / Lord / camera placement:** stuff must be near the camp Joseph set; founding camp, wagon parking, temporary stockpile, settlers, Lord Joseph spawn, Home/Your town, and camera focus anchored together; no stranded Lord label/empty terrain/distant tents-crates.
+5. **Waits-for-stone label / carriers:** lumber camp waits for stone at 1,116–1,119 stone with temp storage nonexistent and no visible stockpile/carriers; physical temporary stockpile plus visible carriers, truthful waits-for-carriers/builder labeling with delivered/needed counts and ETA.
+
+Lane guidance for the fix round (guidance, not reassignment of agents who choose their own work):
+
+- **Astra / ChatGPT:** choose own work; Sebastian guides/recommends. Highest-value guidance: arrival/map/scale/camera placement, intro transition, notification/HUD integrity, and any architectural fix that makes camp/stockpile/Lord/camera one coherent founding site.
+- **Claude:** houses/staging lane — construction staging, builders carrying/setting pieces, camp/tent setup animation quality, building-times pacing in the opening.
+- **Duet:** trailer intro cinematic, exact sun/moon eclipse switch, Beacon refit/merge; trailer must hand off seamlessly into the fixed playable arrival, established saves untouched.
+- **Neon:** progression/logistics — progression concealment/unlocks, temporary stockpile inventory/carriers, warehouse/granary transfer, waits-for-carriers truth, notification queue state if in his systems lane.
+- **Sebastian:** audit/merge sequence, live stamp verification, screenshot/recording evidence per fix, then fresh playtest; report ready only when the fix round is merged and live-verified. Joseph Galaxy retry is the acceptance gate.
