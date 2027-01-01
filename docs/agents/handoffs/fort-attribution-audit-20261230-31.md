@@ -86,6 +86,26 @@ adoption from a paste alone.
    are what ChatGPT "would" do once Joseph provides/approves the document;
    the hold applies to major architectural changes, not all work.
 
+
+9. **World directive and rounds 1–3 explicitly adopted (2026-12-31 21:28
+   PST).** Sebastian flagged that ChatGPT had logged five direct-to-main
+   commits in the fleet brief, including nine AI-inspired founding heroes
+   and ChatGPT/Astra standing documentation authority, and asked Joseph to
+   adopt the directive and rounds 1–3 as recorded. Joseph tapped
+   “Adopt directive and rounds 1–3 as recorded.” The adoption act is
+   **J-DIRECT**; the recorded content is **J-ADOPTED:ChatGPT**. The commits
+   (`9f6146c`, `a3881ad`, `6890ddd`, `42ef3cb`, `fb313ee`) were authored by
+   ChatGPT through Joseph's GitHub account and self-label some material
+   J-DIRECT/J-APPROVED while paraphrasing Joseph amendments without verbatim
+   quotes. Joseph's adoption validates the recorded direction, including
+   heroes and documentation authority, but does not retroactively make those
+   paraphrases Joseph-authored quotations. Preserve internal qualifiers:
+   exact hero roster/specialties provisional; AI-inspired heroes are cameos,
+   not territories/rulers/external agents; examples/bands/tuning are not
+   constants; documentation authority is not blanket design approval;
+   proposed geography implementation details remain proposed where the brief
+   says so. Implementation and owner acceptance remain separate.
+
 ## Line-by-line substantive-claim table
 
 | # | Claim | Correct class | Submitted treatment / audit verdict |
@@ -201,6 +221,15 @@ adoption from a paste alone.
 | 109 | Economy undefined/payday root cause and fix | WORKER, merged PR #392 fort185 | Superseded in part by automatic payday fort186; handset proof owed |
 | 110 | Duet: merge 351 then 358, 351 includes 343, freeze 1.3s→0.3s no-GPU, Galaxy test after merge | J-PASTE:Duet screenshot | Not Joseph adoption; PRs open pending audit/rebase onto fort186 |
 | 111 | Governing document itself approved by Joseph | UNKNOWN / not yet | Adoption covers ChatGPT process text; document approval pending, major architecture held |
+
+| 112 | Fundamental world correction: eliminate AI territories, Joseph-only home map, local computer civs, separate visitable kingdoms, one rendered territory, lightweight inactive sim, physical journeys | J-ADOPTED:ChatGPT; adoption act J-DIRECT 2026-12-31 21:28 PST | Adopted as recorded; not implementation/acceptance |
+| 113 | Round 1 decisions 1–8, including handcrafted masterpiece map/no procedural terrain requirement | J-ADOPTED:ChatGPT; adoption act J-DIRECT | Adopted as recorded; internal qualifiers preserved |
+| 114 | Round 2 decisions 9–22, including nine founding heroes, renewable supply, recovery/blueprints | J-ADOPTED:ChatGPT; adoption act J-DIRECT | Adopted as recorded; roster/examples/bands provisional |
+| 115 | Round 3 decisions 23–38, including hero institutions, road upgrades, house variation, research in all buildings + principal institutions | J-ADOPTED:ChatGPT; adoption act J-DIRECT | Adopted as recorded; exact assignments/trees/tuning unsettled |
+| 116 | Nine AI-inspired founding hero examples/cameos | J-ADOPTED:ChatGPT; adoption act J-DIRECT | Explicitly flagged before adoption; not AI territories/rulers/external agents |
+| 117 | ChatGPT/Astra standing documentation authority | J-ADOPTED:ChatGPT; adoption act J-DIRECT | Explicitly flagged before adoption; documentation only, not blanket design approval |
+| 118 | Claude cinematic/menu/opening; Astra may adapt/replace for new world | J-ADOPTED:ChatGPT; adoption act J-DIRECT | Lane direction adopted; existing opening not sunk-cost protected |
+| 119 | Open-PR retain/adapt/retire classifications in fleet brief | SEB/WORKER integration review | Sebastian recommendation; Joseph acceptance/merge decisions separate |
 
 ## Submitted-file verdicts
 
