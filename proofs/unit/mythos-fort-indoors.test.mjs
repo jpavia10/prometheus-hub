@@ -6,6 +6,7 @@ import "../../pillars/mythos/fort/js/models.js";
 import { model } from "../../pillars/mythos/fort/js/draw.js";
 import { TYPES, footFor } from "../../pillars/mythos/fort/js/pieces.js";
 import { SIZED } from "../../pillars/mythos/fort/js/plan.js";
+import { planOf } from "../../pillars/mythos/fort/js/homes.js";
 import { insideOf, HEAD } from "../../pillars/mythos/fort/js/inside.js";
 import { OBJ_FRAG, LIGHT } from "../../pillars/mythos/fort/js/glsl.js";
 import { MAN_VERT, MAN_FRAG } from "../../pillars/mythos/fort/js/army-gl.js";
@@ -48,7 +49,7 @@ test("walls stand from the floor to the ceiling, not only as high as a shoulder"
 test("the windows are the ones he sees from the street", () => {
   let n = 0; for (const { key, S, q } of ALL) for (const w of q.windows) { n++; assert.ok(S.windows.some((o) => { const dx = o.x - w.x, dz = o.z - w.z, out = dx * w.nx + dz * w.nz; /* right before it, at most an arm's length further out */ return Math.abs(dx * w.nz - dz * w.nx) < .10 && out > -.13 && out < .46 && o.nx * w.nx + o.nz * w.nz > .9; }), `${key}: a window that the house doesn't have`); assert.ok(w.y >= q.y && w.y + w.h <= q.y + q.rooms[w.room].H, key); }
   assert.ok(n > 1200, `${n} windows`);
-  /* a home whose walls stand further in than its rooms end has them too */ assert.ok(ALL.find((a) => a.key.endsWith("_house:3") && !a.f).q.windows.length >= 6);
+  /* a home whose walls stand further in than its rooms end has them too */ { const a = ALL.find((a) => a.key.endsWith("_house:3") && !a.f), [, plan, face] = /^home_([^_]+)_(\d)_/.exec(a.key), n = planOf(plan, 3, +face, "house").floors[0].rooms.reduce((k, r) => k + r.windows.length, 0); assert.ok(n >= 4, String(n)); assert.equal(a.q.windows.length, n, "as many as its floor plan has"); }
 });
 
 test("nothing stands in a doorway", () => {

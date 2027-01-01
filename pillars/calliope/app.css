@@ -92,3 +92,92 @@ body.cal-reading { overflow: hidden; }
 .cal-say { background: var(--cal-glow); box-shadow: 0 0 0 6px var(--cal-glow); } ::highlight(cal-voice) { background-color: rgba(212, 162, 90, .5); }
 .cal-reader.cal-speaking .cal-sel { bottom: 140px; }
 @media (max-width: 620px) { .cal-voice { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); } .cal-voice button { grid-column: span 3; width: 100%; order: 0; } .cal-voice .cal-vplay { width: 100%; } .cal-voice label { grid-column: span 4; order: 1; } .cal-vwho[hidden] ~ label, .cal-voice label:has(~ .cal-vwho[hidden]) { grid-column: span 6; } .cal-voice select { max-width: none; width: 100%; } }
+
+/* Cycle 70 · Calliope (The reading room) — sunlit parchment, cobalt ink & mahogany glass, desktop lectern-safe framing */
+body[data-pillar="calliope"][data-place] .hero h1 {
+  text-shadow: 0 2px 24px rgba(10, 11, 16, .94), 0 1px 4px rgba(10, 11, 16, .86);
+}
+
+body[data-pillar="calliope"][data-place] .place-shelf h2 {
+  text-shadow: 0 2px 16px rgba(10, 11, 16, .90);
+}
+
+body[data-pillar="calliope"][data-place] .place-card {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 14% 0%, rgba(240, 201, 138, .15), transparent 58%),
+    radial-gradient(90% 80% at 88% 100%, rgba(72, 118, 178, .14), transparent 62%),
+    linear-gradient(180deg, rgba(16, 17, 23, .88), rgba(10, 11, 16, .94));
+  border: 1px solid rgba(240, 201, 138, .28);
+  box-shadow:
+    0 22px 44px -18px rgba(6, 7, 12, .84),
+    inset 0 1px 0 rgba(252, 234, 198, .20);
+  -webkit-backdrop-filter: blur(14px) saturate(1.18);
+  backdrop-filter: blur(14px) saturate(1.18);
+}
+
+body[data-pillar="calliope"][data-place] .place-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(240, 201, 138, .64) 30%,
+    rgba(128, 172, 224, .46) 58%,
+    transparent
+  );
+}
+
+body[data-pillar="calliope"][data-place] .place-kicker::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 8px;
+  border-radius: 50%;
+  vertical-align: 1px;
+  background: #f0c98a;
+  box-shadow: 0 0 10px rgba(240, 201, 138, .85);
+}
+
+body[data-pillar="calliope"][data-place] .place-item {
+  border-color: rgba(240, 201, 138, .22);
+  background: linear-gradient(180deg, rgba(16, 17, 23, .80), rgba(10, 11, 16, .88));
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+
+body[data-pillar="calliope"][data-place] .place-item:hover {
+  border-color: rgba(240, 201, 138, .54);
+  box-shadow: 0 12px 24px -12px rgba(6, 7, 12, .80), 0 0 16px -6px rgba(240, 201, 138, .36);
+}
+
+body[data-pillar="calliope"][data-place] .place-go,
+body[data-pillar="calliope"][data-place] .place-also {
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+
+body[data-pillar="calliope"][data-place] .place-go:hover {
+  box-shadow: 0 12px 24px -10px rgba(240, 201, 138, .55);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body[data-pillar="calliope"][data-place] .place-item:hover,
+  body[data-pillar="calliope"][data-place] .place-go:hover {
+    transform: translateY(-1px);
+  }
+}
+
+@media (min-width: 900px) {
+  body[data-pillar="calliope"][data-place] {
+    --place-h: clamp(440px, 63svh, 568px);
+  }
+  body[data-pillar="calliope"][data-place] .shell::before {
+    top: calc(var(--place-h) - 88px);
+  }
+}

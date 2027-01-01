@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><style id="hub-curtain">html{display:none!important}</style><script src="../../deck/access.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Houses of any shape, floor by floor</title>
+<style>
+:root{color-scheme:dark;--g:#d8b25a;--k:#17130d;--p:#221c13;--l:#4a3d26;--t:#efe6d0;--s:#bfb08e}
+*{box-sizing:border-box}html,body{margin:0;background:var(--k);color:var(--t);font:15px/1.45 system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:16px 14px 48px}h1{font:600 22px/1.2 Georgia,serif;color:var(--g);margin:4px 0 6px}p{margin:0 0 12px;color:var(--s)}
+.set{display:grid;gap:14px;background:var(--p);border:1px solid var(--l);border-radius:12px;padding:14px}
+@media(min-width:620px){.set{grid-template-columns:auto 1fr}}
+#tiles{display:grid;grid-template-columns:repeat(4,56px);gap:6px}#tiles button{height:56px;border-radius:8px;border:1px solid var(--l);background:#120f0a;color:#8b7c5c;font:600 20px Georgia,serif}
+#tiles [data-n="1"]{background:#3b3120;color:var(--t)}#tiles [data-n="2"]{background:#6a5428;color:#fff}#tiles [data-n="3"]{background:var(--g);color:#1a140a}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.row+.row{margin-top:12px}select,.b{min-height:44px;border-radius:8px;border:1px solid var(--l);background:#120f0a;color:var(--t);font:inherit;padding:0 12px}.b{cursor:pointer}label{color:var(--s);display:flex;gap:8px;align-items:center}input[type=range]{width:150px;height:44px;accent-color:var(--g)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+h2{font:600 17px/1.3 Georgia,serif;color:var(--g);margin:22px 0 6px}canvas{display:block;width:100%;border-radius:10px;background:#0f0c08;touch-action:pan-y}
+#say{position:sticky;top:0;z-index:2;margin:14px 0 0;padding:10px 12px;border-radius:8px;background:#2c2416;border:1px solid var(--l);color:var(--t)}
+</style></head>
+<body><main><h1>Houses of any shape, floor by floor</h1><p>Tap a tile to give it 0, 1, 2 or 3 storeys. The walls, doors, windows and stairs are those of the game, and so is where the furniture stands.</p>
+<div class="set"><div id="tiles" role="group" aria-label="Storeys on every tile"></div><div>
+<div class="row"><label>What it is <select id="what"></select></label></div>
+<div class="row"><label>Its level <input id="level" type="range" min="1" max="5" step="1" value="3"></label><span id="how"></span></div>
+<div class="row"><button class="b" id="door" type="button">Front door</button><button class="b" id="any" type="button">Any house</button></div>
+</div></div><div id="say" role="status" aria-live="polite"></div><div id="floors"></div></main><script type="module" src="furniture.js"></script></body></html>

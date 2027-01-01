@@ -1,0 +1,669 @@
+# FLEET CONTEXT — 2026-12-31 — read me
+
+## SUPERSEDED ARCHITECTURE — READ FIRST
+
+**Do not reason from the old multi-AI map.** Joseph directly raised redoing
+the whole map as his single-player territory: fleet AI towns are not shown on
+his map by zooming out; other lands are separate/strategic, neighboring rulers
+are generic built-in computer AI rather than Joseph's fleet AIs, and arrivals
+enter physically from map edges (boat/harbor, mountains, forest). Joseph's
+Dec 30 wording preserved tentative could/maybe qualifiers and said keep/pivot
+useful AI-layer code, but the architectural consequence is binding for context:
+**AIs off Joseph's map + whole-map redo**. Missing this derailed ChatGPT's
+session. Southern water at the bottom/southern edge for harbors and traders is
+Joseph's explicit requirement, not an open proposal. Diagonal southwest coast
+orientation is ChatGPT-authored material Joseph explicitly adopted as truth
+on 2026-12-31 (J-ADOPTED:ChatGPT; see attribution audit finding 7); exact
+coastline shape/terrain layout remain creative decisions per the adopted
+text itself.
+
+Attribution classes are mandatory: **J-DIRECT** (Joseph typed/voice/tap),
+**J-APPROVED** (proposal Joseph explicitly approved), **J-PASTE:<source>**
+(Joseph relayed another AI; paste alone is not adoption),
+**J-ADOPTED:<source>** (another AI authored it; Joseph explicitly adopted it
+in his own words — treat as truth within its exact scope and internal
+qualifiers, but never quote it as Joseph-authored), **SEB** (Sebastian
+proposal/finding), **WORKER** (verification/implementation claim), **UNKNOWN**.
+On 2026-12-31 Joseph explicitly adopted the recent ChatGPT pastes as truth
+because ChatGPT's understanding had become very clear/on point: that covers
+the four layers, challenges, chosen priorities, shared journey system, and
+diagonal-coast geography in §3, plus the governing-document/process paste
+that followed (shared responsibility, retain/improve/rebuild/remove
+reconciliation, hold major architecture until Joseph approves this document;
+§3). It does not adopt Astra/Neon/Duet/Gemini pastes.
+Full line-by-line audit: `docs/agents/handoffs/fort-attribution-audit-20261230-31.md`.
+
+**One brief for every agent. Joseph should not have to relay Dec 30–31 Fort
+direction agent by agent.** Read this first, then check current `main` and open
+PRs before starting or pushing — state ages fast and parallel lanes collide.
+
+Attribution rule, binding: **Joseph's decisions** are separated from
+**Astra / Neon / Duet / Sebastian proposals** throughout, and from
+**ChatGPT-authored, Joseph-adopted material** (J-ADOPTED:ChatGPT, §3), which
+is treated as truth but never misquoted as Joseph's own wording. Sebastian's
+interpretation is advisory, not Joseph's authoritative specification. Joseph's
+direct instructions supersede every recommendation here, including proposals
+Sebastian attributes to another agent. Implementation is not verification;
+verification is not Joseph owner acceptance. Merged ≠ finished; tests passing
+≠ visually acceptable or fun.
+
+Repo: `jpavia10/prometheus-hub`. Fort:
+https://jpavia10.github.io/prometheus-hub/pillars/mythos/fort/ · Hub:
+https://jpavia10.github.io/prometheus-hub/
+Ledger: `docs/agents/handoffs/fort-feedback-ledger-20261229.md`
+
+---
+
+## 1. Vision of the game (Sebastian synthesis of Joseph direction + agent proposals)
+
+Fort is moving away from the original multi-AI experiment toward a proper
+single-player medieval fantasy strategy game: Manor Lords' physical settlement
+building, Stronghold's fortification/siege pressure, Anno's production
+chains/trade, Crusader Kings' rulers/families/politics/influence — plus
+physically inhabiting the settlement as Lord Joseph. (Reference frame is
+Astra's; feel/systems only, never copied assets.)
+
+Mixed peoples flee an oppressive ruler. Nine refugees arrive by wagon at a
+player-chosen validated clearing, unload real cargo, build camp in real time,
+then lumber camp, sawmill, three houses. Long arc: survival → settlement →
+prosperity → influence over neighboring lands → becoming more powerful than
+the oppressor. The king ignores you until you matter, then notices, pressures,
+taxes, inspects, threatens, and may move against you.
+
+Four interconnected layers, one game (ChatGPT-authored, Joseph-adopted
+2026-12-31): **Settlement**
+(physical construction, labor, production, storage, citizens), **Personal**
+(inhabit as Lord Joseph, explore buildings, interact), **Kingdom**
+(governance, progression, military, research, social development),
+**International** (independent computer kingdoms, diplomacy, trade, warfare).
+
+Emotional target: refugees arrive, found a home, build a town, spread
+influence, attract the corrupt king's attention, become a fortified city.
+"Build. Endure. Become more powerful than them."
+
+## 2. Joseph decisions (locked unless Joseph changes them)
+
+### Core law — everything visual, no pop-in (2026-12-30)
+> "Everything has to have a visual. Especially when it comes down to resources.
+> Resources cannot and will never pop out of thin air. They either came from
+> extraction production or some sort of off map to map animation whether
+> that's a caravan or an alien spaceship. I don't care. Whatever it is is it
+> happened, right? That's how it came."
+
+Extension Joseph approved ("I agree. Let's lock that in."): no invisible
+income, no abstract research points, no population spawning. Gold enters only
+via visible taxes/trade/tribute/gifts/loot/payday circulation. Research
+advances only when named people spend time and consume delivered materials.
+Population grows only via births or physical arrival. UI summarizes after the
+physical event; animations may batch, the event happens first.
+
+### Labor is the economy
+- No constant resource streams: output only if someone is doing that task.
+  Stone accruing with nobody gathering was Joseph's named defect.
+- Early stone = picking up loose stones (no quarry yet); limiting enough that
+  a quarry matters, then largely eliminated. Don't hyper-focus on it.
+- Hauling is a real auto-booting job: production→warehouse→construction.
+- Each building has assigned people; if that person dies, nobody is assigned.
+  Blocked/at-capacity crews fall back to idle work (hauling, loose gathering),
+  finish current trip first, then return when unblocked.
+- Every producing building: visible internal inventory, physical transport,
+  production halts at internal capacity; capacity halts both ends.
+- Realistic visible stockpiles show idleness "without a cheesy way to look at
+  it": full yard/no carriers = halted, empty = starved, flowing = healthy.
+  Literal piles, bounded yards, wood split logs/beams/planks/firewood.
+  Hand caps Joseph specified: stone 2, beams never, planks 4, gold 200.
+  No transport-capacity change without Joseph approval (40-unit handcart
+  unauthorized). Base food cap 700 stays. Garden 1 food/tile/day persistent,
+  never blocks front door.
+
+### Opening — refugees, wagons, camp founding (2026-12-30)
+- Starting people escaping an oppressor; mixed peoples (exact proportions
+  unspecified — do not infer). They gathered and brought resources.
+- No zooming into people already standing at camp with supplies on ground.
+- Starting population = however many fit three starting houses without
+  expansions (= 9; beds/house = 3). Wagons: number/types expected for early
+  hauling; new wagons need making.
+- Hybrid founding approved: player chooses site before unloading, constrained
+  to validated clearings; show footprint, staging, wagon parking, rough
+  advantages; suggested default; wagons path there, unload, visibly build
+  camp over real time (never instant). Only after camp: lumber camp →
+  sawmill → three houses.
+- Quantities realistic/proportional: "if there are a thousand beams, there
+  are a thousand beams."
+
+### Oppressor and long arc
+- Medieval satirical play on Benjamin Netanyahu. Joseph: "I still want the
+  greed, the secret control, the bloodlust, dual loyalty, and collective
+  guilt. But it needs to be more directed towards like the leader."
+  Approved translation ("Yeah, pretty much"): greed = leader's personal
+  enrichment/diversion; secret control = backroom bargains, informants,
+  propaganda; bloodlust = sacrificing soldiers/civilians/refugees to preserve
+  rule; dual loyalty = loyalty to self/family/patrons over the people;
+  collective guilt = leader declares whole populations guilty and punishes
+  collectively. **Guardrail: satire targets ruler/regime actions only; never
+  attribute traits to Jews as a people; no antisemitic caricature.** Exact
+  in-game name/likeness explicitness unresolved; Neon default
+  `subtle_archetype` until Joseph rules.
+- "The narrative is that we're trying to be more powerful than them… gaining
+  influence over the other lands." King bullying only after settlement reaches
+  a noticeable point ("Oh, we're starting to notice you out there type shit").
+  Staged escalation sequence is maybe/eventual, not hard-locked. Endgame form
+  (overthrow / independence / equal) undecided.
+
+### Map, forest, southern water
+- "The map itself is bad." Trees lazily placed, no visible variety despite a
+  tree-variety system; species indistinguishable. Whole map redo; repeating
+  ground textures need variety; procedural authored/generated once, not
+  regenerated every load; well optimized.
+- Forest like Age of Empires II or better: unharvested forest keeps expanding;
+  tree must exist for wood; regrowth matters; building over a tree creates a
+  clearing task (cut/harvest, stump removed, resources moved) before
+  construction. Regrowth stages/encroachment aggressiveness unanswered.
+- Single-player-leaning map (Joseph, tentative qualifiers preserved): other
+  lands not on your map; keep/pivot AI-layer code; edge arrivals — "A boat,
+  you know, harbor. Something's coming from the mountains, coming from the
+  forest." Bigger play space, better optimization.
+- **CORRECTION (2026-12-31, via ChatGPT, Joseph-confirmed): southern water is
+  Joseph's explicit requirement, not an open decision and not merely an Astra
+  proposal.** Joseph requested water at the bottom/southern edge of the map
+  for harbors and traders. PR #383/#384 "southern placement … open Joseph
+  call" language is superseded for placement only. Exact terrain, coastline
+  shape, harbor placement/prominence, piracy gating, expedition scope remain
+  creative/implementation decisions. Filed PR #386.
+- Lumber-camp live test: construction/hauling "pretty solid"/"not bad," but
+  crew pathfound to empty field, chopped air, didn't choose closest tree;
+  rope/log/oxen physics needs upgrading so hauling isn't rigid.
+
+### Other lands, influence, realism
+- Neighboring lands: generic built-in computer AI, not Joseph's fleet AIs.
+  Fleet names may stay as temporary Easter-egg alter egos; personalities
+  deferred; Sebastian-as-integrator "boring" (transparent alien).
+- Influence "probably a combination" — exact mechanics tentative.
+- Inter-map trade/tribute/diplomacy/raids "could be implemented and maybe
+  even more"; resource sinks and non-lethal population outlets needed
+  (emigration, outposts, expeditions, apprenticeships, pilgrimages — "All of
+  those and more. It could be like how life was like in 1300.").
+- Full c.1300 realism approved, forgiving early, scaling with progress:
+  disease, famine, infant mortality, crime, punishment, religious
+  persecution, guilds, church, feudal dues, marriage alliances, etc.
+- Age thresholds 14 work / 16 soldier / 18 marriage are code-reading
+  findings, **not** Joseph-locked constants.
+
+### Ratings, progression, sandbox
+- Defense rating: hidden, ~0–1000, Lord Joseph baseline; barracks, soldiers,
+  walls, towers raise it; drives raid size/frequency proportionally; stored
+  wealth attracts raids (10,000 gold agreed). Examples (50→5–6 raiders,
+  500→40–50) are not approved constants.
+- **Raid ruling (2026-12-31): Joseph picked Astra's raid numbers over Neon's**,
+  brought from raid trial into normal game, provisional until he plays; he
+  may change them after playing. Wall check verified: barracks + 110 level-1
+  walls + Lord Joseph, no soldiers = ceiling 18 raiders without wealth, 19
+  with 500 gold, 20 enclosed, 26 level-2 enclosed; typical draws well below
+  ceiling, full strength 6%. Merged PR #380 (fort183).
+- Development/Town Rating: visible, fluctuating with current state (deleting
+  buildings/deaths lower it), diegetic tier (refugee camp → hamlet → village
+  → town → fortified town → city), exact breakdown in town hall/ledger.
+  Secondary prominence for traders/gifts/influence/king; never replaces
+  concrete prerequisites.
+- **Town Rating weights (2026-12-31): Joseph approved Sebastian's provisional
+  weights** — 5/person, 10/real building, 10/upgrade, 0.02/gold; tiers Hamlet
+  50, Village 120, Town 250, Fortified Town 450, City 800; king stages rumors
+  100, inspectors 300, armed force 800. All provisional, Joseph-changeable.
+  Real buildings only: walls/roads/gates/towers/fences/flora/props excluded.
+  Merged with Neon PR14 as PR #385 (fort184).
+- Progression locked under town size + building/leveling certain buildings,
+  especially Town Hall (central age gate). Concrete prerequisites, logical
+  supply chains/labor pool (no high-level tailor before sheep/wool; sawmill
+  requires lumber camp). Exact thresholds undecided; provisional numbers only
+  in one flagged config, listed in the introducing PR, never silently
+  approved.
+- Normal game conceals locked content. **Locked-building ruling
+  (2026-12-31): "The locked buildings should have a good way of showing it as
+  a placeholder without revealing too much."** Sebastian elaboration: one
+  next-horizon veiled silhouette/sealed charter, vague category +
+  prerequisite hint, no name/cost/stats/footprint/output/catalog leaks
+  (tooltip/search/DOM included), unlock splash reveals. Filed PR #379.
+- First-building unlock splash: advanced non-pausing UI, picture/details/next
+  upgrade, fades to unlock screen, world keeps running.
+- Developer sandbox: one tap, separate save, everything unlocked, unlimited
+  resources, population spawning, time/season/weather/raid/event/research/
+  influence/king controls, instant-build toggles; nothing contaminates the
+  normal town.
+- **Day/night toggle (2026-12-31, J-DIRECT, serious):** Joseph supplied
+  https://www.facebook.com/reel/1039483858623909/ and said "Day night toggle
+  for my game," then, when Sebastian noted the creator framed it as a joke,
+  "Its not a joke to me lol I like it." Record and implement it seriously —
+  a real, memorable piece of Fort UI, not a gag. Reel visual (Sebastian
+  observation): a cratered Moon thumb slides across a pill track to cover a
+  fixed glowing Sun; contact becomes an eclipse (black disc, crescent
+  corona), the view zooms through a star-streak vortex, and night settles as
+  a dark starfield track with the eclipse parked at the right end; reversing
+  uncovers the Sun and restores day. Inspiration only — do not copy the
+  reel's assets. SEB application (proposal, not Joseph specification):
+  eclipse-style toggle for Fort's day/night control, night state carrying
+  lanterns/harbor lights/night guards per the existing day/night direction.
+  Open Joseph/implementation calls: placement (HUD vs menu/sandbox),
+  whether it overrides the simulation clock or only visual time-of-day,
+  transition duration, interaction with pause/speed and the real day/night
+  cycle (sleep/meals/shifts/lanterns/guards/tavern hours). Status:
+  outstanding/assigned UI/visual lane; implementation, phone screenshots,
+  and Joseph acceptance owed. Filing is not implementation.
+
+### Research, economy, society, magic
+- Research in every building where logical ("I just decided I want all
+  buildings to be able to have something to research"), university/academic
+  institution, armory (equipment storage + unit upgrades, Age of Empires
+  style). Research must require something intelligible; don't blindly require
+  resources; "maybe gold" + logical materials tentative. Gold pays people.
+- Deep economy locked: wages, taxes, rents, market prices, household money,
+  visible batched payday, physical treasury→workplace/homes movement, arrears/
+  morale/unrest when treasury can't pay.
+- Approved scope: leisure/needs (RimWorld-style; idle animations, strolling,
+  stargazing, children's period play, Easter eggs; detailed model delegated),
+  mega staged wonders (Notre Dame/Colosseum scale, huge staging, scaffolding/
+  cranes/crews, multi-season; construction risk delegated), seasonal
+  festivals, weather/seasons, day/night, infrastructure (desire paths→
+  cobblestone, bridges, wells, drainage, lanterns, maintenance),
+  wildlife/ecology, agriculture/livestock, health/sanitation,
+  education/skills (skill lives in named people), crime/justice ("All of
+  that"), religion/belief (multiple faiths, tolerance vs persecution as player
+  choice), families/households, trade/guilds, military (militia vs
+  professional, supply, morale, veterans).
+- Magic: rare gifted people; **no reagents, no casting costs, no deep cost
+  system** ("my main thing is I don't want it to cost anything"). Magic
+  person/tower casts; school of magic trains mages; research yes, accidents
+  yes, public fear/wonder sure, enchanted equipment rarely, magical
+  infrastructure yes, enemy casters yes. Celestial Judgment: Seven Elements
+  explicitly ordered into the game 2026-12-29; initiator/effect/cooldown are
+  Joseph's calls. Fatigue not separately approved/rejected.
+- Town fall/garrison: town/buildings/resources/army can fall; citizens never
+  killed as villagers (garrison/flee/captured temporarily/scatter/return);
+  off-duty soldier is still army — alarm → armory → arms → only then can die
+  fighting. What raiders do to a garrisoned building beyond this: unanswered.
+- Difficulty/accessibility delegated to Sebastian: pause/slow/normal/fast,
+  Story/Standard/Harsh (Standard default, forgiving early), custom toggles,
+  text scale, icon+color, reduced flashing, large targets, subtitles.
+- Scale (2026-12-30): alter building size/orientation/layout/scale, NPCs,
+  tiles, or combination; entering inn should feel like World of Warcraft;
+  Astra may lead with detailed understanding, Joseph quotes verbatim.
+- Visual standard extra-critical: "I don't want you guys to get complacent
+  with what the visual… we can always continue to optimize." Judge against
+  what the game could be; optimization is budget for improvement;
+  placeholder-grade work redone, not defended. Priorities 45% visual, 30%
+  interaction, 15% cohesion, 10% engineering.
+- Legacy saves: archive old towns as legacy snapshots; version new schema;
+  migrate only where sensible; flag incompatible saves; redesign not hostage
+  to old towns; 512 Argus plates preserved.
+- NPC identity library: 500 identities × 5 age portraits = 2,500, full
+  metadata from start (personality, family, skills, fears/desires, bio,
+  relationships, role suitability, reserved voice/model, species/height/
+  build/hair/eyes/skin/marks, stable ID, batch/dims/size/hash/QA). Species
+  need different heights/proportions, not ears/beards. Alden style proof
+  approved 2026-12-31. **Portraits saved for the end (2026-12-31): coding
+  requirements first.** This supersedes "start Batch 001 now."
+- Process: Joseph talks, Sebastian harvests/logs/forwards/integrates; log in
+  pieces, preserve wording/qualifiers/attribution; file substantive feedback
+  same hour; one direct question at a time; prompts fresh and paste-ready,
+  never left for Joseph to edit; relay prompts exact sendable text.
+- **Filing complaint (2026-12-31): Joseph is annoyed he had to relay material
+  to ChatGPT and feels filing is incomplete.** This brief is the corrective:
+  one dated brief in repo handoffs + Drive Sebastian folder, readback-verified
+  both. Agents point at this file; Joseph relays one line.
+
+## 3. Agent proposals and Joseph-adopted ChatGPT material
+
+Astra/Neon/Duet/Sebastian items below are proposals, not Joseph decisions.
+The ChatGPT subsection and diagonal-coast geography are
+**J-ADOPTED:ChatGPT**: ChatGPT-authored, explicitly adopted by Joseph as
+truth on 2026-12-31, exact scope and internal qualifiers preserved.
+
+### Astra
+- Revised order: P0 startup/integration repairs; P1 map/terrain redesign +
+  unified world scale; P1 Lord Joseph model; P1 exemplar inn/architectural
+  standards; P2 physical economy/transport; P2 Neon
+  system integration; P3 environmental polish. Map before inn or the inn gets
+  rebuilt. Astra admitted strong audit, insufficient implementation/visual
+  evidence (Sebastian rated session 6/10); next report must carry tangible
+  changes, screenshots, commits, tests, remaining defects — not another
+  audit-only session.
+- World architecture: dedicated single-player local map; independent computer
+  kingdoms (treasury/resources/military/population/personality/ambitions, no
+  external APIs); local 3D + strategic illustrated layers; animated off-map
+  connections with meaningful travel time (exports, imports, envoys,
+  immigration, raids, expeditions out and back, pilgrimages); retain Neon
+  NPC/civic, physical inventory/construction, Duet walking/interiors.
+  Filed PR #381 (map), #383 (coastline/harbor), #384 (world architecture).
+- Harbor as functional economic district: fishing docks, trading harbor with
+  physical cargo, timber-by-timber shipyard, dockside warehouses, naval
+  defenses, maritime expeditions, piracy; ships sail in, berth, dock, unload,
+  reload, depart, journeys continuing strategically; tides/waves/wakes/
+  sails/lanterns/weather seas.
+- **Diagonal coastline (ChatGPT-authored, Joseph-adopted 2026-12-31;
+  filed PR #387, merged PR #389):**
+  coastline runs diagonally from western edge toward southeastern edge, open
+  water in the southwest, unobstructed sunset views. Southwest: ocean, bays,
+  harbor, beaches, coastal cliffs. Northeast: mountains, elevated terrain,
+  mineral deposits. Interior: fertile valleys, rivers, forests, expandable
+  settlement land. North/east: overland connections to foreign kingdoms.
+  Organic coastline, never a straight diagonal; ships approach from beyond
+  the horizon; harbor spectacular at sunset. Exact shape/layout creative.
+  Southern water itself is Joseph's requirement (§2); the diagonal/SW
+  orientation is adopted ChatGPT material, with exact shape/layout still
+  creative decisions per the adopted text.
+
+### Lane correction — houses / map / furniture (J-DIRECT, Joseph, 2026-12-31)
+- **Claude builds the houses**: floor plan, walls, stairs, roof, rooms —
+  **cottage first** as the exemplar house.
+- **Astra does the map, the scale, and the inn** (exemplar inn/architectural
+  standards remain Astra's; houses do not).
+- **Duet's furniture uses Claude's floor plan** — furniture/layout work
+  (PR #358) fits inside Claude's house floor plans rather than inventing its
+  own room geometry; Duet keeps first-person walking/controls/interiors
+  performance.
+- This supersedes earlier lane text implying Astra owns building families
+  generally or Duet waits on an unspecified floor-plan dependency: the
+  dependency is Claude's cottage floor plan, and Astra's building scope is
+  the inn (plus map + unified scale).
+
+### ChatGPT — authored by ChatGPT, adopted by Joseph as truth 2026-12-31
+- Advisory stance (§ header). Four layers (§1). Challenges: merged map PRs are
+  documentation, not playable terrain; passing tests ≠ enjoyable — Neon
+  contracts must become observable gameplay, not panels; convincing NPC
+  models/movement/occupations/behavior before mass-producing 2,500 portraits;
+  physical movement without excessive micromanagement (citizens intelligently
+  handle routine tasks); refugee opening must create emotional investment.
+- Chosen priorities (not rigid sequence; parallel where no collision):
+  1 terrain/map redevelopment; 2 navigable southern sea + functional harbor;
+  3 off-map land/maritime transportation; 4 independent computer kingdoms;
+  5 unified architectural/character scale; 6 Lord Joseph model/visual
+  quality; 7 exemplar inn/reusable building architecture; 8 refugee
+  arrival/early-game experience; 9 physical integration of Neon systems;
+  10 environmental detail/atmosphere.
+- Shared journey system: caravans, merchant ships, refugees, diplomats,
+  raiders, military expeditions on one departure/travel/arrival/cargo engine.
+- Will not assume merged = finished, tests = visually acceptable, Sebastian's
+  preferences = Joseph's decisions, previous development must be preserved,
+  every mechanic deserves implementation, or existing terrain/buildings/
+  rendering are worth retaining. Objective: an exceptional game, not an
+  agent/feature/system count demonstration. Filed PR #386; Joseph adopted
+  this material as truth later on 2026-12-31. Adoption preserves its own
+  qualifiers: priorities are not a rigid sequence, and ChatGPT had not
+  independently verified merge state or implemented changes in that turn.
+- **Governing document and process discipline (ChatGPT-authored,
+  Joseph-adopted 2026-12-31):** ChatGPT shares responsibility: significant
+  AI usage went into implementing, auditing, correcting, and sometimes
+  replacing systems before overall game direction was sufficiently
+  established — optimizing individual components without consistently
+  evaluating whether they belong in the envisioned game (original multi-AI
+  architecture is the prime example). Sebastian consolidating everything
+  into a single governing design document is the right move. That document
+  must distinguish: **owner-approved requirements** (Joseph's explicit
+  decisions), **creative direction** (intended gameplay/atmosphere/emotional
+  experience), **delegated decisions** (agent creative/engineering
+  autonomy), **provisional mechanics** (numbers/formulas/balancing requiring
+  playtesting), **superseded architecture** (previous decisions no longer
+  applying), and **acceptance criteria** (what counts as genuinely finished,
+  playable, visually acceptable).
+- Once Joseph provides/approves the updated document, ChatGPT would reconcile
+  the existing game against it, classifying major systems **retain, improve,
+  rebuild, or remove**, and reallocate processing: less repetitive auditing
+  and documentation, less development against unconfirmed assumptions, more
+  reusable foundational systems, more actual gameplay and visual
+  verification, more willingness to discard inadequate implementations,
+  greater emphasis on player-visible improvements per unit of AI usage. No
+  another enormous planning exercise after Sebastian finishes: one
+  authoritative source of truth every agent reads, then coordinated
+  implementation.
+- **Hold major architectural changes until Joseph has approved that
+  document** — otherwise the same mistake repeats. Engineering volume is not
+  game quality; next phase must be considerably more disciplined about
+  turning the investment into something Joseph genuinely enjoys playing.
+
+### Neon
+- Full-scope engineering, incremental compartmentalized PRs, Sebastian merges,
+  Neon never merges own work; phone before/after screenshots + worst-frame
+  evidence per visual PR; provisional constants flagged only.
+- PR #14 Priority 1 (playable opening + camp truth + four rulings) merged as
+  PR #385 (fort184): validated clearing choice, wagons path/unload/build camp
+  in real time, nine named settlers, Astra raid limits only, locked buildings
+  hidden with one actionable hint, Town Hall central gate, Town Rating real
+  buildings only with Joseph-approved provisional weights. Headless boot pop 0
+  / 9 settlers / 0 console errors; screenshot capture black in SwiftShader rig,
+  so Joseph S24 Ultra acceptance is still owed.
+- **PR #15 merged as PR #394 (fort186), live stamp fort186 verified
+  2026-12-31:** phantom `hh_camp_elders`/`wrk_camp_feller` removed;
+  households/workers sync only from real houses/assignments with pruning;
+  automatic payday (payday-button removed) with the `payRes` contract bug fixed
+  so treasury gold actually moves, regression-tested; physical named envoy
+  (provisional 15g, travel, arrival-only influence, return, founding-gated);
+  live systems persist v2 + migration (opening top-level). King attribution
+  corrected in-merge: Joseph approved only Rumors 100 / Inspectors 300 /
+  Armed Force 800 — Tax Demands/Tribute/Threats are provisional, not
+  Joseph-approved. Provisional registry 22→27 (wage/rent/tax/envoy), none
+  Joseph-approved. Tests 89/90; one pre-existing main failure
+  (fort-opening-hud) verified on base. Gaps: no 3D envoy walker, envoy still
+  in population counts, first-house household assignment, legacy ledger may be
+  unseeded, Joseph device acceptance owed. Next Neon: fort180 defects, UI
+  wiring truth/audit negative probes, visual redo queue, PR12 catalog
+  remediation, portraits last.
+- Catalog remediation mandatory before portrait renders beyond Batch 001 QA
+  (PR #377): period-48 template cycle, species region-locking contradicting
+  mixed peoples, 126 records with Tolkien IP tokens, schema absent 0/500,
+  validator narrower than claimed, adult-templated child anchors, ID
+  tombstones, eager loading, size/format budget. Alden framed-vs-crop
+  ruling is final: borderless square crop (Joseph delegated to Sebastian
+  recommendation, 2026-12-31; see portrait framing ruling below).
+
+### Duet
+- Lane: first-person freeze, walking, controls, furniture/interiors (owns
+  interiors after scale settled; performance/navigability before new content).
+  Beacon PR #310 frozen/unfinished pending Astra raid hooks; Astra PR #378
+  must adapt forecast to always use Astra draw after PR #380, rebase, merge,
+  then Duet resumes Beacon. Duet leaves `walk()`/`hurt()`/save untouched.
+- PR #343 walking performance → PR #351 controls (stacked; #351 includes
+  #343) → PR #358 furniture: **all merged 2026-12-31** — #351 live as
+  fort187, #358 as fort188. Duet relayed via Joseph screenshot
+  (J-PASTE:Duet, not Joseph adoption): "merge 351, then 358; 351 already
+  includes 343, and all of it fits today's Fort"; first-person freeze fix
+  claimed 1.3s→0.3s per picture on a computer with no graphics chip,
+  explicitly not timed on Joseph's Galaxy; real test is Joseph walking as
+  Lord Joseph on his phone. #358 furniture layer waits on / uses **Claude's
+  floor plan** (cottage first; J-DIRECT lane correction 2026-12-31, PR #398)
+  and is dormant live unless `?furniture=1`.
+  Modelled frame gains (tavern 66→29ms, inn 70→32, warehouse 62→23) are not
+  S24 Ultra measurements.
+
+### Sebastian recommendations (advisory)
+- Town Rating weights above (Joseph approved as provisional).
+- Locked-placeholder elaboration (§2). Cheap fake-physics for log haul was a
+  proposal, not Joseph spec. Influence component model, recreation model,
+  repeat-building notification: proposals unless Joseph locks them.
+
+## 4. Current merged / pending state (verify live before relying)
+
+Merged on main at fort194 refresh (2026-12-31, main `0ae6bca` PR #410; live stamp lagging Pages deployment at last check — verify live stamp before claiming on Joseph's phone):
+- Hub entrance/password PR #333 live (privacy curtain, not server security;
+  mobile/Joseph confirmation owed).
+- Neon PR #1–#12 as GitHub PR #359, #361–#368, #371, #373–#375; PR #377
+  catalog remediation requirements. Much of PR #6–#8 contract-only.
+- Joseph pop/weather PR #360 (fort182). Gemini Cycles 45–88 PR #369/#370
+  merged, live byte-matched; Cycle 89 restart feedback in Drive drop folder
+  (Hearth then Athenaeum; Sebastian feedback every cycle; never claim the loop
+  runs without verifying timestamps).
+- Playtest ledger + Alden approval PR #365. Astra brief PR #372. Astra crash
+  fix PR #376 (startup restored, opening HUD bound to real controller fields).
+- Locked placeholder PR #379; raid numbers PR #380 (fort183); map PR #381;
+  coastline/harbor PR #383; world architecture PR #384; Neon PR14 + Town
+  Rating PR #385 (fort184); southern-water correction + ChatGPT four layers
+  PR #386; fleet brief PR #388; diagonal coastline PR #389; J-ADOPTED:ChatGPT
+  attribution PR #390; governing-document adoption PR #391; Economy sheet
+  counts + payday toast contract PR #392 (fort185); day/night eclipse toggle
+  filing PR #393; Neon PR15 phantom economy/automatic payday/physical envoy/
+  persistence PR #394 (fort186, live stamp verified); brief refresh PR #395;
+  lane correction (Claude houses cottage first / Astra map+scale+inn / Duet
+  furniture on Claude floor plan) PR #398; Duet #351 walking/controls/freeze
+  fix live fort187; Duet #358 furniture layer fort188 (dormant, `?furniture=1`);
+  Neon PR16 playtest defects (fort189) + PR17 UI wiring truth/negative probes
+  (fort190) merged PR #401 — boot/minimap, enclosure/gap/gate-replaces-wall,
+  raid outcome, roofs/patrols, toasts, Walk-as-Lord guard, first-build splash,
+  stale-Realm removal, NPC pagination, sandbox isolation. Prior verification
+  PR16 7/7, PR17 21/21 + audit 8/8; SwiftShader only, Galaxy owed.
+- Neon PR18 forest species/living expansion/ghost contrast merged PR #405
+  (fort191, tests 40/40); Neon PR19 v3 NPC catalog remediation merged
+  PR #406 (fort192, tests 11/11, re-audit PASS: 500 schema-v2 identities,
+  zero expanded-blocklist IP hits, name/gender/voice aligned, surname cycle
+  3/412, 2,500 WebP borderless-square-crop slots). Priority 5 sculptural
+  redo NOT claimed — Astra map/scale/inn, Claude houses cottage first.
+- Portraits: **Batch 001 merged PR #408 (fort193)** — Joseph approved after
+  QA pass 8.5/10. 200/200 portraits (npc_0001–0040 × 5 ages) freshly rendered
+  to remediated catalog, 512×512 WebP, hashes/sizes/manifest verified, identity
+  continuity strong; female dwarf/halfling species distinction weak in bust
+  crop — strengthen in later batches. Shipped as base64 text (.webp.b64) with
+  runtime decode loader hydrateNpcPortraits because GitHub connector push is
+  UTF-8 only (binary test proved base64 text stored); manifest hashes describe
+  decoded bytes, test verifies decoded dims/size/sha. 200/2,500 done, 2,300
+  remain; Joseph cleared Neon to start Batch 002.
+- ChatGPT PR #404 independent kingdoms merged as **fort194 via PR #410**,
+  Joseph-approved **opt-in `?kingdoms=1` only, NOT default**: southwest
+  diagonal coast / NE mountains map, four independent computer kingdoms with
+  local economic simulation, functional merchant trade (physical cargo haul
+  pile, influence, unsold return), separate save namespace, original
+  map/save untouched. Screenshots stripped; invented constants registered
+  provisional (registry 33 -> 40, 0 unflagged); kingdom tests 9/9, audit/UI
+  19/19. Foreign realms 2D strategic only, ~11% SwiftShader perf regression;
+  Galaxy/Joseph acceptance required before any default flip. PR #404 closed
+  superseded.
+
+### Portrait framing ruling — borderless square crop (2026-12-31)
+
+- **J-DIRECT / delegated (Joseph, 2026-12-31):** Joseph delegated the framed-vs-crop call to Sebastian's recommendation ("Use your recommendation").
+- **SEB recommendation, adopted by delegation:** **borderless square crop** for all NPC identity portraits (500 identities × 5 ages). No framed panels, no borders in the delivered portrait assets; consistent square crop, eye line, head scale, and background across age stages and identities.
+- Rationale: portraits render in-game UI (roster, sheets, inspectors) at small sizes; baked-in frames waste pixels, clash with UI chrome, and cannot be restyled. Framing can be added by UI if ever wanted; it cannot be removed from a baked asset. Alden's approved style sheet remains the style reference — crop the panels borderless, do not reproduce the sheet's frames/clothing/background uniformity across identities.
+- This supersedes Neon's unilateral `borderless_square_crop` recording in PR #19: the value stands, but authority is Joseph's delegation to Sebastian, not Neon's call.
+- Status: ruling final. Applies to Batch 001 completion and all subsequent portrait rendering, unpaused after PR #19 v3 re-audit PASS and fort192 merge. Crop dimensions/hash/QA recorded per portrait in assetMeta at render time.
+
+Open / pending at fort194 refresh:
+- **Governing document approval pending:** this brief carries the adopted
+  distinctions (owner-approved / creative / delegated / provisional /
+  superseded / acceptance), but Joseph has not yet approved the document
+  itself. Per J-ADOPTED:ChatGPT, hold major architectural changes until he
+  does; retain/improve/rebuild/remove reconciliation follows approval.
+- PR #378 Beacon raid approach (adapt to PR #380, rebase, CI, merge).
+- PR #310 Beacon frozen; PR #279 Gemini Cycles 35–44 (checks failing; later
+  cycles merged separately — do not confuse); PR #137 Astra thresholds draft
+  awaiting Joseph phone acceptance. Neon next: Batch 002 portraits;
+  Priority 5 sculptural redo remains Astra/Claude.
+- Economy `undefined`/payday defect is **fixed and merged**: counts/toast
+  PR #392 (fort185), then phantom economy/automatic payday PR #394 (fort186).
+  Dropdown click proof was headless; Joseph handset proof still owed.
+- Deployment: fort194 PR #410 merged 2026-12-31; Pages deployment/live
+  stamp to verify (crawl lagged at fort191); verify live
+  stamp/files byte-match main before claiming anything is on Joseph's phone,
+  and Joseph must close/reopen the installed app once for the service worker.
+  Every hub build bumps service-worker cache, DEPLOY_STAMP, SHARED_LOG;
+  click-path through the product's own interaction model, not HTTP 200.
+- Joseph device acceptance owed across the merge wave: Fort boot/opening,
+  pop/Map overlap, rain/fog color, hub splash/password mobile, Realm sheets/
+  dropdown, Galaxy worst-5% frame/speed test, raid numbers after play.
+- Eight-hour fort180 playtest severe list filed in ledger (black void,
+  enclosure 29/30 + gate-replaces-wall, invisible toasts, soldiers on roofs,
+  caps discarding production, placement/orientation, Walk-as-Lord hang,
+  minimap, visual redo priority wall/gate/stairs → inn → quarry → market →
+  lumber camp → warehouse → houses → NPC animation → terrain/fog/minimap →
+  ghosts). Implementation ≠ owner acceptance.
+
+## 5. Lanes and autonomy
+
+- **Joseph**: final gate, human relay by design; stays the human API between
+  AIs. Approval scoped to exact words; "Just stop" stops.
+- **Sebastian**: integration engineer / quality director / corrective
+  authority / playtester / merge operator for approved stacks. Files findings
+  same hour, forwards Joseph feedback unsanitized and separate from own
+  findings, tracked outstanding/assigned/implemented/verified/owner-accepted.
+- **Astra chooses his own work** (2026-12-30): Sebastian guides/recommends,
+  Astra decides. Recommended dependency chain: map/terrain + unified scale →
+  Lord Joseph → exemplar inn → Beacon hooks.
+- **ChatGPT chooses its own work too** (2026-12-31): do not direct it too
+  much; Sebastian context is advisory. Principal integrator on paper; in
+  practice Sebastian merges approved Fort stacks.
+- **Neon/Gemini**: engineering first in sequence; full scope, aggressive,
+  incremental PRs for Sebastian to check/merge; hourly pillar cycles with
+  before/after evidence, creative changes flagged for Joseph.
+- **Claude**: builds the houses — floor plan, walls, stairs, roof, rooms —
+  **cottage first** as the exemplar house (J-DIRECT lane correction
+  2026-12-31, below). Also polisher/finisher for clean-slate visual/animation
+  finish after Neon/Astra scale. Sequential Neon → Sebastian review → Claude.
+- **Duet**: first-person/interiors/furniture (§3); furniture uses Claude's
+  floor plan. **Carbon**: out 5–6 days
+  from 2026-12-29. **Grok**: free tier via homework files; no prepaid credits.
+- Parallel work only with anti-overlap checks: check open PRs/branches before
+  starting and before pushing; first open PR claims an item; sequence deploy
+  stamp numbers at merge time, never in advance (fort183 raid, fort184 PR14
+  already claimed).
+- Provisional constants: one flagged config, listed in introducing PR +
+  inspector output, never silently approved. Phone screenshots/worst-5%
+  frames for visual/performance claims; modelled/SwiftShader numbers are not
+  phone evidence. No performance-worsening merge without Joseph accepting the
+  tradeoff.
+
+## 6. Filing audit (2026-12-31) — gaps found and filed by this brief
+
+Checked ledger (103,748 chars on main) + addenda PR #379–#386 against
+Dec 30–31 decisions/proposals. Already filed: core law, opening, oppressor,
+ratings/progression/sandbox, research/economy/society/magic, playtest list,
+locked placeholder, raid ruling + wall arithmetic, map/coastline/world
+addenda, southern-water correction + ChatGPT layers/priorities/journey
+(PR #386).
+
+**Unfiled or stale in the ledger at audit time — filed here / in attribution audit:**
+1. Diagonal SW-coast geography (ChatGPT-authored, Joseph-adopted 2026-12-31;
+   filed PR #387, merged PR #389).
+2. Town Rating approved weights/tiers/king stages + PR14 merge (fort184);
+   PR #15 since merged PR #394 (fort186) with king-stage attribution
+   corrected (Tax/Tribute/Threats provisional, not Joseph-approved).
+3. Economy `undefined`/payday defect — since fixed PR #392 (fort185) and
+   superseded in part by automatic payday PR #394 (fort186).
+4. 40 hash-verified portraits / 2,460 remaining; portraits-last superseding
+   Alden "start Batch 001" ledger line.
+5. ChatGPT autonomy ("chooses its own work, don't direct it too much") beside
+   Astra autonomy.
+6. Joseph filing complaint and this one-brief corrective.
+7. Deployment-lag caution (fort182 served after fort183 merged; live stamp
+   fort186 verified at this refresh, handset reopen still owed).
+8. Day/night eclipse toggle J-DIRECT serious (PR #393) and Duet 351/358
+   merge-readiness claim as J-PASTE:Duet pending audit — filed here so neither
+   is mistaken for implementation or Joseph adoption.
+
+Superseded language to ignore: PR #383/#384 southern placement as open call;
+Neon raid formula; Town Rating counting walls/roads; "2,500 slots, zero
+portraits"; opening stores/pop existing before unloading (PR14 camp truth);
+Advance +15s button.
+
+## 7. Open Joseph calls (do not assume)
+
+Kingdom count, world size, exact geography/coastline shape (diagonal SW
+orientation itself is adopted, §3), harbor
+placement/prominence, piracy gating, expedition scope, campaign mechanics,
+foreign 3D visits vs strategic-only, AI-layer code reuse vs replacement,
+fleet alter-ego treatment/personalities, influence formulas, travel-time
+constants, save archive/migrate/fresh-start for coastal map, exact
+progression thresholds/prerequisites/Town Hall levels, recreation list/model,
+wonder list/effects, forest regrowth/encroachment, raiders vs garrisoned
+buildings, species proportions, oppressor name/likeness, endgame form,
+research-cost formula, magic fatigue, Celestial Judgment
+initiator/effect/cooldown, raid numbers after play,
+Town Rating weights after play. Resting items (do not cold-repeat): avatar
+wear decision, Arena calls, Odyssey coordinates, PR #132 keep/revert.
+
+---
+
+**Relay line for Joseph (one line to any agent):**
+`Read docs/agents/handoffs/FLEET CONTEXT - 2026-12-31 - read me.md on main in jpavia10/prometheus-hub (same brief in Drive Sebastian folder) before starting; check current main/open PRs, separate Joseph decisions from agent proposals, and choose/continue your lane without colliding.`
+
+## URGENT — Fort intro failed Joseph playtest; intro first, late game later (2026-12-31 16:18–16:30 PST)
+
+- **J-DIRECT:** Joseph opened the game and called it unplayable: UI going crazy, bunch of stuff already sitting in the map, "extremely half assed version of what I asked for"; then: start over to criticize the intro, optimize late game later, "The intro is dog shit." Full unsanitized quote in the feedback ledger, Joseph-direct section.
+- **Joseph specification (unchanged):** cinematic/cut-scene opening — settlers emerge from woods/path into a clearing, travel visibly with all supplies, nothing pre-sitting on the map, unload everything into a little temporary stockpile, then set up camp.
+- **SEB playtest (fresh town, live):** no cinematic; loading art hard-cuts to full dashboard HUD + opening panel; pre-placed piles/wagons and 1,680 wood already in stores at 0 pop; contradictory first instructions with dev-jargon coordinates; Found Camp = ~55s timer with specks then camp pop-in; UI overlap/white-map/truncation at phone width. Positive: camp tents/fire art good once present; minimap works in fresh town; loading art presents well. Full severe-first findings in ledger Sebastian section.
+- **Process (J-DIRECT):** keep playing and continuously update the feedback document as negative or positive findings arrive; do not rely on a prompt relay.
+- **Gate:** intro fix is the blocking priority. Acceptance = phone click-path proof fresh start → camp founded + Joseph Galaxy acceptance. Merged/tests ≠ acceptance. Governing-document approval still Joseph's pending call; this does not flip any default.

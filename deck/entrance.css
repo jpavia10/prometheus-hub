@@ -1,0 +1,26 @@
+@font-face{font-family:Outfit;src:url(fonts/outfit-latin-wght-normal.woff2) format("woff2");font-display:swap}
+:root{color-scheme:dark;background:#080f15;color:#fff0ce}
+body{margin:0}
+#pk-lock{isolation:isolate;position:relative;display:grid;place-items:center;min-height:100vh;min-height:100dvh;font:16px/1.4 Outfit,system-ui,sans-serif;text-align:center}
+#entry-city,#entry-city:after{position:fixed;inset:0;z-index:-1;content:""}
+#entry-city{background:#0b141a url(../city-atlas/scenes/city.jpg) center/cover no-repeat}
+#entry-city:after{background:radial-gradient(ellipse at 50% 42%,#050d17a6 4%,#08111d80 55%,#040913ee 100%),linear-gradient(0deg,#09101880,transparent);opacity:0;transition:opacity .6s}
+#pk-lock.waiting #entry-city:after{opacity:1}
+#entry-form{margin:max(24px,env(safe-area-inset-top)) 0 max(24px,env(safe-area-inset-bottom));box-sizing:border-box;width:min(calc(100vw - 38px),390px);padding:34px clamp(20px,6vw,34px) 26px;border-radius:20px;border:1px solid #f1d29566;background:linear-gradient(153deg,#17252efe,#0c131bf5 60%,#0a1015fa);box-shadow:0 24px 80px #0009,inset 0 1px #ffedbf21}
+.entry-mark{position:relative;display:grid;place-items:center;margin:auto;width:86px;height:86px;border-radius:50%;overflow:hidden;box-shadow:0 0 42px #efa83728,0 0 0 1px #d49c51,0 0 0 5px #080d14,0 0 0 6px #b4874777}
+.entry-mark img{width:118%;position:absolute;top:-5%}
+h1,.opening{font:normal clamp(21px,6vw,28px)/1.4 Georgia,serif;letter-spacing:.14em;text-transform:uppercase;margin:22px 0 27px;color:#ffe0a6}
+label{display:block;text-align:left;font-size:15px;margin-bottom:7px}
+.entry-field{display:flex;border:1px solid #c6ac7b77;background:#040a10aa;border-radius:8px}
+.entry-field:focus-within{border-color:#ebc686;box-shadow:0 0 0 3px #eabe6e26}
+input,button{box-sizing:border-box;min-width:0;min-height:48px;padding:0 14px;border:0;border-radius:7px;background:none;color:inherit;font:inherit}
+input{width:100%;outline:none;font-size:18px}
+button{cursor:pointer}
+button:focus-visible{outline:2px solid #fff4d5;outline-offset:3px}
+#entry-reveal{color:#e6c996;font-size:14px}
+#pk-lock-go{width:100%;margin-top:16px;background:linear-gradient(112deg,#ffe0a3,#e4b574);font-weight:600;color:#181711}
+#pk-lock-go:disabled{opacity:.74}
+#entry-form p{color:#c0ccd4;font-size:14px;margin:16px 0 0}
+#pk-lock-err:not(:empty){font-size:14px;color:#ffb6a9;text-align:left;margin-top:8px}
+@media(prefers-reduced-motion:no-preference){#entry-form:not([hidden]){animation:arrive .44s ease-out both}@keyframes arrive{from{transform:translateY(12px);opacity:0}}}
+@media(max-height:535px){#entry-form{margin:12px 0;padding-block:16px}.entry-mark{display:none}h1{margin:0 0 12px;font-size:20px}#entry-form p{margin-top:10px}}

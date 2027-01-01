@@ -100,3 +100,102 @@ body[data-place] details.g-fold > summary { list-style: none; cursor: pointer; m
 body[data-place] details.g-fold > summary::-webkit-details-marker { display: none; }
 body[data-place] details.g-fold > summary::after { content: "›"; margin-left: auto; padding-left: 10px; color: var(--p-gold); transition: transform .2s; }
 body[data-place] details.g-fold[open] > summary::after { transform: rotate(90deg); }
+
+/* Cycle 77: Aegis · Insurance & Cover — verdigris-bronze & alpine-slate glass + shield-safe desktop framing */
+@media (min-width: 900px) {
+  body[data-pillar="aegis"][data-place] {
+    --place-h: clamp(440px, 65svh, 585px);
+  }
+  body[data-pillar="aegis"][data-place] .place-card {
+    padding: 16px 22px;
+  }
+}
+
+body[data-pillar="aegis"][data-place] .hero h1 {
+  text-shadow: 0 2px 26px rgba(4, 10, 14, 0.84), 0 1px 2px rgba(0, 0, 0, 0.70);
+}
+
+body[data-pillar="aegis"][data-place] .place-card {
+  background: linear-gradient(
+    152deg,
+    rgba(18, 34, 36, 0.78) 0%,
+    rgba(12, 22, 27, 0.84) 56%,
+    rgba(9, 15, 21, 0.88) 100%
+  );
+  border-color: rgba(132, 198, 178, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(238, 206, 144, 0.16),
+    0 18px 44px rgba(3, 8, 12, 0.56);
+  -webkit-backdrop-filter: blur(14px) saturate(1.16);
+  backdrop-filter: blur(14px) saturate(1.16);
+  transition: border-color 220ms ease, box-shadow 220ms ease, transform 220ms ease;
+}
+
+body[data-pillar="aegis"][data-place] .place-card:hover {
+  border-color: rgba(236, 200, 132, 0.38);
+  box-shadow:
+    inset 0 1px 0 rgba(246, 220, 166, 0.24),
+    0 22px 52px rgba(3, 8, 12, 0.64),
+    0 0 28px rgba(88, 176, 148, 0.16);
+}
+
+body[data-pillar="aegis"][data-place] .place-card .place-btn,
+body[data-pillar="aegis"][data-place] .place-card button {
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease, background-color 180ms ease;
+}
+
+body[data-pillar="aegis"][data-place] .place-card .place-btn:hover,
+body[data-pillar="aegis"][data-place] .place-card button:hover {
+  transform: translateY(-1px);
+}
+
+body[data-pillar="aegis"][data-place] .g-plaque {
+  background:
+    radial-gradient(120% 80% at 15% 0%, rgba(224, 178, 96, 0.16), rgba(224, 178, 96, 0) 60%),
+    linear-gradient(168deg, rgba(24, 40, 44, 0.86), rgba(13, 24, 30, 0.90) 56%, rgba(9, 16, 22, 0.94));
+  border-color: rgba(132, 198, 178, 0.26);
+  -webkit-backdrop-filter: blur(14px) saturate(1.14);
+  backdrop-filter: blur(14px) saturate(1.14);
+  transition: border-color 220ms ease, box-shadow 220ms ease;
+}
+
+body[data-pillar="aegis"][data-place] .g-plaque:hover {
+  border-color: rgba(236, 200, 132, 0.36);
+}
+
+body[data-pillar="aegis"][data-place] .place-shelf .place-tile,
+body[data-pillar="aegis"][data-place] .place-shelf article,
+body[data-pillar="aegis"][data-place] .g-stat {
+  background: linear-gradient(
+    160deg,
+    rgba(17, 31, 34, 0.74) 0%,
+    rgba(10, 17, 23, 0.84) 100%
+  );
+  border-color: rgba(132, 198, 178, 0.18);
+  box-shadow: inset 0 1px 0 rgba(238, 206, 144, 0.10);
+  -webkit-backdrop-filter: blur(12px) saturate(1.12);
+  backdrop-filter: blur(12px) saturate(1.12);
+  transition: border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease;
+}
+
+body[data-pillar="aegis"][data-place] .place-shelf .place-tile:hover,
+body[data-pillar="aegis"][data-place] .place-shelf article:hover {
+  border-color: rgba(236, 200, 132, 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(246, 220, 166, 0.18),
+    0 12px 30px rgba(3, 8, 12, 0.48);
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-pillar="aegis"][data-place] .place-card,
+  body[data-pillar="aegis"][data-place] .place-card .place-btn,
+  body[data-pillar="aegis"][data-place] .place-card button,
+  body[data-pillar="aegis"][data-place] .g-plaque,
+  body[data-pillar="aegis"][data-place] .place-shelf .place-tile,
+  body[data-pillar="aegis"][data-place] .place-shelf article,
+  body[data-pillar="aegis"][data-place] .g-stat {
+    transition: none;
+    transform: none;
+  }
+}

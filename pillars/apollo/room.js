@@ -78,7 +78,7 @@
         if (on) { g.save(); archPath(g, S, a); g.shadowColor = "rgba(255,206,130,.9)"; g.shadowBlur = 14; g.strokeStyle = `rgba(244,212,148,${0.9 * S.fade})`; g.lineWidth = 2; g.stroke(); g.restore(); }
         /* its name and how far today has come, at its foot */
         const t0 = (D.days[today()] || {})[a.k], goal = D.goals[a.k], l1 = a.name, l2 = t0 == null ? "not logged today" : `${fmt(a.k, t0)}${goal ? " of " + fmt(a.k, goal) : ""}${a.unit ? " " + a.unit : ""}${goal ? "" : " logged"}`;
-        const cx = (geo.l[0] + geo.r[0]) / 2, w = Math.min(190, Math.max(geo.r[0] - geo.l[0] + 30, 130)); pill(g, clamp(cx, w / 2 + 6, S.w - w / 2 - 6), geo.l[1] + (geo.f[1] - geo.l[1]) * 0.5, w, l1, l2, on);   // mid-arch: at the floor they sat on the page's title on a phone (probe ade052a)
+        const cx = (geo.l[0] + geo.r[0]) / 2, w = Math.min(190, Math.max(geo.r[0] - geo.l[0] + 30, 130)); pill(g, clamp(cx, w / 2 + 6, S.w - w / 2 - 6), geo.l[1] + (geo.f[1] - geo.l[1]) * 0.18, w, l1, l2, on);   // mid-arch: at the floor they sat on the page's title on a phone (probe ade052a)
       }
       /* the last seven days on the pool */
       const P = scr(S, POOL), y0 = (P[0][1] + P[2][1]) / 2 - (P[2][1] - P[0][1]) * 0.15, xs = P[0][0] + (P[1][0] - P[0][0]) * 0.12, xe = P[1][0] - (P[1][0] - P[0][0]) * 0.12;
@@ -92,13 +92,25 @@
       g.restore();
       g.textAlign = "center"; g.font = "500 13px system-ui, -apple-system, Segoe UI, sans-serif";
       for (let i = 0; i < 7; i++) { const dt = back(today(), 6 - i), x = xs + (xe - xs) * i / 6; g.fillStyle = D.days[dt] ? "rgba(251,241,221,.92)" : "rgba(207,198,180,.6)"; g.fillText(i === 6 ? "Today" : WD[d12(dt).getDay()], x, y0 + 40 * (S.w > 700 ? 1.3 : 1)); }
+      /* ambient sunrise motes drifting softly through the colonnade (skipped under reduced motion) */
+      if (!S.still) {
+        g.save(); g.globalCompositeOperation = "lighter";
+        for (let m = 0; m < 20; m++) {
+          const u = ((m * 0.6180339887 + 0.06 + t * 0.003 * (m % 2 ? 1 : -1)) % 0.88 + 0.88) % 0.88 + 0.06;
+          const v = ((m * 0.3819660113 + 0.44 - t * 0.007) % 0.38 + 0.38) % 0.38 + 0.10;
+          const q = S.at(u, v), tw = 0.35 + 0.65 * Math.pow(0.5 + 0.5 * Math.sin(t * (0.85 + (m % 4) * 0.25) + m * 1.7), 2);
+          g.fillStyle = m % 3 === 0 ? `rgba(255,244,214,${0.30 * tw * S.fade})` : `rgba(244,212,148,${0.26 * tw * S.fade})`;
+          g.beginPath(); g.arc(q[0], q[1], 1.0 + (m % 3) * 0.45, 0, Math.PI * 2); g.fill();
+        }
+        g.restore();
+      }
       /* a glint on the kettlebell when you reach for it */
       const sw = t - swing; if (sw < 1) { const b = scr(S, BELL), cx = (b[0][0] + b[1][0]) / 2, cy = (b[0][1] + b[2][1]) / 2, r = (b[1][0] - b[0][0]) * 1.4; g.save(); g.globalCompositeOperation = "lighter"; const gr = g.createRadialGradient(cx, cy, 0, cx, cy, r); gr.addColorStop(0, `rgba(255,230,170,${0.6 * (1 - sw)})`); gr.addColorStop(1, "rgba(255,230,170,0)"); g.fillStyle = gr; g.fillRect(cx - r, cy - r, r * 2, r * 2); g.restore(); }
     },
   };
   function pill(g, cx, y, w, l1, l2, on) {
     g.font = `600 14px ${SERIF}`; const w1 = g.measureText(l1).width; g.font = "500 13px system-ui, -apple-system, Segoe UI, sans-serif"; const w2 = g.measureText(l2).width; const bw = Math.min(w, Math.max(w1, w2) + 20);
-    g.fillStyle = on ? "rgba(30,20,8,.85)" : "rgba(14,12,10,.62)"; g.beginPath(); g.roundRect(cx - bw / 2, y, bw, 42, 10); g.fill(); if (on) { g.strokeStyle = "rgba(244,212,148,.7)"; g.lineWidth = 1; g.stroke(); }
+    g.fillStyle = on ? "rgba(30,20,8,.85)" : "rgba(14,12,10,.66)"; g.beginPath(); g.roundRect(cx - bw / 2, y, bw, 42, 10); g.fill(); g.strokeStyle = on ? "rgba(244,212,148,.75)" : "rgba(244,212,148,.26)"; g.lineWidth = 1; g.stroke();
     g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "#fbf1dd"; g.font = `600 14px ${SERIF}`; g.fillText(l1, cx, y + 14);
     g.fillStyle = "#f4d494"; g.font = "500 13px system-ui, -apple-system, Segoe UI, sans-serif"; let s = l2; while (s.length > 3 && g.measureText(s).width > bw - 12) s = s.slice(0, -1); g.fillText(s, cx, y + 30);
   }

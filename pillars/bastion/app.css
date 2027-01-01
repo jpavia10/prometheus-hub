@@ -206,3 +206,71 @@ body[data-place] .b-tag-card .b-cell input::-webkit-date-and-time-value { text-a
 body[data-place] .b-tag-card .b-cell select { -webkit-appearance: none; appearance: none; background-image: linear-gradient(45deg, transparent 50%, #f4d494 50%), linear-gradient(135deg, #f4d494 50%, transparent 50%) !important; background-position: calc(100% - 12px) 55%, calc(100% - 7px) 55% !important; background-size: 5px 5px !important; background-repeat: no-repeat !important; padding-right: 22px !important; }
 body[data-place] #b-kern a.stat-s { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; }
 body[data-place] .board .check input { width: 22px; height: 22px; }
+
+/* ---------- Bastion gear-room atmosphere & desktop framing (Cycle 61, 2026-12-29) ---------- */
+@media (min-width: 900px) {
+  body[data-pillar="bastion"][data-place] { --place-h: clamp(440px, 58svh, 530px); }
+  body[data-pillar="bastion"][data-place] .shell::before { top: calc(var(--place-h) - 140px); }
+}
+body[data-pillar="bastion"][data-place] .hero h1 {
+  text-shadow: 0 2px 18px rgba(6, 8, 14, .88), 0 0 26px rgba(244, 212, 148, .22);
+}
+body[data-pillar="bastion"][data-place] .place-shelf h2 {
+  text-shadow: 0 2px 14px rgba(6, 8, 14, .75);
+}
+body[data-pillar="bastion"][data-place] .place-card {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(110% 130% at 96% 0%, rgba(244, 212, 148, .13), transparent 56%),
+    radial-gradient(85% 110% at 4% 110%, rgba(116, 154, 198, .11), transparent 58%),
+    linear-gradient(168deg, rgba(19, 23, 31, .82), rgba(11, 13, 19, .90));
+  backdrop-filter: blur(14px) saturate(1.16);
+  -webkit-backdrop-filter: blur(14px) saturate(1.16);
+  border: 1px solid rgba(244, 212, 148, .26);
+  box-shadow:
+    0 22px 48px -24px rgba(0, 0, 0, .84),
+    0 0 28px -18px rgba(244, 212, 148, .32),
+    inset 0 1px 0 rgba(255, 255, 255, .09);
+}
+body[data-pillar="bastion"][data-place] .place-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 18px; right: 18px; height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(244, 212, 148, .68) 32%, rgba(148, 184, 224, .48) 72%, transparent);
+}
+body[data-pillar="bastion"][data-place] .place-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+body[data-pillar="bastion"][data-place] .place-kicker::before {
+  content: "";
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #ffd9a0;
+  box-shadow: 0 0 10px rgba(255, 205, 130, .9), 0 0 18px rgba(244, 212, 148, .55);
+}
+body[data-pillar="bastion"][data-place] .place-item {
+  border-color: rgba(244, 212, 148, .18);
+  transition: border-color .22s ease, box-shadow .22s ease, transform .22s cubic-bezier(.2, .8, .2, 1);
+}
+body[data-pillar="bastion"][data-place] .place-item:hover {
+  border-color: rgba(244, 212, 148, .48);
+  box-shadow: 0 16px 34px -18px rgba(0, 0, 0, .85), 0 0 20px -10px rgba(244, 212, 148, .35);
+}
+body[data-pillar="bastion"][data-place] .place-now .place-acts :is(.place-go, .place-also) {
+  transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease, transform .2s ease;
+}
+body[data-pillar="bastion"][data-place] .place-now .place-acts .place-go:hover {
+  box-shadow: 0 0 20px -4px rgba(244, 212, 148, .55);
+}
+body[data-pillar="bastion"][data-place] .place-now .place-acts .place-also:hover {
+  border-color: rgba(244, 212, 148, .46);
+  box-shadow: 0 0 16px -6px rgba(148, 184, 224, .34);
+}
+@media (prefers-reduced-motion: no-preference) {
+  body[data-pillar="bastion"][data-place] .place-item:hover { transform: translateY(-3px); }
+  body[data-pillar="bastion"][data-place] .place-now .place-acts :is(.place-go, .place-also):hover { transform: translateY(-1px); }
+}

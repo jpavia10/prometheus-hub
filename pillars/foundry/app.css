@@ -203,3 +203,103 @@ body[data-place] .f-sheet input:not([type=checkbox]):focus { border-bottom-color
 
 /* the wall's rows on a phone: the title has the whole width, the button goes under it (it was squeezed into a ~90 px column) */
 @media (max-width: 560px) { .wall-pick { flex: 1 1 100%; } .wall-row .btn { margin-left: 0; } }
+
+/* 2026-12-29 (Cycle 58): Foundry desktop framing, frosted blueprint-cyan & brass glass, and shelf craft.
+   Scoped to body[data-pillar="foundry"][data-place] so kit/place.css and mobile framing stay intact. */
+@media (min-width: 900px) {
+  body[data-pillar="foundry"][data-place] { --place-h: clamp(460px, 60svh, 560px); }
+  body[data-pillar="foundry"][data-place] .shell::before { top: calc(var(--place-h) - 140px); }
+}
+body[data-pillar="foundry"][data-place] .hero h1 {
+  text-shadow: 0 2px 26px rgba(4, 10, 18, .92), 0 0 20px rgba(128, 224, 255, .18);
+}
+body[data-pillar="foundry"][data-place] .place-shelf h2 {
+  text-shadow: 0 2px 18px rgba(4, 10, 18, .88);
+}
+body[data-pillar="foundry"][data-place] .place-card {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(115% 88% at 10% 0%, rgba(128, 224, 255, .12), transparent 56%),
+    radial-gradient(95% 95% at 96% 100%, rgba(244, 212, 148, .08), transparent 58%),
+    linear-gradient(180deg, rgba(10, 22, 34, .82), rgba(6, 12, 20, .90));
+  border-color: rgba(159, 230, 255, .28);
+  -webkit-backdrop-filter: blur(14px) saturate(1.16);
+  backdrop-filter: blur(14px) saturate(1.16);
+  box-shadow:
+    inset 0 1px 0 rgba(190, 240, 255, .18),
+    0 24px 48px -24px rgba(0, 0, 0, .86),
+    0 0 36px -22px rgba(128, 224, 255, .28);
+}
+body[data-pillar="foundry"][data-place] .place-card::before {
+  content: "";
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 0;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(159, 230, 255, .72), rgba(244, 212, 148, .48) 54%, transparent 92%);
+}
+body[data-pillar="foundry"][data-place] .place-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+body[data-pillar="foundry"][data-place] .place-kicker::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #9fe6ff;
+  box-shadow: 0 0 10px rgba(159, 230, 255, .85);
+}
+body[data-pillar="foundry"][data-place] .f-sheet {
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  background-color: rgba(10, 28, 41, .86);
+  box-shadow: 0 24px 44px -24px rgba(0, 0, 0, .88), inset 0 1px 0 rgba(159, 230, 255, .16);
+}
+body[data-pillar="foundry"][data-place] .place-btn,
+body[data-pillar="foundry"][data-place] .place-btn-2,
+body[data-pillar="foundry"][data-place] .f-go,
+body[data-pillar="foundry"][data-place] .f-ghost {
+  transition: transform .18s cubic-bezier(.2, .8, .2, 1), box-shadow .18s ease, border-color .18s ease, background .18s ease;
+}
+body[data-pillar="foundry"][data-place] .place-btn:hover,
+body[data-pillar="foundry"][data-place] .f-go:hover {
+  transform: translateY(-1px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .72), 0 12px 26px -12px rgba(244, 212, 148, .50);
+}
+body[data-pillar="foundry"][data-place] .place-btn-2:hover,
+body[data-pillar="foundry"][data-place] .f-ghost:hover {
+  transform: translateY(-1px);
+  border-color: rgba(159, 230, 255, .48);
+  background: rgba(159, 230, 255, .10);
+}
+body[data-pillar="foundry"][data-place] .place-item {
+  transition: transform .2s cubic-bezier(.2, .8, .2, 1), box-shadow .2s ease;
+}
+body[data-pillar="foundry"][data-place] .place-item:hover {
+  transform: translateY(-3px);
+}
+body[data-pillar="foundry"][data-place] .place-item:hover canvas,
+body[data-pillar="foundry"][data-place] .place-item:hover img {
+  box-shadow: 0 14px 28px -14px rgba(0, 0, 0, .82), 0 0 0 1px rgba(159, 230, 255, .38);
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-pillar="foundry"][data-place] .place-btn,
+  body[data-pillar="foundry"][data-place] .place-btn-2,
+  body[data-pillar="foundry"][data-place] .f-go,
+  body[data-pillar="foundry"][data-place] .f-ghost,
+  body[data-pillar="foundry"][data-place] .place-item {
+    transition: none;
+  }
+  body[data-pillar="foundry"][data-place] .place-btn:hover,
+  body[data-pillar="foundry"][data-place] .place-btn-2:hover,
+  body[data-pillar="foundry"][data-place] .f-go:hover,
+  body[data-pillar="foundry"][data-place] .f-ghost:hover,
+  body[data-pillar="foundry"][data-place] .place-item:hover {
+    transform: none;
+  }
+}

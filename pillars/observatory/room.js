@@ -51,8 +51,30 @@
       const D = frame().D, subs = D.subjects, P = stars(subs.length), t = S.t, scanning = D.state === "scanning";
       const mouth = scr(S, MOUTH), pts = P.map((p) => scr(S, p)), maxI = Math.max(1, ...subs.map((s) => s.ideas || 1));
       aim = S.still ? 1 : Math.min(1, aim + S.dt * 1.4);
+      /* ambient deep-sky starlight motes & idle aperture shimmer (skipped under reduced motion) */
+      if (!S.still) {
+        g.save(); g.globalCompositeOperation = "lighter";
+        for (let k = 0; k < 24; k++) {
+          const u = ((k * 0.6180339887 + 0.07) % 0.92) + 0.04, v = ((k * 0.3819660113 + 0.05) % 0.44) + 0.04;
+          const q = scr(S, [u, v]), tw = 0.35 + 0.65 * Math.pow(0.5 + 0.5 * Math.sin(t * (0.9 + (k % 5) * 0.25) + k * 2.1), 2);
+          const rr = 0.9 + (k % 3) * 0.45;
+          g.fillStyle = k % 4 === 0 ? `rgba(244,212,148,${0.32 * tw * S.fade})` : `rgba(196,216,255,${0.38 * tw * S.fade})`;
+          g.beginPath(); g.arc(q[0], q[1], rr, 0, Math.PI * 2); g.fill();
+        }
+        g.restore();
+      }
       /* the constellation */
-      g.save(); g.globalAlpha = 0.35 * S.fade; g.strokeStyle = "rgba(200,210,255,.6)"; g.lineWidth = 1; g.setLineDash([3, 5]); g.beginPath(); pts.forEach((p, i) => (i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]))); g.stroke(); g.restore();
+      g.save(); g.globalAlpha = 0.42 * S.fade; g.strokeStyle = "rgba(200,215,255,.66)"; g.lineWidth = 1.1; g.setLineDash([3, 5]); g.beginPath(); pts.forEach((p, i) => (i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]))); g.stroke(); g.restore();
+      /* gentle starlight breath at the telescope aperture when idle */
+      if (!scanning && !sel) {
+        const pulse = S.still ? 1 : 0.78 + 0.22 * Math.sin(t * 1.15), mr = S.per(0.055) * pulse;
+        g.save(); g.globalCompositeOperation = "lighter";
+        const mg = g.createRadialGradient(mouth[0], mouth[1], 0, mouth[0], mouth[1], mr);
+        mg.addColorStop(0, `rgba(196,218,255,${0.30 * S.fade})`);
+        mg.addColorStop(0.45, `rgba(156,140,255,${0.12 * S.fade})`);
+        mg.addColorStop(1, "rgba(156,140,255,0)");
+        g.fillStyle = mg; g.fillRect(mouth[0] - mr, mouth[1] - mr, mr * 2, mr * 2); g.restore();
+      }
       /* the beam: sweeping while a scan runs, on the chosen star otherwise */
       const si = sel ? subs.findIndex((s) => s.id === sel) : -1;
       let tgt = null;

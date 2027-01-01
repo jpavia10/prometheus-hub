@@ -5,8 +5,8 @@ import { COMMON, LEAF_VERT, LEAF_FRAG } from "./glsl.js";
 import { hash2 } from "./land.js"; import { treesIn } from "./woods.js";
 /* per-cell trunk base vUv.y in scanned art/trees-n.webp so ash, willow, and bare winter cells sit on the ground (fort122) */
 export const TREE_FOOT_PH = [.20, .20, .285, .20, .206, .20, .214, .20, .20, .20, .20, .262, .262, .287, .20, .20];
-export const KIND = { oak: 0, pine: 1, birch: 2, willow: 3, blossom: 4, apple: 5, shrub: 6, poplar: 7, /* an old yew: the crown of an oak, dark as a pine and green all winter, on a trunk that is a model of its own (graveyard.js) */ yew: 1.3, /* and one that grows in the wood, trunk and all */ wildyew: 1.2, ash: 8 };
-const CELLS = { ash: [2, 5], wildyew: [1, 10], oak: [0, 1], pine: [3, 4, 15], birch: [5], willow: [6], blossom: [7], apple: [8], shrub: [9], poplar: [10], yew: [1] }, BARE = { ash: [13], wildyew: [1, 10], oak: [11, 12], birch: [13], willow: [14], blossom: [12], apple: [12], shrub: [12], poplar: [13], pine: [3], yew: [1] };
+export const KIND = { oak: 0, pine: 1, birch: 2, willow: 3, blossom: 4, apple: 5, shrub: 6, poplar: 7, /* an old yew: the crown of an oak, dark as a pine and green all winter, on a trunk that is a model of its own (graveyard.js) */ yew: 1.3, /* and one that grows in the wood, trunk and all */ wildyew: 1.2, ash: 8, beech: 9, cedar: 1.08 };
+const CELLS = { ash: [2, 5], wildyew: [1, 10], oak: [0, 1], pine: [3, 4, 15], birch: [5], willow: [6], blossom: [7], apple: [8], shrub: [9], poplar: [10], yew: [1], beech: [0, 2], cedar: [4, 15] }, BARE = { ash: [13], wildyew: [1, 10], oak: [11, 12], birch: [13], willow: [14], blossom: [12], apple: [12], shrub: [12], poplar: [13], pine: [3], yew: [1], beech: [11, 12], cedar: [4] };
 export const cellOf = (k, r) => { const c = CELLS[k]; return c[Math.floor(r * c.length) % c.length]; };
 export const bareOf = (k, r) => { const c = BARE[k]; return c[Math.floor(r * c.length) % c.length]; };
 const rng = (s) => () => { s = (s * 1664525 + 1013904223) >>> 0; return (s >>> 8) / 16777216; };
@@ -60,7 +60,7 @@ export function tuftTexture() {
 /* the woods of one 40 x 40 square (woods.js says what stands there), sorted so that a prefix is an even thinning. woods: what has been felled and is growing again */
 export { WILD } from "./woods.js";
 export function wildWood(land, cx, cy, roadAt, woods) {
-  const { trees, rocks } = woods ? woods.cell(cx, cy) : treesIn(land, cx, cy, roadAt), now = Date.now(), out = [], stumps = []; for (const t of trees) { const k = t.k === "yew" ? "wildyew" : t.k, g = woods && woods.cut.size ? woods.grown(t.key, now) : 1; if (g < .5) stumps.push([t.x, t.h + .03, t.y, t.sd * 6.28, t.s * .31]); if (g > 0) out.push([t.x, t.h, t.y, t.s * g, cellOf(k, t.a), /* one that a spell is waking says so with two more: the shader makes it come up */ t.sd + (woods && woods.born && woods.born.has(t.key) ? 2 : 0), bareOf(k, t.b), KIND[k]]); }
+  const { trees, rocks } = woods ? woods.cell(cx, cy) : treesIn(land, cx, cy, roadAt), now = Date.now(), out = [], stumps = []; for (const t of trees) { const k = t.k === "yew" ? "wildyew" : t.k, hasDyn = woods && (woods.cut.size || (woods.expanded && woods.expanded.size)), g = hasDyn ? woods.grown(t.key, now) : 1; if (g < .5 && !t.born) stumps.push([t.x, t.h + .03, t.y, t.sd * 6.28, t.s * .31]); if (g > 0) out.push([t.x, t.h, t.y, t.s * g, cellOf(k, t.a), /* one that a spell is waking says so with two more: the shader makes it come up */ t.sd + (woods && woods.born && woods.born.has(t.key) ? 2 : 0), bareOf(k, t.b), KIND[k]]); }
   const A = new Float32Array(out.length * 4), B = new Float32Array(out.length * 4); out.forEach((t, i) => { A.set(t.slice(0, 4), i * 4); B.set(t.slice(4), i * 4); }); return { A, B, n: out.length, rocks, stumps };
 }
 void COMMON;

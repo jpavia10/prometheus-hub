@@ -276,21 +276,20 @@ test("D4: Dev defense-rating readout calibrates side-by-side against Astra fort1
   );
 
   const data = computeDefenseRating(R);
-  assert.match(data.proposalNotice, /PROPOSAL/i);
-  assert.ok(data.neonProposal, "neonProposal should be present");
-  assert.ok(data.calibration, "calibration side-by-side should be present");
+  assert.match(data.proposalNotice, /ASTRA RAID NUMBERS LIVE.*PROVISIONAL/i);
+  assert.equal(data.neonProposal, undefined, "Neon raid formula must be dropped per Joseph ruling 1");
+  assert.ok(data.calibration, "Astra raid limits calibration should be present");
+  assert.equal(data.calibration.raidLimitsSource, "astra_raid_trial");
   assert.equal(data.calibration.anchors.length, 4, "Should have 4 anchor rows (50, 120, 500, This town)");
-  assert.equal(typeof data.calibration.deltaCeiling, "number");
-  assert.equal(typeof data.calibration.deltaCadenceMin, "number");
   assert.equal(typeof data.calibration.retrainUnitsPerWave, "number");
 
   const el = makeEl();
   const nodes = renderDefenseRatingSheet(el, data, { onRefresh: () => {}, onClose: () => {} });
   const text = nodes.map(textOf).join(" ");
-  assert.match(text, /ASTRA.*TRIAL|RAID TRIAL/i);
-  assert.match(text, /NEON.*PROPOSAL|CALIBRATED/i);
-  assert.match(text, /LIVE REALM/i);
-  assert.match(text, /Anchor.*Astra trial.*Neon prop/i);
+  assert.match(text, /ASTRA LIVE/i);
+  assert.doesNotMatch(text, /NEON PROPOSAL/i);
+  assert.match(text, /NEXT RAID/i);
+  assert.match(text, /Anchor.*Astra limits.*Target/i);
 });
 
 test("D5: Town news phone legibility (count, reopened hearings, Event history) and anti-auto-settle guard", () => {

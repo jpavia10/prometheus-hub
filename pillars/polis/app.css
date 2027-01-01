@@ -103,3 +103,147 @@ html.is-embed .po-case { display: none; }
 #app .po-chartbox > summary::after { content: " · open"; color: var(--p-soft, #cfc6b4); font-size: 14px; }
 #app .po-chartbox[open] > summary::after { content: ""; }
 #app .po-showmore { width: 100%; margin-top: 10px; }
+
+/* ——— Cycle 84 (2026-12-30): Polis moonlit-forum atmosphere & dock-safe framing ——— */
+body[data-pillar="polis"][data-place] {
+  --po-glass: linear-gradient(155deg, rgba(14, 22, 40, 0.8) 0%, rgba(9, 14, 28, 0.88) 58%, rgba(6, 10, 20, 0.94) 100%);
+  --po-glass-moon: radial-gradient(115% 85% at 88% 0%, rgba(132, 188, 250, 0.15), transparent 56%), radial-gradient(95% 80% at 8% 100%, rgba(244, 206, 140, 0.1), transparent 54%), var(--po-glass);
+  --po-rim: rgba(204, 222, 248, 0.22);
+  --po-rim-gold: rgba(244, 212, 148, 0.34);
+  --po-rim-hot: rgba(250, 224, 168, 0.54);
+  --po-moon: rgba(132, 188, 250, 0.18);
+  --po-shadow: 0 22px 44px -26px rgba(3, 6, 14, 0.94), inset 0 1px 0 rgba(226, 238, 255, 0.14);
+}
+
+@media (min-width: 960px) and (min-height: 760px) {
+  body[data-pillar="polis"][data-place] {
+    --place-h: clamp(420px, 60svh, 540px);
+  }
+  body[data-pillar="polis"][data-place] .place-card {
+    padding: 18px 22px 18px;
+  }
+  body[data-pillar="polis"][data-place] .place-card .place-actions {
+    margin-top: 14px;
+  }
+}
+
+body[data-pillar="polis"][data-place] .hero h1 {
+  text-shadow: 0 4px 24px rgba(4, 8, 18, 0.9), 0 1px 2px rgba(4, 8, 18, 0.96);
+}
+
+body[data-pillar="polis"][data-place] .place-card {
+  background: var(--po-glass-moon);
+  border-color: var(--po-rim-gold);
+  box-shadow: var(--po-shadow);
+  backdrop-filter: blur(16px) saturate(1.18);
+  -webkit-backdrop-filter: blur(16px) saturate(1.18);
+  transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
+}
+
+body[data-pillar="polis"][data-place] .place-card:hover {
+  border-color: var(--po-rim-hot);
+  box-shadow: 0 26px 50px -24px rgba(3, 6, 14, 0.96), 0 0 28px -14px var(--po-moon), inset 0 1px 0 rgba(238, 246, 255, 0.22);
+}
+
+body[data-pillar="polis"][data-place] .place-card .place-k {
+  color: #f3c882;
+  letter-spacing: 0.04em;
+}
+
+body[data-pillar="polis"][data-place] .place-card .place-cta,
+body[data-pillar="polis"][data-place] .place-card .place-cta-2 {
+  transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+body[data-pillar="polis"][data-place] .place-card .place-cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px -10px rgba(244, 212, 148, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+body[data-pillar="polis"][data-place] .place-card .place-cta-2 {
+  background: rgba(12, 20, 38, 0.64);
+  border-color: var(--po-rim-gold);
+}
+
+body[data-pillar="polis"][data-place] .place-card .place-cta-2:hover {
+  transform: translateY(-1px);
+  border-color: var(--po-rim-hot);
+  background: rgba(22, 34, 60, 0.8);
+}
+
+body[data-pillar="polis"][data-place] .place-tile,
+body[data-pillar="polis"][data-place] .place-shelf .place-tile {
+  background: var(--po-glass);
+  border-color: var(--po-rim);
+  backdrop-filter: blur(14px) saturate(1.16);
+  -webkit-backdrop-filter: blur(14px) saturate(1.16);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+body[data-pillar="polis"][data-place] .place-tile:hover,
+body[data-pillar="polis"][data-place] .place-shelf .place-tile:hover {
+  transform: translateY(-2px);
+  border-color: var(--po-rim-hot);
+  box-shadow: 0 18px 34px -20px rgba(3, 6, 14, 0.94), 0 0 20px -12px var(--po-moon);
+}
+
+body[data-pillar="polis"][data-place] .po-plate {
+  background: var(--po-glass);
+  border-color: var(--po-rim);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-pillar="polis"][data-place] .place-card,
+  body[data-pillar="polis"][data-place] .place-card .place-cta,
+  body[data-pillar="polis"][data-place] .place-card .place-cta-2,
+  body[data-pillar="polis"][data-place] .place-tile {
+    transition: none;
+  }
+  body[data-pillar="polis"][data-place] .place-card .place-cta:hover,
+  body[data-pillar="polis"][data-place] .place-card .place-cta-2:hover,
+  body[data-pillar="polis"][data-place] .place-tile:hover {
+    transform: none;
+  }
+}
+
+/* ——— Cycle 86 (2026-12-30): Polis mobile (<=620px) moonlit-forum atmosphere & shelf breathing room ——— */
+@media (max-width: 620px) {
+  body[data-pillar="polis"][data-place] {
+    --place-h: clamp(370px, 55svh, 464px);
+  }
+  body[data-pillar="polis"][data-place] .hero h1 {
+    font-size: clamp(27px, 7.6vw, 31px);
+    line-height: 1.12;
+    text-shadow: 0 3px 20px rgba(4, 8, 18, 0.92), 0 1px 2px rgba(4, 8, 18, 0.96);
+  }
+  body[data-pillar="polis"][data-place] .place-card {
+    padding: 15px 16px 16px;
+    background: radial-gradient(115% 85% at 88% 0%, rgba(132, 188, 250, 0.16), transparent 56%), radial-gradient(95% 80% at 8% 100%, rgba(244, 206, 140, 0.1), transparent 54%), linear-gradient(155deg, rgba(14, 22, 40, 0.8) 0%, rgba(9, 14, 28, 0.89) 58%, rgba(6, 10, 20, 0.95) 100%);
+    border-color: rgba(244, 212, 148, 0.34);
+    box-shadow: 0 20px 40px -24px rgba(3, 6, 14, 0.94), inset 0 1px 0 rgba(226, 238, 255, 0.15);
+    backdrop-filter: blur(14px) saturate(1.18);
+    -webkit-backdrop-filter: blur(14px) saturate(1.18);
+  }
+  body[data-pillar="polis"][data-place] .place-card .place-k {
+    color: #f3c882;
+    letter-spacing: 0.04em;
+  }
+  body[data-pillar="polis"][data-place] .place-card .place-actions {
+    margin-top: 12px;
+  }
+  body[data-pillar="polis"][data-place] .place-card .place-cta,
+  body[data-pillar="polis"][data-place] .place-card .place-cta-2 {
+    min-height: 46px;
+  }
+  body[data-pillar="polis"][data-place] .place-card .place-cta-2 {
+    background: rgba(12, 20, 38, 0.66);
+    border-color: rgba(244, 212, 148, 0.34);
+  }
+  body[data-pillar="polis"][data-place] .place-tile,
+  body[data-pillar="polis"][data-place] .place-shelf .place-tile {
+    background: linear-gradient(155deg, rgba(14, 22, 40, 0.82) 0%, rgba(8, 13, 26, 0.92) 100%);
+    border-color: rgba(204, 222, 248, 0.22);
+    backdrop-filter: blur(12px) saturate(1.14);
+    -webkit-backdrop-filter: blur(12px) saturate(1.14);
+  }
+}

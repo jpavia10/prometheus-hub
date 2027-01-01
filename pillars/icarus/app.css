@@ -136,3 +136,160 @@ body[data-place] .ic-book .ic-cell:focus-within input { border-bottom-color: var
 .ic-row { align-items: end; }
 .ic-row > .ic-save { min-height: 56px; }
 .ic-row > .ic-seg { align-self: stretch; }
+
+/* ——— Cycle 81 (2026-12-30): Icarus Stake wings-above-clouds atmosphere & dock-safe framing ——— */
+body[data-pillar="icarus"][data-place] {
+  --ic-glass: linear-gradient(155deg, rgba(20, 26, 46, 0.78) 0%, rgba(11, 15, 28, 0.88) 58%, rgba(8, 11, 22, 0.94) 100%);
+  --ic-glass-warm: radial-gradient(115% 85% at 88% 0%, rgba(255, 166, 108, 0.16), transparent 56%), radial-gradient(90% 80% at 8% 100%, rgba(164, 62, 88, 0.12), transparent 54%), var(--ic-glass);
+  --ic-rim: rgba(244, 206, 146, 0.24);
+  --ic-rim-hot: rgba(255, 218, 156, 0.48);
+  --ic-solar: rgba(255, 184, 112, 0.18);
+  --ic-shadow: 0 22px 44px -26px rgba(3, 6, 14, 0.92), inset 0 1px 0 rgba(255, 238, 204, 0.16);
+}
+
+@media (min-width: 960px) and (min-height: 760px) {
+  body[data-pillar="icarus"][data-place] {
+    --place-h: clamp(440px, 64svh, 576px);
+  }
+  body[data-pillar="icarus"][data-place] .place-card {
+    padding: 18px 22px 18px;
+  }
+  body[data-pillar="icarus"][data-place] .place-card .place-actions {
+    margin-top: 14px;
+  }
+}
+
+body[data-pillar="icarus"][data-place] .hero h1 {
+  text-shadow: 0 4px 24px rgba(5, 8, 18, 0.88), 0 1px 2px rgba(5, 8, 18, 0.95);
+}
+
+body[data-pillar="icarus"][data-place] .place-card {
+  background: var(--ic-glass-warm);
+  border-color: var(--ic-rim);
+  box-shadow: var(--ic-shadow);
+  backdrop-filter: blur(16px) saturate(1.18);
+  -webkit-backdrop-filter: blur(16px) saturate(1.18);
+  transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
+}
+
+body[data-pillar="icarus"][data-place] .place-card:hover {
+  border-color: var(--ic-rim-hot);
+  box-shadow: 0 26px 50px -24px rgba(3, 6, 14, 0.96), 0 0 28px -14px var(--ic-solar), inset 0 1px 0 rgba(255, 240, 210, 0.24);
+}
+
+body[data-pillar="icarus"][data-place] .place-card .place-k {
+  color: #f3c882;
+  letter-spacing: 0.04em;
+}
+
+body[data-pillar="icarus"][data-place] .place-card .place-cta,
+body[data-pillar="icarus"][data-place] .place-card .place-cta-2 {
+  transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+body[data-pillar="icarus"][data-place] .place-card .place-cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px -10px rgba(255, 206, 128, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+body[data-pillar="icarus"][data-place] .place-card .place-cta-2 {
+  background: rgba(14, 20, 36, 0.62);
+  border-color: rgba(244, 206, 146, 0.34);
+}
+
+body[data-pillar="icarus"][data-place] .place-card .place-cta-2:hover {
+  transform: translateY(-1px);
+  border-color: var(--ic-rim-hot);
+  background: rgba(26, 34, 58, 0.78);
+}
+
+body[data-pillar="icarus"][data-place] .ic-book {
+  background: var(--ic-glass-warm);
+  border-color: var(--ic-rim);
+  box-shadow: var(--ic-shadow);
+  backdrop-filter: blur(16px) saturate(1.16);
+  -webkit-backdrop-filter: blur(16px) saturate(1.16);
+}
+
+body[data-pillar="icarus"][data-place] .place-tile,
+body[data-pillar="icarus"][data-place] .place-shelf .place-tile {
+  background: var(--ic-glass);
+  border-color: rgba(244, 206, 146, 0.18);
+  backdrop-filter: blur(14px) saturate(1.14);
+  -webkit-backdrop-filter: blur(14px) saturate(1.14);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+body[data-pillar="icarus"][data-place] .place-tile:hover,
+body[data-pillar="icarus"][data-place] .place-shelf .place-tile:hover {
+  transform: translateY(-2px);
+  border-color: var(--ic-rim-hot);
+  box-shadow: 0 18px 34px -20px rgba(3, 6, 14, 0.92), 0 0 20px -12px var(--ic-solar);
+}
+
+body[data-pillar="icarus"][data-place] #icarus-market .mk-plate {
+  border-top-color: var(--ic-rim);
+  border-bottom-color: rgba(244, 206, 146, 0.14);
+}
+
+body[data-pillar="icarus"][data-place] #icarus-market .mk-row {
+  transition: background-color 0.16s ease;
+}
+
+body[data-pillar="icarus"][data-place] #icarus-market .mk-row:hover {
+  background: rgba(255, 224, 174, 0.04);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-pillar="icarus"][data-place] .place-card,
+  body[data-pillar="icarus"][data-place] .place-card .place-cta,
+  body[data-pillar="icarus"][data-place] .place-card .place-cta-2,
+  body[data-pillar="icarus"][data-place] .place-tile,
+  body[data-pillar="icarus"][data-place] #icarus-market .mk-row {
+    transition: none;
+  }
+  body[data-pillar="icarus"][data-place] .place-card .place-cta:hover,
+  body[data-pillar="icarus"][data-place] .place-card .place-cta-2:hover,
+  body[data-pillar="icarus"][data-place] .place-tile:hover {
+    transform: none;
+  }
+}
+
+/* ——— Mobile wings-above-the-clouds polish (Cycle 87, <= 620px companion to Cycle 81) ——— */
+@media (max-width: 620px) {
+  body[data-place] {
+    --place-h: clamp(350px, 51svh, 430px);
+  }
+  body[data-place] .hero {
+    padding-bottom: 10px;
+  }
+  body[data-place] .place-card {
+    padding: 15px 16px 16px;
+    background:
+      radial-gradient(115% 95% at 86% 0%, rgba(255, 178, 108, .20), transparent 56%),
+      radial-gradient(95% 85% at 12% 100%, rgba(196, 86, 134, .16), transparent 62%),
+      linear-gradient(180deg, rgba(16, 23, 38, .86), rgba(9, 14, 24, .92));
+    border-color: rgba(244, 212, 148, .32);
+    box-shadow:
+      0 20px 38px -22px rgba(4, 6, 14, .88),
+      inset 0 1px 0 rgba(255, 232, 188, .18);
+    -webkit-backdrop-filter: blur(14px) saturate(1.16);
+    backdrop-filter: blur(14px) saturate(1.16);
+  }
+  body[data-place] .place-card .place-cta,
+  body[data-place] .place-tile {
+    min-height: 46px;
+  }
+  body[data-place] .ic-log {
+    margin: 12px 0 6px;
+  }
+  body[data-place] .ic-book {
+    padding: 14px 16px 12px;
+    background:
+      radial-gradient(115% 90% at 84% 0%, rgba(255, 162, 112, .18), transparent 56%),
+      linear-gradient(180deg, rgba(20, 28, 46, .92), rgba(10, 15, 26, .96));
+    border-color: rgba(244, 212, 148, .34);
+    -webkit-backdrop-filter: blur(12px) saturate(1.12);
+    backdrop-filter: blur(12px) saturate(1.12);
+  }
+}

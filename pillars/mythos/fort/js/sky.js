@@ -2,7 +2,7 @@
 const K = [ /* hour, sun/moon colour, sky, bounce, haze, mist colour, lamps, window glow, mist, exposure */
   [0, [.30, .40, .68], [.140, .190, .330], [.062, .078, .125], [.085, .120, .205], [.125, .165, .265], 1, 1, .34, 1.46],
   [4.6, [.28, .38, .64], [.145, .195, .330], [.066, .080, .122], [.100, .130, .215], [.145, .185, .280], 1, 1, .46, 1.42],
-  [6.1, [1.55, .74, .42], [.36, .34, .47], [.15, .12, .12], [.60, .43, .40], [.62, .50, .50], .72, .8, .80, .82],
+  [6.1, [1.85, 1.05, .62], [.48, .46, .58], [.22, .18, .17], [.64, .50, .46], [.66, .56, .55], .62, .72, .38, .94],
   [7.6, [2.55, 1.72, 1.06], [.52, .57, .70], [.27, .22, .17], [.70, .64, .60], [.78, .72, .68], .10, .22, .40, .68],
   [10, [3.05, 2.62, 2.02], [.60, .71, .90], [.37, .33, .24], [.60, .70, .82], [.8, .84, .88], 0, .08, .05, .62],
   [14, [3.15, 2.80, 2.24], [.60, .72, .92], [.38, .34, .25], [.58, .69, .83], [.8, .84, .88], 0, .08, .0, .61],
@@ -12,9 +12,11 @@ const K = [ /* hour, sun/moon colour, sky, bounce, haze, mist colour, lamps, win
   [21.2, [.31, .41, .69], [.148, .200, .345], [.064, .080, .130], [.090, .125, .215], [.135, .175, .275], 1, 1, .30, 1.44],
   [24, [.30, .40, .68], [.140, .190, .330], [.062, .078, .125], [.085, .120, .205], [.125, .165, .265], 1, 1, .34, 1.46]];
 const mix = (a, b, t) => a.map ? a.map((v, i) => v + (b[i] - v) * t) : a + (b - a) * t;
-export function skyAt(h) {
+export function skyAt(h, southwest = false) {
   h = ((h % 24) + 24) % 24; let i = 0; while (i < K.length - 2 && h >= K[i + 1][0]) i++; const a = K[i], b = K[i + 1], t = (h - a[0]) / (b[0] - a[0]), s = t * t * (3 - 2 * t); const v = a.map((x, k) => k ? mix(x, b[k], s) : h);
   const day = h > 5.35 && h < 19.35; let az, el; if (day) { const u = (h - 5.35) / 14; az = -1.75 + 2.72 * u; el = Math.max(.12, Math.sin(Math.PI * u) * 1.02); } else { az = -.95; el = .92; } /* azimuth from +z toward +x: the light always comes from the viewer's left or over his shoulder */
+  // This coast faces -x,+z. Bring the last light across the channel.
+  if (day && southwest) az = 1.75 - (1.75 + Math.PI/4) * (h - 5.35)/14;
   const c = Math.cos(el); return { hour: h, day, sun: [Math.sin(az) * c, Math.sin(el), Math.cos(az) * c], sunCol: v[1], sky: v[2], gnd: v[3], fog: v[4], mistCol: v[5], lamp: v[6], glow: v[7], mist: v[8], expo: v[9] };
 }
 export const SEASONS = ["spring", "summer", "autumn", "winter"];

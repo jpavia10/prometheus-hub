@@ -1,9 +1,10 @@
-# Fort 167 · Civic defenses and a playable raid proposal
+# Fort 167 · Civic defenses and Astra raid balance
+
+Joseph ruling 2026-12-31: Astra raid numbers are live in the ordinary game, not trial-only. Tuning remains provisional pending his play; he may change the numbers afterward. The developer tab copy remains only a save-isolation tool.
 
 Sebastian, integrate after #309 (which includes #308). Duet has 166 on an
 independent branch. Preserve both sets of shell files and advance the final
-stamp and cache together. Joseph's playtest and approval of raid numbers
-remain open.
+stamp and cache together. Joseph chose Astra over Neon on 2026-12-31; playtest tuning remains open.
 
 ## Two ways to play
 
@@ -11,8 +12,7 @@ remain open.
   close to each. The hall fires a single arrow, the keep splits a three-shot
   barrage across nearby invaders and the tower's frost attack briefly stuns.
   Unfinished buildings contribute neither fire nor score. Existing siege
-  machines still use their original supplies. The ordinary raid schedule,
-  size formula and developer visibility gate remain in place.
+  machines still use their original supplies. Ordinary raids now use Astra's defense/wealth size, cadence, story, first-raid and recovery rules; the exact defense rating remains developer-only.
 - Developer trial. Open `pillars/mythos/fort/?dev=1&raidTrial=1` in a fresh
   tab. Look for **Raid trial · tab copy**. The trial copies the two local
   town records into session storage once, with no sync key or cloud vault.
@@ -20,7 +20,7 @@ remain open.
   saves. As elsewhere in Fort, an ongoing battle does not persist on reload.
   Check Sky → Defense rating (Dev) or Alt+Shift+D to compare the numbers.
 
-## Proposed balance, open for review
+## Live balance, provisional tuning
 
 The first attack uses the existing timer or a 90-second muster when defense
 reaches 45, whichever comes first. Lord Joseph starts at 1. With no wealth
@@ -32,7 +32,7 @@ orange ring before impact. A wall offers no shelter from the blast.
 
 Losing the entire trained garrison, even in victory, earns 15 simulated
 minutes of respite. Pressure then recovers from half to full over 10 minutes.
-These are trial settings. Verify several attacks and the actual time needed
+These settings now run in ordinary play. Verify several attacks and the actual time needed
 to train replacements before recommending them for ordinary play.
 
 ## Evidence

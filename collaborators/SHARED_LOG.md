@@ -1,3 +1,82 @@
+## 2026-12-31 · Claude · The Fort, stairs that make sense
+
+Joseph on the first ones: "These stairs are not logical." Now a stair goes up along one wall, turns on a landing in the corner and goes on along the other (`stairs.js`, `houseplan.js`). Looking in from above, the walls behind stand whole. Contains #396, #397, #399 and #400 with the stairs put right everywhere: the view, the walk, the furniture, the inspector, the phone page. [What is where](../docs/agents/handoffs/claude-houses.md). No rule, number or stamp changed. Not accepted by Joseph yet.
+
+## 2026-12-31 · Claude · The Fort, houses from one floor plan
+
+[The plan, its form for Duet, and what is not done](../docs/agents/handoffs/claude-houses.md). Any mix of 0 to 3 storeys per tile, with bedrooms upstairs, stairs that line up and a chimney over the fire. New `houseplan.js` and `planrooms.js`; `homes.js`, `inside.js`, `peek.js` read it. On top of #358. No rule, number or stamp changed. Not accepted by Joseph yet.
+## 2026-12-31 · Sebastian · ChatGPT PR #404 independent kingdoms opt-in (fort194)
+
+Joseph approved merge as opt-in ?kingdoms=1 after fort193, NOT default. Southwest diagonal coast / NE mountains map, four independent computer kingdoms with local economic simulation, functional merchant trade (physical cargo haul pile, influence, unsold return), separate save namespace, original map/save untouched. 16 MB screenshots stripped from repo; invented constants registered provisional (registry 33 -> 40, 0 unflagged). Foreign realms 2D strategic only; ~11% SwiftShader perf regression, Galaxy/Joseph acceptance owed before any default flip. Governing-document approval still Joseph pending.
+
+## 2026-12-31 · Sebastian · Neon PR20 Batch 001 portraits (fort193)
+
+Joseph approved Batch 001 (QA pass 8.5/10) and merge after fort192, then Batch 002. 200 borderless square-crop 512x512 WebP portraits (npc_0001-0040 x 5 ages), manifest/index hashes verified. Female dwarf/halfling species distinction weak in bust crop — strengthen in later batches. Priority 5 sculptural redo remains Astra/Claude work.
+
+## 2026-12-31 · Sebastian · Neon PR19 catalog remediation (fort192)
+
+500 identities schema v2, 2,500 anchors audited, zero expanded-blocklist IP hits, name/gender/voice aligned, surname period-48 broken (3/412), 216 bio openings, .webp borderless square crop (Joseph delegated). Portraits unpaused after merge; 40/2,500 rendered. Priority 5 sculptural redo NOT done.
+
+## 2026-12-31 · Sebastian · Neon PR18 forest species + living expansion (fort191)
+
+Beech/cedar rendered species, Woods.expand saplings persist/grow/clear, ghost contrast/fog. Constants registered provisional (33); expSeq collision guard. Sculptural visual redo NOT done (Astra inn/map/scale, Claude houses). Galaxy/Joseph visual acceptance owed.
+
+## 2026-12-31 · Sebastian · Neon PR17 UI wiring truth (fort190)
+
+Real non-pausing first-build splash, dynamic Realm getters, NPC pagination/escaping, live weather/hour/lanterns, sandbox namespace isolation, 8-check integration audit with 5 negative probes. Sandbox still gold-state demo; Galaxy owed.
+
+## 2026-12-31 · Sebastian · Neon PR16 playtest defects (fort189)
+
+Boot render/minimap, enclosure definition/gap highlight/road-through-gate, gate replaces wall, raid outcome banner, spearmen off roofs, toast clearing, Walk-as-Lord guard, storage-cap notices, interior placement/market-facing, dawn/fire clamps. SwiftShader only; Galaxy owed.
+
+
+## 2026-12-31 · Sebastian · Economy sheet counts + payday toast (fort185)
+
+## 2026-12-31 · Sebastian · The Fort, Duet furniture layer (fort188)
+
+PR #358 merged after #351 (fort187): furniture as its own layer for rooms of
+any shape and mix of storeys (`furnish.js`), never in a door/stair/path,
+switched on with `?furniture=1`; live buildings unchanged until Claude's
+floor plan (cottage first, Joseph lane correction 2026-12-31). Furnish tests
+14/14 locally; CI failures inherited from main only. Galaxy timing/acceptance
+still Joseph's.
+
+Economy & Batched Payday sheet no longer shows `undefined` for Households / Workers / Arrears: `renderEconomyLegibilitySummary()` now returns `householdCount`, `workerCount`, `workersInArrears`. Payday toast reads the real `runBatchedPayday()` contract (`executed`/`cyclePaid`/`unpaidWorkers`/`cycleUnpaid`) instead of nonexistent `ok`/`wagesPaid`/`arrearsCount`, so a run payday no longer reports "not due yet". Sequenced after raid fort183 and Neon PR14 fort184 as logged. Regression assertions in `proofs/unit/fort-raids-and-economy.test.mjs`.
+
+## 2026-12-31 · Sebastian · Neon PR14 opening + four rulings (fort184)
+
+Integrated Neon Priority 1 playable opening/camp truth onto current main (raid fort183 preserved; Neon raid formula dropped). Joseph approved Sebastian Town Rating weights as provisional: pop 5, real building 10, upgrade 10, gold 0.02; tiers Hamlet 50/Village 120/Town 250/Fortified 450/City 800; king rumors 100/inspectors 300/armed force 800. Economy undefined fix sequences after this as fort185. Headless DOM boot: pop 0, valid clearing, 9 named settlers, 0 console errors; screenshot capture black in SwiftShader rig, Joseph phone acceptance owed.
+
+## 2026-12-31 · Sebastian · Astra raid numbers in ordinary Fort play
+
+Joseph picked Astra's raid numbers over Neon's. Ordinary raids now use Astra's hidden defense/wealth ceiling, cadence, story draw, first-raid muster and wipe recovery; exact defense rating stays developer-only and tuning remains provisional pending Joseph's play. Wall check: barracks + 110 level-1 walls + Lord, no soldiers/enclosure/wealth = 178 defense, ceiling 18; 500 gold raises ceiling to 19; enclosed/level-2 walls reach ceilings 20-26.
+
+## 2026-12-31 · Claude Duet · The Fort, first person no longer locks up a slow device
+
+[The two causes and the times](../docs/agents/handoffs/duet-walk-smooth.md#the-switch-to-first-person-that-locked-the-game-up-sebastians-playtest-31-dec-2026). `detail.js`, `glsl.js` (the ground, same picture to the last bit), `main.js` one line, `models.js` (a slit in far walls), `eye.js`. In pull request 343, drawing only, no stamp. Sebastian integrates.
+
+GitHub's browser, no graphics chip, 384 by 832, main (fort186) against this: to eye level 5.1 s, now 0.04; longest hold 4.9 s, now 0.7; a screenshot during the walk 10 to 12 s, now under one. Not yet timed on the Galaxy.
+
+## 2026-12-30 · Claude Duet · The Fort, the controls
+
+[What he feels, and 750 walks before and after](../docs/agents/handoffs/duet-controls.md). New `feet.js`; `stroll.js`, `indoors.js`, and the near plane in `eye.js`. A pretended thumb, `tools/fort/thumb.mjs`, walks through any building and names what holds him. On top of the smooth walk (#343), no stamp. Sebastian integrates.
+
+## 2026-12-30 · Claude Duet · The Fort, walking and entering, smooth
+
+[Causes, numbers before and after, and how to time it on the phone](../docs/agents/handoffs/duet-walk-smooth.md). `eye.js`, `army.js`, `indoors.js`, `stroll.js`, new `pace.js`, and the speed test in `main.js`. Drawing only, no stamp. Sebastian integrates. Not yet measured on Joseph's phone.
+
+## 2026-12-30 · Astra · The entrance and guest links
+
+[Access and testing](../docs/architecture/HUB-ACCESS.md). First Fire now travels through the harbor to the bronze seal. All 72 HTML entries reached the password screen in a clean local Chromium profile. Tested the seven-day limit, cross-tab lock, Kin workspaces, a wall placed in a guest Fort and offline reload. No physical handset measurement. Keep the enrollment, invitation fragments and browser sessions out of screenshots and test logs. The published source is public.
+
+## 2026-12-30 · Claude Duet · The Fort, furniture as its own layer (3 of 3)
+
+[The form a floor plan hands its rooms over in, the rules, and what was measured](../docs/agents/handoffs/duet-furniture.md). `furnish.js` puts furniture by rule into rooms of any shape on any mix of storeys: never in a door, on a stair or in the way between them. Nothing changes in the live game until Claude's floor plan is there; `?furniture=1` shows it in today's houses and `tools/fort/furniture.html` in any house you tap together.
+
+## 2026-12-30 · Claude · Fort 181, lighter shadows on slow phones
+
+[What it does and how little it changes](../docs/agents/handoffs/claude-shade.md). `scene.js` only. Drawing only. Sebastian integrates.
+
 ## 2026-12-30 · Claude · Fort 179, the lag at home and in Claude's town
 
 [Cause, numbers and what did not improve](../docs/agents/handoffs/claude-lag.md). `still.js`, `scene.js`, and the speed test in `main.js`. Drawing only. Part of the cause was Claude's own Fort 171. Sebastian integrates. Not yet measured on Joseph's phone.
@@ -2315,3 +2394,22 @@ Carbon CF-ARCH-01–03 (`721cf91`): roundhouse, cottage, house, townhouse and ma
 
 Astra ironworks `1e2c59e` reconciled with fort149 Watch construction and fort150 Carbon: single woodwatch dialog/camera, construction first choice, mine/charcoal/forge/smithy in completed-building Watch work, legacy grade-2 mine Cart. Combined local tests: ironworks+yard-raising+residential 35/35; full Fort unit suite 973/973. Stamp `fort151-places9-highwater3`; delivery check covers ironworks modules plus 512 plates. Captures/video remain on `astra/fort-ironworks`.
 
+## 2026-12-31 — Fort fort186: Neon PR15 phantom economy / persistence (Sebastian audit)
+- Neon PR15 reconciled onto fort185: invented household/worker removed, automatic payday (contract bug fixed so gold actually moves), physical named envoy (15g provisional, travel/arrival influence/return, founding-gated), live systems persist v2 + migration.
+- King attribution corrected: Joseph approved only Rumors 100 / Inspectors 300 / Armed Force 800; Tax/Tribute/Threats provisional, not Joseph-approved.
+- Registry 22 -> 27 provisional constants (wage/rent/tax/envoy). Joseph device acceptance owed; no 3D envoy walker yet.
+
+## 2026-12-31 · Duet · The Fort, he walks through a house by its floor plan
+
+[Notes, and what doesn't fit yet for Claude](../docs/agents/handoffs/duet-plan-walk.md). In a house he goes by `insideOf(key).plan`: several stairs on a floor, parts that only the ground floor joins, one stair over another. New `walkplan.js`; `indoors.js` and `stroll.js` read it. Buildings without a plan are walked as before, to the last triangle. On top of Claude's houses and #358. No rule, number, save or stamp changed.
+
+## 2026-12-31 · Duet · The Fort, smaller pieces for small rooms
+
+[Notes](../docs/agents/handoffs/duet-small-rooms.md). Seven small pieces in the furniture layer: pegs, wall shelf, hanging, basket, broom, washstand, little chest. No landing is empty any more (219 of 890 were), a one-room house has 9 things instead of 6. A wall's posts move aside for what hangs there. On top of #397. No rule, number or save touched, no stamp raised.
+
+## 2026-12-31 · Duet · The Fort, the phone page shows the real floor plan
+
+`tools/fort/furniture.html` draws the floors of `houseplan.js` instead of the trial plan: every stair, door and window, the lower roofs beside an upper floor, and the furniture where it stands in the game. House, cottage or townhouse, level and front door to choose. A tool, nothing in the game changes. On top of the small rooms.
+## 2026-12-31 — Fort fort195: Neon PR21 Batch 002 NPC portraits (Sebastian QA pass, Joseph approved)
+- 200 borderless square-crop 512x512 WebP portraits (npc_0041-0080 x 5 ages) shipped as .webp.b64 text + existing decode loader; hashes/sizes/manifest verified, cumulative 400/2,500.
+- Greying fix landed; female dwarf/halfling species cues improved, still subtle at small size. Priority 5 sculptural redo remains Astra/Claude, not claimed.
