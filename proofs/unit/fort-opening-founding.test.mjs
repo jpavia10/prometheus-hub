@@ -173,7 +173,7 @@ test("phone-first founding overlay and legacy archive notice render clean semant
   assert.ok(html.includes("Choose Camp Clearing"));
   assert.ok(html.includes("Valid Clearing"));
   assert.ok(html.includes("9 refugees"));
-  assert.ok(html.includes("Timber &amp; Poles Wagon"));
+  assert.ok(html.includes("Timber &amp; Sawn Wood Wagon"));
 
   const archive = archiveLegacyTown({ v: 1, name: "Old Frazier" });
   const noticeHtml = renderLegacyArchiveNoticeHTML(buildIncompatibilityNotice(archive));

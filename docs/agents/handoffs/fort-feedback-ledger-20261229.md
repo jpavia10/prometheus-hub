@@ -8,6 +8,64 @@ are preserved — not sanitized into vague suggestions, nothing silently omitted
 Status per item: outstanding / assigned / implemented / verified / owner-accepted.
 Implementation alone is NOT owner acceptance.
 
+## Joseph — Direct Galaxy feedback · 2027-01-01 09:24-09:27 PST · beams/planks before sawmill, wood math, opening refined wood
+
+- J-DIRECT verbatim: "I don't understand how beams and planks are being
+  created if the sawmill hasn't been constructed yet and there's a slow
+  trickle I confirmed it."
+- Screenshot 1 (Galaxy 09:24 PST): wood 218/3,600, about +74/min, timber 209,
+  beams 4, planks 4, firewood 26/960; lumber camp built, sawmill next at
+  380 wood / 40 stone (components timber171/beams95/planks114/stone40):
+  https://drive.google.com/file/d/1ZaR0ryc2yyBRkmByXQX6Q9eBvQmABYDv/view?usp=drivesdk
+- Screenshot 2: wood 273, timber 249, beams 12, planks 11, firewood 43.
+  Subtype sum read as 315 against the 273 headline:
+  https://drive.google.com/file/d/1_sa0eW5zb1awLm3oZEm1BemrbFo20z2C/view?usp=drivesdk
+- J-DIRECT direction (relayed): starting watch/setup, built lumber camp, ran
+  out of wood, could not build sawmill. Do not reduce building costs from
+  baseline; start with more refined wood vs timber.
+- Sebastian audit (separate from Joseph): CONFIRMED invisible production.
+  Realm.saw() converted logs to beams/planks abstractly every gain tick:
+  base 12/min with any folk and wood>=40, +10/min per lumber camp while
+  trades awake, +26/min per lumber camp in away simulation, capped at
+  beams 36% / planks 26% shares. Starting beams39/planks49 were exactly
+  camp (6/16) + lumber L1 (33/33) consumption, so screenshot beams4/planks4
+  and later 12/11 were newly created, not starting stock. The +74/min is the
+  displayed wood rate (lumber nominal 52/min before work/joy/spare gathering),
+  not beams/planks creation; wood total is logs+beams+planks only.
+- Sebastian audit, subtype math: accounting was internally correct, UI was
+  the bug. Wood = timber+beams+planks (249+12+11=272, headline 273 with
+  fractional rounding). Firewood is a separate ware with its own cap
+  (43/960) and is not counted in wood; listing it in the same grid implied
+  315. Same presentation pattern for stone/iron/gold extras.
+- Implemented fort217 (implemented, NOT owner-accepted; Joseph Galaxy
+  re-play decides): Realm.saw() creates nothing without a standing sawmill;
+  while Joseph is present only visible sawmill trade batches (fetched,
+  carried, laid by the door) make beams/planks; abstract conversion remains
+  only for away simulation with a sawmill standing. Store breakdown now
+  states the equation plainly ("249 timber + 12 beams + 11 planks = the 273
+  wood above. Firewood 43/960 is kept apart and not counted in wood."),
+  firewood labelled separate with dashed tile; stone/iron/gold extras get
+  the same kept-apart note.
+- Opening simulation at unchanged baseline costs: manifest was logs164/
+  beams39/planks49/stone74. Camp (logs10/beams6/planks16/stone8) + lumber L1
+  (logs154/beams33/planks33/stone26) consumed all wood and left stone40,
+  exactly sawmill stone, but sawmill L1 needs logs171/beams95/planks114 --
+  refined wood could only come from the invisible trickle, and conversion
+  ate the logs the sawmill also needed. Joseph ran out of wood.
+- Implemented provisional (flagged in provisional-config, NOT
+  Joseph-approved amounts): timber wagon beams39->134 (+95), planks49->163
+  (+114), capacity 252->461, logs164 unchanged. After camp+lumber exactly
+  beams95/planks114/stone40 remain for the sawmill; its logs171 are the
+  lumber camp first work (nominal 52 logs/min before work/joy/hauling).
+  Camp-raising plan duration 123.3s -> 134.2s with the heavier wagon.
+- Three homes after sawmill (house L1 x3): logs87/beams282/planks63/
+  stone180. Sawmill must saw 345 refined from 345 logs (batch 40 logs/24s,
+  nominal 100/min before pace/hauling); total lumber output needed across
+  sawmill+homes is 171+87+345=603 logs. Stone180 for three houses has no
+  starting source left (manifest stone exactly consumed by camp+lumber+
+  sawmill) -- quarry/loose-stone gap flagged, not changed here.
+- Tests: haul + stores-breakdown + opening-founding + camp-raising 47/47.
+
 ## Joseph — Direct Galaxy feedback · 2027-01-01 09:21 PST · arrival/camp 2.5/10
 
 - J-DIRECT rating: arrival/camp is now **2.5/10**, up from Joseph's

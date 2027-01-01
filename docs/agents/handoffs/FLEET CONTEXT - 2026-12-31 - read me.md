@@ -1,5 +1,23 @@
 # FLEET CONTEXT — 2026-12-31 — read me
 
+## JOSEPH DIRECT GALAXY FEEDBACK — 2027-01-01 09:24 PST — PRE-SAWMILL BEAMS/PLANKS, WOOD MATH, REFINED START (fort217)
+
+- J-DIRECT: beams/planks were being created before any sawmill, slow trickle
+  confirmed on Galaxy; then ran out of wood and could not build the sawmill.
+  Direction: do not reduce building costs; start with more refined wood vs
+  timber. Screenshots in ledger entry 2027-01-01 09:24-09:27 PST.
+- Sebastian confirmed invisible production in Realm.saw() (base 12/min +
+  lumber bonus, abstract log conversion). fort217 removes it: no sawmill, no
+  beams/planks creation; present = visible sawmill batches only; away =
+  sawmill-only simulation. Wood breakdown now shows the equation and labels
+  firewood separate/not counted (249+12+11=273 wood; firewood 43/960 apart).
+- Provisional manifest (flagged, amounts not Joseph-approved): timber wagon
+  beams134/planks163/logs164, capacity461. Camp+lumber leave exactly
+  sawmill beams95/planks114/stone40; sawmill logs171 from lumber camp.
+  Costs unchanged. Three-house stone180 gap flagged in ledger.
+- Status implemented fort217, NOT owner-accepted. Joseph Galaxy re-play
+  decides. Tests haul/stores/opening/camp-raising 47/47.
+
 ## JOSEPH DIRECT GALAXY FEEDBACK — 2027-01-01 09:21 PST — ARRIVAL/CAMP 2.5/10
 
 - J-DIRECT: arrival/camp now **2.5/10**, up from 0/10 on 2026-12-31.

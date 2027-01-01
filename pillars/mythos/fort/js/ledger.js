@@ -555,12 +555,17 @@ export function storeBreakdown(R, r, opts = {}) {
   const state = status === "full" ? " (full)" : status === "near" ? " (near cap)" : "";
   const summary = `${n.toLocaleString("en-US")} of ${c.toLocaleString("en-US")} ${r}${state}`;
   const items = [];
-  const pushItem = (key, amount, itemCap = 0, label = SUB_LABELS[key] || cap1(DISH_NAME[key] || CALL[key] || key)) => {
+  /* counts: does this line add into the headline total above? Firewood and the
+     other wares shown under a store are kept apart with their own caps and do
+     NOT add into it (Joseph, 1 Jan 2027: 249 timber + 12 beams + 11 planks
+     is the 273 wood; the 43 firewood beside them made it read as 315). */
+  const pushItem = (key, amount, itemCap = 0, label = SUB_LABELS[key] || cap1(DISH_NAME[key] || CALL[key] || key), counts = true) => {
     items.push({
       key,
       label,
       amount: Math.floor(amount || 0),
       cap: Math.floor(itemCap || 0),
+      counts,
       iconType: SHEET.includes(key) ? "sheet" : "svg",
     });
   };
@@ -570,15 +575,15 @@ export function storeBreakdown(R, r, opts = {}) {
     pushItem("logs", res.logs || 0);
     pushItem("beams", res.beams || 0);
     pushItem("planks", res.planks || 0);
-    pushItem("firewood", fw, fwCap);
-    for (const k of WOOD_EXTRA) if ((res[k] || 0) >= 1) pushItem(k, res[k], cap[k] || 0);
-    kinds = `${Math.floor(res.logs || 0).toLocaleString("en-US")} timber, ${Math.floor(res.beams || 0).toLocaleString("en-US")} beams, ${Math.floor(res.planks || 0).toLocaleString("en-US")} planks, ${fw.toLocaleString("en-US")} firewood${fwCap ? ` (of ${fwCap.toLocaleString("en-US")})` : ""}`;
+    pushItem("firewood", fw, fwCap, "Firewood (separate)", false);
+    for (const k of WOOD_EXTRA) if ((res[k] || 0) >= 1) pushItem(k, res[k], cap[k] || 0, undefined, false);
+    kinds = `${Math.floor(res.logs || 0).toLocaleString("en-US")} timber + ${Math.floor(res.beams || 0).toLocaleString("en-US")} beams + ${Math.floor(res.planks || 0).toLocaleString("en-US")} planks = the ${n.toLocaleString("en-US")} wood above. Firewood ${fw.toLocaleString("en-US")}${fwCap ? `/${fwCap.toLocaleString("en-US")}` : ""} is kept apart and not counted in wood.`;
   } else if (r === "stone") {
     pushItem("stone", res.stone || 0);
-    pushItem("ashlar", res.ashlar || 0, cap.ashlar || 0);
-    pushItem("brick", res.brick || 0, cap.brick || 0);
-    pushItem("lime", res.lime || 0, cap.lime || 0);
-    for (const k of STONE_EXTRA) if ((res[k] || 0) >= 1) pushItem(k, res[k], cap[k] || 0);
+    pushItem("ashlar", res.ashlar || 0, cap.ashlar || 0, undefined, false);
+    pushItem("brick", res.brick || 0, cap.brick || 0, undefined, false);
+    pushItem("lime", res.lime || 0, cap.lime || 0, undefined, false);
+    for (const k of STONE_EXTRA) if ((res[k] || 0) >= 1) pushItem(k, res[k], cap[k] || 0, undefined, false);
     const extras = items.filter((it) => it.key !== "stone" && it.amount >= 1).map((it) => `${it.amount.toLocaleString("en-US")} ${it.label.toLowerCase()}`);
     kinds = extras.length ? `${Math.floor(res.stone || 0).toLocaleString("en-US")} rough stone, ${extras.join(", ")}` : "";
   } else if (r === "food") {
@@ -591,20 +596,24 @@ export function storeBreakdown(R, r, opts = {}) {
     kinds = L.length ? L.join(", ") : "No food in the larder";
   } else if (r === "iron") {
     pushItem("iron", res.iron || 0);
-    pushItem("ore", res.ore || 0, cap.ore || 0);
-    pushItem("coal", res.coal || 0, cap.coal || 0);
-    pushItem("tools", res.tools || 0, cap.tools || 0);
-    for (const k of IRON_EXTRA) if ((res[k] || 0) >= 1) pushItem(k, res[k], cap[k] || 0);
+    pushItem("ore", res.ore || 0, cap.ore || 0, undefined, false);
+    pushItem("coal", res.coal || 0, cap.coal || 0, undefined, false);
+    pushItem("tools", res.tools || 0, cap.tools || 0, undefined, false);
+    for (const k of IRON_EXTRA) if ((res[k] || 0) >= 1) pushItem(k, res[k], cap[k] || 0, undefined, false);
     const extras = items.filter((it) => it.key !== "iron" && it.amount >= 1).map((it) => `${it.amount.toLocaleString("en-US")} ${it.label.toLowerCase()}`);
     kinds = extras.length ? `${Math.floor(res.iron || 0).toLocaleString("en-US")} iron bars, ${extras.join(", ")}` : "";
   } else if (r === "gold") {
     pushItem("gold", res.gold || 0);
-    pushItem("silver", res.silver || 0, cap.silver || 0);
-    pushItem("jewels", res.jewels || 0, cap.jewels || 0);
-    for (const k of GOLD_EXTRA) if ((res[k] || 0) >= 1) pushItem(k, res[k], cap[k] || 0);
+    pushItem("silver", res.silver || 0, cap.silver || 0, undefined, false);
+    pushItem("jewels", res.jewels || 0, cap.jewels || 0, undefined, false);
+    for (const k of GOLD_EXTRA) if ((res[k] || 0) >= 1) pushItem(k, res[k], cap[k] || 0, undefined, false);
     const extras = items.filter((it) => it.key !== "gold" && it.amount >= 1).map((it) => `${it.amount.toLocaleString("en-US")} ${it.label.toLowerCase()}`);
     kinds = extras.length ? `${Math.floor(res.gold || 0).toLocaleString("en-US")} gold coin, ${extras.join(", ")}` : "";
   }
+  const separate = items.filter((it) => !it.counts && it.amount >= 1);
+  const mathNote = r === "wood" ? kinds
+    : separate.length ? `The ${n.toLocaleString("en-US")} ${r} above is ${items.filter((it) => it.counts).map((it) => it.label.toLowerCase()).join(" + ") || r} only. ${separate.map((it) => it.label.replace(" (separate)", "")).join(", ")} ${separate.length === 1 ? "is" : "are"} kept apart with ${separate.length === 1 ? "its" : "their"} own store and not counted in ${r}.`
+    : "";
   const rate = storeRate(R, r);
   const rateClass = rateValue > 0.05 ? "up" : rateValue < -0.05 ? "down" : "flat";
   const L = R.books ? R.books.told(r) : [], m = R.books ? R.books.minutes() : 0;
@@ -653,10 +662,10 @@ export function storeBreakdown(R, r, opts = {}) {
     r, n, c, status, rate: displayRate, recent, advice,
     cw: capWaste.active ? [capWaste.headline, capWaste.detail] : null,
     wf: winterFood && winterFood.showInDropdown ? [winterFood.headline, winterFood.caravanLine] : null,
-    items: items.map((i) => [i.key, i.amount, i.cap]),
+    items: items.map((i) => [i.key, i.amount, i.cap, i.counts ? 1 : 0]), mathNote,
     locs: locations.map((l) => [l.key, l.amount, l.cap, l.detail]),
   });
-  return { resource: r, title, amount: n, cap: c, pct, status, summary, advice, kinds, rate, displayRate, rateValue, rateClass, displayRateClass, recent, recentMinutes: m, recentItems, items, locations, capWaste, winterFood, lines, text: lines.join("\n"), sig };
+  return { resource: r, title, amount: n, cap: c, pct, status, summary, advice, kinds, mathNote, rate, displayRate, rateValue, rateClass, displayRateClass, recent, recentMinutes: m, recentItems, items, locations, capWaste, winterFood, lines, text: lines.join("\n"), sig };
 }
 
 /* Crafted phone-first store breakdown DOM builder used by #store-pop in army.js */
@@ -673,7 +682,7 @@ export function renderStorePop(el, faces, info, { onOpenCarriers = null, carrier
 
   const itemsGrid = el("div", { class: "sp-grid", role: "list", "aria-label": `${info.title} breakdown` },
     ...info.items.map((it) =>
-      el("div", { class: `sp-item${it.amount === 0 ? " zero" : ""}`, role: "listitem", "data-good": it.key },
+      el("div", { class: `sp-item${it.amount === 0 ? " zero" : ""}${it.counts === false ? " separate" : ""}`, role: "listitem", "data-good": it.key },
         subResourceIcon(el, faces, it.key, "sp-ic"),
         el("div", { class: "sp-it-txt" },
           el("span", { class: "sp-it-lbl" }, it.label),
@@ -743,7 +752,8 @@ export function renderStorePop(el, faces, info, { onOpenCarriers = null, carrier
     el("em", {}, carrierSummary ? `${carrierSummary.label} ›` : "Inspect ›")
   ) : null;
   const tip = info.advice ? el("p", { class: "sp-alert-tip" }, info.advice) : null;
-  return [capBlock, wasteBlock, winterBlock, tip, itemsGrid, locBlock, recentBlock, treasuryBtn, carrierBtn].filter(Boolean);
+  const mathBlock = info.mathNote ? el("p", { class: "sp-math" }, info.mathNote) : null;
+  return [capBlock, wasteBlock, winterBlock, tip, itemsGrid, mathBlock, locBlock, recentBlock, treasuryBtn, carrierBtn].filter(Boolean);
 }
 
 /* and under it, across the page: whether it is full and what then, and the two or three reasons it has risen or fallen lately */

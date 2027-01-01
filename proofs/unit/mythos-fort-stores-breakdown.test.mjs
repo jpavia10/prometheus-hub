@@ -26,7 +26,7 @@ test("fort108: storeBreakdown covers wood (timber/beams/planks/firewood), food k
 
   const w = storeBreakdown(R, "wood");
   assert.match(w.summary, /1,420 of 1,680 wood \(near cap\)/);
-  assert.match(w.kinds, /800 timber, 320 beams, 300 planks, 95 firewood \(of 200\)/);
+  assert.match(w.kinds, /800 timber \+ 320 beams \+ 300 planks = the 1,420 wood above\. Firewood 95\/200 is kept apart and not counted in wood\./);
   assert.match(w.rate, /\+18 a minute/);
   assert.match(w.recent, /Last 5m: \+92 Lumber camp, −24 Builders/);
   assert.equal(w.lines.length, 4);
@@ -71,4 +71,20 @@ test("fort108: CSS and army.js wire multi-line hover tooltip and phone tap popov
   assert.match(army, /toggleStore\(r\)/);
   assert.match(army, /paintStorePop\(\)/);
   assert.match(army, /storeBreakdown\(R, r\)\.text/);
+});
+
+test("wood math reads plainly: firewood is separate and never added into the wood total (Joseph, 1 Jan 2027)", () => {
+  const R = mockRealm();
+  Object.assign(R.res, { wood: 273, logs: 249.4, beams: 12.3, planks: 11.3, firewood: 43 });
+  Object.assign(R.cap, { wood: 3600, firewood: 960 });
+  const w = storeBreakdown(R, "wood");
+  assert.equal(w.amount, 273);
+  assert.match(w.mathNote, /249 timber \+ 12 beams \+ 11 planks = the 273 wood above/);
+  assert.match(w.mathNote, /Firewood 43\/960 is kept apart and not counted in wood/);
+  const byKey = Object.fromEntries(w.items.map((i) => [i.key, i]));
+  assert.equal(byKey.logs.counts, true);
+  assert.equal(byKey.beams.counts, true);
+  assert.equal(byKey.planks.counts, true);
+  assert.equal(byKey.firewood.counts, false);
+  assert.match(byKey.firewood.label, /separate/);
 });

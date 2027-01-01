@@ -43,14 +43,21 @@ const REGISTRY = Object.freeze({
 
   "opening.wagon_templates": {
     value: Object.freeze([
-      Object.freeze({ kind: "timber_wagon", label: "Timber & Poles Wagon", presentationNote: "Placeholder wagon model — awaits Claude/Astra 3D wagon asset", capacity: 252, manifest: Object.freeze({ logs: 164, planks: 49, beams: 39 }) }),
+      /* Joseph, 1 Jan 2027: do not reduce building costs; start with more refined
+         wood vs timber. Exact arithmetic at baseline costs: camp (logs10/beams6/planks16)
+         + lumber camp L1 (logs154/beams33/planks33) consume logs164/beams39/planks49,
+         leaving beams95/planks114 -- precisely the sawmill L1 refined bill
+         (logs171/beams95/planks114, stone40; stone wagon leaves exactly 40 after
+         camp8+lumber26). The sawmill logs171 are the lumber camp first work.
+         PROVISIONAL amounts/capacity await Joseph playtest. */
+      Object.freeze({ kind: "timber_wagon", label: "Timber & Sawn Wood Wagon", presentationNote: "Placeholder wagon model — awaits Claude/Astra 3D wagon asset", capacity: 461, manifest: Object.freeze({ logs: 164, planks: 163, beams: 134 }) }),
       Object.freeze({ kind: "provision_wagon", label: "Provisions & Bedding Wagon", presentationNote: "Placeholder wagon model — awaits Claude/Astra 3D wagon asset", capacity: 140, manifest: Object.freeze({ food: 120, firewood: 20 }) }),
       Object.freeze({ kind: "stone_tool_wagon", label: "Stone & Tools Wagon", presentationNote: "Placeholder wagon model — awaits Claude/Astra 3D wagon asset", capacity: 120, manifest: Object.freeze({ stone: 74, iron: 12, gold: 25 }) }),
     ]),
     unit: "wagon_templates",
     section: "Section 3",
     status: PROVISIONAL_STATUS,
-    awaitsDecision: "First timber load covers camp + actual level-one lumber bill. Stone covers camp, lumber and sawmill. Joseph to playtest these loads and capacities.",
+    awaitsDecision: "Joseph 1 Jan 2027 directed more starting refined wood, costs unchanged: timber load covers camp + lumber L1 + sawmill L1 beams/planks exactly (beams134/planks163); sawmill logs171 come from lumber camp. Stone covers camp, lumber and sawmill exactly. Joseph to playtest loads, wagon capacity 461 and unloading pace.",
   },
   "opening.camp_cart": {
     /* Logs and beams are cart-only (Joseph hand caps). One handcart, slid on and off, never shouldered.
