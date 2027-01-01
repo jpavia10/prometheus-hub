@@ -112,7 +112,7 @@ export const GOALS = [
      tiles cost only wood (24 a tile), so four tiles laid while the lumber camp
      fells the sawmill logs earn the 180 stone three homes need. This goal must
      come before homes or Next pushes him into a wall with no explanation. */
-  { id: "quarry4", say: "Lay four tiles of quarry", n: 4, count: (h) => h.quarry || 0, gift: c(0, 20), visibleArrival: true, arrivalKind: "envoy_wagon" },
+  { id: "quarry4", say: "Lay a 4x4 quarry (16 tiles) — stone for homes and warehouse comes from here, not the wagons", n: 16, count: (h) => h.quarry || 0, gift: c(0, 20), visibleArrival: true, arrivalKind: "envoy_wagon" },
   { id: "homes", say: "Build three homes", n: 3, count: (h) => (h.house || 0) + (h.cottage || 0) + (h.townhouse || 0) + (h.roundhouse || 0) + (h.manor || 0), gift: c(35, 25), visibleArrival: true, arrivalKind: "envoy_wagon" },
   { id: "fields", say: "Sow eight fields", n: 8, count: (h) => (h.farm || 0) + (h.orchard || 0) + (h.pasture || 0), gift: c(0, 0, 70), visibleArrival: true, arrivalKind: "envoy_wagon" },
   { id: "granary", say: "Build a granary", ok: (h) => h.granary, gift: c(40, 20, 60), visibleArrival: true, arrivalKind: "envoy_wagon" },
@@ -654,6 +654,18 @@ export class Realm {
         now: 0, done: false, gift: c(0),
       };
     }
+    /* Joseph, 1 Jan 2027: the founding clothes and blankets cover about twelve people.
+       Past that, a shortage prompts the chain that replaces them: sheep on pasture,
+       wool to the weaver for cloth, cloth to the tailor for clothes and blankets. */
+    if (!this.free && (this.folk || 0) > 12) {
+      const home = this.homes && this.homes.totals ? this.homes.totals().have : {};
+      const spare = (this.res.clothes || 0) + (home.clothes || 0), blankets = (this.res.cloth || 0) + (home.blankets || 0);
+      const dressed = this.comforts ? this.comforts.dressed : this.folk;
+      if ((spare < this.folk * .5 || blankets < Math.max(4, this.folk * .34) || dressed < this.folk) && !(this.has && this.has.tailor && this.has.weaver && this.has.pasture)) {
+        const step = !(this.has && this.has.pasture) ? "lay pasture for sheep (wool)" : !(this.has && this.has.weaver) ? "build a weaver (wool and hemp into cloth)" : "build a tailor (cloth into clothes and blankets)";
+        return { id: "urgent_clothing", urgent: true, priority: 2.6, say: `Clothes and blankets are running short — ${step}`, reason: `${this.folk} people, ${Math.floor(spare)} spare clothes and ${Math.floor(blankets)} blankets' worth of cloth; winter needs both in every house.`, now: 0, done: false, gift: c(0) };
+      }
+    }
     if (!this.peace && (this.folk || 0) >= 12 && (this.mine ? this.mine().length : (this.army || 0)) === 0 && (this.siege || (this.raid && this.raid.at - this.t < 300))) {
       return { id: "urgent_defense", urgent: true, priority: 3, say: this.has && this.has.barracks ? "Train defenders before the raid arrives" : "Build a barracks and train defenders", reason: "No active garrison while raiders threaten the town.", now: 0, done: false, gift: c(0) };
     }
@@ -703,6 +715,15 @@ export class Realm {
       if (!this.has.sawmill && this.next <= 1) return this.goalNow({
         id: "saw", say: "Build a sawmill", ok: h => h.sawmill, gift: c(0)
       });
+      /* Joseph, 1 Jan 2027: the temporary stockpile is emptied into its proper
+         places — lumber camp, sawmill, three homes, granary, warehouse and
+         quarry — in whatever order he builds them, until nothing lies on the
+         ground. The stacks deplete piece by piece as goods are spent/carried
+         (camp-stock.js) and are carried into the first store (camp-moving.js);
+         this goal counts the six destinations so completion is visible. */
+      const dest = (h) => (h.lumber ? 1 : 0) + (h.sawmill ? 1 : 0) + (((h.house || 0) + (h.cottage || 0) + (h.townhouse || 0) + (h.roundhouse || 0) + (h.manor || 0)) >= 3 ? 1 : 0) + (h.granary ? 1 : 0) + (h.warehouse ? 1 : 0) + ((h.quarry || 0) >= 16 ? 1 : 0);
+      if (dest(this.has) < 6) return this.goalNow({ id: "stockpile", say: "Empty the temporary stockpile into its proper places — lumber camp, sawmill, three homes, granary, warehouse, quarry — nothing left on the ground", n: 6, count: dest, gift: c(0) });
+      if (!this.opening.journey.stockpileDone) { this.opening.journey.stockpileDone = 1; this.say("goal", { L: [{ id: "stockpile", say: "The temporary stockpile is empty — everything is in its proper place", now: 6, n: 6, done: true }] }); }
     }
     const late = (this.later || []).map((id) => GOALS.find((q) => q.id === id)).find((q) => q && !q.wait(this)), g = late || GOALS[this.next || 0];
     const urg = this.urgentGoal();

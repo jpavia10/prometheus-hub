@@ -82,7 +82,7 @@ export class HomeStores {
   }
 
   /* Ensure every active home has a record, pruning demolished ones */
-  sync(seedRatio = 0.5) {
+  sync(seedRatio = 0) { /* Joseph, 1 Jan 2027: a new house starts empty; clothes, blankets and the rest are carried in from the stockpile/stores by haul jobs, never seeded from thin air (legacy migration in restore() still seeds) */
     const homes = this.list();
     const keep = new Set();
     for (const b of homes) {
@@ -111,14 +111,14 @@ export class HomeStores {
 
   get(b) {
     if (!b || !isHome(b)) return null;
-    if (!this.byId.has(b.id)) this.sync(0.5);
+    if (!this.byId.has(b.id)) this.sync();
     return this.byId.get(b.id) || null;
   }
 
   /* Consume up to `amt` of good `g` from homes first (proportional across stocked homes) */
   consume(g, amt) {
     if (!(amt > 0) || !HOME_GOODS.includes(g)) return { taken: 0, remain: Math.max(0, amt || 0) };
-    const homes = this.sync(0.5);
+    const homes = this.sync();
     let total = 0;
     for (const b of homes) total += this.byId.get(b.id)[g] || 0;
     if (total <= 0.0001) return { taken: 0, remain: amt };
@@ -177,7 +177,7 @@ export class HomeStores {
   replenish() {
     const R = this.R, H = R.haul;
     if (!H || !H.loads) return 0;
-    const homes = this.sync(0.5);
+    const homes = this.sync();
     let queued = 0;
     for (const b of homes) {
       const key = "home:" + b.id;
@@ -225,7 +225,7 @@ export class HomeStores {
   /* Gentle household upkeep for inferred goods (water, tools, blankets) */
   pass(mins, elapsed=mins*60) {
     if (!(mins > 0)) return;
-    const homes = this.sync(0.5);
+    const homes = this.sync();
     if (!homes.length) return;
     const cold = this.R.chill > 0.15 ? 2 : 1;
     for (const b of homes) {
@@ -265,7 +265,7 @@ export class HomeStores {
 
   /* Aggregate totals across all homes for ledger summary */
   totals() {
-    const homes = this.sync(0.5);
+    const homes = this.sync();
     const have = {}, cap = {};
     for (const g of HOME_GOODS) { have[g] = 0; cap[g] = 0; }
     for (const b of homes) {
@@ -321,6 +321,6 @@ export class HomeStores {
       if(Number.isFinite(raw.crop)&&raw.crop>0&&raw.crop<DAY)st.crop=raw.crop;
       this.byId.set(id, st);
     }
-    this.sync(0.5);
+    this.sync();
   }
 }

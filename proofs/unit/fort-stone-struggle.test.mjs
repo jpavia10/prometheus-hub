@@ -13,8 +13,8 @@ test("fort218: quarry4 goal sits between lumber camp and homes, gift 80 stone", 
   assert.ok(ids.indexOf("wood") < ids.indexOf("quarry4"), "lumber first");
   assert.ok(ids.indexOf("quarry4") < ids.indexOf("homes"), "quarry before homes");
   const q = GOALS.find((g) => g.id === "quarry4");
-  assert.equal(q.n, 4);
-  assert.equal(q.count({ quarry: 4 }), 4);
+  assert.equal(q.n, 16) /* Joseph 1 Jan 2027: 4x4 quarry at least */;
+  assert.equal(q.count({ quarry: 16 }), 16);
   assert.equal(q.gift.stone, 80);
   const later = GOALS.find((g) => g.id === "stone");
   assert.equal(later.gift.stone, 80, "later 8-tile gift reduced from 280");
@@ -27,7 +27,7 @@ test("fort218: 180 stone for three homes reachable in <=10 sim-minutes, no start
   const perTile = MAKES.quarry.stone; /* 9.6/min nominal */
   const gift = GOALS.find((g) => g.id === "quarry4").gift.stone;
   /* even at half nominal crew efficiency, 4 tiles + gift cover 180 fast */
-  const minutesHalf = (180 - gift) / (4 * perTile * 0.5);
+  const minutesHalf = (180 - gift) / (16 * perTile * 0.5);
   assert.ok(minutesHalf <= 10, `180 stone in ${minutesHalf.toFixed(1)} min at half efficiency`);
   /* loose gathering alone stays a struggle: 2 spare folk after sawmill */
   const loosePerMin = 2 * getProvisional("opening.loose_stone_rate") * 4;
