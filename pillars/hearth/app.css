@@ -409,3 +409,22 @@ body[data-place] .place-item:hover b { color: var(--p-gold); }
 body[data-place] .h-room-card { transition: border-color .2s ease, transform .18s ease, box-shadow .2s ease; }
 body[data-place] .h-room-card:hover { border-color: rgba(244, 212, 148, .56); transform: translateY(-2px); box-shadow: 0 14px 26px -16px rgba(0, 0, 0, .85), 0 0 18px -10px rgba(255, 196, 120, .26); }
 @media (prefers-reduced-motion: reduce) { body[data-place] .place-card, body[data-place] .place-go, body[data-place] .place-also, body[data-place] .place-item .place-frame, body[data-place] .place-item b, body[data-place] .h-room-card { transition: none; } body[data-place] .place-go:hover, body[data-place] .place-also:hover, body[data-place] .place-item:hover .place-frame, body[data-place] .h-room-card:hover { transform: none; } }
+
+/* Hearth mobile framing, dock-clear shelf lift & touch craft (Cycle 89, 390x844 companion to Cycle 49) */
+@media (max-width: 620px) {
+  body[data-place] { --place-h: clamp(336px, 47svh, 400px); }
+  body[data-place].pk-v2 .shell > .hero { padding-bottom: 8px; }
+  body[data-place].pk-v2 .shell > .hero h1 { font-size: clamp(25px, 6.8vw, 31px); line-height: 1.08; }
+  body[data-place] .place-now { margin-bottom: 16px; }
+  body[data-place] .place-card { padding: 14px 15px 13px; border-radius: 16px; background: radial-gradient(125% 82% at 14% 0%, rgba(255, 188, 110, .19), transparent 62%), radial-gradient(90% 70% at 92% 100%, rgba(140, 182, 224, .09), transparent 64%), rgba(10, 17, 25, .82); }
+  body[data-place] .place-title { font-size: clamp(19px, 5.1vw, 22px); line-height: 1.2; margin: 4px 0 4px; }
+  body[data-place] .place-go, body[data-place] .place-also { min-height: 46px; }
+  body[data-place] .place-shelf > header { margin-bottom: 8px; }
+  body[data-place] .place-shelf h2 { font-size: 20px; line-height: 1.18; }
+  body[data-place] .place-shelf > header p { font-size: 13px; }
+  body[data-place] .place-row { gap: 11px; }
+  body[data-place] [data-shape="wide"] .place-row > li { width: 204px; }
+  body[data-place] .h-3d-btn { min-height: 44px; padding: 8px 12px; font-size: 13px; }
+  body[data-place] .h-desk .h-next-card { padding: 18px 15px 16px; }
+  body[data-place] .h-next-title { font-size: 22px; padding-right: 54px; }
+}
