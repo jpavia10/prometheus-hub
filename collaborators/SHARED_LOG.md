@@ -2,6 +2,10 @@
 
 Joseph approved merge queue. 200 portraits npc_0121-0160 magical peoples, avg 35.1KB max 43.5KB, cumulative 800/2500. Shipped b64 like prior batches. 428/trailer/sun-moon held for Duet.
 
+## 2026-12-31 · Claude · The Fort, small fixes from the feedback file (claude/fort-quick)
+
+Notices no longer flash between top and bottom on a phone. A site says "Stone on the way" or "Waits for a carrier" instead of "Waits for stone" when there is stone. Train soldiers from an empty army. Dismiss says what it does. The version stands on the save page. A quieter building grid. Joseph allowed it at 20:24.
+
 ## 2026-12-31 · Claude · The Fort, homes that stand on something (claude/fort-cottage)
 
 Joseph: "The cottage looks lazy like its all blocks on the bottom no timber or footings." Cottages, houses and townhouses now go up from a dug trench, field stones, hearth and paving, oak on the stones, sticks and clay, and one coat of thatch. New `js/cruck.js` and `js/thatch.js`. Level 1 wood: cottage 88 to 135, house 120 to 144, townhouse 200 to 275 (Joseph: "If its more resources and more realistic its ok to change all buildings"). Not accepted by him yet.

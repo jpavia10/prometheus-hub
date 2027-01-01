@@ -2606,3 +2606,27 @@ Attribution: **J-DIRECT** (typed in Claude's chat, about the cottage of #427 and
 - **Approved by this:** every building may be changed, and may cost more where more is in it. The cottage goes from 88 to 135 wood, the house from 120 to 144, the townhouse from 200 to 275 (level 1). Stone stays at 60, 60 and 70.
 - **Staging.** It is there and unchanged; the pictures he was sent were cropped to the house. Pictures of this kind show the staging ground from now on.
 - **Several buildings in parallel:** yes. First the camp (he rated camp building 0/10 the same evening), the lumber camp and the sawmill, the warehouse and the barracks.
+
+## Joseph direct — small fixes may be done by anybody; Claude owns the way in and the arrival (2026-12-31 20:24 and 20:37 PST, to Claude)
+
+Attribution: **J-DIRECT** (typed in Claude's chat).
+
+> I'm also authorizing you to fix any low-effort glitches or improvements left by me or Muse on the feedback file from playtest or any findings that we had.
+
+> So the sequence is you click play the fort, and then it does the loading screen that you see now, and then I want it to load like a thing that says like start new fort or load existing fort, basically, and then also maybe like a little settings thing that you can click into, and then say you click load existing fort, it has an option to skip through the cinematic, but it's still going to play it. I think either way we should play it every time, and then just have a skip, and then so you load into it from there, and it has you select where you want your camp to be, and then on a new load, the thing that's unique on there is then the animation of the people walking in and setting up the camp. The animation of walking in needs to be way better, and the camp building, I feel like you can do that. So why don't you own this whole thing? Duet is integrating the exact cinematic, so once that's done, it'll be easier for you.
+
+- **Ownership:** Claude owns the whole way in, from the loading screen to the finished camp. The film stays Duet's (#456).
+- **New order for a new fort:** loading screen, title page, film with Skip (every time, for a saved fort too), choosing the clearing with nobody there yet, then the people walk in, unload and set up the camp.
+
+Small fixes done (Claude, `claude/fort-quick`; **in a pull request; not merged, not live, not accepted by Joseph**):
+
+- **Flashing notification (severe, 20:09 and the "nine people" one): found and fixed.** A notice chose top or bottom by its own width, and its width changes with its place. On a phone it found room above when it was below and below when it was above, four times a second: 39 jumps in 40 looks in the test browser, 0 now. It lies over the bottom bar and no longer on the town's name.
+- **"Waits for stone" with a thousand stone in the store:** the sign now says what is true: "Stone on the way", "Stone being fetched", "Waits for a carrier", and "Waits for stone" only when there is none. The line under the stores adds how much has come ("3 of 26 there").
+- **Army with no soldiers was a dead end:** a button, Train soldiers, opens the barracks with its training; without a barracks it leads to building one. The same button stands in the full army panel.
+- **"Send home" dismissed soldiers for good:** it says Dismiss now, and that they would have to be trained anew.
+- **The version** (fort and its number) stands at the top of the page about the saved fort.
+- **The building grid** is half as strong where nothing is being placed.
+- **"First build · Simulation running"** and "Simulation continues uninterrupted" are gone from the popup for a first building.
+
+Looked at and already right in the current build: the Opening Goals panel goes when the camp is finished.
+
