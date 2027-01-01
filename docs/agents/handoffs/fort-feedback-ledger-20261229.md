@@ -2726,3 +2726,14 @@ Small fixes done (Claude, `claude/fort-quick`; **in a pull request; not merged, 
 - **"First build · Simulation running"** and "Simulation continues uninterrupted" are gone from the popup for a first building.
 
 Looked at and already right in the current build: the Opening Goals panel goes when the camp is finished.
+
+## Claude — houses in a row no longer look alike (2026-12-31 22:35 PST, claude/fort-rows)
+
+From the direction Joseph adopted at 21:28, number 29 (**J-DIRECT** there): "ten houses in a row must not look cookie-cutter identical; logical randomized roof/building variation within coherent architectural styles", kept across reloads, with working geometry and paths.
+
+- Every cottage, house and townhouse has one of five looks: new, old or mossy straw (red, brown or ochre tiles and slate from level 3), a roof 7 % flatter to 17 % steeper, thin or deep thatch, five washes on the walls, younger or older oak, other shutters. Three of the five have a second form of roof: the top of the gable leans in at one end or at both.
+- Which one follows from the tile the house stands on. Neighbours up to four tiles apart along or across a street always differ, and it is the same house after every reload and when it is made bigger. A house that is moved takes the look of its new place.
+- The same in all five: price, floor plan, doors, where he can walk, and the goods on the staging ground. A leaning roof has its own rafters and laths while it goes up.
+- Status: **in a pull request; not accepted by Joseph, not tried on his phone.** 18 houses in one picture take 33 draw calls instead of 21; the triangles are the same.
+- Not done: other buildings (the inn, the smithy and so on) still look alike, and he can't choose a look himself yet.
+
