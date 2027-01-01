@@ -194,7 +194,7 @@ export function createUnlockSplashController({ doc = document } = {}) {
     return host;
   }
 
-  function show({ id, title, detail, tag = "Unlocked · Simulation Running" } = {}) {
+  function show({ id, title, detail, tag = "Something new" } = {}) {
     if (id && shownIds.has(id)) return false;
     if (id) shownIds.add(id);
     const host = getHost();
@@ -339,8 +339,8 @@ export function installFortLiveUI({
       splash.show({
         id: `first_build_${type}`,
         title: `First ${pretty} Built`,
-        detail: `${pretty} now stands in your town.${unlockNote} Simulation continues uninterrupted.`,
-        tag: "First Build · Simulation Running",
+        detail: `It stands in your town now.${unlockNote}`,
+        tag: "The first of its kind",
       });
     }
     renderOpeningHud();
