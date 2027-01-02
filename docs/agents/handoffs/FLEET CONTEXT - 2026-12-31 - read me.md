@@ -1,3 +1,7 @@
+## LATEST — fort231 quick-win/reuse (2027-01-01, Sebastian, not owner-accepted)
+
+Astra owns orientation/organic roads/terrain/vegetation; no competing systems. Wagon dismantle HUD wired (Claude: dismantle animation yours), cloak/beard clearance, raid-trial floor tests fixed, registry/sack stale tests fixed. Living-tree reference: https://www.instagram.com/reel/DhllbOUxhk6/ Florasynth grown trees for Astra vegetation. Neon Batch013 final 100 next. Detail in ledger fort231 entry.
+
 ## J-DIRECT — selective reuse and dependency discipline (2027-01-01)
 
 Joseph explicitly approves extracting, adapting and building on useful existing code rather than importing entire applications. Optimize for Fort's actual needs; avoid unused capabilities, redundant engines, unnecessary dependencies and bloat. Apply across all systems, not just trees. Prefer small native adapters or offline asset generation, retain required license notices and provenance, measure shipped bytes, memory and frame performance, and remove unused imported components. Do not sacrifice useful quality merely to minimize bytes. This approves the reuse approach, not any untested library integration or visual acceptance.

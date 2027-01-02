@@ -1,3 +1,14 @@
+## 2027-01-01 — Sebastian · fort231 quick-win/reuse round (wagon dismantle HUD, cloak/beard, regression cleanup)
+
+Joseph direction (relayed): Astra owns building orientation, organic roads, terrain, vegetation — no competing rotation/road/terrain system from Sebastian. Sebastian: small fixes, wagon dismantle HUD coordinating Claude camp lane, regression failures without repeating fort222-225 cleanup, Lord Joseph cloak/beard, recover living-tree reference, reusable Claude components bounded audit, ledger maintained.
+
+- Wagon dismantle HUD wired: fort-live-ui.js renderOpeningHud now offers dismantle for spare secondary wagons at camp_complete (yield shown from provisional opening.wagon_dismantle_yield logs12/planks16/iron4, not Joseph-approved), Keep-the-wagons dismiss per session, toast + save on success. Wagon 1 caravan cart never offered. Claude camp lane: visual dismantling animation still yours; logic/HUD done.
+- Lord Joseph cloak/beard: cloak top ring radius .050 coincided with beard shell ~.0507 at y .80-.82 (surface intersection/z-fight); cloak top radius .062, top y .815->.806 in lord.js. Visual verify owed on Galaxy (code-read fix, not screenshot-verified).
+- Regressions: raid-trial 2 reds root-caused to fort220 first-raid floor (1500s + 90s muster = 1590); test updated to floor, no weakening, 9/9. Live-ui audit stale expectations fixed: provisional registry 46->47 (PR34 wagon yield), camp_sack 12->64 (fort227/228 sacks). first-light/opening-founding fail to load in sparse tree (missing tools/fort/inspect module) — sparse artifact, not a code regression; full-tree CI decides.
+- Living-tree reference recovered: Instagram reel https://www.instagram.com/reel/DhllbOUxhk6/ (@florasynth.treegenerator), tool https://florasynth.com, spec workspace/your_files/florasynth-grown-trees-spec.md (Joseph 2026-12-31 "Incorporate this", ledger piece 50). No Facebook version in records. Distinct from earlier Alan Wake 2 Living Forest reel (ledger #33, no URL recovered). Astra vegetation lane: grown-tree reference is yours to integrate.
+- Tests: live-ui + camp-raising + raid-trial + early-game-truth + settler-arrival 57/57.
+- Not owner-accepted; Joseph Galaxy close/reopen fort231 decides.
+
 ## 2027-01-01 — Sebastian · fort230 Neon PR32-35 merged (Batch012 2,400/2,500, identity hardening, camp truth, early-game truth)
 
 Joseph direction: integration and small fixes round, focus integration (cinematic parked, referral credits protected); Neon PR32-35 audited and merged sequentially by Sebastian. All four patch SHA-256 matched Neon handoffs; base d724cdbd (mid-fort229), applied clean onto fort229 tree except Batch012 library-index hunk, reconciled manually (batch-012 rendered/qa 200, total 5,013,636B).
