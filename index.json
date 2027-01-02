@@ -2,6 +2,20 @@
  "about": "Visual review sets (tools/review/shoot.py via .github/workflows/visual-review.yml). Newest first.",
  "sets": [
   {
+   "label": "duet-measure-walk-20270102-0938",
+   "repo": "jpavia10/prometheus-hub",
+   "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/53278552905",
+   "before": {
+    "ref": "main",
+    "commit": "707888b69f983dca95040ec52ca04ae526bcbec3"
+   },
+   "after": {
+    "ref": "duet/measure-walk",
+    "commit": "1f295675c48fda60ef61cad8aab425c1e28c97d1"
+   },
+   "taken": "2027-01-02T09:42:55Z"
+  },
+  {
    "label": "astra-fort240-hearthvale-arrival-20270102-0927",
    "repo": "jpavia10/prometheus-hub",
    "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/53277707425",
