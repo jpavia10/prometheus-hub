@@ -16,6 +16,7 @@ const clamp = (v, a, b) => v < a ? a : v > b ? b : v, fr = (v) => v - Math.floor
 /* what lies in the outer row of a staging ground, a step beyond its own tile */ const OUTER = ["rooftile", "lime", "gold"];
 const CLOTH = [[.16, .055, .035], [.045, .085, .13], [.20, .135, .045], [.075, .10, .045], [.12, .075, .04]];
 /* what the ground of a piece is made of, when there is no more to it than ground */
+import { surveyRoad } from "./roadwork.js";
 const GROUND = { farm: "earth", orchard: "earth", vineyard: "earth", pasture: "earth", garden: "earth", lavender: "earth", road: "earth", street: "stone", plaza: "stone", moat: "dug", quarry: "dug" };
 export class Sites {
   /* S scene, R realm, L land. sound(kind, k): a knock or a stone set down */
@@ -26,7 +27,7 @@ export class Sites {
   spec(b) { if (!b) return null; const f = b.foot || footFor(b.type, b.rotation || 0), x0 = b.x - (f ? f[0] : 0), y0 = b.y - (f ? f[1] : 0), face = f ? f[4] : b.rotation || 0; if (b.type === "tower") { /* a wall tower: its height comes from the walls beside it, so how it stands is asked of the picture (scene.js) */ const plan = f && f[5] || "c", K = coreOf(plan), q = { own: f ? [f[0], f[1]] : [0, 0], style: "tower", plan, face, level: b.level || 1, x0, y0 }, p = plan.split("/"), ox = x0 + p[0].length / 2, oz = y0 + p.length / 2, g = this.ground(q); q.core = this.S.standing([{ x: b.x, y: b.y, type: "tower", level: b.level || 1, foot: [0, 0, 1, 1, 0, "cdef"[K.up]] }]).map(([k, how, A, B]) => [k, how, [A[0] - ox, A[1] - g, A[2] - oz, A[3]], B]); return q; } if (homely(b.type) || f && f[5]) return { own: f ? [f[0], f[1]] : [0, 0], style: homely(b.type) ? lookName(b.type, b.x, b.y) : b.type, plan: f && f[5] || plainPlan(b.type), face, level: b.level || 1, x0, y0 }; const w = f ? f[2] : 1, d = f ? f[3] : 1, key = coreKey(b.type, !!b.foot) + ":" + (b.level || 1); const st = b.foot ? { yaw: face * Math.PI / 2, k: 1 } : this.S.poise(this.S.land.plots.find((p) => p.owner === "joseph"), b.type, b.x, b.y, b.rotation || 0); return { plan: Array(d).fill("1".repeat(w)).join("/"), face, level: b.level || 1, x0, y0, plain: { key, yaw: st.yaw, k: st.k } }; }
   /* a stretch of small pieces: how its tiles will stand when it is done, and how they stand now if anything does. Both are drawn just as the picture will draw them */
   stretch(w) {
-    const S = this.S, q = boxOf(w), p = q.plan.split("/"), ox = q.x0 + p[0].length / 2, oz = q.y0 + p.length / 2, g = this.ground(q), here = (t) => this.R.w.get(t.x, t.y), by = Object.values(this.R.works).filter((o) => o !== w && o.k === "lay").flatMap((o) => o.tiles).filter((t) => t.x > q.x0 - 9 && t.y > q.y0 - 9 && t.x < q.x0 + 17 && t.y < q.y0 + 17).map((t) => ({ x: t.x, y: t.y, ...shows([...here(t).filter((b) => !t.was.some((o) => o.id === b.id)), ...t.up]) })), look = (T, more) => { const list = S.standing(T, more).map(([k, how, A, B]) => [k, how, [A[0] - ox, A[1] - g, A[2] - oz, A[3]], B]), soil = T.filter((t) => GROUND[t.type]).map((t) => [t.x + .5 - ox, this.L.heightAt(t.x + .5, t.y + .5) - g, t.y + .5 - oz, GROUND[t.type]]); return { ...q, level: Math.max(1, ...T.map((t) => t.level || 1)), plain: { list, soil } }; };
+    const S = this.S, q = boxOf(w), p = q.plan.split("/"), ox = q.x0 + p[0].length / 2, oz = q.y0 + p.length / 2, g = this.ground(q), here = (t) => this.R.w.get(t.x, t.y), by = Object.values(this.R.works).filter((o) => o !== w && o.k === "lay").flatMap((o) => o.tiles).filter((t) => t.x > q.x0 - 9 && t.y > q.y0 - 9 && t.x < q.x0 + 17 && t.y < q.y0 + 17).map((t) => ({ x: t.x, y: t.y, ...shows([...here(t).filter((b) => !t.was.some((o) => o.id === b.id)), ...t.up]) })), look = (T, more) => { const list = S.standing(T, more).map(([k, how, A, B]) => [k, how, [A[0] - ox, A[1] - g, A[2] - oz, A[3]], B]), soil = T.filter((t) => GROUND[t.type]).map((t) => [t.x + .5 - ox, this.L.heightAt(t.x + .5, t.y + .5) - g, t.y + .5 - oz, GROUND[t.type]]); return { ...q, level: Math.max(1, ...T.map((t) => t.level || 1)), plain: { list, soil, road: !list.length && surveyRoad(T,this.L,ox,oz,g) } }; };
     const now = w.tiles.map((t) => ({ x: t.x, y: t.y, ...shows([...here(t).filter((b) => !t.was.some((o) => o.id === b.id)), ...t.up]) })), was = w.tiles.map((t) => ({ x: t.x, y: t.y, ...shows(here(t)) })), old = was.some((t) => t.type && !TYPES[t.type].flora); return { now: w.k === "lay" ? look(now, by) : null, was: old || w.k === "pull" ? look(was) : null, old };
   }
   ground(q) { const L = this.L, p = q.plan.split("/"), w = p[0].length, d = p.length; let g = -9; for (const [u, v] of [[0, 0], [1, 0], [0, 1], [1, 1], [.5, .5]]) g = Math.max(g, L.heightAt(q.x0 + .2 + u * (w - .4), q.y0 + .2 + v * (d - .4))); return g; }
@@ -68,7 +69,10 @@ export class Sites {
   }
   /* is it trodden bare there: where the stacks lie, and a step round what is going up. No grass grows through either (scene.js, tufts) */
   bare(x, z) {
-    for (const [id, j] of this.jobs) { const q = j.job && j.job.box; if (q && !j.tiles) { const p = q.plan.split("/"); if (x > q.x0 - .22 && x < q.x0 + p[0].length + .22 && z > q.y0 - .22 && z < q.y0 + p.length + .22) return true; } const g = this.grounds && this.grounds.get(id); if (!g) continue; const [X, Z, a, b] = g.at, dx = x - X, dz = z - Z, u = b * dx - a * dz, v = a * dx + b * dz; if (Math.abs(u) < .80 && v > -.78 && v < .98) return true; }
+    for (const [id, j] of this.jobs) {
+      const q = j.job && j.job.box;
+      if(q && j.roadRows?.[Math.floor(z)-q.y0]?.[Math.floor(x)-q.x0]==="1")return true;
+      if (q && !j.tiles) { const p = q.plan.split("/"); if (x > q.x0 - .22 && x < q.x0 + p[0].length + .22 && z > q.y0 - .22 && z < q.y0 + p.length + .22) return true; } const g = this.grounds && this.grounds.get(id); if (!g) continue; const [X, Z, a, b] = g.at, dx = x - X, dz = z - Z, u = b * dx - a * dz, v = a * dx + b * dz; if (Math.abs(u) < .80 && v > -.78 && v < .98) return true; }
     return false;
   }
   /* where the stacks of a site lie, how much lower or higher that is than the building, and which tiles round it are roads: nothing is set up on those */
@@ -78,6 +82,8 @@ export class Sites {
   /* walls, fields, lamps: the stretch marked out as it will be, and then laid piece by piece like any building */
   lays(id, w, b, sig, yard) {
     const S = this.S, { now, was, old } = this.stretch(w), free = (x, y) => bare(this.L.name(x, y)), j = { id, w, b, sig, job: null, meshes: [], days: null, born: S.time, n: ++this.n, ask: [yard(now), yard(was), w.T, free], tiles: w.tiles, hide: old };
+    // The mask leaves gardens in the inside of a bend untouched.
+    if(now?.plain.road)j.roadRows=now.plan.split("/");
     if (now) { const p = now.plan.split("/"), B = placed(new Mesh(0), now.plain.list); if (B.idx.length) { const c = toGeometry(B); c.setAttribute("iA", new THREE.InstancedBufferAttribute(new Float32Array([now.x0 + p[0].length / 2, this.ground(now), now.y0 + p.length / 2, 0]), 4)); c.setAttribute("iB", new THREE.InstancedBufferAttribute(new Float32Array([0, .4, 0, 1]), 4)); c.instanceCount = 1; const m = new THREE.Mesh(c, S.M.plan); m.frustumCulled = false; m.matrixAutoUpdate = false; m.renderOrder = 30; S.main.add(m); j.plan = m; } }
     return this.count(j);
   }

@@ -283,7 +283,7 @@ var SHELL = [
   "./pillars/mythos/fort/js/provisional-config.js", "./pillars/mythos/fort/js/routes.js", "./pillars/mythos/fort/js/traffic.js",
   "./pillars/mythos/fort/js/army.js", "./pillars/mythos/fort/js/crowd.js", "./pillars/mythos/fort/js/camp.js",
   "./pillars/mythos/fort/js/carry.js", "./pillars/mythos/fort/js/cloud.js", "./pillars/mythos/fort/js/plan.js",
-  "./pillars/mythos/fort/js/homes.js", "./pillars/mythos/fort/js/sizing.js", "./pillars/mythos/fort/js/site.js",
+  "./pillars/mythos/fort/js/homes.js", "./pillars/mythos/fort/js/sizing.js", "./pillars/mythos/fort/js/site.js", "./pillars/mythos/fort/js/roadwork.js",
   "./pillars/mythos/fort/js/sitekit.js", "./pillars/mythos/fort/js/gangs.js", "./pillars/mythos/fort/js/cruck.js",
   "./pillars/mythos/fort/js/front-door.js", "./pillars/mythos/fort/js/made.js", "./pillars/mythos/fort/js/thatch.js",
   "./pillars/mythos/fort/js/crafted.js", "./pillars/mythos/fort/js/villagers.js", "./pillars/mythos/fort/js/townsfolk.js",

@@ -98,6 +98,12 @@ export const SITE_VERT = OBJ_VERT.replace("in vec4 iA;", "in vec4 aT; in vec4 aP
         float height=(.082-pv.y)*(1.-hoist)+.066*(hoist-seat);
         p+=freeEnd*(o*away+vec3(0.,height+.122*ko,0.));
       }
+      // Spread earth from the back of the strip at ground level.
+      else if(how==14){
+        float d=dot(q,o);
+        p+=o*(.10-d)*r;
+        p.y+=arc*.008;
+      }
       /* a forkful of wet earth: it falls, and flattens */
       else if(how==10){ p.y=pv.y+q.y*(1.+.55*r)+r*.10; p.xz=pv.xz+q.xz*(1.-.35*r); }
       /* a stick threaded in from one end and pushed down on the one below */
@@ -110,7 +116,17 @@ export const SITE_FRAG = (v) => v.replace("in vec4 vC; flat in vec3 vM;", "in ve
     else wet=1.-smoothstep(.0,.05,since+.02*(h21(floor(vLoc*40.))-.5));
     float x=clamp(vLoc.x+.5,0.,1.), sw=clamp((since-.055)/.065,0.,1.)*1.25, str=texture(tNoise,vec2(vLoc.y*2.3+vSeed,vLoc.x*.35)).r; lime=how>9.5?smoothstep(.0,.16,sw-.6*str):smoothstep(-.02,.05,sw-x*.8-str*.32); if(vJob.w<=0.) { lime=1.; wet=0.; } } }`).replace("/*SITE*/", `
   if(vJob.x>5.5&&vJob.x<6.5||vJob.x>9.5&&vJob.x<10.5){ vec3 al=vec3(vN.z,0.,-vN.x); N=normalize(N+(al*dab.x+vec3(0.,dab.y,0.))*.9); c*=mix(vec3(.60,.43,.285)*(.86+.28*texture(tNoise,vLoc*1.9).a),vec3(1.),lime); c*=mix(1.,.56,wet*(1.-lime)); spec+=wet*(1.-lime)*.10*pow(max(dot(N,normalize(uSun+uViewDir)),0.),12.); }
-  else if(m==6) c*=mix(vec3(1.),vec3(1.72,1.74,1.46),vJob.w);`);
+  else if(m==6) c*=mix(vec3(1.),vec3(1.72,1.74,1.46),vJob.w);
+  // Match surf 11 in the terrain shader. Both use the same world-space
+  // cobbles, so the last course lines up when the temporary mesh leaves.
+  else if(m==26 && uPhoto>.5){
+    vec3 uv=vec3(vW.xz*1.95,14.);
+    vec3 slab=lin(texture(tPh,uv).rgb);
+    vec2 relief=texture(tRl,uv).rg*2.-1.;
+    N=normalize(N+vec3(relief.x,0.,-relief.y)*1.2);
+    c=mix(vec3(dot(slab,vec3(.33))),slab,.50)*vec3(.98,.97,.97)*1.12;
+    c*=(.76+.48*texture(tNoise,vW.xz*.47).g)*(.99+.50*vC.r);
+  }`);
 /* put before either of the two, for the map of shadows */
 export const CAST = "#define CAST\n";
 export const OBJ_DEPTH = /* glsl */`in float vCut, vY; in vec3 vW; out vec4 o; void main(){ bool neat=vCut>400.&&vCut<900.; if(vY>(neat?vCut-500.:vCut)&&(!neat||cutHere(vW.xz,vY))) discard; o=vec4(1.); }`;
