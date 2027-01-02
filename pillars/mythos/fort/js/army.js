@@ -285,7 +285,7 @@ export class Command {
     for (const r of RES) {
       const s = this.cell[r], t = f(res[r]);
       if (s.t !== t) { s.t = t; s.querySelector("b").textContent = t; }
-      const tip = camp ? camp.label + " · " + t + " " + r : storeBreakdown(R,r).text;
+      const tip = camp ? camp.label + " · " + t + " " + r : storeBreakdown(R, r).text;
       if (s.c !== tip) { s.c = tip; s.dataset.tip = tip; s.setAttribute("aria-label",tip.replace(/\n/g,". ")); }
       s.classList.toggle("near",!camp && res[r] >= R.cap[r] * .8 && res[r] < R.cap[r]);
       s.classList.toggle("full",!camp && res[r] >= R.cap[r]);
