@@ -1,3 +1,13 @@
+## 2027-01-01 — Sebastian · fort232 Neon PR36-38 merged (Batch013 final, 2,500/2,500, pool 500, round-2 truth)
+
+Joseph approved processing the fresh fort231 clone and merging Neon PR36-38. All three patch SHA-256 matched Neon handoffs (PR36 0befeb1c, PR37 321aabc1, PR38 v2 1352fcf3), git apply --check clean on fort231 72552c6, applied sequentially.
+
+- PR36 Batch013 FINAL npc_0481-0500: 20 identities x 5 = 100 borderless 512x512 WebP .webp.b64, total 2,795,386B avg 27,954, all <=45,000, manifest size+SHA 100/100, zero duplicate hashes, contact sheet visually PASS (dark calm, five-stage continuity, species readable; female dwarf npc_0487 somewhat human-looking, braided/stockier). Cumulative portraits 2,500/2,500, catalog complete at npc_0500 — no further batches unless Joseph extends.
+- PR37 pool 440->480 (Batch012 joins), extended at integration to 500 with Batch013 identities + RENDERED_NPC_META 481-500 from manifest gender/species/trade; portrait-age tests updated 480->500.
+- PR38 round-2 truth v2 (rebased fort231): urgent_defense outranks urgent_clothing, raid.said reset on peace/reschedule, carrier/stockpile transport visibility, progression veil thresholds flagged provisional (progression.veil_lift_folk, progression.early_clothing_folk, not Joseph-approved).
+- Tests Sebastian rerun: pr36 + portrait-age + pr38 + live-ui-and-audit + objectives-agri-walls 31/31 (kit/vendor sparse-added).
+- Stamp/cache fort231->fort232. Not owner-accepted; Joseph Galaxy close/reopen decides. Astra PR #476 rebase onto fort232, terrain still not approved. Claude: camp dismantle animation + non-overlap visual. Neon next: engineering round 3 / 3D character framework prototype; portrait catalog done.
+
 ## 2027-01-01 — Sebastian · fort231 quick-win/reuse round (wagon dismantle HUD, cloak/beard, regression cleanup)
 
 Joseph direction (relayed): Astra owns building orientation, organic roads, terrain, vegetation — no competing rotation/road/terrain system from Sebastian. Sebastian: small fixes, wagon dismantle HUD coordinating Claude camp lane, regression failures without repeating fort222-225 cleanup, Lord Joseph cloak/beard, recover living-tree reference, reusable Claude components bounded audit, ledger maintained.

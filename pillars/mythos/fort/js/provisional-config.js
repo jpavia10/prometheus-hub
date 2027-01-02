@@ -211,6 +211,20 @@ const REGISTRY = Object.freeze({
     status: PROVISIONAL_STATUS,
     awaitsDecision: "Joseph ruling: completely hidden vs next-horizon hint vs silhouette/teaser",
   },
+  "progression.veil_lift_folk": {
+    value: 25,
+    unit: "people",
+    section: "Section 15",
+    status: PROVISIONAL_STATUS,
+    awaitsDecision: "Joseph playtest lock on town population threshold that lifts the build-menu progression veil (if no townhall yet)",
+  },
+  "progression.early_clothing_folk": {
+    value: 12,
+    unit: "people",
+    section: "Section 15",
+    status: PROVISIONAL_STATUS,
+    awaitsDecision: "Joseph playtest lock on population threshold (>12) that unveils pasture/weaver/tailor while town is still veiled",
+  },
 
   /* Section 8 — Raids, Garrison & Celestial Judgment */
   "raids.garrison_defense_weight": {

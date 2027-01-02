@@ -1,220 +1,224 @@
 {
- "schemaVersion": 2,
- "styleBibleVersion": "2.0",
- "totalIdentities": 500,
- "stagesPerIdentity": 5,
- "totalPortraitSlots": 2500,
- "batchCount": 13,
- "argusPlatesUntouched": 512,
- "styleProofGate": {
-  "identityId": "npc_0001",
-  "name": "Alden of Ashbrook",
-  "status": "style_proof_approved_by_joseph_20261231"
- },
- "batches": [
-  {
-   "batchId": "batch-001",
-   "manifestFile": "npc-batch-001-manifest.json",
-   "idRange": [
-    "npc_0001",
-    "npc_0040"
-   ],
-   "identityCount": 40,
-   "portraitSlots": 200,
-   "renderedSlots": 200,
-   "qaPassedSlots": 200,
-   "totalRenderedBytes": 6937166,
-   "status": "rendered_qa_passed"
-  },
-  {
-   "batchId": "batch-002",
-   "manifestFile": "npc-batch-002-manifest.json",
-   "idRange": [
-    "npc_0041",
-    "npc_0080"
-   ],
-   "identityCount": 40,
-   "portraitSlots": 200,
-   "renderedSlots": 200,
-   "qaPassedSlots": 200,
-   "totalRenderedBytes": 6968192,
-   "status": "rendered_qa_passed"
-  },
-  {
-   "batchId": "batch-003",
-   "manifestFile": "npc-batch-003-manifest.json",
-   "idRange": [
-    "npc_0081",
-    "npc_0120"
-   ],
-   "identityCount": 40,
-   "portraitSlots": 200,
-   "renderedSlots": 200,
-   "qaPassedSlots": 200,
-   "totalRenderedBytes": 7804182,
-   "status": "rendered_qa_passed"
-  },
-  {
-   "batchId": "batch-004",
-   "manifestFile": "npc-batch-004-manifest.json",
-   "idRange": [
-    "npc_0121",
-    "npc_0160"
-   ],
-   "identityCount": 40,
-   "portraitSlots": 200,
-   "renderedSlots": 200,
-   "qaPassedSlots": 200,
-   "totalRenderedBytes": 7049426,
-   "status": "rendered_qa_passed"
-  },
-  {
-   "batchId": "batch-005",
-   "manifestFile": "npc-batch-005-manifest.json",
-   "idRange": [
-    "npc_0161",
-    "npc_0200"
-   ],
-   "identityCount": 40,
-   "portraitSlots": 200,
-   "renderedSlots": 200,
-   "qaPassedSlots": 200,
-   "totalRenderedBytes": 6541688,
-   "status": "rendered_qa_passed"
-  },
-  {
-   "batchId": "batch-006",
-   "manifestFile": "npc-batch-006-manifest.json",
-   "idRange": [
-    "npc_0201",
-    "npc_0240"
-   ],
-   "identityCount": 40,
-   "portraitSlots": 200,
-   "renderedSlots": 200,
-   "qaPassedSlots": 200,
-   "totalRenderedBytes": 6902254,
-   "status": "rendered_qa_passed"
-  },
-  {
-   "batchId": "batch-007",
-   "manifestFile": "npc-batch-007-manifest.json",
-   "idRange": [
-    "npc_0241",
-    "npc_0280"
-   ],
-   "identityCount": 40,
-   "portraitSlots": 200,
-   "renderedSlots": 200,
-   "qaPassedSlots": 200,
-   "totalRenderedBytes": 6884960,
-   "status": "rendered_qa_passed"
-  },
-  {
-   "batchId": "batch-008",
-   "manifestFile": "npc-batch-008-manifest.json",
-   "idRange": [
-    "npc_0281",
-    "npc_0320"
-   ],
-   "identityCount": 40,
-   "portraitSlots": 200,
-   "renderedSlots": 200,
-   "qaPassedSlots": 200,
-   "totalRenderedBytes": 6662268,
-   "status": "rendered_qa_passed"
-  },
-  {
-   "batchId": "batch-009",
-   "manifestFile": "npc-batch-009-manifest.json",
-   "idRange": [
-    "npc_0321",
-    "npc_0360"
-   ],
-   "identityCount": 40,
-   "portraitSlots": 200,
-   "renderedSlots": 200,
-   "qaPassedSlots": 200,
-   "totalRenderedBytes": 6915894,
-   "status": "rendered_qa_passed"
-  },
-  {
-   "batchId": "batch-010",
-   "manifestFile": "npc-batch-010-manifest.json",
-   "idRange": [
-    "npc_0361",
-    "npc_0400"
-   ],
-   "identityCount": 40,
-   "portraitSlots": 200,
-   "renderedSlots": 200,
-   "qaPassedSlots": 200,
-   "totalRenderedBytes": 7094266,
-   "status": "rendered_qa_passed"
-  },
-  {
-   "batchId": "batch-011",
-   "manifestFile": "npc-batch-011-manifest.json",
-   "idRange": [
-    "npc_0401",
-    "npc_0440"
-   ],
-   "identityCount": 40,
-   "portraitSlots": 200,
-   "renderedSlots": 200,
-   "qaPassedSlots": 200,
-   "totalRenderedBytes": 5625692,
-   "status": "rendered_qa_passed"
-  },
-  {
-   "batchId": "batch-012",
-   "manifestFile": "npc-batch-012-manifest.json",
-   "idRange": [
-    "npc_0441",
-    "npc_0480"
-   ],
-   "identityCount": 40,
-   "portraitSlots": 200,
-   "renderedSlots": 200,
-   "qaPassedSlots": 200,
-   "totalRenderedBytes": 5013636,
-   "status": "rendered_qa_passed"
-  },
-  {
-   "batchId": "batch-013",
-   "manifestFile": "npc-batch-013-manifest.json",
-   "idRange": [
-    "npc_0481",
-    "npc_0500"
-   ],
-   "identityCount": 20,
-   "portraitSlots": 100
-  }
- ],
- "framingRule": "borderless_square_crop",
- "framingDecisionNote": "Borderless 512x512 square WebP crop is the official framing ruling (Sebastian recommendation, Joseph delegated 2026-12-31). Alden's approved framed sheet remains the painterly style reference; all sliced portrait assets are borderless square crops with recorded cropBox, dimensions, sha256, and QA status.",
- "tombstones": [],
- "portraitBudget": {
-  "format": "webp",
-  "widthPx": 512,
-  "heightPx": 512,
-  "framingRule": "borderless_square_crop",
-  "targetMaxBytesPerPortrait": 45000,
+  "schemaVersion": 2,
+  "styleBibleVersion": "2.0",
+  "totalIdentities": 500,
+  "stagesPerIdentity": 5,
   "totalPortraitSlots": 2500,
-  "maxTotalBytes": 112500000
- },
- "framingRuling": "borderless_square_crop (Sebastian recommendation, Joseph delegated 2026-12-31)",
- "speciesRosterVersion": "pr23_magical_10_species",
- "speciesDistribution": {
-  "human": 90,
-  "dwarf": 44,
-  "elf": 43,
-  "halfling": 43,
-  "cinderkin": 48,
-  "aetherborn": 46,
-  "duskkin": 48,
-  "ashkin": 46,
-  "tuskkin": 46,
-  "tidekin": 46
- }
+  "batchCount": 13,
+  "argusPlatesUntouched": 512,
+  "styleProofGate": {
+    "identityId": "npc_0001",
+    "name": "Alden of Ashbrook",
+    "status": "style_proof_approved_by_joseph_20261231"
+  },
+  "batches": [
+    {
+      "batchId": "batch-001",
+      "manifestFile": "npc-batch-001-manifest.json",
+      "idRange": [
+        "npc_0001",
+        "npc_0040"
+      ],
+      "identityCount": 40,
+      "portraitSlots": 200,
+      "renderedSlots": 200,
+      "qaPassedSlots": 200,
+      "totalRenderedBytes": 6937166,
+      "status": "rendered_qa_passed"
+    },
+    {
+      "batchId": "batch-002",
+      "manifestFile": "npc-batch-002-manifest.json",
+      "idRange": [
+        "npc_0041",
+        "npc_0080"
+      ],
+      "identityCount": 40,
+      "portraitSlots": 200,
+      "renderedSlots": 200,
+      "qaPassedSlots": 200,
+      "totalRenderedBytes": 6968192,
+      "status": "rendered_qa_passed"
+    },
+    {
+      "batchId": "batch-003",
+      "manifestFile": "npc-batch-003-manifest.json",
+      "idRange": [
+        "npc_0081",
+        "npc_0120"
+      ],
+      "identityCount": 40,
+      "portraitSlots": 200,
+      "renderedSlots": 200,
+      "qaPassedSlots": 200,
+      "totalRenderedBytes": 7804182,
+      "status": "rendered_qa_passed"
+    },
+    {
+      "batchId": "batch-004",
+      "manifestFile": "npc-batch-004-manifest.json",
+      "idRange": [
+        "npc_0121",
+        "npc_0160"
+      ],
+      "identityCount": 40,
+      "portraitSlots": 200,
+      "renderedSlots": 200,
+      "qaPassedSlots": 200,
+      "totalRenderedBytes": 7049426,
+      "status": "rendered_qa_passed"
+    },
+    {
+      "batchId": "batch-005",
+      "manifestFile": "npc-batch-005-manifest.json",
+      "idRange": [
+        "npc_0161",
+        "npc_0200"
+      ],
+      "identityCount": 40,
+      "portraitSlots": 200,
+      "renderedSlots": 200,
+      "qaPassedSlots": 200,
+      "totalRenderedBytes": 6541688,
+      "status": "rendered_qa_passed"
+    },
+    {
+      "batchId": "batch-006",
+      "manifestFile": "npc-batch-006-manifest.json",
+      "idRange": [
+        "npc_0201",
+        "npc_0240"
+      ],
+      "identityCount": 40,
+      "portraitSlots": 200,
+      "renderedSlots": 200,
+      "qaPassedSlots": 200,
+      "totalRenderedBytes": 6902254,
+      "status": "rendered_qa_passed"
+    },
+    {
+      "batchId": "batch-007",
+      "manifestFile": "npc-batch-007-manifest.json",
+      "idRange": [
+        "npc_0241",
+        "npc_0280"
+      ],
+      "identityCount": 40,
+      "portraitSlots": 200,
+      "renderedSlots": 200,
+      "qaPassedSlots": 200,
+      "totalRenderedBytes": 6884960,
+      "status": "rendered_qa_passed"
+    },
+    {
+      "batchId": "batch-008",
+      "manifestFile": "npc-batch-008-manifest.json",
+      "idRange": [
+        "npc_0281",
+        "npc_0320"
+      ],
+      "identityCount": 40,
+      "portraitSlots": 200,
+      "renderedSlots": 200,
+      "qaPassedSlots": 200,
+      "totalRenderedBytes": 6662268,
+      "status": "rendered_qa_passed"
+    },
+    {
+      "batchId": "batch-009",
+      "manifestFile": "npc-batch-009-manifest.json",
+      "idRange": [
+        "npc_0321",
+        "npc_0360"
+      ],
+      "identityCount": 40,
+      "portraitSlots": 200,
+      "renderedSlots": 200,
+      "qaPassedSlots": 200,
+      "totalRenderedBytes": 6915894,
+      "status": "rendered_qa_passed"
+    },
+    {
+      "batchId": "batch-010",
+      "manifestFile": "npc-batch-010-manifest.json",
+      "idRange": [
+        "npc_0361",
+        "npc_0400"
+      ],
+      "identityCount": 40,
+      "portraitSlots": 200,
+      "renderedSlots": 200,
+      "qaPassedSlots": 200,
+      "totalRenderedBytes": 7094266,
+      "status": "rendered_qa_passed"
+    },
+    {
+      "batchId": "batch-011",
+      "manifestFile": "npc-batch-011-manifest.json",
+      "idRange": [
+        "npc_0401",
+        "npc_0440"
+      ],
+      "identityCount": 40,
+      "portraitSlots": 200,
+      "renderedSlots": 200,
+      "qaPassedSlots": 200,
+      "totalRenderedBytes": 5625692,
+      "status": "rendered_qa_passed"
+    },
+    {
+      "batchId": "batch-012",
+      "manifestFile": "npc-batch-012-manifest.json",
+      "idRange": [
+        "npc_0441",
+        "npc_0480"
+      ],
+      "identityCount": 40,
+      "portraitSlots": 200,
+      "renderedSlots": 200,
+      "qaPassedSlots": 200,
+      "totalRenderedBytes": 5013636,
+      "status": "rendered_qa_passed"
+    },
+    {
+      "batchId": "batch-013",
+      "manifestFile": "npc-batch-013-manifest.json",
+      "idRange": [
+        "npc_0481",
+        "npc_0500"
+      ],
+      "identityCount": 20,
+      "portraitSlots": 100,
+      "renderedSlots": 100,
+      "qaPassedSlots": 100,
+      "totalRenderedBytes": 2795386,
+      "status": "rendered_qa_passed"
+    }
+  ],
+  "framingRule": "borderless_square_crop",
+  "framingDecisionNote": "Borderless 512x512 square WebP crop is the official framing ruling (Sebastian recommendation, Joseph delegated 2026-12-31). Alden's approved framed sheet remains the painterly style reference; all sliced portrait assets are borderless square crops with recorded cropBox, dimensions, sha256, and QA status.",
+  "tombstones": [],
+  "portraitBudget": {
+    "format": "webp",
+    "widthPx": 512,
+    "heightPx": 512,
+    "framingRule": "borderless_square_crop",
+    "targetMaxBytesPerPortrait": 45000,
+    "totalPortraitSlots": 2500,
+    "maxTotalBytes": 112500000
+  },
+  "framingRuling": "borderless_square_crop (Sebastian recommendation, Joseph delegated 2026-12-31)",
+  "speciesRosterVersion": "pr23_magical_10_species",
+  "speciesDistribution": {
+    "human": 90,
+    "dwarf": 44,
+    "elf": 43,
+    "halfling": 43,
+    "cinderkin": 48,
+    "aetherborn": 46,
+    "duskkin": 48,
+    "ashkin": 46,
+    "tuskkin": 46,
+    "tidekin": 46
+  }
 }

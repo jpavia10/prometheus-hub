@@ -1,3 +1,7 @@
+## LATEST — fort232 (2027-01-01): Neon PR36-38 merged, portrait catalog complete 2,500/2,500
+
+Batch013 final npc_0481-0500 merged (100 portraits, catalog ends npc_0500 unless Joseph extends); rendered pool extended to 500 with meta; PR38 round-2 truth (urgent_defense priority, raid.said reset, carrier visibility, veil thresholds provisional). Tests 31/31. Not owner-accepted; Joseph Galaxy decides. Astra PR #476 rebase onto fort232, terrain not approved. Neon next engineering/3D framework, no more portrait batches. Detail in ledger fort232 entry.
+
 ## LATEST — fort231 quick-win/reuse (2027-01-01, Sebastian, not owner-accepted)
 
 Astra owns orientation/organic roads/terrain/vegetation; no competing systems. Wagon dismantle HUD wired (Claude: dismantle animation yours), cloak/beard clearance, raid-trial floor tests fixed, registry/sack stale tests fixed. Living-tree reference: https://www.instagram.com/reel/DhllbOUxhk6/ Florasynth grown trees for Astra vegetation. Neon Batch013 final 100 next. Detail in ledger fort231 entry.

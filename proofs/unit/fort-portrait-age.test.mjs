@@ -5,6 +5,7 @@ import {
   ageAwareBio,
   resolveAgeStage,
   RENDERED_NPC_POOL,
+  RENDERED_NPC_META,
   getRenderedNpcMeta,
   loadBatchManifestCached,
   clearBatchManifestCache,
@@ -43,13 +44,13 @@ const town = (save, seed = 4242) => {
   return makeTown(list, save, seed).v;
 };
 
-test("full rendered pool (npc_0001-0440) assignment is gender-matched and skips taken identities", () => {
-  assert.equal(RENDERED_NPC_POOL.male.length + RENDERED_NPC_POOL.female.length, 440);
+test("full rendered pool (npc_0001-0500) assignment is gender-matched and skips taken identities", () => {
+  assert.equal(RENDERED_NPC_POOL.male.length + RENDERED_NPC_POOL.female.length, 500);
   const taken = new Set();
   for (let id = 1; id <= 120; id++) {
     const female = id % 2 === 0;
     const n = assignNpcIdentity(id, female, taken);
-    assert.ok(n >= 1 && n <= 440);
+    assert.ok(n >= 1 && n <= 500);
     assert.ok((female ? RENDERED_NPC_POOL.female : RENDERED_NPC_POOL.male).includes(n));
     assert.ok(!taken.has(n), "no duplicate among living");
     taken.add(n);
@@ -150,7 +151,7 @@ test("villager identity, entry age, and capped life events persist through save/
   const p = v.L[0];
   const origNpc = p.npc;
   p.ea = 15;
-  assert.ok(origNpc >= 1 && origNpc <= 440);
+  assert.ok(origNpc >= 1 && origNpc <= 500);
   v.addLifeEvent(p, "arrived by caravan in 1300 aged 15");
   for (let i = 0; i < 25; i++) v.addLifeEvent(p, `milestone ${i}`);
   assert.ok(p.ev.length <= MAX_LIFE_EVENTS, "life events capped");
@@ -202,9 +203,9 @@ test("pre-fort226 save migration assigns identity once and preserves current age
   };
   const v = town(legacySave);
   const p1 = v.by(1), p2 = v.by(2), p3 = v.by(3);
-  assert.ok(p1.npc >= 1 && p1.npc <= 440);
-  assert.ok(p2.npc >= 1 && p2.npc <= 440);
-  assert.ok(p3.npc >= 1 && p3.npc <= 440);
+  assert.ok(p1.npc >= 1 && p1.npc <= 500);
+  assert.ok(p2.npc >= 1 && p2.npc <= 500);
+  assert.ok(p3.npc >= 1 && p3.npc <= 500);
   assert.equal(new Set([p1.npc, p2.npc, p3.npc]).size, 3);
   assert.ok(RENDERED_NPC_POOL.male.includes(p1.npc));
   assert.ok(RENDERED_NPC_POOL.female.includes(p2.npc));
@@ -278,7 +279,7 @@ test("300-person synthetic town has zero duplicate living identities and 100% ge
   assert.equal(v.L.length, 300, `expected 300 villagers, got ${v.L.length}`);
   const seen = new Set();
   for (const p of v.L) {
-    assert.ok(p.npc >= 1 && p.npc <= 440, `villager ${p.id} missing rendered identity`);
+    assert.ok(p.npc >= 1 && p.npc <= 500, `villager ${p.id} missing rendered identity`);
     assert.ok(!seen.has(p.npc), `duplicate living identity npc_${p.npc}`);
     seen.add(p.npc);
     const pool = p.s ? RENDERED_NPC_POOL.female : RENDERED_NPC_POOL.male;
@@ -289,4 +290,23 @@ test("300-person synthetic town has zero duplicate living identities and 100% ge
   v.tick(1, T0 + YEAR * 13);
   const afterStages = v.L.map((p) => resolveAgeStage(v.age(p)));
   assert.ok(beforeStages.some((st, i) => st !== afterStages[i]), "age stages advance over time");
+});
+
+test("RENDERED_NPC_META covers all 500 rendered identities (Batches 001-013) and matches pool gender split", () => {
+  const allIds = [...RENDERED_NPC_POOL.male, ...RENDERED_NPC_POOL.female];
+  assert.equal(allIds.length, 500);
+  assert.equal(new Set(allIds).size, 500);
+  for (let n = 1; n <= 500; n++) {
+    const meta = RENDERED_NPC_META[n];
+    assert.ok(Array.isArray(meta) && meta.length === 3, `Missing RENDERED_NPC_META for npc_${String(n).padStart(4, "0")}`);
+    const [isFemale, species, trade] = meta;
+    assert.ok(isFemale === 0 || isFemale === 1);
+    assert.ok(typeof species === "string" && species.length > 0);
+    assert.ok(typeof trade === "string" && trade.length > 0);
+    if (isFemale === 1) {
+      assert.ok(RENDERED_NPC_POOL.female.includes(n), `npc_${n} female meta missing from female pool`);
+    } else {
+      assert.ok(RENDERED_NPC_POOL.male.includes(n), `npc_${n} male meta missing from male pool`);
+    }
+  }
 });

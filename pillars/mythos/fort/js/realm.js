@@ -655,6 +655,9 @@ export class Realm {
         now: 0, done: false, gift: c(0),
       };
     }
+    if (!this.peace && (this.folk || 0) >= 12 && (this.mine ? this.mine().length : (this.army || 0)) === 0 && (this.siege || (this.raid && this.raid.at - this.t < 300))) {
+      return { id: "urgent_defense", urgent: true, priority: 2.6, say: this.has && this.has.barracks ? "Train defenders before the raid arrives" : "Build a barracks and train defenders", reason: "No active garrison while raiders threaten the town.", now: 0, done: false, gift: c(0) };
+    }
     /* Joseph, 1 Jan 2027: the founding clothes and blankets cover about twelve people.
        Past that, a shortage prompts the chain that replaces them: sheep on pasture,
        wool to the weaver for cloth, cloth to the tailor for clothes and blankets. */
@@ -664,11 +667,8 @@ export class Realm {
       const dressed = this.comforts ? this.comforts.dressed : this.folk;
       if ((spare < this.folk * .5 || blankets < Math.max(4, this.folk * .34) || dressed < this.folk) && !(this.has && this.has.tailor && this.has.weaver && this.has.pasture)) {
         const step = !(this.has && this.has.pasture) ? "lay pasture for sheep (wool)" : !(this.has && this.has.weaver) ? "build a weaver (wool and hemp into cloth)" : "build a tailor (cloth into clothes and blankets)";
-        return { id: "urgent_clothing", urgent: true, priority: 2.6, say: `Clothes and blankets are running short — ${step}`, reason: `${this.folk} people, ${Math.floor(spare)} spare clothes and ${Math.floor(blankets)} blankets' worth of cloth; winter needs both in every house.`, now: 0, done: false, gift: c(0) };
+        return { id: "urgent_clothing", urgent: true, priority: 3, say: `Clothes and blankets are running short — ${step}`, reason: `${this.folk} people, ${Math.floor(spare)} spare clothes and ${Math.floor(blankets)} blankets' worth of cloth; winter needs both in every house.`, now: 0, done: false, gift: c(0) };
       }
-    }
-    if (!this.peace && (this.folk || 0) >= 12 && (this.mine ? this.mine().length : (this.army || 0)) === 0 && (this.siege || (this.raid && this.raid.at - this.t < 300))) {
-      return { id: "urgent_defense", urgent: true, priority: 3, say: this.has && this.has.barracks ? "Train defenders before the raid arrives" : "Build a barracks and train defenders", reason: "No active garrison while raiders threaten the town.", now: 0, done: false, gift: c(0) };
     }
     if (!this.free && this.any && this.res.wood < 5 && this.res.stone < 5 && this.res.gold < 10 && (this.rate && this.rate.wood || 0) <= .1) {
       return { id: "urgent_economy", urgent: true, priority: 4, say: "Restore basic material production (lumber camp or quarry)", reason: "Timber, stone, and gold are exhausted.", now: 0, done: false, gift: c(0) };
@@ -1041,6 +1041,7 @@ export class Realm {
     this.settle();
     if(this.peace || this.free && !this.army){
       if(this.campaign)this.campaign.approach=null;
+      this.raid.said=0;
       return;
     }
     const C=this.centre();
@@ -1071,8 +1072,10 @@ export class Realm {
       muster(this,C,plan,Math.max(2,Math.min(plan.ceiling,Math.round(plan.size*(this.foe?this.foe.fewer():1)))));
     }
     if(this.t<this.raid.at){
-      if(!this.raid.said && this.raid.at-this.t<this.warned().in){
-        this.raid.said=1;this.say("scouts",{in:Math.ceil(this.raid.at-this.t),by:this.warned().by});
+      const lead=this.warned();
+      if(this.raid.said && this.raid.at-this.t>=lead.in)this.raid.said=0;
+      if(!this.raid.said && this.raid.at-this.t<lead.in){
+        this.raid.said=1;this.say("scouts",{in:Math.ceil(this.raid.at-this.t),by:lead.by});
       }
       return;
     }

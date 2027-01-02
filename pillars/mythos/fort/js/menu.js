@@ -1,7 +1,7 @@
 /* The build menu (Joseph, 24 Dec 2026: "The build menu for the town has about 26 items, cut-off tabs and no labels on the costs"; homework FD-23). Thirteen groups a person thinks in, none with more than thirteen things, a price that
    says what it is made of, and a search that knows what each thing makes and what it is for.
    The first half is only rules and words, for the page and the tests alike; Menu below is what he sees. main.js holds the piece in his hand and puts it on the land. */
-import { TYPES, FOOT, coreFor, plainPlan } from "./pieces.js"; import { WOOD, CALL, WARE, WARES, asCost } from "./goods.js"; import { RES, TRAINS, U, MAKES, costOf, facts, lodges } from "./realm.js"; import { ASFOOD, SAYS, RECIPE } from "./trades.js"; import { readPlan, pull, planFoot, YARD } from "./plan.js"; import { addOf } from "./adds.js";
+import { TYPES, FOOT, coreFor, plainPlan } from "./pieces.js"; import { WOOD, CALL, WARE, WARES, asCost } from "./goods.js"; import { RES, TRAINS, U, MAKES, costOf, facts, lodges } from "./realm.js"; import { ASFOOD, SAYS, RECIPE } from "./trades.js"; import { readPlan, pull, planFoot, YARD } from "./plan.js"; import { addOf } from "./adds.js"; import { getProvisional } from "./provisional-config.js";
 const num = (n) => Math.round(n).toLocaleString("en-US"), cap = (s) => s[0].toUpperCase() + s.slice(1), and = (L, w = "and") => (L.length > 1 ? `${L.slice(0, -1).join(", ")} ${w} ${L[L.length - 1]}` : L[0] || ""), COUNT = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"], word = (n) => COUNT[n] || num(n);
 
 /* ---------- the groups ---------- */
@@ -33,8 +33,8 @@ export const groupOf = (t) => HOME[t] || GROUPS[0].id;
    Threshold and early list are PROVISIONAL, await Joseph playtest. */
 export const EARLY = new Set("cottage house tent farm granary lumber quarry sawmill forester stall market warehouse well wall gate palisade barracks range road street lantern campfire tree garden".split(" "));
 export const EARLY_CLOTHING = new Set(["pasture", "weaver", "tailor"]);
-export const veiledTown = (R) => !!R && !R.free && !(R.has && R.has.townhall) && (R.folk || 0) < 25;
-export const shownInMenu = (R, t) => !veiledTown(R) || EARLY.has(t) || ((R.folk || 0) > 12 && EARLY_CLOTHING.has(t)) || !!(R.has && R.has[t]);
+export const veiledTown = (R) => !!R && !R.free && !(R.has && R.has.townhall) && (R.folk || 0) < getProvisional("progression.veil_lift_folk");
+export const shownInMenu = (R, t) => !veiledTown(R) || EARLY.has(t) || ((R.folk || 0) > getProvisional("progression.early_clothing_folk") && EARLY_CLOTHING.has(t)) || !!(R.has && R.has[t]);
 export const visibleGroups = (R) => GROUPS.filter((g) => g.list.some((t) => shownInMenu(R, t)));
 
 /* ---------- what each thing is for ---------- */
