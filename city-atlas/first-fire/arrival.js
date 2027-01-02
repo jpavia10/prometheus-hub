@@ -84,11 +84,11 @@
   }
   function artwork(still=false) {
     const layers=['bronze','gate','glints','title'];
-    if (!still) layers.push('origin','titan','harbor','opal');
+    if (!still) layers.push('origin','titan','world','opal','arcade');
     return Promise.all(layers.map(async name => {
       const image = new Image();
       image.decoding = 'async';image.fetchPriority='low';
-      image.src = bundle[name] || (name==='harbor' ? 'city-atlas/scenes/harbor.jpg' : src+name+'.webp');
+      image.src = bundle[name] || src+name+'.webp';
       await image.decode();
       return [name,image];
     })).then(Object.fromEntries).catch(()=>null);
