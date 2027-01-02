@@ -298,7 +298,7 @@ var SHELL = [
   "./pillars/mythos/fort/js/grades.js", "./pillars/mythos/fort/js/ward.js", "./pillars/mythos/fort/js/takes.js",
   "./pillars/mythos/fort/js/carry-caps.js", "./pillars/mythos/fort/js/camp-raising.js", "./pillars/mythos/fort/js/camp-walkin.js",
   "./pillars/mythos/fort/js/camp-parts.js", "./pillars/mythos/fort/js/camp-gl.js", "./pillars/mythos/fort/js/camp-stock.js",
-  "./pillars/mythos/fort/js/camp-life.js", "./pillars/mythos/fort/js/camp-home.js", "./pillars/mythos/fort/js/camp-closing.js", "./pillars/mythos/fort/js/garrison-counts.js", "./pillars/mythos/fort/js/camp-moving.js","./pillars/mythos/fort/js/camp-breaking.js",
+  "./pillars/mythos/fort/js/camp-life.js", "./pillars/mythos/fort/js/camp-home.js", "./pillars/mythos/fort/js/camp-closing.js", "./pillars/mythos/fort/js/camp-moving.js","./pillars/mythos/fort/js/camp-breaking.js",
   "./pillars/mythos/research-r6.js",
   "./pillars/mythos/research-r7.js",
   "./pillars/observatory/research-r6.js",

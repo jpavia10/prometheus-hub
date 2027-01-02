@@ -171,7 +171,7 @@ function apart(crowd, T, H, view, op, i, at, now, put, shown, busy = new Map()) 
     const c = P.cartAt(u), X = cx + c.x, Y = cy + c.y; busy.set("cart", 1); T.push(T.kit("cart"), [X, H(X, Y), Y, c.yaw], [0, .3, 0, 1]); T.push(T.under, [X, H(X, Y), Y, .26], [.42, 0, 0, 0]);
   }
   /* what lies on the stockpile by now (camp-stock.js) says where the next piece comes to lie */
-  const yard = view?.lying || {}, lies = (g, j) => onStack(g, shownOf(g, yard[g] || 0) + j); T.push(T.under, [cx + PARK[i].x, H(cx + PARK[i].x, cy + PARK[i].y), cy + PARK[i].y, .28], [.40 * (1 - clamp(u / P.T * 1.4)), 0, 0, 0]);
+  const yard = view?.lying || {}, lies = (g, j) => onStack(g, shownOf(g, yard[g] || 0) + j); /* the dark under it goes with it: it gets smaller, for it has no strength of its own to lose */ const dark = 1 - clamp(u / P.T * 1.4); if (dark > .02) T.push(T.under, [cx + PARK[i].x, H(cx + PARK[i].x, cy + PARK[i].y), cy + PARK[i].y, .28 * Math.sqrt(dark)], [.40, 0, 0, 0]);
   const taken = i === 2 && benchGone(op, now); piecesAt(P, u, A, lies).forEach((p, j) => taken && (p.kit === "cb_bed" || p.kit === "cb_end") && p.y > PARK[0].y + 1 || T.push(T.kit(p.kit), [cx + p.x, H(cx + p.b[0], cy + p.b[1]) + p.h, cy + p.y, p.yaw], [0, fr(j * .618), p.spin, 1])); return true;
 }
 
