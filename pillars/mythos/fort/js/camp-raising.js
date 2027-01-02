@@ -137,7 +137,7 @@ const STAND = 0, CALL = 11, PULL = 30, KNEEL = 20, TAP = 29, STRIKE = 32, TAKE =
 const FLY = .22; /* how long a piece is on its way from where it lay into his hands, and out of them */
 /* Nobody walks through anybody. Where everyone is at every twentieth of a second is written down as it is decided, and whoever sets off next looks there first: he waits a moment, or goes round. In tiles: how much room a man takes, one with boards on
    his shoulder (three rounds in a row), and the handcart with those who push it */
-const MAN = [[0, 0, BODY]], BOARDS = [[0, 0, BODY], [.04, .17, .03], [.04, -.17, .03]], BARROW = [[0, .20, .10], [0, .06, .11], [0, -.09, .11]], WIDER = [...BARROW, [0, -.19, .09]], TICK = .05, WAITS = 4;
+const MAN = [[0, 0, BODY]], BOARDS = [[0, 0, BODY], [.04, .20, .045], [.04, -.20, .045]], ROLLED = [[0, 0, BODY], [.05, .08, .04], [.05, -.08, .04]], BARROW = [[0, .20, .10], [0, .06, .11], [0, -.09, .11]], WIDER = [...BARROW, [0, -.19, .09]], TICK = .05, WAITS = 4;
 
 export class Day {
   constructor(loads, cart = CARTEND) {
@@ -227,10 +227,10 @@ export class Day {
   /* He takes n of a good off a wagon or a stack. Returns what he carries */
   take(a, src, g, n, how, o = {}) {
     const T = o.T || .50, t = typeof src === "number" ? this.turnAt(src, a, .16) : this.meet(a);
-    for (const i of a) this.act(i, T, TAKE, { once: 1, face: o.face }); this.ev(t + T * .34, src, g, -n, a[0], src === "yard" ? "draw" : "take"); return this.load(a, how, src, t + T * .34, { g, n });
+    for (const i of a) this.act(i, T, TAKE, { once: 1, face: o.face, body: how === "shoulder" && !this.neat ? BOARDS : undefined }); this.ev(t + T * .34, src, g, -n, a[0], src === "yard" ? "draw" : "take"); return this.load(a, how, src, t + T * .34, { g, n });
   }
   /* and lets it down. to: "yard", or a list of places [x, y, height, yaw] where the pieces are built in */
-  put(a, c, to, o = {}) { const T = o.T || .46, t = this.meet(a), at = this.lands(c, t + T * .56, to); for (const i of a) this.act(i, T, PUT, { once: 1, face: o.face }); this.ev(at, to === "yard" ? "yard" : "use", c.g, c.n, a[0], to === "yard" ? "put" : "use"); return at; }
+  put(a, c, to, o = {}) { const T = o.T || .46, t = this.meet(a), at = this.lands(c, t + T * .56, to); for (const i of a) this.act(i, T, PUT, { once: 1, face: o.face, body: c.how === "shoulder" && !this.neat ? BOARDS : undefined }); this.ev(at, to === "yard" ? "yard" : "use", c.g, c.n, a[0], to === "yard" ? "put" : "use"); return at; }
 
   /* ---- a few of them are called to some work in the camp they live in, and go back when it is done: from the fire and to it; or, if they have a bed by now, from their own door. homes: where that is, for each ---- */
   gate(h, j) { const g = [[-2.55, 1.9], [.45, 4.1], [3.05, 2.9]].reduce((m, c) => (hyp(h[0] - c[0], h[1] - c[1]) < hyp(h[0] - m[0], h[1] - m[1]) ? c : m)); return [g[0] + j * .16, g[1] + j * .16]; }
@@ -314,7 +314,7 @@ export function raisingPlan(loads) {
   /* ---- a tent, by two of them. First its canvas, off the wagon ---- */
   const roll = (m, k) => {
     const q = TENTS[k], s = q.side, u = s * (q.w / 2 + .27), A = D.best(m, D.tails(1).map(([to, f]) => ({ to, f })), { dwell: 1.2 }); D.go(m, A.q.to, { plan: A.w }); const at = D.turnAt(1, [m], .7), c = D.load([m], "roll", 1, at + .3, { roll: k }); D.act(m, .9, TAKE, { once: 1, face: A.q.f }); D.part("rolls", k, c.t0);
-    if (k === 1) D.go(m, [-.90, .86], { v: LADEN, act: CARRY, dwell: .05 }); /* one this way round the stacks, one that way */ D.go(m, atTent(k, u, -q.l / 2 - .16), { v: LADEN, act: CARRY, dwell: .9 }); D.part("tent" + k, "roll", D.lands(c, t[m] + .45, [[...atTent(k, u, -q.l / 2), .03, q.yaw]])); D.act(m, .8, PUT, { once: 1, face: q.yaw });
+    if (k === 1) D.go(m, [-.90, .86], { v: LADEN, act: CARRY, dwell: .05, body: ROLLED }); /* one this way round the stacks, one that way */ D.go(m, atTent(k, u, -q.l / 2 - .16), { v: LADEN, act: CARRY, dwell: .9, body: ROLLED }); D.part("tent" + k, "roll", D.lands(c, t[m] + .45, [[...atTent(k, u, -q.l / 2), .03, q.yaw]])); D.act(m, .8, PUT, { once: 1, face: q.yaw });
   };
   const FOOT = (q) => 2 * q.h - .45; /* where the middle of a post lies: its head at the ridge, the rest of it beyond the hole */
   const posts = (k) => { const q = TENTS[k], s = q.side; return [-1, 1].map((z) => [...atTent(k, -s * (FOOT(q) / 2), z * (q.l / 2 - .02)), .011, q.yaw + PI / 2]); }, ridge = (k) => { const q = TENTS[k], s = q.side; return [-1, 1].map((z) => [...atTent(k, -s * (q.h - .006), z * (q.l / 2 - .205)), .022, q.yaw]); };
