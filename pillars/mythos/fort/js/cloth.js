@@ -3,7 +3,8 @@
    Who works in them and what moves is in spinning(), at the end; the rules are in trades.js and comforts.js. */
 import { MAT as M, tone } from "./build.js"; import { BIG, wing, barrel, crate, sack, lamp, post, table, floor } from "./big.js";
 import { localRig, timberOrigin } from "./milldrive.js";
-import { batchClock, emitPlume } from "./shopwork.js";
+import { PIECE } from "./goods.js";
+import { batchClock, emitPlume, whole, subtractStaged, stageWorkshopStock } from "./shopwork.js";
 const PI = Math.PI, HP = PI / 2, WOOD = "#8a6442", DARKW = "#5b412b", STONE = "#b3a895", h1 = (n) => { const s = Math.sin(n * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); };
 /* what hemp can be dyed with what grows round about: weld, madder, woad, walnut, and left as it is */
 export const DYES = ["#cfc19c", "#8f4a3c", "#4a617c", "#b1934a", "#66754a", "#75563e", "#d8cdb2", "#6a5068"];
@@ -237,7 +238,7 @@ export const CLOTHWORKS = {
       post(B, x1, z1, h + .03, DARKW, .032);
       B.mid(() => B.bar([x0, h, z0], [x1, h, z1], .008, { m: M.PLANK, c: "#c9b78c" }));
       const a = Math.atan2(-(z1 - z0), x1 - x0), L = Math.hypot(x1 - x0, z1 - z0);
-      for (let i = 0; i < n; i++) {
+      if (!live) for (let i = 0; i < n; i++) {
         const u = (i + .5) / n;
         sheet(B, x0 + (x1 - x0) * u, h, z0 + (z1 - z0) * u, L / n * .84, .24 + .05 * h1(k + i), DYES[(k + i) % Math.min(DYES.length, l * 2 + 1)], a);
       }
@@ -270,7 +271,9 @@ export const CLOTHWORKS = {
     /* what is made */ const F = [[.52, .34, 1, "#8f4a3c", "#46523c"], [.74, .16, .95, "#d9cba6", null], [.66, .62, 1.05, "#4a617c", "#5a4650"], [.40, .70, .85, "#b1934a", null], [.82, .42, .72, "#66754a", null]]; F.slice(0, 1 + Math.min(4, l)).forEach(([a, b, s, c, k], i) => tunic(B, a, b, s, c, k, -.3 + i * .22)); table(B, -.62, .52, .25); B.mid(() => { bolt(B, -.66, .115, .50, .15, .024, "#5d7a45", .3); B.box(-.56, .116, .54, .09, .008, .07, { m: M.CLOTH, c: "#e4dac0", ao: 1 }); }); crate(B, -.80, .22, 0, .14, .1); if (l > 2) { const px = .56, z0 = -.72, z1 = -.02; post(B, px, z0, .47, DARKW, .035); post(B, px, z1, .47, DARKW, .035); B.mid(() => B.bar([px, .45, z0], [px, .45, z1], .008, { m: M.PLANK, c: "#c9b78c" })); for (let i = 0; i < 3; i++) sheet(B, px, .45, z0 + (i + .5) * (z1 - z0) / 3, .19, .25, DYES[[2, 6, 4][i]], HP); } lamp(B, X + .30, .36, zf + .07); B.light(X, .3, zf + .2, 1.8, .6);
   },
 };
-for (const n in CLOTHWORKS) BIG[n] = CLOTHWORKS[n]; void barrel; void sack;
+for (const n in CLOTHWORKS) BIG[n] = CLOTHWORKS[n];
+BIG.weaveryard = (B, l) => CLOTHWORKS.weaver(B, l, true);
+void barrel; void sack;
 
 /* ---------- the goods themselves, one piece (ten of it) and a stack (a hundred): registered in army.js ---------- */
 const sheaf = (B, n, dry) => { const g = dry ? ["#a5a468", "#b3af74", "#93965a"] : ["#7e9250", "#8f9f5c", "#6f8544"]; for (let i = 0; i < n; i++) { const a = i * 2.4, q = Math.sqrt((i + .5) / n) * .020, x = Math.cos(a) * q, y = .022 + Math.sin(a) * q * .8; B.bar([x, y, -.085], [x * 1.25, y, .080 + (i % 3) * .008], .0075, { m: M.LOG, c: g[i % 3], ao: 1 }); } for (let i = 0; i < 5; i++) B.blob((i % 3 - 1) * .016, .024 + (i >> 1) * .008, .088 + (i % 2) * .018, .017, { m: M.LEAF, c: ["#5f8038", "#6f9142", "#8ba04e"][i % 3], sq: .8, seed: i, tiny: 1 }); B.box(0, .001, -.02, .046, .042, .008, { m: M.PLANK, c: "#8a6a3a", ao: 1 }); };
@@ -313,6 +316,27 @@ export const HEMP = {
     B.bar([0, 0, 0], [.025, .18, -.02], .009, { m: M.LOG, c: "#9a7a52" });
     B.box(0, -.01, 0, .032, .048, .010, { m: M.PLANK, c: "#7a5638" });
   },
+  weaverFleeceBasket(B) {
+    B.lathe(0, 0, [[.042, 0], [.058, .068], [.054, .070], [.032, .054]], B.lod ? 7 : 10, { m: M.THATCH, c: "#a8814f" });
+    for (let i = 0; i < (B.lod ? 1 : 4); i++) {
+      B.blob(Math.cos(i * 1.6) * .022, .070, Math.sin(i * 1.6) * .022, .026, { m: M.CLOTH, c: ["#ebe3d0", "#e0d6be", "#f2ece0"][i % 3], sq: .85, seed: i + 3, tiny: 1 });
+    }
+  },
+  weaverBolt(B) {
+    bolt(B, 0, 0, 0, .17, .026, DYES[2], 0);
+  },
+  weaverLinenBolt(B) {
+    bolt(B, 0, 0, 0, .15, .024, "#e4dac0", 0);
+  },
+  weaverHungCloth(B) {
+    sheet(B, 0, 0, 0, .18, .24, DYES[1], 0);
+  },
+  weaverWetStalks(B) {
+    for (let i = 0; i < 6; i++) {
+      const x = -.068 + i * .026;
+      B.bar([x, 0, -.26 + h1(i) * .04], [x, .005, .26 + h1(i + 9) * .04], .014, { m: M.LOG, c: ["#9aa05c", "#878d4c"][i % 2] });
+    }
+  },
 };
 
 export function drawWeaver(rig, y, clock, detail, vapour) {
@@ -329,6 +353,11 @@ export function drawWeaver(rig, y, clock, detail, vapour) {
       rig("weaverShuttle", lx + sweep * .105, .24, lz + .035, 0, 1, sweep * .08);
       if (detail) rig("weaverClothWeb", lx, .41, lz - .002, 0, .30 + .70 * p);
     }
+  }
+  // Intermediate work-in-progress tied to the active batch.
+  if (y.run && detail) {
+    if ((y.run.need?.hemp || y.run.need?.flax) && p < .75) rig("weaverWetStalks", -1.18, .138, -.28);
+    if (l >= 3 && p > .45) rig("weaverBolt", -.96, .118, .70, 0, .92, .06);
   }
   if (!active) return;
   // Active dye cauldron fire, stirring paddle, rising dye steam, and dye-chimney smoke plume.
@@ -347,6 +376,51 @@ export function drawWeaver(rig, y, clock, detail, vapour) {
     const chimTop = .18 + .78 + l * .05 + .04;
     emitPlume(vapour, 1.26, chimTop, -.64, p * 7, detail ? 5 : 3, .13, .36, .052, .088, .42, .05, .024);
   }
+}
+
+function weaverSpecs(y) {
+  const l = y.b?.level || 1, g = y.goods || {}, tr = y.tray || {};
+  const maxDrying = l >= 4 ? 5 : 4;
+  const hungCount = l >= 2 ? Math.min(maxDrying, Math.ceil((whole(g.cloth) + (y.run ? 4 : 0)) / 3)) : 0;
+  return [
+    // Raw input stocks on west workcourt, clear of spinning wheel, table, and front-right pickup bay.
+    { subtract: false, count: Math.min(5, Math.ceil(whole(tr.hemp) / PIECE)),
+      place: (i, _n, at) => at("p_hemp", -1.28 + (i % 2) * .14, 0, .48 + Math.floor(i / 2) * .12, HP, .92) },
+    { subtract: false, count: Math.min(4, Math.ceil(whole(tr.flax) / PIECE)),
+      place: (i, _n, at) => at("p_hemp", -1.28 + (i % 2) * .14, Math.floor(i / 2) * .048, -.76, HP, .86) },
+    { subtract: false, count: Math.min(5, Math.ceil(whole(tr.wool) / PIECE)),
+      place: (i, _n, at) => at("weaverFleeceBasket", -1.18 + (i % 2) * .13, 0, .14 + Math.floor(i / 2) * .13, i * .5, .95) },
+    // Front drying-line display reflects real cloth stock and active weaving batch.
+    { subtract: false, count: hungCount,
+      place: (i, _n, at) => {
+        const u = (i + .5) / maxDrying;
+        at("weaverHungCloth", -.64 + 1.22 * u, .38, .80, 0, 1);
+      } },
+    // Finished cloth bolts staged on L3+ folding table and porch edge (clear of bay x∈[.76,1.44], z∈[.26,.94]).
+    { key: "cloth", unit: 1, count: Math.min(l >= 3 ? 12 : 6, whole(g.cloth)),
+      place: (i, _n, at) => {
+        if (l >= 3 && i < 6) {
+          at("weaverBolt", -.96, .115 + Math.floor(i / 2) * .052, .67 + (i % 2) * .056, .06, .95);
+        } else {
+          const j = l >= 3 ? i - 6 : i;
+          at("weaverBolt", .50 + (j % 2) * .04, Math.floor(j / 2) * .052, .62 + (j % 2) * .05, .10, .95);
+        }
+      } },
+    // Finished linen bolts stacked beside the table / porch edge, clear of drying posts and pickup bay.
+    { key: "linen", unit: 1, count: Math.min(l >= 3 ? 6 : 4, whole(g.linen)),
+      place: (i, _n, at) => {
+        const bx = l >= 3 ? -.73 : .34;
+        at("weaverLinenBolt", bx, Math.floor(i / 2) * .048, .63 + (i % 2) * .052, HP, .95);
+      } },
+  ];
+}
+
+export function weaverLeft(y) {
+  return subtractStaged(y.goods, weaverSpecs(y));
+}
+
+export function weaverStock(S, y) {
+  return stageWorkshopStock(S, y, "weaver", "weaver/", weaverSpecs(y), String(y.b?.level || 1));
 }
 
 /* ---------- seen: at the looms, at the vats, under the drying poles, at the tailor's table; and in the evening a pipe by the door ---------- */

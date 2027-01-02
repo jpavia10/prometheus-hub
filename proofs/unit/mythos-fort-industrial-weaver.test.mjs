@@ -8,11 +8,12 @@ import { BIG } from "../../pillars/mythos/fort/js/big.js";
 import { Crafted } from "../../pillars/mythos/fort/js/crafted.js";
 import { plot } from "../../pillars/mythos/fort/js/site.js";
 import { model } from "../../pillars/mythos/fort/js/draw.js";
-import { FOOT } from "../../pillars/mythos/fort/js/pieces.js";
-import { LOOMS, HEMP, drawWeaver } from "../../pillars/mythos/fort/js/cloth.js";
+import { FOOT, footFor } from "../../pillars/mythos/fort/js/pieces.js";
+import { LOOMS, HEMP, drawWeaver, weaverStock, weaverLeft } from "../../pillars/mythos/fort/js/cloth.js";
 import { batchClock } from "../../pillars/mythos/fort/js/shopwork.js";
 import { RIGS } from "../../pillars/mythos/fort/js/wardrobe.js";
 import { rig } from "../../pillars/mythos/fort/js/traffic.js";
+import { coreKey } from "../../pillars/mythos/fort/js/estate.js";
 
 const LV = [1, 2, 3, 4, 5];
 const draw = (fn, l, lod = 0) => { const B = new Mesh(lod); fn(B, l); return B; };
@@ -160,4 +161,64 @@ test("weaver animation parts register cleanly and looms/wheel/dye hearth halt wh
     assert.equal(off.parts.filter(([n]) => n === "weaverPaddle").length, 0, `${mode} no stirring paddle`);
     assert.equal(off.vapours.length, 0, `${mode} no steam or smoke`);
   }
+});
+
+test("weaver physical inventory stages real tray/output goods without mutating saves and keeps pickup bay clear", () => {
+  assert.equal(coreKey("weaver", true), "big_weaveryard");
+  for (const l of LV) {
+    const full = draw(BIG.weaver, l, 0);
+    const yard = draw(BIG.weaveryard, l, 0);
+    assert.ok(yard.idx.length < full.idx.length, `L${l} weaveryard should omit static stock (${yard.idx.length} vs ${full.idx.length})`);
+    assert.ok(yard.p.every(Number.isFinite), `L${l} weaveryard finite vertices`);
+    const spot = placeOn(reliefOf(yard.p, yard.idx, 3, 2), .63, .63);
+    assert.ok(spot, `L${l} weaveryard has no .63x.63 pickup bay`);
+  }
+
+  const runStage = (y) => {
+    const laid = [];
+    const S = {
+      land: { heightAt: () => 0 },
+      sites: { hides: () => false },
+      project: () => [400, 400],
+      cam: { z: 90 }, w: 1440, h: 900,
+      laid: { heap: (_id, _stamp, fn) => fn((...args) => laid.push(args)) },
+    };
+    const ok = weaverStock(S, y);
+    return { ok, laid };
+  };
+
+  const b = { id: "wv-inv", type: "weaver", x: 100, y: 100, rotation: 0, level: 5, foot: footFor("weaver", 0) };
+  const empty = { b, tray: {}, goods: {}, run: null };
+  assert.equal(runStage(empty).laid.length, 0, "empty weaver stages zero items");
+  assert.deepEqual(weaverLeft(empty), {});
+
+  const stocked = {
+    b,
+    tray: { hemp: 45, flax: 30, wool: 35 },
+    goods: { cloth: 15, linen: 8, pots: 5 },
+    run: { need: { hemp: 12 }, out: { cloth: 10 }, t: 12, T: 24 },
+  };
+  const snapGoods = structuredClone(stocked.goods);
+  const snapTray = structuredClone(stocked.tray);
+  const res = runStage(stocked);
+  assert.equal(res.ok, true);
+  assert.deepEqual(stocked.goods, snapGoods, "goods not mutated");
+  assert.deepEqual(stocked.tray, snapTray, "tray not mutated");
+  assert.equal(res.laid.filter(([n]) => n === "p_hemp").length, 5 + 3, "hemp(5) + flax(3) sheaves staged");
+  assert.equal(res.laid.filter(([n]) => n === "weaverFleeceBasket").length, 4, "wool fleece baskets staged");
+  assert.equal(res.laid.filter(([n]) => n === "weaverHungCloth").length, 5, "L5 drying line shows max 5 cloths");
+  assert.equal(res.laid.filter(([n]) => n === "weaverBolt").length, 12, "L5 caps staged cloth bolts at 12");
+  assert.equal(res.laid.filter(([n]) => n === "weaverLinenBolt").length, 6, "L5 caps staged linen bolts at 6");
+  const rest = weaverLeft(stocked);
+  assert.deepEqual(rest, { cloth: 3, linen: 2, pots: 5 }, "exact remainder conserved for yard overflow");
+
+  const partsEarly = [], partsLate = [];
+  const early = { b, tray: stocked.tray, goods: stocked.goods, run: { need: { hemp: 12 }, out: { cloth: 10 }, t: 6, T: 24 } };
+  const late = { b, tray: stocked.tray, goods: stocked.goods, run: { need: { hemp: 12 }, out: { cloth: 10 }, t: 18, T: 24 } };
+  drawWeaver((...a) => partsEarly.push(a), early, { active: true, progress: .25 }, true, null);
+  drawWeaver((...a) => partsLate.push(a), late, { active: true, progress: .75 }, true, null);
+  assert.ok(partsEarly.some(([n]) => n === "weaverWetStalks"), "early hemp batch shows soaking stalks");
+  assert.ok(!partsEarly.some(([n]) => n === "weaverBolt"), "early batch has no finished table bolt yet");
+  assert.ok(!partsLate.some(([n]) => n === "weaverWetStalks"), "late batch removes soaking stalks");
+  assert.ok(partsLate.some(([n]) => n === "weaverBolt"), "late L5 batch stages WIP bolt on table");
 });
