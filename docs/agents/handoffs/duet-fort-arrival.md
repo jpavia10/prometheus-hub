@@ -38,6 +38,8 @@ Joseph, 2 January: "Opening arrival/camp is unplayable: build cinematic refugee 
 
 `proofs/unit/mythos-fort-camp-clear.test.mjs` goes through the whole timetable, twenty times for every second of it, and asks whether a person, a horse, a wagon, the handcart, a stack, a tent, or a canvas or pole that lies about is in the place of another. On fort232, people and carts alone were 414 times. The branch gives none: walking in, unloading, taking a wagon apart, moving into the first store, taking the tents down. The same holds for giving up the camp (24 ways it can come to that), for the move into the first store (18: three sides, three crews, two places for the handcart, with bricks and ashlar) and for a wagon taken apart after the camp is gone (12). Not in the test: what people carry on a shoulder. Measured apart, a plank brushes past somebody else three times while they unload, for a moment each time.
 
+Boards on a shoulder are measured since 2 January too (`boardsUp`, `boardsAt` in `camp-raising.js`): every fiftieth of a second, against everybody else. On fort241 a board went through somebody five times in one unloading (each for a few hundredths of a second), mostly as its carrier turned round with it. Now he stands the boards on end before he turns and shoulders them on his way, and lifts them where somebody would be in their way. It is only how he holds them: the timetable, the book of the goods and every save stay as they are. The turned board is a kit of its own, `millSpinBoard`, whose third instance number is how far it is tipped.
+
 ## Changed on purpose, for Sebastian to know
 
 - **The founders' second load is gone.** On main the nine who came with the wagons walk in a second time when the first building stands, and bring 192 logs, 64 stone, 160 food and 24 gold again (`villagers.js`). That was the pop-in he means. The start is tighter by that much. If he finds it too hard, the place for more is the wagons' own manifest.
@@ -53,6 +55,6 @@ Joseph, 2 January: "Opening arrival/camp is unplayable: build cinematic refugee 
 
 ## Open
 
-- Fire, seats and horses leave only when everybody is housed and nobody looks. Nobody is seen carrying them off.
+- The caravan stands ready and does not travel yet.
 - Once the town has carriers of its own, one of them can meet the camp's handcart on the lane.
 - Never played on a phone.

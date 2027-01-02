@@ -1,5 +1,5 @@
 import { FOLK } from "./camp.js";
-import { BAYS, PARK, MARCH, HITCH, CARTEND, CARTSTOP, PARKED, SKID, onStack, onWagon, atWagon, goodsAt, personAt, stage, strikePlan, sheetAt, bundle, DOWN, along } from "./camp-raising.js";
+import { BAYS, PARK, MARCH, HITCH, CARTEND, CARTSTOP, PARKED, SKID, onStack, onWagon, atWagon, goodsAt, personAt, stage, strikePlan, sheetAt, bundle, DOWN, along, boardsUp, boardsAt, TIP, BOARD } from "./camp-raising.js";
 import { campLife, closing, closeEnd } from "./camp-life.js";
 import { horsesAt, thingsAt, laden, inHand, HERD, FLAG } from "./camp-closing.js";
 import { movingNow } from "./camp-moving.js";
@@ -53,7 +53,7 @@ const BODIES = ["camp_wain", "camp_cover", "camp_tumbril"], MAN = .262;
 /* one bundle as it is carried: how many side by side */
 const WIDE = { logs: 8, beams: 8, planks: 2, stone: 2, firewood: 3, iron: 2, food: 1, gold: 1, leaf: 1 };
 /* the models this needs, so that they can be made while the loading picture is up */
-export const KITS = [...BODIES, "cart", "millSpinCampWheel", "camp_hood", "camp_fold", "camp_roll0", "camp_roll1", "camp_roll2", "camp_rollhood", "camp_sack", "camp_torch", "camp_collar", "camp_skid", "camp_standard", "camp_stick", "hawkfly0", "hawkfly1", "hawkfly2", "hawkfly3", "cb_lean", ...new Set([1, 2].flatMap((w) => PIECES[w].map((p) => p[0]))), ...new Set(Object.values(BAYS).map((b) => b.kit))];
+export const KITS = [...BODIES, "cart", "millSpinCampWheel", "millSpinBoard", "camp_hood", "camp_fold", "camp_roll0", "camp_roll1", "camp_roll2", "camp_rollhood", "camp_sack", "camp_torch", "camp_collar", "camp_skid", "camp_standard", "camp_stick", "hawkfly0", "hawkfly1", "hawkfly2", "hawkfly3", "cb_lean", ...new Set([1, 2].flatMap((w) => PIECES[w].map((p) => p[0]))), ...new Set(Object.values(BAYS).map((b) => b.kit))];
 export const FIGURES = ["woman", "man", "farmer", "bearded", "horse", "hammer", "hoe"];
 
 /* one wagon, its wheels and its horses. s: how far it has rolled */
@@ -89,6 +89,7 @@ function carried(T, H, view, plan, t, P, at) {
     let x, y, h, yaw, f = [Math.sin(A.a), Math.cos(A.a)], r = [Math.cos(A.a), -Math.sin(A.a)];
     if (B) { const d = [A.x - B.x, A.y - B.y], L = Math.hypot(...d), apart = soft((L - .26) / .10); x = (A.x + B.x) / 2; y = (A.y + B.y) / 2; yaw = near(A.a, Math.atan2(d[0], d[1]), apart); /* side by side they hold it before them */ const q = (1 - apart) * .17; x += f[0] * q; y += f[1] * q; h = G(x, y) + .160 * (s / MAN); }
     else { const on = { shoulder: [.045, .01, .775], arms: [0, .085, .56], sack: [-.01, -.032, .735], roll: [.05, .0, .80], torch: [.05, .05, .60], sticks: [0, .085, .55] }[c.how] || [0, .08, .6]; x = A.x + r[0] * on[0] * s / MAN + f[0] * on[1] * s / MAN; y = A.y + r[1] * on[0] * s / MAN + f[1] * on[1] * s / MAN; h = A.h + on[2] * s + (A.go ? .004 * Math.abs(Math.sin(A.ph)) : 0); yaw = A.a + (c.how === "arms" || c.how === "sticks" ? PI / 2 : c.how === "sack" ? .4 : 0); }
+    /* boards are stood on end while he turns with them */ const up = c.how === "shoulder" && c.g === "planks" && !B && take > 0 ? boardsUp(plan, c, t) * (1 - drop) : 0; if (up > 0) { const q = boardsAt({ p: [0, 0], a: A.a }, up), m = s / MAN; x = A.x + q.x * m; y = A.y + q.y * m; h = A.h + q.h * m + .004; }
     /* on its way from where it lay, or to where it goes: at the height of the hands that hold it, and never through the air by itself */
     const fly = (X, Y, Z, a, from, to) => { if (take < 1 && from) { const k = take; X = mix(from[0], X, k); Y = mix(from[1], Y, k); Z = mix(from[2], Z, k) + .03 * Math.sin(k * PI); a = near(from[3], a, k); } else if (drop > 0 && to) { const k = drop; X = mix(X, to[0], k); Y = mix(Y, to[1], k); Z = mix(Z, to[2], k) + .02 * Math.sin(k * PI); a = near(a, to[3], k); } return [X, Y, Z, a]; };
     if (!c.g) {
@@ -104,7 +105,7 @@ function carried(T, H, view, plan, t, P, at) {
       if (c.g === "stone") { u = 0; v = (m - (all - gone - 1) / 2) * .070; w = 0; } else if (c.g === "iron") { u = (m % 3 - 1) * .036; w = Math.floor(m / 3) * b.h; }
       const X = x + lc * u + ls * v, Y = y - ls * u + lc * v, lie = c.was - c.n + j * one, back = c.lay ? [...c.lay[j]] : c.from === "yard" ? [...onStack(c.g, Math.floor(lie / one)), 0] : typeof c.from === "number" ? (() => { const [a, d, e] = onWagon(c.from, c.g, Math.floor(lie / one), plan.loads[c.from]); return [...atWagon(c.from, a, d), G(PARK[c.from].x, PARK[c.from].y) + e, PARK[c.from].yaw]; })() : null;
       if (c.lay || c.from === "yard") back[2] += G(back[0], back[1]); const to = c.to === "yard" ? [...onStack(c.g, Math.floor(c.lands / one) + j), PI] : Array.isArray(c.to) && c.to[j] ? [...c.to[j]] : null; if (to) to[2] += G(to[0], to[1]);
-      const q = fly(X, Y, h + w - (c.how === "shoulder" ? .004 : 0), yaw, back, to); put(b.kit, q[0], q[1], q[2], q[3], fr(j * .618));
+      const q = fly(X, Y, h + w - (c.how === "shoulder" ? .004 : 0), yaw, back, to); if (up > 0) { /* their lower end does not go down into what lies under them */ const e = up * TIP, z = w * Math.cos(e) + BOARD / 2 * Math.sin(e) * Math.max(1 - take, drop), back = w * Math.sin(e), d = q[3]; T.push(T.kit("millSpinBoard"), [cx + q[0] - Math.sin(d) * back, q[2] - w + z + .0063, cy + q[1] - Math.cos(d) * back, d - PI / 2], [0, fr(j * .618), e, 1]); } else put(b.kit, q[0], q[1], q[2], q[3], fr(j * .618));
     }
   }
 }

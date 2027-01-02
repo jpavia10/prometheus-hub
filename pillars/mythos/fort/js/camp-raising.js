@@ -523,6 +523,22 @@ export function personAt(plan, i, t) {
   return { p: s.p, a: near(s.f0, s.f, k), act: s.act, ph: s.once ? u * (s.act === KNEEL ? 2 : 1) : (t - s.t0) * (s.rate || 2), gear: s.gear, go: 0 };
 }
 
+/* ---------- boards on a shoulder ---------- */
+/* They are nearly twice as long as he is tall. He does not swing them round among the others: before he turns with them he stands them on end beside him, and lays them on his shoulder again when he is on his way; and where somebody would be in their
+   way he lifts them too. (Joseph, 2 Jan 2027: "No clipping/overlap".) It takes no time of the plan's: it is only how he holds them.
+   boardsUp: how far up they stand at a moment, 0 on his shoulder to 1. boardsAt: where the middle of them is then, by a, where he is and looks, and how far they reach from it along his way. All for a person of a grown one's size */
+export const TIP = 1.42, BOARD = .44, RISE = .24, SINK = .34; const ups = new WeakMap(), easy = (k) => { k = clamp(k); return k * k * (3 - 2 * k); };
+export const boardsAt = (a, e) => { const s = Math.sin(a.a), c = Math.cos(a.a), f = mix2(.01, .02, e); return { x: a.p[0] + c * .045 + s * f, y: a.p[1] - s * .045 + c * f, h: mix2(.775 * PERSON, .030 + BOARD / 2 * Math.sin(TIP), e), reach: BOARD / 2 * Math.cos(e * TIP) }; };
+const upAt = (U, t) => { let e = 0; for (const [a, b] of U) e = Math.max(e, t < a ? easy(1 - (a - t) / RISE) : t > b ? easy(1 - (t - b) / SINK) : 1); return e; };
+export function boardsUp(plan, c, t) {
+  let U = ups.get(c); if (!U) { ups.set(c, U = []); const i = c.a[0], L = plan.people[i] || [], w = L.find((s) => s.P && s.t0 >= c.t0 - 1e-6), end = Math.min(c.t2, c.t0 + 60); if (!L.length) return 0;
+    if (w && w.t0 < end) { const a = personAt(plan, i, w.t0 + .001).a, b = personAt(plan, i, Math.min(w.t0 + .22, w.t1)).a; if (Math.abs(near(0, b - a, 1)) > .5) U.push([c.t1, Math.min(end, w.t0 + .22)]); }
+    /* and nobody is brushed by them: looked at again with what he does about it, until nobody is */
+    for (let n = 0; n < 6; n++) { const more = []; for (let u = c.t1; u < end; u += .05) { const me = personAt(plan, i, u), q = boardsAt(me, upAt(U, u)), s = Math.sin(me.a), k = Math.cos(me.a); for (let o = 0; o < plan.people.length; o++) { if (o === i || !plan.people[o]?.length || c.a.includes(o)) continue; const p = personAt(plan, o, u).p, x = p[0] - q.x, y = p[1] - q.y; if (Math.abs(x) + Math.abs(y) < .5 && hyp(x * k - y * s, Math.max(0, Math.abs(x * s + y * k) - q.reach)) < .062) { more.push([u - .06, u + .06]); break; } } }
+      if (!more.length) break; U = [...U, ...more].sort((a, b) => a[0] - b[0]).reduce((R, q) => { const l = R[R.length - 1]; if (l && q[0] - l[1] < .5) l[1] = Math.max(l[1], q[1]); else R.push([...q]); return R; }, []); ups.set(c, U); } }
+  return upAt(U, t);
+}
+
 /* ---------- the handcart, when nothing is left for it to do ---------- */
 /* it stands across behind the long wagon, which stays. And how it gets there: from where it stood all the while, or from the way it came back by with the last of the stockpile (from the east it stands the other way round) */
 export const PARKED = [1.92, 2.40, PI / 2], TO_PARKED = [[-2.05, 1.85], [-1.45, 2.0], [-.3, 1.97], [.50, 2.0], [1.0, 2.38], [1.45, 2.42]];
