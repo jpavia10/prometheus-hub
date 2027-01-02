@@ -112,6 +112,13 @@ const REGISTRY = Object.freeze({
     status: PROVISIONAL_STATUS,
     awaitsDecision: "Joseph playtest of first-raid earliest time (25 minutes) against longer building times",
   },
+  "opening.wagon_dismantle_yield": {
+    value: Object.freeze({ logs: 12, planks: 16, iron: 4 }),
+    unit: "materials_per_secondary_wagon",
+    section: "Section 3",
+    status: PROVISIONAL_STATUS,
+    awaitsDecision: "Joseph playtest of dismantled secondary wagon timber/iron yield (PR #34)",
+  },
   "opening.camp_build_cost": {
     value: Object.freeze({ logs: 10, planks: 16, beams: 6, stone: 8 }),
     unit: "materials",

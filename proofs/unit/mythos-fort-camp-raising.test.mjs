@@ -108,3 +108,45 @@ test("the first store is filled from the stockpile by hand: what is at the camp,
   assert.ok(moved > 20); v = emptying(R, books(), {}, books); assert.equal(v.camp, undefined); assert.deepEqual(all(v.plan.yards[0]), held);
 });
 test("its files are in the shell, so that it opens without a connection", () => { const sw = fs.readFileSync(new URL("../../sw.js", import.meta.url), "utf8"); for (const f of ["carry-caps.js", "camp-raising.js", "camp-walkin.js", "camp-parts.js", "camp-gl.js", "camp-stock.js", "camp-life.js", "camp-moving.js"]) assert.ok(sw.includes(`"./pillars/mythos/fort/js/${f}"`), f); });
+
+test("PR #34: unloading handcarts and carriers stay separated at shared tails and stockpile bays (no zero-distance cart/roll/ring collisions)", () => {
+  let minCart = 99;
+  for (let t = 0; t <= plan.T; t += .1) {
+    const c0 = plan.cartAt(t, 0), c1 = plan.cartAt(t, 1);
+    const dc = hyp(c0.x - c1.x, c0.y - c1.y);
+    if (dc < minCart) minCart = dc;
+  }
+  assert.ok(minCart >= .05, `handcarts overlapped at exact same spot: minCart=${minCart.toFixed(3)}`);
+  /* C[0] and C[1] fetching tent rolls from wagon 1 must stand on opposite sides of the tail */
+  const roll0 = plan.parts.rolls?.[0]?.[0], roll1 = plan.parts.rolls?.[1]?.[0];
+  assert.ok(roll0 > 0 && roll1 > 0);
+  const p2 = P.personAt(plan, 2, roll0).p, p6 = P.personAt(plan, 6, roll0).p;
+  assert.ok(hyp(p2[0] - p6[0], p2[1] - p6[1]) >= .18, "tent-roll carriers overlapped at wagon 1 tail");
+});
+
+test("PR #34: original wagons never silently disappear — wagon 1 persists for caravan and secondary wagons stay parked or dismantle into OriginLedger", () => {
+  const c = founded();
+  const s0 = c.summary();
+  assert.equal(s0.wagons[0].role, "caravan_cart");
+  assert.equal(s0.wagons[0].dismantlable, false);
+  assert.equal(s0.wagons[1].dismantlable, true);
+  assert.equal(s0.wagons[2].dismantlable, true);
+  /* Wagon 1 cannot be dismantled */
+  assert.equal(c.dismantleWagon("wagon_1").ok, false);
+  /* Dismantling wagon 3 records timber/iron into temp_staging with wagon_dismantle provenance */
+  const logsBefore = c.ledger.locationQty({ kind: "yard", id: "temp_staging" }, "logs");
+  const ironBefore = c.ledger.locationQty({ kind: "yard", id: "temp_staging" }, "iron");
+  const res = c.dismantleWagon("wagon_3");
+  assert.equal(res.ok, true);
+  assert.equal(c.wagons[2].state, "dismantled");
+  assert.ok(c.ledger.locationQty({ kind: "yard", id: "temp_staging" }, "logs") > logsBefore);
+  assert.ok(c.ledger.locationQty({ kind: "yard", id: "temp_staging" }, "iron") > ironBefore);
+  assert.equal(c.ledger.checkConservation().ok, true);
+  assert.equal(c.ledger.violations.length, 0);
+  /* Survives save/reload without losing wagon roles or dismantled state */
+  const reloaded = OpeningFoundingController.fromJSON(JSON.parse(JSON.stringify(c.toJSON())), { world: world() });
+  assert.equal(reloaded.wagons[0].role, "caravan_cart");
+  assert.equal(reloaded.wagons[1].state, "parked_empty");
+  assert.equal(reloaded.wagons[2].state, "dismantled");
+  assert.equal(reloaded.ledger.checkConservation().ok, true);
+});

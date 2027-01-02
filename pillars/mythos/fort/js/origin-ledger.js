@@ -15,6 +15,7 @@ export const VALID_ORIGIN_TYPES = new Set([
   "production",
   "offmap_arrival",
   "starting_wagon",
+  "wagon_dismantle",
   "birth",
   "migration_in",
   "trade_exchange",

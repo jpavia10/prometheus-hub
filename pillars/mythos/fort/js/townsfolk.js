@@ -1,7 +1,7 @@
 import { detailArtNode, getLoadedManifest, villagerEntityId } from "./detailpanel.js";
 /* The people of the town on the screen: tap one and see who it is, follow them, or open the whole list (Joseph, 23 Dec: "I should be able to tap all the
    different villagers too"). Who they are and how they do is villagers.js; where they stand this moment is what crowd.js and sites.js put in S.hits. */
-import { TYPES } from "./pieces.js"; import { bedsRow } from "./ledger.js"; import { npcIdOf, resolveAgeStage, ageAwareBio, hydrateNpcPortraits } from "./npc-identity.js";
+import { TYPES } from "./pieces.js"; import { bedsRow } from "./ledger.js"; import { npcIdOf, resolveAgeStage, ageAwareBio, hydrateNpcPortraits, loadBatchManifestCached } from "./npc-identity.js";
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v, COAT = ["#8a4a3a", "#3f5f7a", "#9a7a3c", "#587046", "#9c8f74", "#6a4a78", "#7c5c44", "#4c7068"];
 const MOOD = (v) => v >= .8 ? ["Happy", "good"] : v >= .6 ? ["Content", "good"] : v >= .4 ? ["Uneasy", "mid"] : ["Unhappy", "bad"], WELL = (v) => v >= 80 ? ["Strong", "good"] : v >= 55 ? ["Fair", "good"] : v >= 30 ? ["Weak", "mid"] : ["Very weak", "bad"];
 const face = (p, V) => { const a = V.age(p), o = V.look(p), kid = a < 14, infant = a < 4, c = COAT[o.coat % COAT.length], old = a > 55, hair = old ? "#cfc8bc" : ["#3a2a1e", "#6b4526", "#20191a", "#94602e", "#54402c"][p.id % 5], k = infant ? .64 : kid ? .80 : 1; return `<svg viewBox="0 0 40 40" aria-hidden="true"><g transform="translate(20 40) scale(${k}) translate(-20 -40)"><path d="M5 40c0-9 6-14 15-14s15 5 15 14z" fill="${c}"/>${p.s && !infant ? `<path d="M10 27V16C10 8 14 5 20 5s10 3 10 11v11l-5-3H15z" fill="${hair}"/>` : ""}<circle cx="20" cy="17" r="7.500" fill="#d9ad86"/><path d="${p.s ? "M12.500 15c1-6 4-7.500 7.500-7.500s6.500 1.500 7.500 7.500c-3-1-5-3-6-4.500-1.500 2.500-5 4-9 4.500z" : "M12.500 15c0-6 3-8 7.500-8s7.500 2 7.500 8c-1-2-2-3-3-3.500H15.500c-1 .500-2 1.500-3 3.500z"}" fill="${hair}"/>${!p.s && a >= 16 && o.who === "bearded" ? `<path d="M13 18c0 6 3 9 7 9s7-3 7-9c-2 3-4 3-7 3s-5 0-7-3z" fill="${hair}"/>` : ""}</g></svg>`; };
@@ -29,21 +29,30 @@ export class Townsfolk {
      Identity assignment is persistent on the person (villagers.js); the manifest
      batch loads lazily, portrait stage follows current age as they grow older. */
   async life(p, age) {
-    const host = this.$("#card .npc-life"); if (!host || !p.npc) return;
-    const npcId = npcIdOf(p.npc), stage = resolveAgeStage(age);
+    const host = this.$("#card .npc-life"); if (!host) return;
+    const stage = resolveAgeStage(age);
+    this._eyeStage = stage;
+    /* Reserve fixed 96x96 box with drawn-face fallback immediately so async portrait load causes zero layout jump */
+    const frame = this.el("div", { class: "npc-portrait-frame", "data-stage": stage });
+    frame.style.cssText = "width:96px;height:96px;border-radius:10px;overflow:hidden;float:left;margin:0 10px 6px 0;position:relative;flex:0 0 96px";
+    frame.innerHTML = face(p, this.V);
+    const bioNode = this.el("p", { class: "bio" }, (p.ev && p.ev.length) ? `In this town: ${p.ev.slice(-4).join("; ")}.` : "");
+    host.replaceChildren(frame, bioNode);
+    if (!p.npc) return;
+    const npcId = npcIdOf(p.npc);
     try {
-      const batch = String(Math.ceil(p.npc / 40)).padStart(3, "0");
-      const res = await fetch(new URL(`../data/npc-batch-${batch}-manifest.json`, import.meta.url).href);
-      if (!res.ok) return;
-      const manifest = await res.json();
+      const manifest = await loadBatchManifestCached(Math.ceil(p.npc / 40));
+      if (!manifest) return;
       const rec = (manifest.identities || []).find((x) => x.id === npcId);
       if (!rec || this.eye !== p || !host.isConnected) return;
       const slot = rec.stages[stage] || rec.stages.adult;
-      const img = this.el("img", { class: "npc-portrait", alt: `${this.V.name(p)} at ${age}`, "data-portrait-path": slot.assetPath });
-      img.style.cssText = "width:96px;height:96px;object-fit:cover;border-radius:10px;float:left;margin:0 10px 6px 0";
-      host.replaceChildren(img, this.el("p", { class: "bio" }, ageAwareBio(rec, age, p.ea ?? age, p.ev || [])));
-      hydrateNpcPortraits(host);
-    } catch { /* portrait pending; card still truthful without it */ }
+      const img = this.el("img", { class: "npc-portrait", alt: `${this.V.name(p)} at ${age}`, "data-portrait-path": slot.assetPath, width: 96, height: 96 });
+      img.style.cssText = "width:96px;height:96px;object-fit:cover;display:block;position:absolute;inset:0";
+      frame.append(img);
+      const ctx = typeof this.V.liveBioContext === "function" ? this.V.liveBioContext(p) : null;
+      bioNode.textContent = ageAwareBio(rec, age, p.ea ?? age, p.ev || [], ctx);
+      hydrateNpcPortraits(frame);
+    } catch { /* drawn-face fallback remains visible without layout jump */ }
   }
   /* the card must not lie over the one it is about */
   clear(c) { const h = this.hit(), S = this.S; if (!h) return; const s = S.project(h[1], h[2], h[3]), box = c.getBoundingClientRect(), top = box.top; if (innerWidth > 760) { /* beside the card, not under it */ if (s[0] < box.left - 40) return; const d = (s[0] - box.left * .55) / S.cam.z; this.goTo(S.cam.x + S.right[0] * d, S.cam.y + S.right[2] * d, S.cam.z, .45); return; } const want = Math.max(150, (120 + top) / 2 + 20); if (s[1] < top - 46 && s[1] > 150) return; const d = (want - s[1]) / S.cam.z / S.sp; this.goTo(S.cam.x + S.fwd[0] * d, S.cam.y + S.fwd[2] * d, S.cam.z, .45); }
@@ -51,7 +60,7 @@ export class Townsfolk {
   /* every frame: the name over the one he picked, and the picture going with them */
   frame() {
     const e = this.eye, t = this.tag; if (!e) { if (!t.hidden) t.hidden = true; return; } if (!this.V.L.includes(e)) { this.close(); this.$("#card").hidden = true; return; } const h = this.hit(); if (!h) { t.hidden = true; } else { const s = this.S.project(h[1], h[2] + .27 * h[4], h[3]); const n = this.V.first(e); if (t.textContent !== n) t.textContent = n; t.hidden = false; t.style.transform = `translate(${s[0].toFixed(1)}px,${s[1].toFixed(1)}px) translate(-50%,-100%)`; if (this.follow && !this.busy()) { const c = this.S.cam, k = .10, dx = h[1] - c.x, dy = h[3] - c.y, low = innerWidth < 760 ? innerHeight * .19 / c.z / this.S.sp : 0; c.x += (dx - this.S.fwd[0] * low) * k; c.y += (dy - this.S.fwd[2] * low) * k; } if (this.follow) this.wake(400); }
-    if (this.S.time - this.at > 4 && !this.$("#card").hidden && !this.$("#card").matches(":active")) { this.at = this.S.time; const v = this.V.happy(e), m = this.$("#card .meters"); if (m) m.replaceChildren(this.meter("Happiness", v, MOOD(v)), this.meter("Health", e.hp / 100, WELL(e.hp))); }
+    if (this.S.time - this.at > 4 && !this.$("#card").hidden && !this.$("#card").matches(":active")) { this.at = this.S.time; const v = this.V.happy(e), m = this.$("#card .meters"); if (m) m.replaceChildren(this.meter("Happiness", v, MOOD(v)), this.meter("Health", e.hp / 100, WELL(e.hp))); const curAge = this.V.age(e), curStage = resolveAgeStage(curAge); if (curStage !== this._eyeStage) this.life(e, curAge); }
   }
   /* on a home's card, who lives there; on a workplace's, who works there */
   of(b) { const { el, V } = this; if (!V || !b) return []; const L = V.home(b.id), W = V.staff(b.id), row = (t, Q, say) => Q.length ? [el("div", { class: "kin", role: "group", "aria-label": t }, el("span", { class: "more" }, t), ...Q.slice(0, 12).map((p) => this.chip(p, say(p))), ...(Q.length > 12 ? [el("span", { class: "more" }, `and ${Q.length - 12} more`)] : []))] : []; return [...row("Lives here", L, (p) => { const a = V.age(p); return a < 1 ? "newborn" : `${a}`; }), ...row("Works here", W, (p) => V.trade(p))]; }

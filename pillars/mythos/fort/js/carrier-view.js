@@ -104,11 +104,25 @@ export function computeCarrierView(R) {
     } else if (h.heap) {
       dest = "Salvage heap";
     }
+    const source = h.of
+      ? blockLabel(R, h.of)
+      : h.heap
+        ? "Salvage heap"
+        : h.store
+          ? blockLabel(R, h.store)
+          : (R.has && (R.has.warehouse || R.has.granary))
+            ? "Town stores"
+            : "Camp stockpile";
+    const kind = h.cart ? "Cart" : "Porter";
+    const carrierLabel = h.id != null ? `${kind} #${h.id}` : kind;
     const extraStops = h.drops && h.drops.length > 1 ? ` (+${h.drops.length - 1} more)` : "";
     assignments.push({
-      kind: h.cart ? "Cart" : "Porter",
+      id: h.id ?? null,
+      kind,
+      carrierLabel,
       cart: !!h.cart,
       state: carrierStateLabel(h.st),
+      source,
       dest: dest + extraStops,
       pos: destPos,
       goods,
@@ -355,7 +369,7 @@ export function renderCarrierViewSheet(el, faces, data, { onGoTo, onOpenRoads, o
       ));
       nodes.push(el("div", { class: "bi-carrier cv-assign" },
         el("div", { class: "bi-c-who" },
-          el("b", {}, `${a.kind} · ${a.state} → ${a.dest}`),
+          el("b", {}, `${a.carrierLabel || a.kind} · ${a.state}${a.source ? ` (${a.source} → ${a.dest})` : ` → ${a.dest}`}`),
           chips.length ? el("div", { class: "bi-c-goods" }, ...chips) : null
         ),
         el("span", { class: "bi-eta" }, a.etaText)
