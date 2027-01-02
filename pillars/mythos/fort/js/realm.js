@@ -722,6 +722,7 @@ export class Realm {
          ground. The stacks deplete piece by piece as goods are spent/carried
          (camp-stock.js) and are carried into the first store (camp-moving.js);
          this goal counts the six destinations so completion is visible. */
+      if ((this.has.quarry || 0) < 16) return this.goalNow(GOALS[1]); /* fort238: quarry before homes, stone is spent to zero by sawmill */
       const dest = (h) => (h.lumber ? 1 : 0) + (h.sawmill ? 1 : 0) + (((h.house || 0) + (h.cottage || 0) + (h.townhouse || 0) + (h.roundhouse || 0) + (h.manor || 0)) >= 3 ? 1 : 0) + (h.granary ? 1 : 0) + (h.warehouse ? 1 : 0) + ((h.quarry || 0) >= 16 ? 1 : 0);
       if (dest(this.has) < 6) return this.goalNow({ id: "stockpile", say: "Empty the temporary stockpile into its proper places — lumber camp, sawmill, three homes, granary, warehouse, quarry — nothing left on the ground", n: 6, count: dest, gift: c(0) });
       if (!this.opening.journey.stockpileDone) { this.opening.journey.stockpileDone = 1; this.say("goal", { L: [{ id: "stockpile", say: "The temporary stockpile is empty — everything is in its proper place", now: 6, n: 6, done: true }] }); }
@@ -1101,7 +1102,7 @@ export class Realm {
     if (!founding || !this.opening.journey) this.t += dt;
     if (founding) {
       const prevPhase = this.opening.phase;
-      this.opening.step(dt);
+      this.opening.step(dt * 2); /* fort238: founding was ~3min real-time and read as stalled; plan/ledger unchanged */
       if (this.opening.phase !== prevPhase) {
         this.opening.syncAssignments(this.assignments);
         if (this.opening.phase === "camp_complete") {

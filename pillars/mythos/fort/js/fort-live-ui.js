@@ -423,13 +423,14 @@ export function installFortLiveUI({
     } else if (phase === "wagons_pathing") {
       title = "Into the valley";
       note = "Nine people fled the king. Three wagons carry all they have.";
+      const wp = Math.max(0, Math.min(1, (op.elapsedSec - (op.pathStart || 0)) / Math.max(1, op.walk?.total || 20)));
+      action = '<progress aria-label="'+title+'" max="100" value="'+Math.round(100*wp)+'"></progress>';
     } else {
-      const p = op.campBuildProgressSec / Math.max(1,op.campBuildRequiredSec);
+      /* fort238: one monotonic fraction over unloading; old bar reset 4%->0 and lied about tents/hearth */
       const unloaded = op.wagons.reduce((n,w)=>n+w.unloadProgress,0)/op.wagons.length;
-      const pct = Math.round(100*(p>0 ? p : unloaded));
-      title = p === 0 ? "Unloading supplies" : p < .78 ? "Raising the tents" : "Lighting the hearth";
-      note = p === 0 ? "Carrying the supplies to the stockpile." : p < .78 ?
-        "A place to sleep before nightfall." : "Soon we’ll need timber for our homes.";
+      const pct = Math.round(100*Math.max(0, Math.min(1, unloaded)));
+      title = pct < 85 ? "Unloading supplies" : pct < 100 ? "Raising the tents" : "Lighting the hearth";
+      note = pct < 85 ? "Carrying the supplies to the stockpile — "+pct+"% ashore." : "A place to sleep before nightfall.";
       action = '<progress aria-label="'+title+'" max="100" value="'+pct+'"></progress>';
     }
     if (doc.body?.dataset && doc.body.dataset.arrival !== phase) doc.body.dataset.arrival = phase;

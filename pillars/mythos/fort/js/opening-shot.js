@@ -68,13 +68,13 @@ export function approachWood(land, op) {
   const margin=(x,y)=>{
     const u=x-x0,v=y-y0;
     const edge=Math.abs(v)-1.02-.22*Math.sin(u*1.88);
-    const width=1-ease((u-2+Math.cos(v*.73)*2)/4);
+    const width=1-ease((u-14+Math.cos(v*.73)*2)/4); /* fort238: wood flanks the clearing, not 6 tiles west of it */
     const band=width*ease(edge/.82)*(1-ease((Math.abs(v)-6)/5))*ease((u+20)/6);
     return Math.max(base(x,y),band);
   };
   land.grove=Object.assign(margin,{list:base.list});
   // Unlike the paved highways, this narrow trail has no broad verge.
-  land.trailTrees=(x,y)=>x>x0-18 && x<x0+5 && Math.abs(y-y0)>1.42 &&
+  land.trailTrees=(x,y)=>x>x0-18 && x<x0+17 && Math.abs(y-y0)>1.42 &&
     Math.abs(y-y0)<7 && margin(x,y)>.3;
   // Use the terrain's existing distance field for the rutted woodland track.
   // It tapers into grass before the camp. Permanent roads elsewhere are untouched.
