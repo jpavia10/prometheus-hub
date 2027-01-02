@@ -12,7 +12,7 @@ export const veil = (op, ahead = 0) => { const t = op?.walk && op.phase === "wag
 /* how near it may be: the whole camp across the screen, and above the words at the foot of it */
 function framing(S, choosing) {
   const tall = S.w < S.h, sin = S.sp || .62, room = S.h*(choosing ? (tall ? .66 : .72) : (tall ? .84 : .82));
-  return { tall, sin, room, camp: Math.min(S.w/(tall ? 4.5 : 5.6), room/(6.2*sin), 190) };
+  return { tall, sin, room, camp: Math.min(S.w/(tall ? 4.75 : 5.6), room/(6.2*sin), 190) };
 }
 /* stands so that (x, y) is in the middle of what the words leave free. low: how steeply it looks down, where that is not left to the height it stands at */
 function over(S, x, y, z, yaw, f, low = 0, up = (S.h-f.room)/2*.86) { const d = up/(z*(low ? Math.sin(low) : f.sin)); return { x: x+Math.sin(yaw)*d, y: y+Math.cos(yaw)*d, z, yaw, low }; }
@@ -37,8 +37,8 @@ function beats(P) {
   let L = scenes.get(P); if (L) return L; const q = P.parts, at = (id, k, e = 0, or = 0) => q[id]?.[k]?.[e] ?? or, done = P.T;
   L = [[0, .15, 1.15, 4.3, 0, 0], [3.2, 1.38, 1.20, 2.25, .22, .55]]; const add = (t, ...v) => { if (t > L[L.length-1][0]+5 && t < done-5) L.push([t, ...v]); };
   add(at("tent2", "beams", 0, 20)-7, 1.12, -.02, 2.6, .10, .58); add(at("tent2", "raise", 0, 24)-2, 1.02, -.58, 2.05, .12, .54); add(at("tent2", "pull", 1, 35)+2, .70, .95, 2.9, .12, .60);
-  add(at("tent1", "raise", 0, 50)-3, -.30, -.98, 2.5, -.10, .55); add(at("tent1", "pull", 1, 60)+2, -.45, 1.72, 2.55, -.14, .58); add(at("shed", "drag2", 0, 75)-1, -.15, 1.30, 2.2, .02, .54); add(at("shed", "tie0", 1, 92)+1, -.20, 1.70, 3.1, .12, .60);
-  add(P.unloaded-6, .1, 1.1, 4.3, .04, 0); add(at("fire", "smoke", 0, done-3)-2.5, 0, .10, 2.7, 0, .58); scenes.set(P, L); return L;
+  add(at("tent1", "raise", 0, 50)-3, -.30, -.98, 2.5, -.10, .55); add(at("tent1", "pull", 1, 60)+2, -.45, 1.72, 2.55, -.14, .58); add(at("shed", "drag2", 0, 75)-1, -.15, 1.30, 2.2, .02, .54); add(at("shed", "tie0", 1, 92)+1, -.15, 1.22, 3.5, .10, .60);
+  add(P.unloaded-6, .1, .95, 4.3, .04, 0); add(at("fire", "smoke", 0, done-3)-2.5, 0, .10, 2.7, 0, .58); scenes.set(P, L); return L;
 }
 const MOVE = 5.5; /* seconds from one to the next */
 function shot(S, f, P, t, face) {
@@ -72,7 +72,7 @@ export function trackOpening(S, op, still = false, ahead = 0) {
     if (walking) {
       const r = t/K.total, e = still ? 0 : ease((r-.56)/.44), m = still ? [cx, cy+1.1] : among(K, t-.7), z = mix(near(S, f, 3.35, .58), first.z, e); q = { x: mix(m[0]-cx, first.x, e), y: mix(m[1]-cy, first.y, e), z: z*(1+.10*(1-ease(r/.35))), yaw: mix(side, first.yaw, still ? 1 : ease((r-.40)/.60)), low: mix(.57, first.low, e) };
     } else q = still ? { x: .15, y: 1.15, z: f.camp, yaw: face, low: PITCH } : first;
-    target = over(S, cx+q.x, cy+q.y, q.z, q.yaw, f, q.low, S.h*.035);
+    target = over(S, cx+q.x, cy+q.y, q.z, q.yaw, f, q.low, S.h*.02);
     /* what is looked at is measured in the camp's own directions, and so is right from whichever side it is seen */
     /* and when he lets it take him along again it goes back there without a jump */
     if (S.back > 0) { S.back = Math.max(0, S.back-.02); const k = ease(1-S.back); target = { x: mix(c.x, target.x, k), y: mix(c.y, target.y, k), z: mix(c.z, target.z, k), yaw: c.yaw+Math.atan2(Math.sin(target.yaw-c.yaw), Math.cos(target.yaw-c.yaw))*k, low: target.low }; c.lowK = k; }

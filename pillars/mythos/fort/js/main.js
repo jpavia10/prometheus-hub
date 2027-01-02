@@ -86,10 +86,10 @@ async function open() {
   }
   W=homeland();
   say("Charting the passes…",.5);
-  /* the film plays before the town every time he comes in, and it begins to come in now, while the land is made (overture.js, front-door.js) */
+  /* the film plays only for a new town; never preload its 9.5-12MB on Load/Continue (fort233) */
   let fresh = false; try { fresh = !!sessionStorage.getItem(VIEW+"-anew"); } catch (_) { /* no matter */ } let back = null; try { back = sessionStorage.getItem(VIEW+"-view"); } catch (_) { /* no matter */ }
   const door = await import("./front-door.js").catch(() => null), straight = !door || door.straight({ test: TEST, door: q.get("door"), at: (!!back && back !== "null")||store.travelling, x: q.has("x"), town: q.get("town"), trial, carried: location.hash.includes(CARRY.MARK) });
-  const first = straight || TEST && q.get("film") !== "1" ? null : import("./overture.js").then((m) => filmOf(m, store).load()).catch(() => null);
+  const have = door?.saved(CARRY.here(store)); const first = straight || !(fresh || !have) || TEST && q.get("film") !== "1" ? null : import("./overture.js").then((m) => filmOf(m, store).load()).catch(() => null);
   L = W.land; me = L.plots.find((p) => p.owner === "joseph"); cloud = new Cloud({ storage: store, vault, device: matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) < 600 ? "phone" : "PC" });
   /* the newest fort first: if his other device has built since, that is the one to open. No answer in five seconds: open what is here */
   let caught = ""; if (cloud.on && !store.travelling) { say("Checking your other device…"); try { const c = await cloud.compare(5000); if (c.who === "theirs") { caught = c.up.fort.by || ""; await cloud.pull(c.up); } } catch (_) { /* the first round after opening says what is wrong */ } }

@@ -443,7 +443,7 @@ export class DeepEconomyLedger {
           ledgerTransfer(this.originLedger, "gold", partial, LOC.treasury, LOC.household(w.householdId), "paymaster", currentDay);
         }
         const shortfall = owed - partial;
-        w.arrears = shortfall;
+        w.arrears = Math.min(shortfall, w.wagePerCycle); /* fort236: arrears capped at one cycle; excess is unrest, not unbounded debt */
         cycleUnpaid += shortfall;
         unpaidWorkers.push({ workerId: w.id, shortfall, isSpecialist: w.isSpecialist });
       }
@@ -564,7 +564,7 @@ export class DeepEconomyLedger {
       for (const [k, v] of data.households) e.households.set(k, { ...v });
     }
     if (Array.isArray(data?.workers)) {
-      for (const [k, v] of data.workers) e.workers.set(k, { ...v });
+      for (const [k, v] of data.workers) e.workers.set(k, { ...v, arrears: Math.min(v.arrears || 0, v.wagePerCycle || 0) }); /* fort236: trapped saves escape */
     }
     e.lastPaydayDay = data?.lastPaydayDay || 0;
     if (Array.isArray(data?.paydayHistory)) e.paydayHistory = data.paydayHistory.slice();

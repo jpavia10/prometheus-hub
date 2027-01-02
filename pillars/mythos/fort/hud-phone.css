@@ -311,7 +311,7 @@ body[data-mode=army] .fort-opening-host {
 .fort-op-live-note { font-size: 11px; color: #e8d9a8; align-self: center; }
 
 /* First light. Only the world and its current decision fill the screen. */
-body[data-arrival] > :not(#arrival-site,#view,#fort-opening-host,#boot,#overture,script,style) {visibility:hidden!important;pointer-events:none!important}
+body[data-arrival] > :not(#arrival-site,#view,#fort-opening-host,#boot,#overture,#stores,script,style) {visibility:hidden!important;pointer-events:none!important}
 /* but at the door his settings and his saves open all the same (front-door.js) */
 body[data-door] > dialog#sheet[open],body[data-door] > dialog#sheet[open] * {visibility:visible!important;pointer-events:auto!important}
 /* he may look round while they come and set up; the words keep to the foot of the screen and leave the rest to them */

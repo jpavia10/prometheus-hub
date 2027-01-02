@@ -238,7 +238,7 @@ export function computeArmyDefenseView(R) {
   const lairActive = Boolean(R?.lair && R.lair.on);
   const raidObj = R?.raid || null;
   const rawEtaSec = raidObj && Number.isFinite(raidObj.at) && raidObj.at > 0
-    ? raidObj.at
+    ? Math.max(0, raidObj.at - (R.t || 0))
     : (Number.isFinite(dr?.live?.nextRaidInSec) && dr.live.nextRaidInSec > 0 ? dr.live.nextRaidInSec : null);
   const nextRaidMin = rawEtaSec != null ? rawEtaSec / 60 : null;
   const expectedRaiders = Math.max(1, Math.round(((dr?.proposed?.minRaiders || 2) + (dr?.proposed?.ceiling || dr?.live?.size || 3)) / 2));
