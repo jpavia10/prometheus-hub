@@ -19,7 +19,7 @@ const sheet = (B, x, y, z, w, h, c, a = 0) => { if (B.lod === 2) { B.at(x, y, z,
 /* a bolt: cloth rolled up on a board */
 const bolt = (B, x, y, z, len, r, c, a = 0) => B.at(x, y, z, a, () => { if (B.lod) { B.box(0, 0, 0, len, r * 2, r * 2, { m: M.CLOTH, c, ao: 1 }); return; } B.log([-len / 2, r, 0], [len / 2, r, 0], r, { c, m: M.CLOTH, end: tone(c, .72) }); });
 /* a tunic on a wooden form: shoulders, short sleeves, a belt, the skirt wider below. A cloak goes over it if there is one */
-const tunic = (B, x, z, s, c, cloak, a = 0, y = 0) => B.at(x, y, z, a, () => { if (B.lod === 2) { B.box(0, 0, 0, .12 * s, .38 * s, .09 * s, { m: M.CLOTH, c, ao: 1 }); return; } const C = { m: M.CLOTH, c, ao: 1 }, n = B.lod ? 6 : 10; B.bar([0, 0, 0], [0, .16 * s, 0], .014 * s, { m: M.LOG, c: "#6b4e33" }); B.box(0, 0, 0, .10 * s, .012 * s, .10 * s, { m: M.PLANK, c: DARKW }); B.lathe(0, 0, [[.066 * s, .13 * s], [.056 * s, .20 * s], [.043 * s, .255 * s], [.056 * s, .32 * s], [.058 * s, .36 * s], [.026 * s, .384 * s]], n, C); B.disc(0, .381 * s, 0, .026 * s, n, { m: M.CLOTH, c: tone(c, .45), ao: 1 }); B.mid(() => B.blob(0, .392 * s, 0, .017 * s, { m: M.PLANK, c: "#9a7448", sq: 1.2, seed: 2, tiny: 1 })); if (B.lod) return; for (const q of [-1, 1]) B.bar([q * .045 * s, .36 * s, 0], [q * .088 * s, .285 * s, .012 * s], .032 * s, C); B.lathe(0, 0, [[.0455 * s, .248 * s], [.0455 * s, .264 * s]], n, { m: M.PLAIN, c: "#5a3b26", ao: 1 }); B.box(0, .245 * s, .046 * s, .014 * s, .020 * s, .006 * s, { m: M.METAL, c: "#b98f3a", ao: 1 }); if (cloak) { const Z = [-.010, -.045, -.075]; B.poly([[-.066 * s, .10 * s, -.074 * s], [.066 * s, .10 * s, -.074 * s], [.056 * s, .372 * s, -.022 * s], [-.056 * s, .372 * s, -.022 * s]].reverse(), { m: M.CLOTH, c: cloak, ao: 1, uv: [[0, 1], [1, 1], [1, 0], [0, 0]] }); for (const q of [-1, 1]) { const P = [[q * .066 * s, .10 * s, -.074 * s], [q * .078 * s, .12 * s, .012 * s], [q * .060 * s, .368 * s, .012 * s], [q * .056 * s, .372 * s, -.022 * s]]; B.poly(q > 0 ? P.slice().reverse() : P, { m: M.CLOTH, c: tone(cloak, .92), ao: 1 }); B.poly(q > 0 ? P : P.slice().reverse(), { m: M.CLOTH, c: tone(cloak, .7), ao: 1 }); } void Z; } });
+const tunic = (B, x, z, s, c, cloak, a = 0, y = 0) => B.at(x, y, z, a, () => { if (B.lod === 2) { B.box(0, 0, 0, .12 * s, .38 * s, .09 * s, { m: M.CLOTH, c, ao: 1 }); return; } const C = { m: M.CLOTH, c, ao: 1 }, n = B.lod ? 6 : 10; B.bar([0, 0, 0], [0, .16 * s, 0], .014 * s, { m: M.LOG, c: "#6b4e33" }); B.box(0, 0, 0, .10 * s, .012 * s, .10 * s, { m: M.PLANK, c: DARKW }); B.lathe(0, 0, [[.066 * s, .13 * s], [.056 * s, .20 * s], [.043 * s, .255 * s], [.056 * s, .32 * s], [.058 * s, .36 * s], [.026 * s, .384 * s]], n, C); B.disc(0, .132 * s, 0, .064 * s, n, { m: M.PLANK, c: DARKW, ao: .8 }); B.disc(0, .381 * s, 0, .026 * s, n, { m: M.CLOTH, c: tone(c, .45), ao: 1 }); B.mid(() => B.blob(0, .392 * s, 0, .017 * s, { m: M.PLANK, c: "#9a7448", sq: 1.2, seed: 2, tiny: 1 })); if (B.lod) return; for (const q of [-1, 1]) B.bar([q * .045 * s, .36 * s, 0], [q * .088 * s, .285 * s, .012 * s], .032 * s, C); B.lathe(0, 0, [[.0455 * s, .248 * s], [.0455 * s, .264 * s]], n, { m: M.CLOTH, c: "#5a3b26", ao: 1 }); B.box(0, .245 * s, .046 * s, .014 * s, .020 * s, .006 * s, { m: M.METAL, c: "#b98f3a", ao: 1 }); if (cloak) { const Z = [-.010, -.045, -.075]; B.poly([[-.066 * s, .10 * s, -.074 * s], [.066 * s, .10 * s, -.074 * s], [.056 * s, .372 * s, -.022 * s], [-.056 * s, .372 * s, -.022 * s]].reverse(), { m: M.CLOTH, c: cloak, ao: 1, uv: [[0, 1], [1, 1], [1, 0], [0, 0]] }); for (const q of [-1, 1]) { const P = [[q * .066 * s, .10 * s, -.074 * s], [q * .078 * s, .12 * s, .012 * s], [q * .060 * s, .368 * s, .012 * s], [q * .056 * s, .372 * s, -.022 * s]]; B.poly(q > 0 ? P.slice().reverse() : P, { m: M.CLOTH, c: tone(cloak, .92), ao: 1 }); B.poly(q > 0 ? P : P.slice().reverse(), { m: M.CLOTH, c: tone(cloak, .7), ao: 1 }); } void Z; } });
 /* the loom: two posts leaning on a beam, the warp hanging from it with clay weights, cloth growing from the top. k: how much is done */
 export const LOOMS = (l) => (l < 3 ? [[-.02, .34]] : l < 5 ? [[-.30, .34], [.34, .34]] : [[-.48, .34], [0, .34], [.48, .34]]);
 const loom = (B, x, z, c, k) => B.at(x, 0, z, 0, () => { const W = .30, H = .44, O = { m: M.PLANK, c: "#7a5a3c" }; if (B.lod === 2) { B.box(0, 0, 0, W, H, .10, O); return; } for (const s of [-1, 1]) { B.bar([s * W / 2, .03, .05], [s * W / 2, H + .03, -.03], .026, O); B.mid(() => B.box(s * W / 2, 0, .02, .05, .03, .16, { m: M.PLANK, c: DARKW })); } B.log([-W / 2 - .05, H, -.025], [W / 2 + .05, H, -.025], .018, { c: "#6b4e33" }); const p = (y, o = 0) => [y, .046 - (y - .03) * .175 + .012 + o]; const y1 = H - .015, y0 = H - .02 - k * .26; { const [a, za] = p(y0), [b, zb] = p(y1); B.poly([[-W / 2 + .03, a, za], [W / 2 - .03, a, za], [W / 2 - .03, b, zb], [-W / 2 + .03, b, zb]], { m: M.CLOTH, c, ao: 1, uv: [[0, 0], [1, 0], [1, 1], [0, 1]] }); }
@@ -261,14 +261,230 @@ export const CLOTHWORKS = {
     lamp(B, pc + pw / 2 - .02, .40, zf + .04);
     B.light(pc, .35, .45, 2.0, .6);
   },
-  /* 2 by 2. A narrow house on the street with its shutter let down for a counter; finished clothes stand outside on forms, cloth in bolts behind, and a pair of shears hangs over the door */
-  tailor(B, l) {
-    const R = l < 3 ? { m: M.THATCH, c: "#9a8857" } : l < 5 ? { m: M.TILE, c: "#8f4b38" } : { m: M.SLATE, c: "#4e5a72" }, W = l < 2 ? { m: M.PLASTER, c: "#dccfae" } : l < 5 ? { m: M.TIMBER, c: "#ead9b4", bays: .18 } : { m: M.TIMBER, c: "#d7c1a0", bays: .16 }, n = l > 2 ? 2 : 1, w = l < 3 ? 1.02 : 1.16, x = -.18, d = .82, z = -.34, zf = z + d / 2; floor(B, 1.88, 1.88, { m: l > 2 ? M.FLAG : M.SOIL, c: l > 2 ? "#aa9f8b" : "#93805e" });
-    wing(B, l, { x, z, w, d, n, W, R, win: { w: .10, h: .13, shut: "#8a3c44", box: l > 3 }, doors: [{ u: -.32, c: "#7a3038" }, { u: .16, w: .44, h: .22, c: "#5b412b" }], chimneys: [[.30, 0]], dormers: l > 3 ? { n: 2 } : undefined, jetty: 0 });
-    /* the open front: dark inside, bolts on the shelves, the shutter down on two props */ const X = x + .16, y0 = .13; B.poly([[X - .24, y0, zf + .046], [X + .24, y0, zf + .046], [X + .24, .345, zf + .046], [X - .24, .345, zf + .046]], { m: M.PLANK, c: "#3a2a1e", ao: .8 }); B.box(X, .345, zf + .05, .54, .03, .035, { m: M.PLANK, c: DARKW }); for (const s of [-1, 1]) B.box(X + s * .255, .08, zf + .05, .03, .27, .035, { m: M.PLANK, c: DARKW }); B.box(X, y0 - .018, zf + .12, .50, .018, .17, { m: M.PLANK, c: "#9a7448", ao: 1, bottom: 1 }); B.mid(() => { for (const s of [-1, 1]) B.bar([X + s * .20, y0 - .015, zf + .19], [X + s * .20, .02, zf + .05], .012, { m: M.PLANK, c: DARKW }); for (let i = 0; i < 6; i++) bolt(B, X - .16 + (i % 3) * .16, y0 + .02 + Math.floor(i / 3) * .085, zf + .062, .135, .026, DYES[(i * 2 + 1) % 8]); B.box(X, y0 + .085, zf + .058, .47, .010, .03, { m: M.PLANK, c: "#8a6442", ao: 1 }); bolt(B, X - .13, y0, zf + .13, .16, .022, "#3f6390", .2); B.box(X + .10, y0, zf + .13, .17, .010, .10, { m: M.CLOTH, c: "#a8483a", ao: 1 }); });
-    if (l > 1) B.at(X, .43, zf + .02, 0, () => { B.poly([[-.31, -.085, .24], [.31, -.085, .24], [.31, 0, 0], [-.31, 0, 0]], { m: M.STRIPE, c: "#8a3c44", uv: [[0, 0], [1, 0], [1, 1], [0, 1]], ao: 1 }); B.poly([[-.31, -.10, .24], [-.31, -.015, 0], [.31, -.015, 0], [.31, -.10, .24]], { m: M.CLOTH, c: "#6a2f36", ao: .7 }); });
-    /* the sign: shears */ B.mid(() => { const sx = x - w / 2 + .02; B.bar([sx, .50, zf], [sx, .50, zf + .20], .012, { m: M.METAL, c: "#403b37" }); B.at(sx, .36, zf + .12, HP, () => { B.box(0, 0, 0, .13, .12, .012, { m: M.PLANK, c: "#d8c594" }); for (const s of [-1, 1]) { B.bar([s * .022, .02, .010], [-s * .024, .10, .010], .009, { m: M.METAL, c: "#8f959c" }); B.bar([s * .022, .02, -.010], [-s * .024, .10, -.010], .009, { m: M.METAL, c: "#8f959c" }); } }); });
-    /* what is made */ const F = [[.52, .34, 1, "#8f4a3c", "#46523c"], [.74, .16, .95, "#d9cba6", null], [.66, .62, 1.05, "#4a617c", "#5a4650"], [.40, .70, .85, "#b1934a", null], [.82, .42, .72, "#66754a", null]]; F.slice(0, 1 + Math.min(4, l)).forEach(([a, b, s, c, k], i) => tunic(B, a, b, s, c, k, -.3 + i * .22)); table(B, -.62, .52, .25); B.mid(() => { bolt(B, -.66, .115, .50, .15, .024, "#5d7a45", .3); B.box(-.56, .116, .54, .09, .008, .07, { m: M.CLOTH, c: "#e4dac0", ao: 1 }); }); crate(B, -.80, .22, 0, .14, .1); if (l > 2) { const px = .56, z0 = -.72, z1 = -.02; post(B, px, z0, .47, DARKW, .035); post(B, px, z1, .47, DARKW, .035); B.mid(() => B.bar([px, .45, z0], [px, .45, z1], .008, { m: M.PLANK, c: "#c9b78c" })); for (let i = 0; i < 3; i++) sheet(B, px, .45, z0 + (i + .5) * (z1 - z0) / 3, .19, .25, DYES[[2, 6, 4][i]], HP); } lamp(B, X + .30, .36, zf + .07); B.light(X, .3, zf + .2, 1.8, .6);
+  /* 2 by 2. Grounded in tailor-lv1/3/5 plates:
+     L1 thatched plaster cottage + striped awning + drop counter + shears sign ->
+     L2 timber-frame + stone kerb + 2-tier bolt shelf + pressing brazier ->
+     L3 two-storey jettied clay-tile house + dormers + glowing glazed bay window + gilded shears ->
+     L4 slate guild draper + upper front balcony balustrade + crimson valances ->
+     L5 Master Clothier Hall with ashlar ground, dark-oak gallery, bronze ridge cresting, twin brick chimneys, NE oriel turret & banners.
+     Front-right bay x∈[.28,.96], z∈[.26,.96] stays flat and clear for yardstock.js. */
+  tailor(B, l, live = false) {
+    const R = l < 3 ? { m: M.THATCH, c: "#9d8956" } : l === 3 ? { m: M.TILE, c: "#a35134" } : { m: M.SLATE, c: l === 5 ? "#434f60" : "#515e70" };
+    const W = l === 1 ? { m: M.PLASTER, c: "#dfd2b2" } : l === 2 ? { m: M.TIMBER, c: "#e6d7b4", bays: .20 } : l === 3 ? { m: M.TIMBER, c: "#ebdcbd", bays: .18 } : l === 4 ? { m: M.TIMBER, c: "#e3d2ae", bays: .16 } : { m: M.ASHLAR, c: "#cec3ae" };
+    const TRIM = { m: M.ASHLAR, c: "#d8cfbd" }, BRK = { m: M.BRICK, c: "#9a543c" };
+    const two = l > 2 ? 2 : 1, w = l < 3 ? 1.04 : l < 5 ? 1.18 : 1.24, x = l < 3 ? -.16 : -.12, d = l < 5 ? .82 : .84, z = -.34, zf = z + d / 2;
+    const eaveY = .08 + two * .34, jetty = l === 3 ? .03 : l === 4 ? .035 : 0;
+    const jOff = l === 3 || l === 4 ? .035 : 0, rise = (d + jOff * 2) * .56, ridgeY = eaveY + rise;
+
+    // Ground plane and low cobble apron / ashlar kerb (<= .022 so pickup bay stays clear).
+    floor(B, 1.88, 1.88, l < 3 ? { m: M.SOIL, c: "#917d5b" } : { m: M.FLAG, c: l === 5 ? "#b2a796" : "#a39885" });
+    if (l < 3) {
+      B.box(-.16, .008, .32, 1.06, .014, .72, { m: M.FLAG, c: "#978c7a", skip: "b" });
+    } else B.mid(() => {
+      for (const s of [-1, 1]) B.box(0, .008, s * .90, 1.88, .014, .08, TRIM);
+      for (const s of [-1, 1]) B.box(s * .90, .008, 0, .08, .014, 1.72, TRIM);
+    });
+
+    // Main wing (chimneys placed explicitly below with smoke: 0 so zero static smoke).
+    wing(B, l, {
+      x, z, w, d, n: two, W, R,
+      win: { w: l > 2 ? .105 : .095, h: l > 2 ? .14 : .125, shut: l === 5 ? "#5a2a30" : "#8a3c44", kind: l === 5 ? 1 : 0 },
+      doors: l < 3
+        ? [{ s: "s", u: -.32, c: "#7a3038" }, { s: "s", u: .12, w: .42, h: .22, c: DARKW }]
+        : [{ s: "s", u: -.32, c: l === 5 ? "#5a3a24" : "#7a3038" }],
+      chimneys: [], dormers: l >= 3 ? { n: l === 5 ? 3 : 2 } : undefined, jetty,
+    });
+
+    // Chimneys embedded into roof slopes with zero static smoke (live smoke emitted by drawTailor).
+    if (l < 3) {
+      B.chimney(x + .30, eaveY + rise * .30, z - .10, .48, { m: M.RUBBLE, c: STONE, w: .11, smoke: 0 });
+    } else if (l < 5) {
+      B.chimney(x + .32, eaveY + .08, z - .12, .56, { m: l > 3 ? M.BRICK : M.RUBBLE, c: l > 3 ? "#9a543c" : STONE, w: .11, smoke: 0 });
+    } else {
+      for (const s of [-1, 1]) B.chimney(x + s * .36, eaveY + .08, z - .14, .56, { ...BRK, w: .12, smoke: 0 });
+    }
+
+    // L1-L2 thatch crossed ridge poles (tailor-lv1).
+    if (l < 3) B.mid(() => {
+      for (let i = -2; i <= 2; i++) {
+        const rx = x + i * .20;
+        for (const s of [-1, 1]) B.bar([rx - .02, ridgeY - .01, z], [rx + .02, ridgeY + .055, z + s * .07], .014, { m: M.LOG, c: "#6f5336" });
+      }
+    });
+
+    // L1-L2 drop-shutter shop counter & striped canvas awning; L2 adds stone plinth trim & pressing brazier stand.
+    const X = x + .12, y0 = .13;
+    if (l < 3) {
+      B.poly([[X - .23, y0, zf + .046], [X + .23, y0, zf + .046], [X + .23, .345, zf + .046], [X - .23, .345, zf + .046]], { m: M.PLANK, c: "#3a2a1e", ao: .8 });
+      B.box(X, .345, zf + .05, .52, .030, .036, { m: M.PLANK, c: DARKW });
+      for (const s of [-1, 1]) B.box(X + s * .245, 0, zf + .05, .030, .35, .036, { m: M.PLANK, c: DARKW });
+      B.box(X, y0 - .018, zf + .115, .48, .018, .155, { m: M.PLANK, c: "#9a7448", ao: 1, bottom: 1 });
+      B.mid(() => {
+        for (const s of [-1, 1]) B.bar([X + s * .19, y0 - .015, zf + .18], [X + s * .19, 0, zf + .05], .014, { m: M.PLANK, c: DARKW });
+        B.box(X, y0 + .085, zf + .058, .44, .012, .030, { m: M.PLANK, c: "#8a6442", ao: 1 });
+        // Red-and-cream striped awning with grounded front posts.
+        for (const s of [-1, 1]) B.box(X + s * .26, 0, zf + .22, .026, .345, .026, { m: M.PLANK, c: DARKW });
+        B.at(X, .42, zf + .01, 0, () => {
+          B.poly([[-.30, -.085, .23], [.30, -.085, .23], [.30, 0, 0], [-.30, 0, 0]], { m: M.STRIPE, c: "#a33c38", uv: [[0, 0], [1, 0], [1, 1], [0, 1]], ao: 1 });
+          B.poly([[-.30, -.10, .23], [-.30, -.015, 0], [.30, -.015, 0], [.30, -.10, .23]], { m: M.CLOTH, c: "#6e2a28", ao: .7 });
+          B.box(0, -.112, .225, .60, .028, .012, { m: M.STRIPE, c: "#a33c38", ao: 1 });
+        });
+        if (!live) {
+          for (let i = 0; i < (l === 2 ? 6 : 4); i++) bolt(B, X - .15 + (i % 3) * .15, y0 + .02 + Math.floor(i / 3) * .085, zf + .062, .125, .025, DYES[(i * 2 + 1) % 8]);
+          bolt(B, X - .12, y0, zf + .125, .15, .022, "#3f6390", .15);
+          B.box(X + .10, y0, zf + .125, .15, .012, .095, { m: M.CLOTH, c: "#a8483a", ao: 1 });
+        }
+      });
+      if (l === 2) B.mid(() => {
+        // L2 stone plinth kerb and iron pressing brazier stand.
+        B.box(x, 0, zf + .02, w + .08, .085, .048, TRIM);
+        B.cyl(-.42, 0, .18, .052, .06, 8, { m: M.RUBBLE, c: STONE });
+        B.cyl(-.42, .06, .18, .042, .045, 8, { m: M.METAL, c: "#3f3b38" });
+      });
+    } else {
+      // L3-L5 projecting glazed shopfront display bay window (glows warm at night; max z <= .24).
+      const bx = x + .22, bz = zf + .075, bw = .38, bd = .16;
+      B.box(bx, 0, bz, bw + .04, .10, bd + .02, l === 5 ? TRIM : { m: M.RUBBLE, c: STONE, skip: "b" });
+      B.box(bx, .10, bz, bw, .26, bd, { m: M.PLANK, c: DARKW });
+      B.box(bx, .12, bz + .076, bw - .05, .20, .014, { m: M.GLOW, c: "#ffd890", ao: 1 });
+      B.mid(() => {
+        // Dark oak mullions framing the showcase bay glass panes.
+        for (const u of [-.14, 0, .14]) B.box(bx + u, .11, bz + .082, .016, .24, .014, { m: M.PLANK, c: "#4a3322" });
+        B.box(bx, .34, bz + .082, bw + .02, .022, .020, { m: M.PLANK, c: "#4a3322" });
+        B.at(bx, .12, bz + .080, 0, () => B.window(bw - .08, .20, { sill: 0, frame: "#4a3322" }));
+        for (const s of [-1, 1]) B.at(bx + s * (bw / 2 + .002), .12, bz, s * HP, () => B.window(bd - .05, .20, { sill: 0, frame: "#4a3322" }));
+        // Sloped tiled/slate hood tying solidly into the south wall.
+        B.poly([[bx - bw / 2 - .03, .36, bz + bd / 2 + .025], [bx + bw / 2 + .03, .36, bz + bd / 2 + .025], [bx + bw / 2 + .03, .43, zf - .01], [bx - bw / 2 - .03, .43, zf - .01]], { ...R, ao: 1, uv: [[0, 0], [1, 0], [1, .4], [0, .4]] });
+        B.poly([[bx - bw / 2 - .03, .345, bz + bd / 2 + .025], [bx - bw / 2 - .03, .415, zf - .01], [bx + bw / 2 + .03, .415, zf - .01], [bx + bw / 2 + .03, .345, bz + bd / 2 + .025]], { m: M.PLANK, c: DARKW, ao: .7 });
+        // Crimson scalloped valances at L4-L5.
+        if (l >= 4) {
+          B.poly([[bx - bw / 2 - .025, .31, bz + bd / 2 + .03], [bx + bw / 2 + .025, .31, bz + bd / 2 + .03], [bx + bw / 2 + .025, .365, bz + bd / 2 + .018], [bx - bw / 2 - .025, .365, bz + bd / 2 + .018]], { m: M.CLOTH, c: "#8f2c30", ao: 1 });
+          B.box(bx, .302, bz + bd / 2 + .03, bw + .05, .010, .010, { m: M.METAL, c: "#c99b3b" });
+        }
+      });
+      // Arched oak shop door surround on south-west front.
+      B.mid(() => {
+        const dx = x - .32;
+        B.box(dx, 0, zf + .022, .22, .28, .048, l === 5 ? TRIM : { m: M.ASHLAR, c: "#b8ad98" });
+        B.box(dx, .02, zf + .042, .14, .23, .020, { m: M.PLANK, c: l === 5 ? "#5a3a24" : "#7a3038" });
+        if (l >= 4) B.poly([[dx - .13, .29, zf + .10], [dx + .13, .29, zf + .10], [dx + .13, .35, zf + .01], [dx - .13, .35, zf + .01]], { m: M.CLOTH, c: "#8f2c30", ao: 1 });
+      });
+      // L3+ 2-tier west bolt display rack tucked cleanly beside door.
+      B.at(-.66, 0, .16, 0, () => {
+        for (const s of [-1, 1]) B.box(s * .10, 0, 0, .024, .24, .09, { m: M.PLANK, c: DARKW });
+        for (const ry of [.06, .15]) B.box(0, ry, 0, .21, .014, .085, { m: M.PLANK, c: WOOD });
+        B.box(0, .23, 0, .22, .016, .095, { m: M.PLANK, c: DARKW });
+        if (!live) B.mid(() => {
+          for (let i = 0; i < 4; i++) bolt(B, -.045 + (i % 2) * .09, .074 + Math.floor(i / 2) * .09, 0, .085, .022, DYES[(i * 2 + 1) % 8], HP);
+        });
+      });
+      // L4-L5 upper front balcony balustrade grounded with wall brackets.
+      if (l >= 4) B.mid(() => {
+        const by = .42, bz2 = zf + .068, bw2 = .76, bx2 = x - .06;
+        B.box(bx2, by, bz2, bw2, .024, .062, { m: M.PLANK, c: DARKW });
+        B.box(bx2, by + .11, bz2 + .022, bw2, .020, .024, { m: M.PLANK, c: "#6b4e33" });
+        for (let i = 0; i <= 6; i++) {
+          const ux = bx2 - bw2 / 2 + i * bw2 / 6;
+          B.box(ux, by + .02, bz2 + .022, .018, .095, .020, { m: M.PLANK, c: DARKW });
+          if (i === 0 || i === 3 || i === 6) B.bar([ux, by - .09, zf], [ux, by + .01, bz2 + .022], .022, { m: M.PLANK, c: DARKW });
+        }
+        if (l === 5) {
+          sheet(B, bx2 - .20, by + .12, bz2 + .042, .16, .14, "#8f2c30");
+          sheet(B, bx2 + .20, by + .12, bz2 + .042, .16, .14, "#2d4c70");
+        }
+      });
+    }
+
+    // L5 Master Clothier Hall: dark-oak upper gallery bands, bronze ridge cresting, NE corner oriel turret, heraldic crest & banners.
+    if (l === 5) {
+      B.mid(() => {
+        // Dark-oak half-timbered upper gallery pilasters framing ashlar ground floor.
+        B.box(x, .41, zf + .012, w + .03, .036, .032, { m: M.PLANK, c: DARKW });
+        B.box(x, .74, zf + .012, w + .03, .034, .032, { m: M.PLANK, c: DARKW });
+        for (let i = 0; i <= 4; i++) B.box(x - w / 2 + i * w / 4, .42, zf + .012, .032, .34, .028, { m: M.PLANK, c: DARKW });
+        // Bronze ridge cresting & finials embedded into ridge.
+        B.box(x, ridgeY - .015, z, w + .06, .036, .026, { m: M.METAL, c: "#c99b3b" });
+        for (let i = -3; i <= 3; i++) B.box(x + i * .18, ridgeY + .01, z, .016, .052, .016, { m: M.METAL, c: "#d4a644" });
+        for (const s of [-1, 1]) B.finial(x + s * (w / 2 + .01), ridgeY - .02, z, .15, "#d4a644");
+        // Heraldic golden crossed-shears crest mounted cleanly on central dormer gable.
+        B.box(x, .95, .02, .18, .12, .024, { m: M.METAL, c: "#8f2c30" });
+        B.bar([x - .05, .97, .036], [x + .05, 1.05, .036], .012, { m: M.METAL, c: "#e0b54a" });
+        B.bar([x + .05, .97, .036], [x - .05, 1.05, .036], .012, { m: M.METAL, c: "#e0b54a" });
+        // Hanging vertical crimson guild banners (M.CLOTH on iron arms, zero B.flag).
+        for (const [bx3, bz3, ang] of [[x - w / 2 - .01, zf - .02, -HP], [x + w / 2 + .01, zf - .02, HP]]) {
+          B.at(bx3, .66, bz3, ang, () => {
+            B.bar([0, 0, 0], [0, 0, .14], .012, { m: M.METAL, c: "#3a3634" });
+            sheet(B, 0, 0, .11, .09, .19, "#8f2c30", HP);
+          });
+        }
+      });
+      // NE corner oriel turret with grounded shaft, leaded panes, conical slate spire & brass vane (max z <= -.05).
+      const tx = x + w / 2 + .04, tz = -.24;
+      B.cyl(tx, 0, tz, .085, .36, 8, W);
+      B.mid(() => B.lathe(tx, tz, [[.086, .34], [.136, .41], [.136, .42]], 6, TRIM));
+      B.cyl(tx, .41, tz, .135, .28, 6, { m: M.PLANK, c: DARKW });
+      B.mid(() => {
+        for (const a of [0, 1.05, -1.05]) B.at(tx + Math.cos(a) * .128, .48, tz + Math.sin(a) * .128, HP - a, () => B.window(.075, .14, { sill: 0, frame: "#4a3322" }));
+        B.lathe(tx, tz, [[.138, .66], [.148, .69]], 6, TRIM);
+      });
+      B.cone(tx, .67, tz, .175, .34, 6, R);
+      B.mid(() => B.finial(tx, .99, tz, .14, "#d4a644"));
+    }
+
+    // Hanging wrought-iron shears sign (iron at L1-L2, gilded at L3-L5; bracket stays z <= .24).
+    B.mid(() => {
+      const sx = l < 3 ? x - w / 2 + .02 : x + w / 2 - .01, sy = l < 3 ? .40 : .52;
+      const bladeC = l >= 3 ? "#d8a842" : "#8f959c";
+      B.bar([sx, sy, zf - .01], [sx, sy, zf + .16], .012, { m: M.METAL, c: "#403b37" });
+      B.at(sx, sy - .12, zf + .10, HP, () => {
+        B.box(0, 0, 0, .12, .11, .012, { m: M.PLANK, c: l >= 3 ? "#5a3328" : "#d8c594" });
+        for (const s of [-1, 1]) {
+          B.bar([s * .020, .018, .010], [-s * .022, .095, .010], .009, { m: M.METAL, c: bladeC });
+          B.bar([s * .020, .018, -.010], [-s * .022, .095, -.010], .009, { m: M.METAL, c: bladeC });
+        }
+      });
+    });
+
+    // Cutting table, bobbin wheel frame (static wheel rim only !live), and west airing rail (x=-.90).
+    table(B, -.66, .52, .12);
+    if (!live) B.mid(() => {
+      bolt(B, -.70, .115, .50, .14, .024, "#5d7a45", .28);
+      B.box(-.60, .116, .54, .085, .008, .065, { m: M.CLOTH, c: "#e4dac0", ao: 1 });
+    });
+    B.mid(() => {
+      B.at(-.82, 0, .32, .22, () => {
+        B.box(0, .052, .10, .048, .020, .18, { m: M.PLANK, c: WOOD });
+        for (const s of [-1, 1]) B.bar([s * .026, 0, -.01], [s * .014, .110, 0], .012, { m: M.PLANK, c: DARKW });
+        B.box(0, 0, .16, .022, .052, .022, { m: M.PLANK, c: DARKW });
+        if (!live) B.at(0, .105, 0, HP, () => B.ring(0, 0, 0, .078, .009, B.lod ? 9 : 14, { m: M.PLANK, c: "#8a6442", up: 1 }));
+        B.blob(0, .105, .17, .020, { m: M.CLOTH, c: "#e6dcc0", sq: 1.4, seed: 3, tiny: 1 });
+      });
+    });
+    {
+      const rx = -.90, z0 = -.72, z1 = -.18;
+      post(B, rx, z0, .46, DARKW, .032);
+      post(B, rx, z1, .46, DARKW, .032);
+      B.mid(() => B.bar([rx, .44, z0], [rx, .44, z1], .008, { m: M.PLANK, c: "#c9b78c" }));
+      if (!live) {
+        const cnt = l >= 3 ? 3 : 2;
+        for (let i = 0; i < cnt; i++) sheet(B, rx, .44, z0 + (i + .5) * (z1 - z0) / cnt, .15, .24, DYES[(i * 2 + 2) % 8], HP);
+      }
+    }
+
+    // Static garment display forms strictly outside front-right bay x∈[.28,.96], z∈[.26,.96].
+    if (!live) {
+      const F = [
+        [.62, -.02, 1.0, "#8f4a3c", "#46523c"],
+        [.76, -.22, .94, "#d9cba6", null],
+        [-.24, .54, 1.0, "#4a617c", "#5a4650"],
+        [.04, .52, .90, "#b1934a", null],
+        [.68, .12, .82, "#66754a", null],
+      ];
+      F.slice(0, l).forEach(([a, b, s, c, k], i) => tunic(B, a, b, s, c, k, -.25 + i * .22));
+    }
+
+    lamp(B, X + .22, .36, zf + .06);
+    B.light(X, .32, zf + .20, 1.9, .62);
   },
 };
 for (const n in CLOTHWORKS) BIG[n] = CLOTHWORKS[n];
