@@ -9,7 +9,10 @@ import { Crafted } from "../../pillars/mythos/fort/js/crafted.js";
 import { plot } from "../../pillars/mythos/fort/js/site.js";
 import { model } from "../../pillars/mythos/fort/js/draw.js";
 import { FOOT } from "../../pillars/mythos/fort/js/pieces.js";
-import { LOOMS } from "../../pillars/mythos/fort/js/cloth.js";
+import { LOOMS, HEMP, drawWeaver } from "../../pillars/mythos/fort/js/cloth.js";
+import { batchClock } from "../../pillars/mythos/fort/js/shopwork.js";
+import { RIGS } from "../../pillars/mythos/fort/js/wardrobe.js";
+import { rig } from "../../pillars/mythos/fort/js/traffic.js";
 
 const LV = [1, 2, 3, 4, 5];
 const draw = (fn, l, lod = 0) => { const B = new Mesh(lod); fn(B, l); return B; };
@@ -114,4 +117,47 @@ test("weaver delegates menu preview, exposes furnished rooms, supports staged co
   };
   const j = plot(desc, null, 600);
   assert.ok(j && j.cues.length > 15, "construction cues generated");
+});
+
+test("weaver animation parts register cleanly and looms/wheel/dye hearth halt when inactive", () => {
+  for (const name of Object.keys(HEMP)) {
+    assert.ok(RIGS[name], `missing RIGS entry for ${name}`);
+    const g = rig(name);
+    assert.ok(g.idx.length > 0 && g.p.every(Number.isFinite), `${name} invalid geometry`);
+  }
+  const sample = (mode, level = 5, progress = .44) => {
+    const b = { id: "wv-1", type: "weaver", level };
+    const y = { b, run: mode === "idle" ? null : { need: { hemp: 12 }, out: { cloth: 10 }, t: 24 * progress, T: 24 } };
+    const R = {
+      stopped: { [b.id]: mode === "pause" },
+      fires: { shut: () => mode === "fire" },
+      instant: mode === "instant",
+      trades: { pace: () => (mode === "unstaffed" ? 0 : 1) },
+    };
+    const parts = [], vapours = [];
+    const clock = batchClock(R, y);
+    drawWeaver((...a) => parts.push(a), y, clock, true, (...a) => vapours.push(a));
+    return { clock, parts, vapours };
+  };
+
+  const act = sample("active", 5, .44);
+  assert.equal(act.clock.active, true);
+  assert.ok(act.parts.find(([n]) => n === "millSpinWeaverWheel")[4] > 0, "wheel rotates when active");
+  assert.equal(act.parts.filter(([n]) => n === "weaverShuttle").length, 3, "3 shuttles at L5");
+  assert.equal(act.parts.filter(([n]) => n === "weaverBeater").length, 3, "3 beaters at L5");
+  assert.equal(act.parts.filter(([n]) => n === "weaverClothWeb").length, 3, "3 cloth webs at L5");
+  assert.ok(act.parts.some(([n]) => n === "weaverFire"), "dye hearth fire lit when active");
+  assert.ok(act.parts.some(([n]) => n === "weaverPaddle"), "dye paddle stirring when active");
+  assert.ok(act.vapours.length > 0, "vat steam and dye chimney smoke rising when active");
+
+  for (const mode of ["pause", "fire", "instant", "unstaffed", "idle"]) {
+    const off = sample(mode, 5, .44);
+    assert.equal(off.clock.active, false, mode);
+    assert.equal(off.parts.find(([n]) => n === "millSpinWeaverWheel")[4], 0, `${mode} wheel rests`);
+    assert.equal(off.parts.filter(([n]) => n === "weaverShuttle").length, 0, `${mode} no shuttle motion`);
+    assert.equal(off.parts.filter(([n]) => n === "weaverClothWeb").length, 0, `${mode} no growing web`);
+    assert.equal(off.parts.filter(([n]) => n === "weaverFire").length, 0, `${mode} no dye fire`);
+    assert.equal(off.parts.filter(([n]) => n === "weaverPaddle").length, 0, `${mode} no stirring paddle`);
+    assert.equal(off.vapours.length, 0, `${mode} no steam or smoke`);
+  }
 });

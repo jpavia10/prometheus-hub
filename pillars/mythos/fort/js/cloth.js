@@ -2,6 +2,8 @@
    make like tunics and stuff like that, like clothes, and then also like in RimWorld they call it smoke leaf, and you can just smoke it"). Three workshops, front to +z: the curing barn, the weaver and the tailor.
    Who works in them and what moves is in spinning(), at the end; the rules are in trades.js and comforts.js. */
 import { MAT as M, tone } from "./build.js"; import { BIG, wing, barrel, crate, sack, lamp, post, table, floor } from "./big.js";
+import { localRig, timberOrigin } from "./milldrive.js";
+import { batchClock, emitPlume } from "./shopwork.js";
 const PI = Math.PI, HP = PI / 2, WOOD = "#8a6442", DARKW = "#5b412b", STONE = "#b3a895", h1 = (n) => { const s = Math.sin(n * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); };
 /* what hemp can be dyed with what grows round about: weld, madder, woad, walnut, and left as it is */
 export const DYES = ["#cfc19c", "#8f4a3c", "#4a617c", "#b1934a", "#66754a", "#75563e", "#d8cdb2", "#6a5068"];
@@ -282,10 +284,74 @@ export const HEMP = {
   p_clothes: (B) => { for (let i = 0; i < 3; i++) folded(B, 0, i * .014, 0, i); }, s_clothes: (B) => { for (const s of [-1, 1]) for (let i = 0; i < 7; i++) folded(B, s * .036 + (i % 3 - 1) * .002, i * .014 + .012, 0, i + (s > 0 ? 4 : 0)); B.box(0, 0, 0, .155, .012, .072, { m: M.PLANK, c: WOOD, ao: 1 }); },
   p_leaf: (B) => crock(B, 0, 0), s_leaf: (B) => { B.box(0, 0, 0, .15, .010, .11, { m: M.PLANK, c: WOOD, ao: 1 }); for (const z of [-.052, .052]) B.box(0, .010, z, .15, .022, .007, { m: M.PLANK, c: "#7a5a3c", ao: 1 }); for (let i = 0; i < 6; i++) crock(B, (i % 3 - 1) * .047, ((i / 3 | 0) - .5) * .050, .010); for (let i = 0; i < 4; i++) crock(B, (i % 2 - .5) * .048, ((i >> 1) - .5) * .046, .062); },
   /* somewhere to sit by a door */ seat: (B) => { B.box(0, .082, 0, .26, .016, .085, { m: M.PLANK, c: "#8a6442", ao: 1, bottom: 1 }); for (const s of [-1, 1]) B.box(s * .10, 0, 0, .020, .082, .070, { m: M.PLANK, c: DARKW }); },
+  millSpinWeaverWheel(B) {
+    B.ring(0, 0, 0, .095, .010, B.lod ? 9 : 16, { m: M.PLANK, c: "#8a6442", up: 1 });
+    for (let i = 0; i < 4; i++) {
+      const a = i * PI / 4;
+      B.bar([-Math.cos(a) * .092, -Math.sin(a) * .092, 0], [Math.cos(a) * .092, Math.sin(a) * .092, 0], .006, { m: M.PLANK, c: "#a98a5e" });
+    }
+    B.box(0, -.012, 0, .026, .026, .030, { m: M.PLANK, c: DARKW });
+  },
+  weaverBeater(B) {
+    B.box(0, 0, 0, .27, .022, .026, { m: M.PLANK, c: "#9a7448", ao: 1 });
+    for (const s of [-1, 1]) B.box(s * .12, -.02, 0, .018, .055, .018, { m: M.PLANK, c: DARKW });
+  },
+  weaverShuttle(B) {
+    B.box(0, 0, 0, .072, .014, .022, { m: M.PLANK, c: "#b5864c", ao: 1 });
+    B.box(0, .010, 0, .036, .012, .012, { m: M.CLOTH, c: "#f0e6cc", ao: 1 });
+  },
+  weaverClothWeb(B) {
+    B.box(0, -.12, 0, .23, .12, .012, { m: M.CLOTH, c: "#8f332c", ao: 1 });
+  },
+  weaverFire(B) {
+    for (let i = 0; i < 4; i++) {
+      const a = i * 1.57, r = i ? .028 : 0;
+      B.cone(Math.cos(a) * r, 0, Math.sin(a) * r, .026 - (i ? .005 : 0), .078 + (i % 2) * .034, 5, { m: M.GLOW, c: i % 2 ? "#ff7720" : "#ffe290" });
+    }
+  },
+  weaverPaddle(B) {
+    B.bar([0, 0, 0], [.025, .18, -.02], .009, { m: M.LOG, c: "#9a7a52" });
+    B.box(0, -.01, 0, .032, .048, .010, { m: M.PLANK, c: "#7a5638" });
+  },
 };
+
+export function drawWeaver(rig, y, clock, detail, vapour) {
+  const l = y.b?.level || 1, active = !!clock?.active, p = clock?.progress || 0;
+  // Spinning wheel rotates strictly while active and rests stationary when paused/idle.
+  rig("millSpinWeaverWheel", -.96, .115, .28, active ? p * PI * 18 : 0, 1, .25 - HP);
+  const looms = LOOMS(l);
+  for (let i = 0; i < looms.length; i++) {
+    const [lx, lz] = looms[i];
+    const osc = active ? Math.sin(p * PI * 24 + i * 1.9) : 0;
+    const sweep = active ? Math.sin(p * PI * 12 + i * 1.4) : 0;
+    rig("weaverBeater", lx, .21 + osc * .018, lz + .042 - osc * .012);
+    if (active) {
+      rig("weaverShuttle", lx + sweep * .105, .24, lz + .035, 0, 1, sweep * .08);
+      if (detail) rig("weaverClothWeb", lx, .41, lz - .002, 0, .30 + .70 * p);
+    }
+  }
+  if (!active) return;
+  // Active dye cauldron fire, stirring paddle, rising dye steam, and dye-chimney smoke plume.
+  if (l === 1) {
+    rig("weaverFire", 1.08, .018, -.32, 0, .82 + .18 * Math.sin(p * PI * 14), p * PI * 8);
+    rig("weaverPaddle", 1.08 + Math.cos(p * PI * 10) * .022, .16, -.32 + Math.sin(p * PI * 10) * .022, .18 * Math.sin(p * PI * 10));
+    emitPlume(vapour, 1.08, .18, -.32, p * 6, detail ? 5 : 2, .05, .26, .034, .058, .38, .03, .016);
+  } else if (l === 2) {
+    rig("weaverPaddle", .96 + Math.cos(p * PI * 10) * .025, .15, -.18 + Math.sin(p * PI * 10) * .025, .16 * Math.sin(p * PI * 10));
+    emitPlume(vapour, .96, .17, -.18, p * 5, detail ? 4 : 2, .05, .22, .032, .052, .34, .02, .014);
+    emitPlume(vapour, 1.22, .17, -.22, p * 5 + .4, detail ? 3 : 2, .04, .20, .030, .050, .30, .02, .014);
+  } else {
+    rig("weaverFire", 1.02, .06, -.44, 0, .72 + .18 * Math.sin(p * PI * 16), p * PI * 6);
+    rig("weaverPaddle", .96 + Math.cos(p * PI * 10) * .025, .15, -.18 + Math.sin(p * PI * 10) * .025, .16 * Math.sin(p * PI * 10));
+    emitPlume(vapour, 1.02, .27, -.58, p * 6, detail ? 4 : 2, .05, .24, .035, .058, .36, .03, .016);
+    const chimTop = .18 + .78 + l * .05 + .04;
+    emitPlume(vapour, 1.26, chimTop, -.64, p * 7, detail ? 5 : 3, .13, .36, .052, .088, .42, .05, .024);
+  }
+}
+
 /* ---------- seen: at the looms, at the vats, under the drying poles, at the tailor's table; and in the evening a pipe by the door ---------- */
 const HANDS = {
-  weaver: (l) => [...LOOMS(l).map(([x]) => [x, .53, PI, 11, "woman", 1.9]), ...(l < 3 ? [[.92, .60, HP * .6, 5, "man", 1.5]] : [[1.02, .66, PI * .8, 5, "man", 1.5], [-.84, .06, -HP, 5, "man", 1.2]])],
+  weaver: (l) => [...LOOMS(l).map(([x]) => [x, .53, PI, 11, "woman", 1.9]), ...(l < 3 ? [[.84, -.04, HP * .6, 5, "man", 1.5]] : [[.84, .04, PI * .85, 5, "man", 1.5], [-.90, .44, -HP * .8, 5, "woman", 1.3]])],
   curing: () => [[.18, .84, PI, 4, "man", 1.6], [.60, -.12, HP, 11, "woman", .8]],
   tailor: () => [[-.62, .74, PI, 4, "woman", 1.1], [-.02, .42, 0, 0, "man", .6]],
 };
@@ -293,7 +359,17 @@ const fr = (v) => v - Math.floor(v);
 export function spinning(c, T, t, size, big, night, put, shown) {
   const S = c.S, L = c.L, R = c.realm, Q = R && R.trades; if (!Q || S.cam.z < 11) return;
   for (const y of Q.yards()) { const b = y.b, f = b.foot, H = HANDS[b.type]; if (!f || !H || night > .85) continue; const core = y.core || [b.x - f[0] + f[2] / 2, b.y - f[1] + f[3] / 2]; if (!shown(S.project(core[0], L.heightAt(...core), core[1]), 3 * S.cam.z)) continue; const yaw = (f[4] || 0) * HP, C = Math.cos(yaw), D = Math.sin(yaw), h0 = L.heightAt(...core) + .027, at = (u, v) => [core[0] + C * u + D * v, core[1] - D * u + C * v];
-    H(b.level || 1).forEach(([u, v, a, act, who, pace], i) => { if (!y.run && i) return; const m = c.part(`${b.id}/h${i}`, (p) => p.w === b.id && (who === "woman") === !!p.s, (p) => p.w === b.id, (p) => !p.w && R.people.age(p) >= 14); if (m === null) return; const [x, z] = at(u, v); put(who, x, z, h0, yaw + a, y.run ? act : 0, t * (y.run ? pace * 1.6 : 1) + i, fr(i * .37 + b.x * .11), [.16, .10, .05], null, 1, m || null); }); }
+    let weaverActive = true;
+    if (b.type === "weaver" && !R.works?.[b.id]) {
+      const o = timberOrigin(b, L);
+      if (o) {
+        const clock = batchClock(R, y);
+        weaverActive = clock.active;
+        const vapour = (u, h, v, r, opacity) => T.push(T.under, [o.x + Math.cos(o.yaw) * u + Math.sin(o.yaw) * v, o.h + h, o.z + Math.cos(o.yaw) * v - Math.sin(o.yaw) * u, r], [0, -1 - opacity, 0, 0]);
+        drawWeaver(localRig(T, o), y, clock, S.cam.z > 40, vapour);
+      }
+    }
+    H(b.level || 1).forEach(([u, v, a, act, who, pace], i) => { if (b.type === "weaver" ? !weaverActive : (!y.run && i)) return; const m = c.part(`${b.id}/h${i}`, (p) => p.w === b.id && (who === "woman") === !!p.s, (p) => p.w === b.id, (p) => !p.w && R.people.age(p) >= 14); if (m === null) return; const [x, z] = at(u, v); put(who, x, z, h0, yaw + a, y.run ? act : 0, t * (y.run ? pace * 1.6 : 1) + i, fr(i * .37 + b.x * .11), [.16, .10, .05], null, 1, m || null); }); }
   /* evenings */ const K = R.comforts; if (!K || K.lit < .5 || night < .30 || !R.people || S.cam.z < 15) return; let n = 0;
   for (const o of R.rooms || []) { if (n >= 12) break; const b = o.b, d = R.door(b); if (!d || !shown(S.project(d[0], L.heightAt(...d), d[1]))) continue; const home = R.people.home(b.id).filter((p) => K.smokes(p)); if (!home.length || (b.id.length * 7 + b.x * 13 + b.y * 5) % 10 >= [0, 4, 8][K.smoke]) continue; const m = c.part("pipe" + b.id, (p) => p.h === b.id && K.smokes(p)); if (!m) continue; n++; const mid = b.foot ? [b.x - b.foot[0] + b.foot[2] / 2, b.y - b.foot[1] + b.foot[3] / 2] : [b.x + .5, b.y + .5], round = b.foot && b.foot[5], a = Math.round(Math.atan2(d[0] - mid[0], d[1] - mid[1]) / HP) * HP, half = b.foot ? (Math.abs(Math.sin(a)) > .5 ? b.foot[2] : b.foot[3]) / 2 : .5, side = b.foot ? .52 : .30, /* on a bench against the wall, beside the door */ X = round ? d[0] - Math.sin(a) * .10 : mid[0] + Math.sin(a) * (half + .06) + Math.cos(a) * side, Z = round ? d[1] - Math.cos(a) * .10 : mid[1] + Math.cos(a) * (half + .06) - Math.sin(a) * side, h = L.heightAt(X, Z) + .02, sd = fr(b.x * .37 + b.y * .61); T.push(T.kit("seat"), [X, h, Z, a], [0, sd, 0, size]);
     put(m.s ? "woman" : "bearded", X, Z, h + .0, a, 10, t * .8 + sd * 9, sd, [.10, .08, .05], ["pipe"], 1, m); /* he draws, and breathes it out */ const k = fr(t * .16 + sd); for (let q = 0; q < 4; q++) { const e = k * 1.5 - q * .13; if (e < 0 || e > 1) continue; T.push(T.under, [X + Math.sin(a) * (.09 + e * .16) + Math.sin(t * .7 + q) * .02 * e, h + (.27 + e * .62) * size * 2.2, Z + Math.cos(a) * (.09 + e * .16), .035 + .10 * e], [0, -1 - .85 * (1 - e) * Math.min(1, e * 6), 0, 0]); } }
