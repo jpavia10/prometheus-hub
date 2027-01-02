@@ -280,6 +280,7 @@ var SHELL = [
   "./pillars/mythos/fort/js/log-haul-physics.js", "./pillars/mythos/fort/js/opening-founding-ui.js", "./pillars/mythos/fort/js/origin-ledger.js",
   "./pillars/mythos/fort/js/assignment-contract.js", "./pillars/mythos/fort/js/opening-founding.js", "./pillars/mythos/fort/js/opening-arrival-gl.js",
   "./pillars/mythos/fort/js/provisional-config.js", "./pillars/mythos/fort/js/routes.js", "./pillars/mythos/fort/js/traffic.js",
+  "./pillars/mythos/fort/js/garrison-counts.js",
   "./pillars/mythos/fort/js/army.js", "./pillars/mythos/fort/js/crowd.js", "./pillars/mythos/fort/js/camp.js",
   "./pillars/mythos/fort/js/carry.js", "./pillars/mythos/fort/js/cloud.js", "./pillars/mythos/fort/js/plan.js",
   "./pillars/mythos/fort/js/homes.js", "./pillars/mythos/fort/js/sizing.js", "./pillars/mythos/fort/js/site.js",
