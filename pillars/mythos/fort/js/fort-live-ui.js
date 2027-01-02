@@ -386,7 +386,7 @@ export function installFortLiveUI({
       if (!spare.length) { host.hidden = true; lastMarkup = ""; return; }
       /* A few words at the foot of the screen, no more: the camp they have just set up is what there is to see. Put away, it comes back when he taps one of them */
       const short = (w) => (w.label || "Wagon").replace(/^.*& /, "").replace(/^./, (c) => c.toUpperCase());
-      const markup = '<div class="arrival-caption wagon-offer"><h2 aria-live="polite">' + (spare.length > 1 ? "Two wagons to spare" : "A wagon to spare") + '</h2><p>Take one apart for its timber, or keep them.</p><span class="arrival-acts">' +
+      const markup = '<div class="arrival-caption wagon-offer"><h2 aria-live="polite">' + (spare.length > 1 ? "Two wagons to spare" : "A wagon to spare") + '</h2><p>' + (spare.length > 1 ? "Take one apart for its timber, or keep them." : "Take it apart for its timber, or keep it.") + '</p><span class="arrival-acts">' +
         spare.map((w) => { const y=wagonDismantleYield(w); return '<button type="button" data-op-dismantle="' + w.id + '" aria-label="Take the ' + w.label.toLowerCase() + ' apart"><b>' + short(w) + '</b><small>' + y.logs + ' logs, ' + y.planks + ' planks, ' + y.iron + ' iron</small></button>'; }).join("") +
         '<button type="button" data-op-keep="1"><b>Keep</b></button></span></div>';
       host.hidden = false;
@@ -457,7 +457,7 @@ export function installFortLiveUI({
     host.innerHTML = markup;
     for(const btn of host.querySelectorAll("[data-op-act]")) {
       if (btn.dataset.opAct === "skip") { btn.onclick = () => { if (S?.directArrival) S.passing ||= { t: S.time }; else op.hurry(); wake?.(4000); }; continue; }
-      if (btn.dataset.opAct === "follow") { btn.onclick = () => { S.handsOn = false; S.back = 1; wake?.(4000); renderOpeningHud(); }; continue; }
+      if (btn.dataset.opAct === "follow") { btn.onclick = () => { S.handsOn = false; S.returning = 1; wake?.(4000); renderOpeningHud(); }; continue; }
       btn.onclick = () => {
         const at = op.previewSite;
         if (!at?.valid || !isPickingClearing()) return;

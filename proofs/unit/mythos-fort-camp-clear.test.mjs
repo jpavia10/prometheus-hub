@@ -73,3 +73,10 @@ test("touching the map while they arrive: a picture of the land taken at another
   const { Still } = await import("../../pillars/mythos/fort/js/still.js"), u = (value) => ({ value }), S = (cam) => ({ cam: { yaw: .1, z: 90, ...cam }, canvas: { width: 768, height: 1664 }, w: 384, h: 832, quality: 1, shadowSize: 1024, hour: 15, U: { uSel: u({}), uSelS: u({}), uFine: u(1), uPhoto: u(1), uTreePh: u(0), uBuild: u({ x: 0 }), uLamp: u(0), uExpo: u(1) } }), sign = (cam) => Still.prototype.sign.call({ S: S(cam) });
   assert.notEqual(sign({ low: .58, pitch: .58 }), sign({ low: .58, pitch: .62 })); assert.equal(sign({ low: .58, pitch: .58 }), sign({ low: .58, pitch: .58 })); assert.equal(sign({ low: 0, pitch: .66 }), sign({ low: 0, pitch: .67 }), "and otherwise the slope goes by how near he is, which it knows already");
 });
+
+test("what the camera remembers of the arrival never takes a name the land's picture uses, and the low look ends with it", async () => {
+  const { readFileSync } = await import("node:fs"), J = new URL("../../pillars/mythos/fort/js/", import.meta.url), src = (f) => readFileSync(new URL(f, J), "utf8"), scene = src("scene.js"), shotFile = src("opening-shot.js");
+  const mine = new Set([...shotFile.matchAll(/\bS\.([a-zA-Z]+)\s*=(?!=)/g)].map((m) => m[1])), theirs = new Set([...scene.matchAll(/\bthis\.([a-zA-Z]+)\s*=(?!=)/g)].map((m) => m[1]));
+  assert.deepEqual([...mine].filter((n) => theirs.has(n)), [], "a number where the picture keeps a colour stops every frame (\"Follow along\" did)"); assert.match(src("fort-live-ui.js"), /S\.returning = 1/);
+  assert.match(src("main.js"), /S\.cam\.low && !S\.directArrival/);
+});

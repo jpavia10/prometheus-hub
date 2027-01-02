@@ -50,8 +50,8 @@ const PITCH = .66; /* how steeply the town is looked at from near by (scene.js) 
 /* ahead: how far the picture is before the game's own tenth of a second */
 export function trackOpening(S, op, still = false, ahead = 0) {
   if (!op || op.established || op.phase === "convoy_arriving") return;
-  /* it is done, and he was still being taken along, perhaps by a leap: the whole camp, where the last of these pictures would have ended */
-  if (op.phase === "camp_complete") { const s = op.selectedSite; if (s && op.plan && op.journey && !S.handsOn && !["camp_complete", undefined, null].includes(S.lastArrival)) { const x = s.x+.5, y = s.y+.5, f = framing(S, false), q = still ? { x: .15, y: 1.15, z: f.camp, yaw: front(op, x, y), low: PITCH } : shot(S, f, op.plan, op.plan.T, front(op, x, y)); Object.assign(S.cam, over(S, x+q.x, y+q.y, q.z, q.yaw, f, q.low, S.h*.02)); S.view(); } S.lastArrival = op.phase; return; }
+  /* it is done, and he was still being taken along: where it goes to from here, the whole camp on the screen. After that the picture is his, as it always was (main.js glides there) */
+  if (op.phase === "camp_complete") { const was = S.lastArrival, s = op.selectedSite; S.lastArrival = op.phase; return s && op.plan && op.journey && !S.handsOn && was && was !== op.phase ? over(S, s.x+.65, s.y+1.45, framing(S, false).camp*.94, front(op, s.x+.5, s.y+.5), framing(S, false), 0, S.h*.02) : undefined; }
   const choosing = op.phase === "site_selection", c = S.cam, f = framing(S, choosing), site = op.selectedSite || op.previewSite;
   const cx = site ? site.x+.5 : op.entryPoint[0]+12.5;
   const cy = site ? site.y+.5 : op.entryPoint[1]+.5;
@@ -77,7 +77,7 @@ export function trackOpening(S, op, still = false, ahead = 0) {
     target = over(S, cx+q.x, cy+q.y, q.z, q.yaw, f, q.low, S.h*.02);
     /* what is looked at is measured in the camp's own directions, and so is right from whichever side it is seen */
     /* and when he lets it take him along again it goes back there without a jump */
-    if (S.back > 0) { S.back = Math.max(0, S.back-.02); const k = ease(1-S.back); target = { x: mix(c.x, target.x, k), y: mix(c.y, target.y, k), z: mix(c.z, target.z, k), yaw: c.yaw+Math.atan2(Math.sin(target.yaw-c.yaw), Math.cos(target.yaw-c.yaw))*k, low: target.low }; c.lowK = k; }
+    if (S.returning > 0) { S.returning = Math.max(0, S.returning-.02); const k = ease(1-S.returning); target = { x: mix(c.x, target.x, k), y: mix(c.y, target.y, k), z: mix(c.z, target.z, k), yaw: c.yaw+Math.atan2(Math.sin(target.yaw-c.yaw), Math.cos(target.yaw-c.yaw))*k, low: target.low }; c.lowK = k; }
   }
   Object.assign(c,target); S.lastArrival=op.phase; S.view();
 }
