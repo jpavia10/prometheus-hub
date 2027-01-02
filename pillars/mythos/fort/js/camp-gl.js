@@ -3,13 +3,15 @@
 import * as THREE from "../../../../kit/vendor/three/build/three.module.min.js";
 import { Mesh } from "./build.js";
 import { stage } from "./camp-raising.js";
-import { drawTent, drawTrodden, drawKerbs, drawShed, drawFire, drawBanner, drawTorches, drawHood, rutsOf, RUT_VERT, RUT_FRAG } from "./camp-parts.js";
-import { PARK, TENTS, ROW } from "./camp-raising.js";
+import { drawTent, wornOf, drawSkids, drawKerbs, drawShed, drawFire, drawBanner, drawTorches, drawHood, rutsOf, RUT_VERT, RUT_FRAG } from "./camp-parts.js";
+import { PARK, TENTS, BAYS, ROW, SKID, goodsAt } from "./camp-raising.js";
 import { onWay } from "./camp-walkin.js";
 import { hash2 } from "./land.js";
 const BALL = new THREE.Sphere(new THREE.Vector3(), 1), DONE = () => 1;
 /* what the camp consists of: what each is called in the plan, and how it is drawn. stock: it belongs to the stockpile */
 const PARTS = [["tent0", (B, g, S) => drawTent(B, g, S, 0)], ["tent1", (B, g, S) => drawTent(B, g, S, 1)], ["tent2", (B, g, S) => drawTent(B, g, S, 2)], ["fire", drawFire], ["banner", drawBanner], ["torches", drawTorches], ["kerbs", drawKerbs, 1], ["shed", drawShed, 1]];
+/* the pole that is being dragged to its place: its forward end is in the hand of him who walks. [x, y, and which way the rest of it lies behind him] */
+const trailOf = (plan, i, t) => { const w = plan.trail?.[i], q = plan.parts.shed?.["drag" + i]; if (!w || !q || t <= q[0]) return null; const p = w.on(Math.min(t, q[1]) + 0), a = w.on(Math.min(t, q[1]) - .22), d = Math.hypot(a[0] - p[0], a[1] - p[1]); return d > .01 ? [p[0], p[1], (a[0] - p[0]) / d, (a[1] - p[1]) / d] : null; };
 const STAGES = ["roll", "hole0", "hole1", "beams", "logs", "lash", "raise", "unroll", "lines", "pull", "peg0", "peg1", "peg2", "peg3", "peg4", "peg5", "guy0", "guy1", "door0", "door1"];
 /* above this many of the page's pixels to a tile every rope is drawn */ const FINE = 34;
 export class CampView {
@@ -35,17 +37,25 @@ export class CampView {
       if (yard ? !stock : !tents) continue; seen.add(id);
       /* a tent that is down, or coming down (camp-life.js) */ const q = down && down[id]; if (q !== undefined && q !== null) { if (!q) { seen.delete(id); continue; } let sig = lod + "down"; for (const k of STAGES) { const v = q(k); if (v > 0 && v < 1) busy = true; sig += "," + Math.round(v * 150); } this.part(id, sig, (B) => draw(B, g, q)); continue; }
       if (!plan) { this.part(id, "done" + lod, (B) => draw(B, g, DONE)); continue; }
-      const keys = plan.parts[id]; let sig = lod + "", begun = false; for (const k in keys) { const v = stage(plan, id, k, t); if (v > 0) begun = true; if (v > 0 && v < 1) busy = true; sig += "," + Math.round(v * 150); } if (!begun) { seen.delete(id); continue; } this.part(id, sig, (B) => draw(B, g, (k) => stage(plan, id, k, t)));
+      const keys = plan.parts[id]; let sig = lod + "", begun = false; for (const k in keys) { const v = stage(plan, id, k, t); if (v > 0) begun = true; if (v > 0 && v < 1) busy = true; sig += "," + Math.round(v * 150); } if (!begun) { seen.delete(id); continue; } const S2 = (k) => stage(plan, id, k, t); S2.trail = (i) => trailOf(plan, i, t); this.part(id, sig, (B) => draw(B, g, S2));
     }
-    if (stock && worn > 0) { seen.add("trodden"); this.part("trodden", lod + "/" + Math.round(worn * 60), (B) => drawTrodden(B, g, worn), false); }
+    if (worn > 0 && (stock || tents)) { seen.add("worn"); this.worn(worn); }
+    /* the poles against the long wagon */ { const P = plan?.parts.skids, goods = P && t < Math.max(P.logs?.[1] || 0, P.beams?.[1] || 0) + 2 ? goodsAt(plan, t) : null, high = (g2) => { const n = goods?.wagons[0]?.[g2] || 0; return .145 + Math.ceil(n / 13) * .0205; }, low = (g2) => { const c = plan?.parts.skids?.["cart_" + g2]; return c && t < c[1] ? [.166, SKID.to - .10] : [.016 + Math.floor((goods?.yard[g2] || 0) / BAYS[g2].c) * .0205, SKID.to + .004]; };
+      const pairs = ["logs", "beams"].map((g2) => { const q = P?.[g2], k = !q ? 0 : Math.round(20 * Math.max(0, Math.min((t - q[0]) / .9, (q[1] + 1.2 - t) / .9, 1))) / 20; return { at: SKID.at[g2], k, top: k ? high(g2) : .145, foot: k ? low(g2) : [.016, SKID.to] }; }); seen.add("skids"); this.part("skids", lod + JSON.stringify(pairs), (B) => drawSkids(B, g, pairs)); }
     if (hood) { seen.add("hood"); const k = stage(plan, "hood", "back", t), q = PARK[1]; this.part("hood", lod + "/" + Math.round(k * 120), (B) => B.at(q.x, g(q.x, q.y), q.y, q.yaw, () => drawHood(B, k))); }
     for (const p of this.L.values()) if (!seen.has(p.id) && !p.ruts && p.used) { this.see(p, false); this.fresh = true; }
     /* its shadow goes up with it, a little behind */ const S = this.S; if (this.fresh && (!busy || S.time - this.shaded > .4 || S.time < this.shaded)) { this.shaded = S.time; S.shadowDirty = true; }
     this.burn();
   }
+  /* the ground where they walk, as bare as it is by now */
+  worn(k) {
+    const S = this.S; if (!S.limeMat) return; this.rut(); const sig = Math.round(k * 24); let p = this.L.get("worn"); if (p?.sig === sig) { this.see(p, true); return; } const q = wornOf(this.g, k), o = new THREE.BufferGeometry(); o.setAttribute("position", new THREE.Float32BufferAttribute(q.P, 3)); o.setAttribute("aR", new THREE.Float32BufferAttribute(q.R, 3)); o.setIndex(q.I); o.boundingSphere = BALL;
+    if (p) { p.geo.dispose(); p.geo = o; for (const m of p.meshes) m.geometry = o; } else { const m = new THREE.Mesh(o, this.rutMat); m.frustumCulled = false; m.matrixAutoUpdate = false; m.renderOrder = 5; S.main.add(m); this.L.set("worn", p = { id: "worn", meshes: [m], geo: o }); } p.sig = sig; p.n = q.I.length; this.fresh = true; this.see(p, true);
+  }
+  rut() { const S = this.S; this.rutMat ||= (() => { const m = S.limeMat(RUT_VERT, RUT_FRAG); m.uniforms.uAt = { value: new THREE.Vector3() }; return m; })(); this.rutMat.uniforms.uAt.value.set(...this.place.slice(0, 3)); }
   /* what the wheels have left in the grass, as far as each wagon has come. s: how far along its way each is */
   ruts(at, H, walk, s) {
-    this.settle(at, H); const S = this.S; if (!S.limeMat) return; this.rutMat ||= (() => { const m = S.limeMat(RUT_VERT, RUT_FRAG); m.uniforms.uAt = { value: new THREE.Vector3() }; return m; })(); this.rutMat.uniforms.uAt.value.set(...this.place.slice(0, 3));
+    this.settle(at, H); const S = this.S; if (!S.limeMat) return; this.rut();
     walk.W.slice(0, 3).forEach((w, i) => {
       const id = "ruts" + i; let p = this.L.get(id);
       if (!p || p.walk !== walk) { /* none under the trees, where the ground is roots and old leaves: they begin as the wagons come out, and only the last one, which all but stuck, has cut in deep */
@@ -69,7 +79,7 @@ export class CampView {
     if (this.glow && near) for (const k of ["lamp", "flame", "smoke"]) for (const q of this.glow[k]) S.B[k].list.push(...q);
   }
   /* no grass grows through the stacks, the tents and the fire, nor where the wagons stand (scene.js, tufts) */
-  bare(x, y) { if (!this.key) return false; const u = x - this.at[0], v = y - this.at[1]; if (Math.abs(u) > 2.4 || v < -2.4 || v > 3.3) return false; if (Math.abs(u) < 1.1 && v > -1.0 && v < .8 || Math.abs(v - ROW.y) < .44 && u > ROW.x0 - .1 && u < ROW.x1 + .1) return true; const on = (q, w, l, more = 0) => { const a = u - q.x, b = v - q.y, c = Math.cos(q.yaw), s = Math.sin(q.yaw), e = (a * c - b * s) * (q.side || 1); return e > -w && e < w + more && Math.abs(a * s + b * c) < l; }; /* and where the sheet of a tent is laid out first */ return TENTS.some((q) => on(q, .54, .66, .46)) || PARK.some((q) => on(q, .26, q.len + .12)); }
+  bare(x, y) { if (!this.key) return false; const u = x - this.at[0], v = y - this.at[1]; if (Math.abs(u) > 2.5 || v < -2.4 || v > 4) return false; if (Math.abs(u) < 1.1 && v > -1.0 && v < .8 || v > .9 && v < 2.4 && u > ROW.x0 - .15 && u < 1.8 || u > .8 && u < 2.1 && v > .3 && v < 2.4) return true; const on = (q, w, l, more = 0) => { const a = u - q.x, b = v - q.y, c = Math.cos(q.yaw), s = Math.sin(q.yaw), e = (a * c - b * s) * (q.side || 1); return e > -w && e < w + more && Math.abs(a * s + b * c) < l; }; /* and where the sheet of a tent is laid out first */ return TENTS.some((q) => on(q, .54, .66, .46)) || PARK.some((q) => on(q, .26, q.len + .12)); }
   hide() { for (const p of this.L.values()) this.see(p, false); this.glow = null; this.lit = ""; }
   clear() { for (const p of this.L.values()) { for (const m of p.meshes) m.parent?.remove(m); p.geo?.dispose(); } this.L.clear(); this.glow = null; this.lit = ""; }
 }

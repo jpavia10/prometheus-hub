@@ -1,5 +1,5 @@
 import { FOLK } from "./camp.js";
-import { BAYS, PARK, MARCH, onStack, onWagon, atWagon, goodsAt, personAt, stage, strikePlan, bundle, route, along } from "./camp-raising.js";
+import { BAYS, PARK, MARCH, HITCH, CARTEND, CARTSTOP, SKID, onStack, onWagon, atWagon, goodsAt, personAt, stage, strikePlan, route, along } from "./camp-raising.js";
 import { campLife } from "./camp-life.js";
 import { movingNow } from "./camp-moving.js";
 import { freight } from "./freight.js";
@@ -49,7 +49,7 @@ const BODIES = ["camp_wain", "camp_cover", "camp_tumbril"], MAN = .262;
 /* one bundle as it is carried: how many side by side */
 const WIDE = { logs: 8, beams: 8, planks: 2, stone: 2, firewood: 3, iron: 2, food: 1, gold: 1, leaf: 1 };
 /* the models this needs, so that they can be made while the loading picture is up */
-export const KITS = [...BODIES, "cart", "millSpinCampWheel", "camp_hood", "camp_fold", "camp_roll0", "camp_roll1", "camp_roll2", "camp_rollhood", "camp_sack", "camp_torch", "camp_standard", "camp_stick", "hawkfly0", "hawkfly1", "hawkfly2", "hawkfly3", ...new Set(Object.values(BAYS).map((b) => b.kit))];
+export const KITS = [...BODIES, "cart", "millSpinCampWheel", "camp_hood", "camp_fold", "camp_roll0", "camp_roll1", "camp_roll2", "camp_rollhood", "camp_sack", "camp_torch", "camp_collar", "camp_skid", "camp_standard", "camp_stick", "hawkfly0", "hawkfly1", "hawkfly2", "hawkfly3", ...new Set(Object.values(BAYS).map((b) => b.kit))];
 export const FIGURES = ["woman", "man", "farmer", "bearded", "horse", "hammer", "hoe"];
 
 /* one wagon, its wheels and its horses. s: how far it has rolled */
@@ -58,7 +58,11 @@ function wagon(T, H, i, q, s, t, size, k) {
   /* it lies on the ground as the ground lies: a little lower where its wheels are */
   T.push(T.kit(BODIES[i]), [x, h + jolt, y, yaw], [0, fr(i * .37 + .17), 0, k]); T.push(T.under, [x, h, y, .30 * k], [.42, 0, 0, 0]); T.push(T.under, [...[at(0, .22)].map(([a, b]) => [a, H(a, b), b])[0], .22 * k], [.3, 0, 0, 0]);
   WHEELS[i].forEach(([v, w], j) => { for (const e of [-1, 1]) { const [X, Y] = at(e * w * k, v * k); T.push(T.kit("millSpinCampWheel"), [X, H(X, Y) + WHEEL_R[i] * k, Y, yaw + PI / 2], [0, fr(j * .3 + e * .2 + .5), s / (WHEEL_R[i] * k) + j + e, k * WHEEL_R[i] / .074]); } });
-  if (q.noHorse) return { at, h: h + jolt }; const [hx, hy, ha] = q.horse; for (const e of [-1, 1]) { const X = hx + Math.cos(ha) * e * .098 * k, Y = hy - Math.sin(ha) * e * .098 * k, sd = fr(i * .37 + .17 + e * .2); T.push(T.crew("horse"), [X, H(X, Y), Y, ha], [q.moving ? 13 : 12, q.moving ? s * 27 + i * 7 + e * 1.3 : t * .8 + i * 9 + e, sd, size * .96], HORSE_COATS[(i * 2 + (e > 0 ? 1 : 0)) % 4]); T.push(T.under, [X, H(X, Y), Y, .15 * k], [.38, 0, 0, 0]); }
+  if (q.noHorse) return { at, h: h + jolt }; const [hx, hy, ha] = q.horse, loose = q.loose || 0, led = q.led || 0, [gu, gv] = PARK[i].graze; for (const e of [-1, 1]) {
+    /* out of the shafts they are led a few steps aside, a little apart from one another, and put their heads down */
+    const u = e * (HITCH.u + .035 * led) + gu * led, v = gv * led + (e > 0 ? .05 : -.03) * led, turn = ha + e * .22 * led + (led >= 1 ? .10 * Math.sin(t * .11 + i * 2 + e) : 0), X = hx + Math.cos(ha) * u * k + Math.sin(ha) * v * k, Y = hy - Math.sin(ha) * u * k + Math.cos(ha) * v * k, sd = fr(i * .37 + .17 + e * .2), walking = q.moving || led > 0 && led < 1;
+    T.push(T.crew("horse"), [X, H(X, Y), Y, turn], [walking ? 13 : led >= 1 && fr(t * .021 + sd) < .82 ? 17 : 12, q.moving ? s * 20 + i * 7 + e * 1.3 : walking ? led * 9 + e : t * .8 + i * 9 + e, sd, size * HITCH.size], HORSE_COATS[(i * 2 + (e > 0 ? 1 : 0)) % 4]); T.push(T.under, [X, H(X, Y), Y, .20 * k], [.38, 0, 0, 0]);
+    /* collar and traces, while they draw */ if (!loose) T.push(T.kit("camp_collar"), [X, H(X, Y), Y, turn], [0, .4, 0, k]); }
   return { at, h: h + jolt };
 }
 /* what is still on it. n: how many of each good */
@@ -70,7 +74,7 @@ function gear(T, i, f, yaw, k, off) { if (i !== 1) return; ROLLS.forEach(([u, v,
 function carried(T, H, view, plan, t, P, at) {
   const [cx, cy] = at, G = (x, y) => H(cx + x, cy + y), put = (kit, x, y, h, yaw, seed = .4, k = 1) => T.push(T.kit(kit), [cx + x, h, cy + y, yaw], [0, seed, 0, k]);
   for (const c of plan.carried) {
-    if (c.t0 > t) break; if (t >= c.t3) continue; const A = P(c.a[0]), B = c.a[1] !== undefined ? P(c.a[1]) : null, b = BAYS[c.g], one = b?.one || 1, all = Math.ceil(c.n / one - 1e-6), gone = c.drops ? c.drops.filter((d) => d <= t).length : 0, s = A.k * MAN, take = soft((t - c.t0) / (c.t1 - c.t0)), drop = soft((t - c.t2) / (c.t3 - c.t2 || 1));
+    if (c.t0 > t) break; if (t >= c.t3) continue; if (c.how === "skid" || c.how === "cart") { rolling(c, plan, t, G, put); continue; } const A = P(c.a[0]), B = c.a[1] !== undefined ? P(c.a[1]) : null, b = BAYS[c.g], one = b?.one || 1, all = Math.ceil(c.n / one - 1e-6), gone = c.drops ? c.drops.filter((d) => d <= t).length : 0, s = A.k * MAN, take = soft((t - c.t0) / (c.t1 - c.t0)), drop = soft((t - c.t2) / (c.t3 - c.t2 || 1));
     /* where it is held: in the arms, on a shoulder, or between the two of them */
     let x, y, h, yaw, f = [Math.sin(A.a), Math.cos(A.a)], r = [Math.cos(A.a), -Math.sin(A.a)];
     if (B) { const d = [A.x - B.x, A.y - B.y], L = Math.hypot(...d), apart = soft((L - .26) / .10); x = (A.x + B.x) / 2; y = (A.y + B.y) / 2; yaw = near(A.a, Math.atan2(d[0], d[1]), apart); /* side by side they hold it before them */ const q = (1 - apart) * .17; x += f[0] * q; y += f[1] * q; h = G(x, y) + .160 * (s / MAN); }
@@ -84,7 +88,6 @@ function carried(T, H, view, plan, t, P, at) {
       else if (c.how === "sticks") { const m = c.parts.filter((p) => p <= t).length * 3 - gone * 3; for (let j = 0; j < m; j++) put("camp_stick", x + .004 * (j % 3), y, h + (j % 3) * .018 + (j / 3 | 0) * .020, yaw + (fr(j * .37) - .5) * .25, fr(j * .6)); }
       continue;
     }
-    if (c.how === "cart" && plan.cartAt) { const q = plan.cartAt(t, c.cart || 0); x = q.x; y = q.y; h = G(x, y) + .16; yaw = q.yaw; }
     const wide = WIDE[c.g], lc = Math.cos(yaw), ls = Math.sin(yaw);
     for (let j = gone; j < all; j++) {
       const m = j - gone, row = Math.ceil((all - gone) / wide), col = m % wide, lay = Math.floor(m / wide), cols = Math.min(wide, all - gone - lay * wide); let u = (col - (cols - 1) / 2) * b.u, v = 0, w = lay * b.h; void row;
@@ -93,6 +96,20 @@ function carried(T, H, view, plan, t, P, at) {
       if (c.lay || c.from === "yard") back[2] += G(back[0], back[1]); const to = c.to === "yard" ? [...onStack(c.g, Math.floor(c.lands / one) + j), PI] : Array.isArray(c.to) && c.to[j] ? [...c.to[j]] : null; if (to) to[2] += G(to[0], to[1]);
       const q = fly(X, Y, h + w - (c.how === "shoulder" ? .004 : 0), yaw, back, to); put(b.kit, q[0], q[1], q[2], q[3], fr(j * .618));
     }
+  }
+}
+/* Timber: nobody has it in his hands. It rolls over the side of the long wagon, down the two poles and across the stack to where it stays; or onto the handcart, rides on it, and slides off where it is wanted. One piece after another */
+function rolling(c, plan, t, G, put) {
+  const b = BAYS[c.g], q = plan.cartAt?.(Math.min(t, c.how === "skid" ? 1e9 : Math.min(t, c.t2))), onCart = (r) => { const s = Math.sin(q.yaw), n = Math.cos(q.yaw), x = q.x + n * r[0] + s * r[1], y = q.y - s * r[0] + n * r[1]; return [x, y, G(q.x, q.y) + r[2], q.yaw]; }, show = (X, j) => put(b.kit, X[0], X[1], X[2], X[3], fr(j * .618));
+  const between = (A, B, k, lift = .03) => [mix(A[0], B[0], k), mix(A[1], B[1], k), mix(A[2], B[2], k) + lift * Math.sin(k * PI), near(A[3], B[3], k)], lies = (L) => [L[0], L[1], G(L[0], L[1]) + L[2], L[3]], n = Math.ceil(c.n / (b.one || 1) - 1e-6);
+  for (let j = 0; j < n; j++) {
+    const u = c.each ? clamp((t - (c.how === "skid" ? c.t0 : c.t2) - j * c.each) / (c.roll || .7)) : clamp((t - (c.how === "skid" ? c.t0 : c.t2)) / Math.max(.05, c.t3 - c.t2));
+    if (c.how === "cart") { const from = c.rel ? onCart(c.rel[j]) : c.from === "yard" ? (() => { const [x, y, h] = onStack(c.g, c.was - 1 - j); return [x, y, G(x, y) + h, 0]; })() : c.lay ? lies(c.lay[j]) : onCart([(j % 8 - 3.5) * b.u, 0, .16 + (j >> 3) * b.h]), to = lies(c.to[j]), k = c.rel ? soft(u) : soft(clamp((t - c.t0 - j * (c.t3 - c.t0) * .7 / n) / ((c.t3 - c.t0) * .3))); show(between(from, to, k), j); continue; }
+    if (c.from === "ground") { show(between(lies(c.lay[j]), onCart(c.rel[j]), soft(u)), j); continue; }
+    /* off the long wagon: the topmost first */
+    const w = onWagon(0, c.g, c.was - 1 - j), [x0, y0] = atWagon(0, w[0], w[1]), base = G(PARK[0].x, PARK[0].y), A = [x0, y0, base + w[2]]; if (u <= 0) { show([...A, PARK[0].yaw], j); continue; }
+    const end = c.to === "cart" ? onCart(c.rel[j]) : (() => { const [x, y, h] = onStack(c.g, c.lands + j); return [x, y, G(x, y) + h]; })(), edge = [SKID.from, y0, A[2] + .004], foot = c.to === "cart" ? [end[0] + .11, y0, end[2] + .02] : [SKID.to, y0, end[2] + .004], W = [A, edge, foot, end], D = [0]; for (let i = 1; i < 4; i++) D.push(D[i - 1] + Math.hypot(W[i][0] - W[i - 1][0], W[i][1] - W[i - 1][1], W[i][2] - W[i - 1][2]));
+    /* slowly to the edge, faster down the poles, and out over the stack */ const d = D[3] * (u < .35 ? .315 * (u / .35) ** 2 : .315 + .685 * (1 - (1 - (u - .35) / .65) ** 1.7)); let i = 1; while (i < 3 && D[i] < d) i++; const k = clamp((d - D[i - 1]) / (D[i] - D[i - 1] || 1)); show([mix(W[i - 1][0], W[i][0], k), mix(W[i - 1][1], W[i][1], k), mix(W[i - 1][2], W[i][2], k), mix(PARK[0].yaw, PI, k)], j);
   }
 }
 /* the stacks as they are drawn here while the camp is being founded, and by stockyard.js afterwards: the same places */
@@ -140,7 +157,7 @@ export function drawOpeningConvoy(crowd,T,size,big,t,put,shown) {
   for (let i=0;i<op.wagons.length&&i<3;i++) {
     if (op.wagons[i]?.state === "dismantled") { rolled.push(K.W[i].L); continue; }
     const q=walking?wagonAt(K,i,ahead):{x:at[0]+PARK[i].x,y:at[1]+PARK[i].y,yaw:PARK[i].yaw,s:K.W[i].L,moving:false}; rolled.push(q.s);
-    q.horse??=[q.x+Math.sin(q.yaw)*(PARK[i].len+.36),q.y+Math.cos(q.yaw)*(PARK[i].len+.36),q.yaw];
+    q.horse??=[q.x+Math.sin(q.yaw)*(PARK[i].len+HITCH.v),q.y+Math.cos(q.yaw)*(PARK[i].len+HITCH.v),q.yaw]; if (!walking) { q.loose=complete?1:stage(plan,"horses","off"+i,clock); q.led=complete?1:soft(stage(plan,"horses","led"+i,clock)); }
     if(!shown(V.project(q.x,H(q.x,q.y),q.y),250)) continue;
     const f=wagon(T,H,i,q,q.s,t,size,k); if(complete) continue;
     load(T,i,f,q.yaw,now?now.wagons[i]:op.wagons[i].manifest,plan.loads[i],k);
@@ -150,6 +167,8 @@ export function drawOpeningConvoy(crowd,T,size,big,t,put,shown) {
     if (q.moving) { const v=Math.min(1,(K.at(i,ahead)-K.at(i,ahead-.3))/.25); for (const e of [-1,1]) for (let j=0;j<4;j++) { const c=fr(t*.55+j/4+i*.3+e*.13), p=onWay(K.W[i],q.s-PARK[i].len*.7-c*.42), side=e*(WHEELS[i][0][1]+c*.05), X=p[0]+Math.cos(q.yaw)*side, Y=p[1]-Math.sin(q.yaw)*side; T.push(T.under,[X,H(X,Y)+.02+c*.085,Y,(.06+.19*c)],[0,-.60*(1-c)*Math.min(1,c*6)*v,0,0]); } }
   }
   if (view) view.ruts(at,H,K,rolled);
+  /* the handcart they push along behind the first wagon */
+  if (walking) { const q=wagonAt(K,4,ahead), h=H(q.x,q.y); if (shown(V.project(q.x,h,q.y),250)) { T.push(T.kit("cart"),[q.x,h+.002*Math.sin(q.s*11),q.y,q.yaw],[0,.3,0,1]); T.push(T.under,[q.x,h,q.y,.26],[.42,0,0,0]); } }
 
   /* ---- the walk in ---- */
   if (walking) {
@@ -159,10 +178,11 @@ export function drawOpeningConvoy(crowd,T,size,big,t,put,shown) {
   }
   /* ---- the minute after it, and the camp they live in ---- */
   if (complete) {
-    const busy=new Map(), away=new Map(life?.gone.map(g=>[g.i,g])||[]);
-    for (const d of life?.down||[]) { const S=strikePlan(plan,d.k), u=now0-d.t; if (u<0||u>S.T) continue; const Q={}; for (const i of S.crew) { const q=personAt({people:S.people},i,u), kk=kOf(i), X=at[0]+q.p[0], Y=at[1]+q.p[1], ph=q.go&&q.act!==30?q.walked*stride(i):q.ph; Q[i]={ x:q.p[0], y:q.p[1], h:H(X,Y), a:q.a, k:kk, go:q.go, act:q.act, ph }; busy.set(i,1); person(i,X,Y,H(X,Y),q.a,q.act,ph,q.gear,kk); } carried(T,H,view,S,u,i=>Q[i],at); for (let k=0;k<2;k++) { const q=S.cartAt(u,k), X=at[0]+q.x, Y=at[1]+q.y; T.push(T.kit("cart"),[X,H(X,Y),Y,q.yaw],[0,.3,0,1]); } }
+    let carting=op.journey.move?.run?null:CARTSTOP; const busy=new Map(), away=new Map(life?.gone.map(g=>[g.i,g])||[]);
+    for (const d of life?.down||[]) { const S=strikePlan(plan,d.k), u=now0-d.t; if (u<0||u>S.T) continue; const Q={}; for (const i of S.crew) { const q=personAt({people:S.people},i,u), kk=kOf(i), X=at[0]+q.p[0], Y=at[1]+q.p[1], ph=q.go&&q.act!==30?q.walked*stride(i):q.ph; Q[i]={ x:q.p[0], y:q.p[1], h:H(X,Y), a:q.a, k:kk, go:q.go, act:q.act, ph }; busy.set(i,1); person(i,X,Y,H(X,Y),q.a,q.act,ph,q.gear,kk); } carried(T,H,view,S,u,i=>Q[i],at); { const q=S.cartAt(u); carting=[q.x,q.y,q.yaw]; } }
     /* what is packed already lies on the wagons */
-    for (const d of life?.down||[]) { const S=strikePlan(plan,d.k), u=now0-d.t, put=(kit,[x,y,h,a])=>T.push(T.kit(kit),[at[0]+x,H(at[0]+x,at[1]+y)+h,at[1]+y,a],[0,.4,0,1]); for (const c of S.carried) if (u>=c.t3) { if (c.how==="roll") put("camp_roll"+c.roll,c.to[0]); else c.to.forEach(q=>put(c.g==="logs"?"ys_log":"ys_beam",q)); } }
+    for (const d of life?.down||[]) { const S=strikePlan(plan,d.k), u=now0-d.t, put=(kit,[x,y,h,a])=>T.push(T.kit(kit),[at[0]+x,H(at[0]+x,at[1]+y)+h,at[1]+y,a],[0,.4,0,1]); for (const c of S.carried) if (u>=c.t3) { if (c.how==="roll") put("camp_roll"+c.roll,c.to[0]); else if (Array.isArray(c.to)) c.to.forEach(q=>put(c.g==="logs"?"ys_log":"ys_beam",q)); } }
+    if (carting) { const [x,y,a]=carting, X=at[0]+x, Y=at[1]+y; T.push(T.kit("cart"),[X,H(X,Y),Y,a],[0,.3,0,1]); T.push(T.under,[X,H(X,Y),Y,.26],[.42,0,0,0]); }
     for(const [i,[x,y,a,act]] of FOLK.entries()) {
       if(!op.refugees[i]||busy.has(i))continue; const g=away.get(i), sd=fr(i*.377+.13); let X=at[0]+x,Y=at[1]+y,yaw=a,c=act,ph=t*2.2+sd*40;
       /* he has a bed at home now, and walks there */
@@ -175,7 +195,7 @@ export function drawOpeningConvoy(crowd,T,size,big,t,put,shown) {
   const P=op.refugees.slice(0,9).map((_,i)=>{ const q=personAt(plan,i,clock), kk=kOf(i), x=q.p[0], y=q.p[1]; let h=H(at[0]+x,at[1]+y), X=x, Y=y; /* she climbs down from where she sat */ if(MARCH[i].ride&&clock<.7){ const e=soft(clock/.7), [a,b]=atWagon(MARCH[i].w,MARCH[i].u,MARCH[i].v); X=mix(a,x,e); Y=mix(b,y,e); h+=(MARCH[i].ride-.235*MAN*kk+.03)*(1-e)+.06*Math.sin(e*PI)*(1-e); } return { x:X, y:Y, h, a:q.a, k:kk, go:q.go, act:q.act, ph:q.go&&q.act!==30?q.walked*stride(i):q.ph, gear:q.gear }; });
   P.forEach((q,i)=>person(i,at[0]+q.x,at[1]+q.y,q.h,q.a,q.act,q.ph,q.gear,q.k));
   carried(T,H,view,plan,clock,(i)=>P[i],at);
-  for (let k=0;k<2;k++) { const q=plan.cartAt(clock,k), X=at[0]+q.x, Y=at[1]+q.y; if (shown(V.project(X,H(X,Y),Y),250)) T.push(T.kit("cart"),[X,H(X,Y),Y,q.yaw],[0,.3,0,1]); }
+  { const q=plan.cartAt(clock), X=at[0]+q.x, Y=at[1]+q.y; if (shown(V.project(X,H(X,Y),Y),250)) { T.push(T.kit("cart"),[X,H(X,Y),Y,q.yaw],[0,.3,0,1]); T.push(T.under,[X,H(X,Y),Y,.26],[.42,0,0,0]); } }
   stacks(now.yard,(kit,x,y,h,a,seed)=>T.push(T.kit(kit),[at[0]+x,H(at[0]+x,at[1]+y)+h,at[1]+y,a],[0,seed,0,1]));
   /* the banner, until its foot is in the ground */
   if (stage(plan,"banner","set",clock)<=0) { const q=P[8], X=at[0]+q.x+Math.cos(q.a)*.035, Y=at[1]+q.y-Math.sin(q.a)*.035; T.push(T.kit("camp_standard"),[X,H(X,Y)+.030,Y,-.35],[0,.3,0,1]); }

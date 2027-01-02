@@ -4,8 +4,8 @@
 import { movingPlan, ROW } from "./camp-raising.js";
 const plans = new WeakMap();
 const planOf = (R, op, run) => {
-  let p = plans.get(run); if (p) return p; const [cx, cy] = op.campCenter(), [X, Y, half] = run.to, dx = cx - X, dy = cy - Y, d = Math.hypot(dx, dy) || 1, stop = [X + dx / d * (half + .75), Y + dy / d * (half + .75)], door = [X + dx / d * (half + .12) - cx, Y + dy / d * (half + .12) - cy]; let way = null;
-  try { const P = R.haul.way([cx - 1.9, cy + 1.3], stop).P; if (P.length > 1) way = P.map((q) => [q[0] - cx, q[1] - cy]); } catch (_) { /* no way there yet: straight over */ } if (!way) way = [[-1.9, 1.3], [stop[0] - cx, stop[1] - cy]];
+  let p = plans.get(run); if (p) return p; const [cx, cy] = op.campCenter(), [X, Y, half] = run.to, dx = cx - X, dy = cy - Y, d = Math.hypot(dx, dy) || 1, stop = [X + dx / d * (half + .75), Y + dy / d * (half + .75)], door = [X + dx / d * (half + .12) - cx, Y + dy / d * (half + .12) - cy];
+  /* from where the cart leaves the camp, as the town's own carriers would go */ const way = (out) => { try { const P = R.haul.way([cx + out[0], cy + out[1]], stop).P; if (P.length > 1) return P.map((q) => [q[0] - cx, q[1] - cy]); } catch (_) { /* no way there yet: straight over */ } return [out, [stop[0] - cx, stop[1] - cy]]; };
   plans.set(run, p = movingPlan(run.goods, way, door)); return p;
 };
 /* what is being moved at this moment, and how far it has got. null: nothing */
