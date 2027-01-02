@@ -25,7 +25,7 @@ import {
   OtherLandsController,
   POPULATION_OUTLET_TYPES,
 } from "./other-lands-influence.js";
-import { OPENING_OBJECTIVE_CHAIN } from "./opening-founding.js";
+import { OPENING_OBJECTIVE_CHAIN, wagonDismantleYield } from "./opening-founding.js";
 import { createWorldCivicSheets, ensureWorldCivicSystems } from "./fort-world-civic-ui.js";
 
 /* Contract-layer status badges surfaced honestly in UI/audit helpers */
@@ -383,10 +383,8 @@ export function installFortLiveUI({
         ? (op.wagons || []).filter((w) => w.dismantlable && w.state !== "dismantled" && !Object.values(w.manifest || {}).some((q) => q > 0))
         : [];
       if (!spare.length) { host.hidden = true; lastMarkup = ""; return; }
-      const y = getProvisional("opening.wagon_dismantle_yield");
-      const markup = '<div class="arrival-caption"><h2 aria-live="polite">The spare wagons</h2><p>Break one down for camp timber (' +
-        (y.logs || 0) + ' logs, ' + (y.planks || 0) + ' planks, ' + (y.iron || 0) + ' iron), or keep it parked.</p>' +
-        spare.map((w) => '<button type="button" data-op-dismantle="' + w.id + '">Dismantle ' + w.label + '</button>').join("") +
+      const markup = '<div class="arrival-caption"><h2 aria-live="polite">The spare wagons</h2><p>Break one down for camp timber, or keep it parked.</p>' +
+        spare.map((w) => { const y=wagonDismantleYield(w); return '<button type="button" data-op-dismantle="' + w.id + '">Dismantle ' + w.label + ' (' + y.logs + ' logs, ' + y.planks + ' planks, ' + y.iron + ' iron)</button>'; }).join("") +
         '<button type="button" data-op-keep="1">Keep the wagons</button></div>';
       host.hidden = false;
       if (markup === lastMarkup) return;

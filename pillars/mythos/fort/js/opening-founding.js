@@ -208,6 +208,7 @@ function defaultSettlerName(i) {
   return FOUNDING_SETTLER_NAMES[i] || `Settler ${i + 1}`;
 }
 
+export const wagonDismantleYield=(w)=>{const base=getProvisional("opening.wagon_dismantle_yield"),scale=Math.max(.2,Math.min(1,(w?.capacity||432)/432));return Object.fromEntries(Object.entries(base).map(([k,v])=>[k,Math.max(1,Math.round(v*scale))]));};
 export class OpeningFoundingController {
   constructor({
     world = null,
@@ -612,7 +613,7 @@ export class OpeningFoundingController {
     if (!w.dismantlable) return { ok: false, reason: `${w.label} is reserved as the town caravan cart and cannot be dismantled.` };
     if (w.state === "dismantled") return { ok: false, reason: `${w.label} is already dismantled.` };
     if (Object.values(w.manifest || {}).some((q) => q > 0)) return { ok: false, reason: `Unload ${w.label} before dismantling it.` };
-    const yields = { ...getProvisional("opening.wagon_dismantle_yield") };
+    const yields=wagonDismantleYield(w);
     for (const [commodity, qty] of Object.entries(yields)) {
       if (qty > 0) {
         this.ledger.recordCreation({
