@@ -6,6 +6,7 @@
 import { TYPES } from "./pieces.js";
 import { CALL } from "./goods.js";
 import { subResourceIcon } from "./ledger.js";
+import { garrisonCounts, GARRISON_LABELS } from "./garrison-counts.js";
 
 const titleCase = (s) => (s ? s[0].toUpperCase() + s.slice(1) : "");
 const goodName = (g) => titleCase(CALL[g] || g);
@@ -72,6 +73,7 @@ export function buildRaidReportData(R, rep) {
   const netLost = normalizeGoods(rep.took);
   const wonBack = normalizeGoods(rep.wonBack);
   const guidance = rep.guidance || (R && typeof R.recoveryGuidance === "function" ? R.recoveryGuidance() : null);
+  const garrison = garrisonCounts(R);
 
   return {
     story: ({wizard:"Fire mage",revolt:"Camp revolt",bandits:"Bandits"})[rep.story] || "",
@@ -92,6 +94,7 @@ export function buildRaidReportData(R, rep) {
     wonBack,
     from: Array.isArray(rep.from) && rep.from.length >= 2 ? rep.from : null,
     guidance,
+    garrison,
   };
 }
 
@@ -245,9 +248,15 @@ export function renderRaidReport(el, faces, data, { goTo, close, history = [], o
     close ? el("button", { type: "button", class: "act go", onclick: close }, "Close") : null
   );
 
+  const garrisonLine = data.garrison
+    ? el("p", { class: "rr-sub rr-garrison", "data-section": "garrison" },
+        `${GARRISON_LABELS.total}: ${data.garrison.totalSoldiers} (${data.garrison.summaryLine})`)
+    : null;
+
   return [
     outcomeBanner,
     subline,
+    garrisonLine,
     chips,
     el("h3", {}, "Who fell"),
     ...fellNodes,

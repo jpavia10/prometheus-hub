@@ -244,7 +244,110 @@ export function computeTreasuryView(R) {
       : "Build a market, tavern, inn, or bank to establish steady coin income.";
   }
 
-  /* 7. Vault buildings & precious wares summary */
+  /* 7. Early income explanation, food/gold decline path & payday ledger (PR #42) */
+  const isEarlyPhase = incomeSources.length === 0;
+  const earlyIncome = {
+    isEarlyPhase,
+    explanation: isEarlyPhase
+      ? "Founding camp has no passive gold buildings yet. Coin comes from building a Market (stocked with goods), Tavern, Inn, or Bank, or trading surplus wood, stone, or food with visiting merchants."
+      : `Standing coin income active from ${incomeSources.length} ${incomeSources.length === 1 ? "source" : "sources"} (${fmtSignedRate(grossIncomePerMin)} gross).`,
+    nextSteps: isEarlyPhase
+      ? [
+          "Build a Market once stores hold wood, stone, food, or iron",
+          "Build a Tavern or Inn for evening coin",
+          "Sell surplus timber, stone, or food to visiting traders",
+        ]
+      : [],
+  };
+
+  const food = Math.max(0, Math.floor(Number(res.food) || 0));
+  const foodCap = Math.max(0, Math.floor(Number(capObj.food) || 0));
+  const foodNetPerMin = R?.rate && Number.isFinite(R.rate.food)
+    ? Math.round(Number(R.rate.food) * 10) / 10
+    : 0;
+  const foodNetPerDay = Math.round(foodNetPerMin * DAY_MIN);
+  const foodDaysToEmpty = foodNetPerMin < -0.05
+    ? Math.round((food / Math.max(0.1, -foodNetPerDay)) * 10) / 10
+    : Infinity;
+  const arrearsTotal = eco ? Math.max(0, Math.round(Number(eco.totals?.wagesArrears) || 0)) : 0;
+  const foodDeclining = foodNetPerMin < -0.05 || Boolean(R?.hungry);
+  const goldDeclining = netPerMin < -0.05 || arrearsTotal > 0;
+  const declineSteps = [];
+  if (foodDeclining) {
+    declineSteps.push(
+      R?.hungry || food === 0
+        ? "Food exhausted — hunger halves work speed. Build a farm, fishery, or hunter and pause growth."
+        : `Food draining (${fmtSignedRate(foodNetPerDay, "/day")}, ~${fmtDays(foodDaysToEmpty)} runway): expand food production before stores run dry.`
+    );
+  }
+  if (netPerMin < -0.05) {
+    declineSteps.push(
+      `Gold draining (${fmtSignedRate(netPerDay, "/day")}, ~${fmtDays(daysToEmpty)} runway): build a Market or Tavern, or pause non-essential spending.`
+    );
+  }
+  if (arrearsTotal > 0) {
+    declineSteps.push(
+      `Wage arrears (${fmtGold(arrearsTotal)}g owed): restoring treasury coin clears arrears on the next payday and lifts the morale penalty.`
+    );
+  }
+  const declineSeverity =
+    (foodDeclining && (food === 0 || Boolean(R?.hungry) || (Number.isFinite(foodDaysToEmpty) && foodDaysToEmpty <= 1.5))) ||
+    (goldDeclining && (gold === 0 || (Number.isFinite(daysToEmpty) && daysToEmpty <= 1.5)))
+      ? "bad"
+      : (foodDeclining || goldDeclining ? "warn" : "ok");
+  const declinePath = {
+    severity: declineSeverity,
+    food,
+    foodCap,
+    foodNetPerMin,
+    foodNetPerDay,
+    foodDaysToEmpty,
+    foodDeclining,
+    gold,
+    goldNetPerMin: netPerMin,
+    goldNetPerDay: netPerDay,
+    goldDaysToEmpty: Number.isFinite(daysToEmpty) ? Math.round(daysToEmpty * 10) / 10 : Infinity,
+    goldDeclining,
+    arrearsTotal,
+    steps: declineSteps,
+  };
+
+  const paydayInterval = getProvisional("economy.payday_interval_days");
+  const rawHistory = eco && Array.isArray(eco.paydayHistory) ? eco.paydayHistory : [];
+  const paydayEntries = rawHistory.slice(-5).reverse().map((rec) => {
+    const paid = Math.round(Number(rec.cyclePaid) || 0);
+    const returned = Math.round((Number(rec.cycleRents) || 0) + (Number(rec.cycleTaxes) || 0));
+    const unpaid = Math.round(Number(rec.cycleUnpaid) || 0);
+    const arrearsCleared = Math.round(Number(rec.arrearsCleared) || 0);
+    const arrearsAfter = Math.round(Number(rec.arrearsTotal) || 0);
+    return {
+      day: Number(rec.day) || 0,
+      paid,
+      returned,
+      netOut: paid - returned,
+      unpaid,
+      arrearsCleared,
+      arrearsAfter,
+      workersPaid: Array.isArray(rec.paymasterStops) ? rec.paymasterStops.length : 0,
+      workersUnpaid: Array.isArray(rec.unpaidWorkers) ? rec.unpaidWorkers.length : 0,
+    };
+  });
+  const nextPaydayInMin = eco && eco.workers && eco.workers.size > 0
+    ? Math.max(1, (eco.lastPaydayDay || 0) + paydayInterval - Math.floor((R?.t || 0) / 60))
+    : null;
+  const paydayLedger = {
+    entries: paydayEntries,
+    arrearsTotal,
+    moralePenalty: eco ? Number(eco.moralePenalty) || 0 : 0,
+    researchSpeedMultiplier: eco ? Number(eco.researchSpeedMultiplier ?? 1) : 1,
+    specialistDepartureRisk: Boolean(eco?.specialistDepartureRisk),
+    nextPaydayInMin,
+    circulationNote: arrearsTotal > 0
+      ? `${fmtGold(arrearsTotal)}g in unpaid wages owed. Wages paid return partly via household rent & tax; clearing arrears restores morale.`
+      : "Wages paid to households circulate back to the treasury through rent and tax.",
+  };
+
+  /* 8. Vault buildings & precious wares summary */
   const vaultTypes = Object.keys(HOLDS).filter((t) => HOLDS[t] && HOLDS[t].gold);
   const vaults = vaultTypes
     .map((t) => ({ type: t, label: (TYPES[t] && TYPES[t].label) || t, count: liveBlocks.filter((b) => b.type === t).length }))
@@ -280,6 +383,9 @@ export function computeTreasuryView(R) {
     upkeepSources,
     recentInflows,
     recentOutflows,
+    earlyIncome,
+    declinePath,
+    paydayLedger,
     vaults,
     precious,
   };
@@ -344,7 +450,9 @@ export function renderTreasurySheet(el, data, { onOpenTrade = null, onRefresh = 
           el("span", { class: `tr-val${s.perMin > 0 ? " up" : ""}` }, fmtSignedRate(s.perMin))
         )
       )
-    : [el("p", { class: "tr-empty" }, "No standing gold-earning buildings yet (market, inn, tavern, theater, or bank).")];
+    : [
+        el("p", { class: "tr-empty", "data-early-income": "1" }, data.earlyIncome?.explanation || "No standing gold-earning buildings yet (market, inn, tavern, theater, or bank)."),
+      ];
 
   const recentInBlock = data.recentInflows.length
     ? el("div", { class: "tr-subblock", "data-recent-in": "1" },
@@ -409,5 +517,39 @@ export function renderTreasurySheet(el, data, { onOpenTrade = null, onRefresh = 
     onRefresh ? el("button", { type: "button", class: "act", onclick: onRefresh }, "Refresh") : null
   );
 
-  return [kpis, outlookCard, forecastSection, incomeSection, upkeepSection, vaultNote, actions];
+  /* Food & gold decline path */
+  const dp = data.declinePath;
+  const declineSection = dp && (dp.foodDeclining || dp.goldDeclining || dp.arrearsTotal > 0)
+    ? el("div", { class: `tr-sec tone-${dp.severity}`, "data-section": "decline-path" },
+        el("h3", {}, "Food & gold decline path"),
+        el("div", { class: "tr-list" },
+          ...dp.steps.map((step) => el("p", { class: "tr-body" }, step))
+        )
+      )
+    : null;
+
+  /* Payday ledger & arrears circulation */
+  const pl = data.paydayLedger;
+  const paydayRows = pl && pl.entries.length
+    ? pl.entries.map((e) =>
+        el("div", { class: "tr-row", "data-payday": String(e.day) },
+          el("div", { class: "tr-row-main" },
+            el("b", {}, `Day ${e.day}`),
+            el("small", {}, e.unpaid > 0
+              ? `Paid ${fmtGold(e.paid)}g · Returned ${fmtGold(e.returned)}g · Unpaid ${fmtGold(e.unpaid)}g`
+              : `Paid ${fmtGold(e.paid)}g · Returned ${fmtGold(e.returned)}g${e.arrearsCleared > 0 ? ` · Cleared ${fmtGold(e.arrearsCleared)}g arrears` : ""}`)
+          ),
+          el("span", { class: `tr-val${e.unpaid > 0 ? " down" : ""}` }, e.unpaid > 0 ? `−${fmtGold(e.unpaid)}g owed` : `−${fmtGold(Math.max(0, e.netOut))}g net`)
+        )
+      )
+    : [el("p", { class: "tr-empty" }, "No paydays recorded yet.")];
+  const paydaySection = pl
+    ? el("div", { class: "tr-sec", "data-section": "payday-ledger" },
+        el("h3", {}, "Payday ledger"),
+        el("p", { class: "tr-subline" }, pl.circulationNote),
+        el("div", { class: "tr-list" }, ...paydayRows)
+      )
+    : null;
+
+  return [kpis, outlookCard, declineSection, forecastSection, incomeSection, upkeepSection, paydaySection, vaultNote, actions].filter(Boolean);
 }

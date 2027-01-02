@@ -208,6 +208,7 @@ function defaultSettlerName(i) {
   return FOUNDING_SETTLER_NAMES[i] || `Settler ${i + 1}`;
 }
 
+export const wagonDismantleYield=(w)=>{const base=getProvisional("opening.wagon_dismantle_yield"),scale=Math.max(.2,Math.min(1,(w?.capacity||432)/432));return Object.fromEntries(Object.entries(base).map(([k,v])=>[k,Math.max(1,Math.round(v*scale))]));};
 export class OpeningFoundingController {
   constructor({
     world = null,
@@ -241,6 +242,7 @@ export class OpeningFoundingController {
     this.previewSite = null;
     this.campMaterialsConsumed = this.established;
     this.stagingTransferredToStores = this.established;
+    this.spareWagonsChoice = this.established ? "kept" : null;
 
     /* Create named mixed-peoples starting refugees (1-to-1 with startingPopulation) */
     this.refugees = [];
@@ -354,12 +356,14 @@ export class OpeningFoundingController {
     const site = evaluateCampSite(this.world, Math.round(cx), Math.round(cy));
     if (!site.valid || !this.journey) return site;
     const trees = this.world?.trees?.(site.x+.5,site.y+.5,9) || [];
-    if (trees.some(t => t.y-site.y>-2.6 && t.y-site.y<4 && Math.abs(t.x-site.x-.5)<2.6)) {
+    /* fort239: brush does not stop a camp — only a real tree standing in
+       the footprint does. A lone shrub in the clearing made it unusable. */
+    if (trees.some(t => t.k !== "shrub" && (t.g ?? 1) * (t.s || 0) > 1.2 && t.y-site.y>-2.6 && t.y-site.y<4 && Math.abs(t.x-site.x-.5)<2.6)) {
       site.valid=false;
       site.reasons.push("Trees stand in the camp.");
       return site;
     }
-    if(trees.length) site.advantages.push("Timber nearby");
+    const fellable = trees.filter(t => t.k !== "shrub" && (t.g ?? 1) * (t.s || 0) > 1.7); if (fellable.length >= 6) site.advantages.push("Timber nearby"); /* fort238: one shrub 9 tiles off is not timber nearby */
     /* The way in, as they will walk it: dry, not steep, nothing built on it, and between the trees (camp-walkin.js) */
     site.track = findTrack(this.world, [site.x+.5, site.y+.5]);
     if (!site.track) { site.valid = false; site.reasons.push("The wagons need a clear path."); }
@@ -393,7 +397,20 @@ export class OpeningFoundingController {
   survey() {
     if (this.phase !== "site_selection" || this.previewSite) return false;
     const center = [Math.round(this.entryPoint[0] + 12), Math.round(this.entryPoint[1])], options = suggestDefaultCampSite(this.world, center);
-    this.previewSite = [options.suggested, ...options.alternatives].map(s => this.checkSite(s.x, s.y)).find(s => s.valid) || this.checkSite(...center);
+    this.previewSite = [options.suggested, ...options.alternatives].map(s => this.checkSite(s.x, s.y)).find(s => s.valid) || null;
+    /* fort239: never open on a red footprint with nowhere to go. If the
+       shortlist all fail the tree/track check, scan outward ring by ring
+       until a clearing that can actually be founded is marked. */
+    if (!this.previewSite) {
+      const offsets = [];
+      for (let dy = -18; dy <= 18; dy += 2) for (let dx = -18; dx <= 18; dx += 2) offsets.push([dx, dy]);
+      offsets.sort((a, b) => Math.hypot(...a) - Math.hypot(...b));
+      for (const [dx, dy] of offsets) {
+        const site = this.checkSite(center[0] + dx, center[1] + dy);
+        if (site.valid) { this.previewSite = site; break; }
+      }
+      this.previewSite ||= this.checkSite(...center);
+    }
     return true;
   }
 
@@ -605,6 +622,14 @@ export class OpeningFoundingController {
     });
   }
   /* Secondary wagons (wagon_2, wagon_3) can be visibly dismantled into camp material with explicit OriginLedger provenance; wagon_1 always persists as the caravan cart. */
+  keepSpareWagons() {
+    this.spareWagonsChoice = "kept";
+    return { ok: true, choice: this.spareWagonsChoice };
+  }
+  hasSpareWagonsOffer() {
+    if (this.established || this.phase !== "camp_complete" || this.spareWagonsChoice) return false;
+    return this.wagons.some((w) => w.dismantlable && w.state !== "dismantled" && !Object.values(w.manifest || {}).some((q) => q > 0));
+  }
   dismantleWagon(wagonId) {
     if (this.phase !== "camp_complete") return { ok: false, reason: "Finish founding the camp before dismantling a wagon." };
     const w = this.wagons.find((q) => q.id === wagonId);
@@ -612,7 +637,7 @@ export class OpeningFoundingController {
     if (!w.dismantlable) return { ok: false, reason: `${w.label} is reserved as the town caravan cart and cannot be dismantled.` };
     if (w.state === "dismantled") return { ok: false, reason: `${w.label} is already dismantled.` };
     if (Object.values(w.manifest || {}).some((q) => q > 0)) return { ok: false, reason: `Unload ${w.label} before dismantling it.` };
-    const yields = { ...getProvisional("opening.wagon_dismantle_yield") };
+    const yields=wagonDismantleYield(w);
     for (const [commodity, qty] of Object.entries(yields)) {
       if (qty > 0) {
         this.ledger.recordCreation({
@@ -629,7 +654,8 @@ export class OpeningFoundingController {
     w.role = "dismantled_for_camp";
     w.use = "Dismantled into camp timber and iron";
     w.salvagedYield = yields;
-    return { ok: true, wagonId: w.id, yields };
+    if (!this.wagons.some((q) => q.dismantlable && q.state !== "dismantled")) this.spareWagonsChoice = "dismantled";
+    return { ok: true, wagonId: w.id, yields, spareWagonsChoice: this.spareWagonsChoice };
   }
   settle() {
     if (this.wagons.some((w) => Object.values(w.manifest || {}).some((q) => q > 0))) return;
@@ -719,6 +745,7 @@ export class OpeningFoundingController {
       campBuildRequiredSec: this.campBuildRequiredSec,
       selectedSite: this.selectedSite,
       previewSite: this.previewSite,
+      spareWagonsChoice: this.spareWagonsChoice,
       campCenter: this.campCenter(),
     };
   }
@@ -740,6 +767,7 @@ export class OpeningFoundingController {
       previewSite: this.previewSite ? structuredClone(this.previewSite) : null,
       campMaterialsConsumed: this.campMaterialsConsumed,
       stagingTransferredToStores: this.stagingTransferredToStores,
+      spareWagonsChoice: this.spareWagonsChoice,
       refugees: structuredClone(this.refugees),
       wagons: structuredClone(this.wagons),
       ledger: this.ledger.toJSON(),
@@ -779,6 +807,10 @@ export class OpeningFoundingController {
       salvagedYield: null,
       ...w,
     }));
+    const anyLeft = ctrl.wagons.some((w) => w.dismantlable && w.state !== "dismantled");
+    ctrl.spareWagonsChoice = raw.spareWagonsChoice === "kept" || raw.spareWagonsChoice === "dismantled"
+      ? raw.spareWagonsChoice
+      : (ctrl.established ? "kept" : (!anyLeft && ctrl.wagons.some((w) => w.dismantlable) ? "dismantled" : null));
     if (ctrl.phase === "convoy_arriving") ctrl.phase = "site_selection";
     if (ctrl.journey && ctrl.journey.order !== 2) ctrl.reorder();
     return ctrl;

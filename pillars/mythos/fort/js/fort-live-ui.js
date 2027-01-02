@@ -25,7 +25,7 @@ import {
   OtherLandsController,
   POPULATION_OUTLET_TYPES,
 } from "./other-lands-influence.js";
-import { OPENING_OBJECTIVE_CHAIN } from "./opening-founding.js";
+import { OPENING_OBJECTIVE_CHAIN, wagonDismantleYield } from "./opening-founding.js";
 import { createWorldCivicSheets, ensureWorldCivicSystems } from "./fort-world-civic-ui.js";
 
 /* Contract-layer status badges surfaced honestly in UI/audit helpers */
@@ -263,7 +263,7 @@ export function installFortLiveUI({
   let lastMarkup = "";
   let lastOpeningPhase = C.R.opening?.phase || null;
   let lastUnlockedCount = 0;
-  let wagonsDismissed = false; /* fort231: dismantle offer shown once per session */
+  /* PR #40: spare wagon choice persisted on op.spareWagonsChoice (survives reload) */
 
   function getR() {
     const cur = C?.R || null;
@@ -379,14 +379,12 @@ export function installFortLiveUI({
       /* fort231: wire Neon PR34 dismantleWagon into the HUD (Claude camp
          lane coordinated via ledger). Secondary wagons only; wagon 1 stays
          the caravan cart. Offer stands until dismissed or none remain. */
-      const spare = (!op?.established && op?.phase === "camp_complete" && !wagonsDismissed)
+      const spare = (!op?.established && op?.phase === "camp_complete" && !op?.spareWagonsChoice)
         ? (op.wagons || []).filter((w) => w.dismantlable && w.state !== "dismantled" && !Object.values(w.manifest || {}).some((q) => q > 0))
         : [];
       if (!spare.length) { host.hidden = true; lastMarkup = ""; return; }
-      const y = getProvisional("opening.wagon_dismantle_yield");
-      const markup = '<div class="arrival-caption"><h2 aria-live="polite">The spare wagons</h2><p>Break one down for camp timber (' +
-        (y.logs || 0) + ' logs, ' + (y.planks || 0) + ' planks, ' + (y.iron || 0) + ' iron), or keep it parked.</p>' +
-        spare.map((w) => '<button type="button" data-op-dismantle="' + w.id + '">Dismantle ' + w.label + '</button>').join("") +
+      const markup = '<div class="arrival-caption"><h2 aria-live="polite">The spare wagons</h2><p>Break one down for camp timber, or keep it parked.</p>' +
+        spare.map((w) => { const y=wagonDismantleYield(w); return '<button type="button" data-op-dismantle="' + w.id + '">Dismantle ' + w.label + ' (' + y.logs + ' logs, ' + y.planks + ' planks, ' + y.iron + ' iron)</button>'; }).join("") +
         '<button type="button" data-op-keep="1">Keep the wagons</button></div>';
       host.hidden = false;
       if (markup === lastMarkup) return;
@@ -400,7 +398,7 @@ export function installFortLiveUI({
         };
       }
       for (const btn of host.querySelectorAll("[data-op-keep]")) {
-        btn.onclick = () => { wagonsDismissed = true; lastMarkup = ""; renderOpeningHud(); };
+        btn.onclick = () => { if (typeof op.keepSpareWagons === "function") op.keepSpareWagons(); else op.spareWagonsChoice = "kept"; C.keep?.(); lastMarkup = ""; renderOpeningHud(); };
       }
       return;
     }
@@ -420,18 +418,25 @@ export function installFortLiveUI({
         : /water/i.test(reason) ? "The ground is wet. Try higher ground."
         : /steep/i.test(reason) ? "Too steep for the wagons. Try flatter ground."
         : /path/i.test(reason) ? "The wagons need a clear path."
-        : "Find open ground inside your land.";
+        /* fort239: a red footprint must say why. Trees/occupied/room/land
+           used to fall through to a generic line that named none of them. */
+        : /tree/i.test(reason) ? "Trees stand in the camp. Tap open ground clear of them."
+        : /occupied/i.test(reason) ? "Something already stands there. Tap open ground."
+        : /expansion|flat/i.test(reason) ? "Not enough flat room for the camp and homes. Try wider ground."
+        : /inside your land/i.test(reason) ? "That is outside your land. Choose ground inside it."
+        : reason || "Find open ground inside your land.";
       action = '<button type="button" data-op-act="confirm"' + (ps?.valid ? "" : " disabled") + '>Make camp</button>';
     } else if (phase === "wagons_pathing") {
       title = "Into the valley";
       note = "Nine people fled the king. Three wagons carry all they have.";
+      const wp = Math.max(0, Math.min(1, (op.elapsedSec - (op.pathStart || 0)) / Math.max(1, op.walk?.total || 20)));
+      action = '<progress aria-label="'+title+'" max="100" value="'+Math.round(100*wp)+'"></progress>';
     } else {
-      const p = op.campBuildProgressSec / Math.max(1,op.campBuildRequiredSec);
+      /* fort238: one monotonic fraction over unloading; old bar reset 4%->0 and lied about tents/hearth */
       const unloaded = op.wagons.reduce((n,w)=>n+w.unloadProgress,0)/op.wagons.length;
-      const pct = Math.round(100*(p>0 ? p : unloaded));
-      title = p === 0 ? "Unloading supplies" : p < .78 ? "Raising the tents" : "Lighting the hearth";
-      note = p === 0 ? "Carrying the supplies to the stockpile." : p < .78 ?
-        "A place to sleep before nightfall." : "Soon we’ll need timber for our homes.";
+      const pct = Math.round(100*Math.max(0, Math.min(1, unloaded)));
+      title = pct < 85 ? "Unloading supplies" : pct < 100 ? "Raising the tents" : "Lighting the hearth";
+      note = pct < 85 ? "Carrying the supplies to the stockpile — "+pct+"% ashore." : "A place to sleep before nightfall.";
       action = '<progress aria-label="'+title+'" max="100" value="'+pct+'"></progress>';
     }
     if (doc.body?.dataset && doc.body.dataset.arrival !== phase) doc.body.dataset.arrival = phase;

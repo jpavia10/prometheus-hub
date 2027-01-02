@@ -33,7 +33,7 @@ export async function enter(o) {
   const { el, boot } = o; let gone = false; const through = (way, how) => { if (!gone) { gone = true; try { o.begin?.(way, how); } catch (e) { console.error(e); } } return [way, how]; };
   try {
     const have = saved(o.here), way = o.fresh || !boot ? "new" : await ask(o, have);
-    /* the film, whichever way he goes. He can skip it from its first picture */ let how = "none"; const f = await Promise.resolve(o.film?.()).catch(() => null);
+    /* Continue means continue: film only for a new fort (Joseph fresh play: replay made it unplayable). */ let how = "none"; const f = way === "new" ? await Promise.resolve(o.film?.()).catch(() => null) : null;
     if (f) { if (boot) { boot.classList.add("film"); const d = boot.querySelector("#door"); if (d) d.replaceChildren(el("p", { role: "status" }, "One moment…")); } if (await f.ready()) how = await new Promise((done) => { f.run({ begin: (h) => { through(way, h); done(h); } }).then(done, () => done("lost")); }); }
     return through(way, how);
   } catch (e) { console.error(e); return through("load", "lost"); }

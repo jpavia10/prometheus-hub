@@ -125,18 +125,25 @@ export function openVault(name = "prometheus-mythos-fort") {
 
 // One writer owns both the map and simulation until its page goes away.
 // On browsers without Web Locks the existing storage-event reconciliation still runs.
-export function claimTown(locks, page) {
-  if (!locks?.request) return Promise.resolve(true);
-  return new Promise((resolve, reject) => {
-    locks.request("prometheus.mythos.fort.writer", { ifAvailable:true }, lock => {
-      if (!lock) { resolve(false); return; }
-      return new Promise(release => {
-        page.addEventListener("pagehide", () => release(), { once:true });
-        page.addEventListener("pageshow", e => { if (e.persisted) page.location.reload(); });
-        resolve(true);
-      });
-    }).catch(reject);
-  });
+export async function claimTown(locks, page) {
+  if (!locks?.request) return true;
+  // Reload can briefly overlap the old page releasing its lock. Retry for
+  // a few seconds instead of hanging/false-locking; a real second tab still fails.
+  for (let attempt = 0; attempt < 12; attempt++) {
+    const got = await Promise.race([new Promise((resolve) => {
+      locks.request("prometheus.mythos.fort.writer", { ifAvailable:true }, lock => {
+        if (!lock) { resolve(false); return; }
+        return new Promise(release => {
+          page.addEventListener("pagehide", () => release(), { once:true });
+          page.addEventListener("pageshow", e => { if (e.persisted) page.location.reload(); });
+          resolve(true);
+        });
+      }).catch(() => resolve(false));
+    }), new Promise(r => setTimeout(() => r(false), 3500))]);
+    if (got) return true;
+    await new Promise(r => setTimeout(r, 250));
+  }
+  return false;
 }
 
 /* ---------- a change small enough to travel inside a link ---------- */

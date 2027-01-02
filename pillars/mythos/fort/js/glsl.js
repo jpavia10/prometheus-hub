@@ -273,7 +273,7 @@ vec3 chartMargin(vec2 p, float d){
   float brass=max(max(ring*.73,rays*.47),star);
   return mix(col,gold,brass*(1.-smoothstep(.22,.46,px)));
 }
-void main(){ /* from the street every spot has its own distance, and so its own fineness */ gW=uEye.w>0.?distance(vW,uEye.xyz)*uEyeP:uWpp;
+void main(){ /* from the street every spot has its own distance, and so its own fineness; floor >0 prevents log2(0) NaN on mobile GPUs */ gW=max(1e-5,uEye.w>0.?distance(vW,uEye.xyz)*uEyeP:uWpp);
   float atlas=uEye.w>0.?0.:1.-smoothstep(.45,1.55,uCss);
   vec2 edges=abs(vW.xz-2500.)-2500.;
   float outside=max(edges.x,edges.y);
@@ -378,7 +378,7 @@ void main(){ /* from the street every spot has its own distance, and so its own 
     r=mix(r,air,smoothstep(0.,230.,outside));
     if(atlas>0.)r=mix(r,chartMargin(p,outside),atlas);
   }
-  outC=vec4(r,1.); }`;
+  outC=vec4(max(r,vec3(0.)),1.); }`;
 /* ------------------------------------------------ trees: baked once from real leaves, drawn as lit cards ------------------------------------------------ */
 export const LEAF_VERT = /* glsl */`uniform mat4 projectionMatrix, viewMatrix; in vec3 position; in vec3 nrm; in vec2 uv; in vec4 col; out vec3 vN; out vec2 vUv; out vec4 vC; void main(){ vN=nrm; vUv=uv; vC=col; gl_Position=projectionMatrix*viewMatrix*vec4(position,1.); }`;
 export const LEAF_FRAG = /* glsl */`uniform float uMode; in vec3 vN; in vec2 vUv; in vec4 vC; out vec4 o; void main(){ /* a sprig: five leaves on a card, or bark */ if(vC.b>.5){ vec2 q=vUv*2.-1.; float a=0.; for(int i=0;i<6;i++){ float t=float(i)*1.047+vC.g*9.; vec2 c=vec2(cos(t),sin(t))*.52; if(i==5) c=vec2(0.); vec2 d=q-c; float s=sin(t+1.2), k=cos(t+1.2); d=mat2(k,s,-s,k)*d; a=max(a,1.-length(d*vec2(1.,1.9))/.46); } if(a<.12) discard; }

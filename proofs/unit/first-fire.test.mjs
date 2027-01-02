@@ -71,7 +71,7 @@ test('city must be decoded, the lock owns boot, legacy shortcuts still bypass th
 
 test('first visit tracks the clock and current view, disposes, and replays on demand',async()=>{
   const h=harness();h.api.prepare(null);assert.ok(h.play());await flush();
-  assert.equal(h.count(),8);assert.equal(h.play(),false);assert.equal(h.api.active,true);
+  assert.equal(h.count(),9);assert.equal(h.play(),false);assert.equal(h.api.active,true);
   h.tick(15);h.tick(4015);assert.deepEqual(h.calls[1],[4,1053,2279,1448]);
   h.context.innerWidth=3440;h.context.innerHeight=1440;h.context.devicePixelRatio=1;h.tick(6415);
   assert.deepEqual(h.calls[2],[6.4,3440,1440,1448]);
@@ -120,12 +120,11 @@ test('a missing or stalled layer releases the city and does not mark the sequenc
 
 test('every required file exists locally and the offline shell includes the silent version',()=>{
   const sw=read('sw.js');
-  for(const name of ['bronze.webp','gate.webp','title.webp','glints.webp','arrival.js','arrival.css','scene.js','origin.webp','titan.webp','opal.webp','score.js']){
+  for(const name of ['bronze.webp','gate.webp','title.webp','glints.webp','arrival.js','arrival.css','scene.js','origin.webp','titan.webp','world.webp','opal.webp','arcade.webp','score.js']){
     assert.ok(existsSync(dir+name));
     assert.ok(sw.includes('./'+dir+name));
   }
-  assert.ok(existsSync('city-atlas/scenes/harbor.jpg') && sw.includes('./city-atlas/scenes/harbor.jpg'));
-  assert.doesNotMatch(read(dir+'scene.js'),/function (arcades|fracture|marble)\(/);
+  assert.match(read(dir+'scene.js'),/function fracture\(/);
   assert.ok(!/https?:|fetch\(|sendBeacon/.test(arrival+read(dir+'scene.js')));
 });
 
