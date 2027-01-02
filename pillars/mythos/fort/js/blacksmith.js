@@ -3,6 +3,8 @@
 import { MAT as M } from "./build.js";
 import { ANVIL_TOP, SMITH_BELLOWS } from "./ironwork.js";
 import { stackMetal } from "./bloomery.js";
+import { timberOrigin } from "./milldrive.js";
+import { PIECE } from "./goods.js";
 
 const iron={m:M.METAL,c:"#38363a"}, leather={m:M.CLOTH,c:"#663923"},
   steel={m:M.METAL,c:"#abb9c1"}, oak={m:M.PLANK,c:"#8a5231"},
@@ -137,6 +139,42 @@ export const SMITH_PARTS={
   },
   smithAnvilFlash(B){
     B.disc(0,0,0,.056,8,bright);
+  },
+  smithBenchTool(B){
+    B.bar([0,.008,-.05],[.02,.008,.05],.011,oak);
+    B.box(.02,0,.05,.046,.020,.024,steel);
+  },
+  smithRackSword(B){
+    B.bar([0,.02,0],[0,.29,0],.013,steel);
+    B.box(0,.28,0,.056,.014,.014,copper);
+    B.bar([0,.29,0],[0,.36,0],.011,leather);
+  },
+  smithPegShoe(B){
+    for(const s of [-1,1])B.bar([0,-.005,s*.018],[0,-.045,s*.014],.008,steel);
+    B.bar([0,-.005,-.018],[0,.006,0],.008,steel);
+    B.bar([0,.006,0],[0,-.005,.018],.008,steel);
+  },
+  smithStandMail(B){
+    B.box(0,0,0,.10,.014,.10,darkOak);
+    B.bar([0,0,0],[0,.18,0],.018,oak);
+    B.lathe(0,0,[[.064,.14],[.058,.20],[.045,.255],[.058,.32],[.060,.362],[.026,.388]],B.lod?6:10,steel);
+    B.mid(()=>{
+      for(const q of [-1,1])B.bar([q*.046,.362,0],[q*.088,.27,.01],.034,steel);
+      B.lathe(0,0,[[.048,.248],[.048,.264]],B.lod?6:10,leather);
+    });
+    B.lathe(0,0,[[.035,.395],[.037,.435],[.027,.465],[0,.482]],B.lod?6:10,{m:M.METAL,c:"#9aa2aa",ao:1});
+  },
+  smithArrowSheaf(B){
+    for(let i=0;i<5;i++){
+      const a=i*TAU/5, r=.018;
+      B.bar([Math.cos(a)*r,.01,Math.sin(a)*r],[Math.cos(a)*r*.6,.26,Math.sin(a)*r*.6],.007,oak);
+      B.box(Math.cos(a)*r*.6,.258,Math.sin(a)*r*.6,.013,.022,.008,steel);
+    }
+    B.lathe(0,0,[[.026,.11],[.026,.126]],8,leather);
+  },
+  smithPreHeat(B){
+    B.box(0,0,0,.022,.014,.135,orange);
+    B.box(0,.003,-.04,.024,.012,.042,bright);
   }
 };
 
@@ -193,6 +231,12 @@ export function drawSmith(rig,y,p,man,detail,vapour,auxMan=null){
   if(l>1)rig("millSpinHone",GX,GY,GZ,p.wheel);
   if(detail)stackMetal(rig,"ironBillet",1.20,-.17,y.tray.iron,5,.027);
   if(!y.run||!blanks[p.product])return;
+  // Intermediate work-in-progress: pre-heating bars in the coals and a cooled blank beside the anvil.
+  if(detail&&p.progress<.75){
+    rig("smithPreHeat",.90,.218,.22,0,.78,.2);
+    if(l>=4)rig("smithPreHeat",-.26,.218,-.52,0,.72,-.3);
+  }
+  if(detail&&p.progress>.50)rig(blanks[p.product]+"Cold",.37,ANVIL_TOP,.39,0,.90,.35);
   const {progress:k,finish:f,quench:q}=p, grind=p.grind&&f===1&&q===0;
   const to=p.grind?f*(1-q):0, start=1-p.take;
   const x=X+.62*start+(GX-X)*to;
@@ -236,4 +280,89 @@ export function drawSmith(rig,y,p,man,detail,vapour,auxMan=null){
       vapour(x+.073*Math.sin(i*2.4)*t,.127+.18*t,z+.035*Math.cos(i*2.4),.033+t*.037,.47*(1-t));
     }
   }
+}
+
+const whole=n=>Math.max(0,Math.floor(n||0));
+function smithStaged(y){
+  const l=y.b?.level||1, g=y.goods||{};
+  const arrowSheaves=Math.min(3,Math.floor(whole(g.arrows)/PIECE));
+  return {
+    tools:Math.min(12,whole(g.tools)),
+    arms:Math.min(l>1?9:3,whole(g.arms)),
+    shoes:Math.min(l>1?10:4,whole(g.shoes)),
+    mail:Math.min(l>3?4:1,whole(g.mail)),
+    arrows:arrowSheaves*PIECE,
+    arrowSheaves
+  };
+}
+
+export function smithLeft(y){
+  const st=smithStaged(y), out={...y.goods};
+  for(const k of ["tools","arms","shoes","mail","arrows"]){
+    if(st[k]>0)out[k]=Math.max(0,(y.goods?.[k]||0)-st[k]);
+  }
+  return out;
+}
+
+export function smithStock(S,y){
+  const b=y.b;
+  if(b?.type!=="smithy"||S.sites?.hides(b.x,b.y))return false;
+  const o=timberOrigin(b,S.land);
+  if(!o)return false;
+  const [su,sv]=S.project(o.x,o.h,o.z), margin=2*S.cam.z+70;
+  if(su< -margin||sv< -margin||su>S.w+margin||sv>S.h+margin)return true;
+  const l=b.level||1, st=smithStaged(y), tr=y.tray||{};
+  const logs=Math.min(6,whole(tr.logs));
+  const planks=Math.min(6,whole(tr.planks));
+  const feathers=Math.min(3,Math.ceil(whole(tr.feathers)/PIECE));
+  const fuel=Math.min(18,whole(tr.coal)+whole(tr.charcoal)+(y.run?8:0));
+  const total=st.tools+st.arms+st.shoes+st.mail+st.arrowSheaves+logs+planks+feathers+fuel;
+  if(!total)return true;
+  const stamp=[o.x,o.h,o.z,o.yaw,l,logs,planks,feathers,fuel,st.tools,st.arms,st.shoes,st.mail,st.arrowSheaves].join("/");
+  S.laid.heap("smith/"+b.id,stamp,add=>{
+    const c=Math.cos(o.yaw), s=Math.sin(o.yaw);
+    const at=(name,u,h,v,turn=0,k=1)=>add(name,o.x+c*u+s*v,o.h+h,o.z+c*v-s*u,o.yaw+turn,.42,k);
+    // Input stocks (iron billets remain in drawSmith for ironworks.test.mjs compatibility).
+    for(let i=0;i<logs;i++)at("splitLog",-1.24,.028+Math.floor(i/3)*.038,-.02+(i%3-1)*.048,Math.PI/2,.9);
+    for(let i=0;i<planks;i++)at("ys_plank",-1.24,.014+Math.floor(i/3)*.018,.20+(i%3-1)*.036,0,.62);
+    for(let i=0;i<feathers;i++)at("p_feathers",-1.26,.012,.42+(i-1)*.075,i*.6,1);
+    for(let i=0;i<fuel;i++){
+      const a=i*2.4, r=.080*Math.sqrt(i/18);
+      at("fireCoal",.92+Math.cos(a)*r,.122-r*.25,.56+Math.sin(a)*r,a,.72);
+    }
+    // Finished outputs placed 1:1 on the workshop fixtures, clear of the pickup bay.
+    for(let i=0;i<st.tools;i++){
+      if(i<4){
+        const u=-.19+i*.125, a=.06;
+        at("smithBenchTool",-1.00+u*Math.cos(a),.147,.46-u*Math.sin(a),a,1);
+      }else{
+        const j=i-4;
+        at("smithBenchTool",.22-.52+j*.14,.42,-.97,Math.PI/2,1);
+      }
+    }
+    for(let i=0;i<st.arms;i++){
+      if(l>1){
+        if(i<6){
+          const u=-.18+i*.072, a=.1;
+          at("smithRackSword",-.40+u*Math.cos(a),.01,1.18-u*Math.sin(a),a,1);
+        }else{
+          const j=i-6, a=-.05, v=-.045+j*.045;
+          at("smithRackSword",-.98+v*Math.sin(a),.165,.98+v*Math.cos(a),Math.PI/2,1);
+        }
+      }else{
+        at("smithRackSword",.72+i*.085,.01,-.96,0,.95);
+      }
+    }
+    for(let i=0;i<st.shoes;i++){
+      if(l>1){
+        const side=i<5?1:-1, j=i%5;
+        at("smithPegShoe",1.30+side*.026,.185,.66+j*.10,side<0?Math.PI:0,1);
+      }else{
+        at("smithPegShoe",-1.12+i*.085,.175,.50,Math.PI/2,.9);
+      }
+    }
+    for(let i=0;i<st.mail;i++)at("smithStandMail",-.72+i*.22,0,1.24+(i%2)*.05,-.15+i*.1,.98);
+    for(let i=0;i<st.arrowSheaves;i++)at("smithArrowSheaf",-.06+i*.082,0,1.16,i*.4,1);
+  });
+  return true;
 }

@@ -190,7 +190,7 @@ export const SMITHS = {
      L1 village timber-and-thatch forge shed -> L2 farrier + ridge vent ->
      L3 two-storey jettied half-timbered red-tile bladesmith -> L4 twin-hearth
      slate armourer -> L5 stone-arcaded guild court with upper gallery. */
-  smithy(B, l) {
+  smithy(B, l, live = false) {
     const R = l < 3 ? { m: M.THATCH, c: "#8e7d50" } : l < 4 ? { m: M.TILE, c: "#9e4f34" } : { m: M.SLATE, c: l === 5 ? "#434b59" : "#4f5866" };
     const W = l < 2 ? { m: M.LOG, c: "#7a5a3c" } : l < 5 ? { m: M.RUBBLE, c: "#a99e89" } : { m: M.ASHLAR, c: "#b2a794" };
     const TRIM = { m: M.ASHLAR, c: "#bcb19c" };
@@ -316,15 +316,16 @@ export const SMITHS = {
     anvil(B, ANVIL[0], ANVIL[1] + .26, .2);
     trough(B, .30, .72, .34, l >= 4);
     if (l > 2) anvil(B, ANVIL2[0], ANVIL2[1] + .34, -.4);
-    // Tool bench + hanging wall tools.
+    // Tool bench + hanging wall tools (empty fixtures when live === true).
     bench(B, -1.00, .46, .52, .06, (y) => {
+      if (live) return;
       for (let i = 0; i < 4; i++) {
         const u = -.19 + i * .125;
         B.bar([u, y + .008, -.05], [u + .02, y + .008, .05], .012, { m: M.PLANK, c: "#a07a4c" });
         B.box(u + .02, y, .05, i % 2 ? .055 : .036, .020, .026, { m: M.METAL, c: STEEL, ao: 1 });
       }
     });
-    B.mid(() => {
+    if (!live) B.mid(() => {
       for (let i = 0; i < 5; i++) {
         const u = x0 - .55 + i * .16;
         B.bar([u, .28, zb + .062], [u, .52, zb + .062], .010, { m: M.PLANK, c: "#a07a4c" });
@@ -334,23 +335,24 @@ export const SMITHS = {
     // L2+ weapon bench, rack, shields, grindstone, farrier rail & wheelwright tyre rack.
     if (l > 1) {
       bench(B, -.98, .98, .54, -.05, (y) => {
+        if (live) return;
         for (let i = 0; i < 3; i++) sword(B, [-.21, y + .010, -.045 + i * .045], [.18, y + .010, -.040 + i * .045]);
       });
       B.at(-.40, 0, 1.18, .1, () => {
         for (const s of [-1, 1]) post(B, s * .22, 0, .26, DARKW, .03);
         B.box(0, .22, 0, .48, .022, .03, { m: M.PLANK, c: DARKW, bottom: 1 });
         B.box(0, .06, 0, .48, .022, .03, { m: M.PLANK, c: DARKW, bottom: 1 });
-        B.mid(() => {
+        if (!live) B.mid(() => {
           for (let i = 0; i < 6; i++) sword(B, [-.18 + i * .072, .36, .03], [-.18 + i * .072, .02, .045]);
         });
       });
-      for (let i = 0; i < Math.min(3, l - 1); i++) shield(B, -.46 + i * .20, .115, 1.33, .088, ["#7a2f2a", "#3f5a3c", "#37506c"][i], 0);
+      if (!live) for (let i = 0; i < Math.min(3, l - 1); i++) shield(B, -.46 + i * .20, .115, 1.33, .088, ["#7a2f2a", "#3f5a3c", "#37506c"][i], 0);
       grindstand(B);
       // Farrier rail along east border (x = 1.30), keeping x ∈ [.46..1.14], z ∈ [.84..1.48] open for yardstock!
       B.at(1.30, 0, .86, 0, () => {
         for (const z of [-.26, .26]) post(B, 0, z, .24, DARKW, .04);
         B.box(0, .20, 0, .034, .034, .60, { m: M.PLANK, c: "#7a5a3c", bottom: 1 });
-        B.mid(() => {
+        if (!live) B.mid(() => {
           for (let i = 0; i < 5; i++) {
             const z = -.20 + i * .10;
             for (const s of [-1, 1]) B.bar([.026, .185, z + s * .018], [.026, .145, z + s * .014], .008, { m: M.METAL, c: STEEL });
@@ -363,13 +365,13 @@ export const SMITHS = {
       if (l >= 3) tyreRack(B, 1.24, -.46, l === 5 ? 4 : 3);
     }
     guild(B, l);
-    // Armor stands placed on the west-front courtyard clear of the pickup bay.
-    if (l > 3) {
+    // Armor stands placed on the west-front courtyard clear of the pickup bay (empty when live === true).
+    if (!live && l > 3) {
       for (let i = 0; i < 4; i++) mail(B, -.72 + i * .22, 1.24 + (i % 2) * .05, .98, -.15 + i * .1);
     }
     // Charcoal bin tucked at [.92, .56] (z max .65), leaving front-right pickup bay unobstructed.
     B.box(.92, 0, .56, .24, .10, .18, { m: M.PLANK, c: "#6b4e33" });
-    B.mid(() => {
+    if (!live) B.mid(() => {
       for (let i = 0; i < 18; i++) {
         const a = i * 2.4, r = .082 * Math.sqrt(i / 18);
         B.blob(.92 + Math.cos(a) * r, .128 - r * .27, .56 + Math.sin(a) * r, .030, { m: M.ROCK, c: i % 3 ? "#332a29" : "#514748", facet: 1, sq: .73, seed: i, tiny: 1 });
@@ -393,6 +395,7 @@ export const SMITHS = {
   },
 };
 for (const n in SMITHS) BIG[n] = SMITHS[n]; void table; void tone;
+BIG.smithyyard = (B, l) => SMITHS.smithy(B, l, true);
 
 /* ---------- the goods: one piece (ten) and a stack (a hundred): registered in army.js ---------- */
 const lump = (B, x, y, z, r, k, c) => B.blob(x, y, z, r, { m: c === COAL ? M.CLOTH : M.ROCK, c: c[k % c.length], facet: 1, sq: .8, seed: k, tiny: 1 }), ORE = ["#8a5236", "#6f5a50", "#9a6442", "#5f5450"], COAL = ["#231f1d", "#2d2826", "#1b1816"];

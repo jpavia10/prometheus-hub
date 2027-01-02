@@ -8,11 +8,12 @@ import { BIG } from "../../pillars/mythos/fort/js/big.js";
 import { Crafted } from "../../pillars/mythos/fort/js/crafted.js";
 import { plot } from "../../pillars/mythos/fort/js/site.js";
 import { model } from "../../pillars/mythos/fort/js/draw.js";
-import { FOOT } from "../../pillars/mythos/fort/js/pieces.js";
+import { FOOT, footFor } from "../../pillars/mythos/fort/js/pieces.js";
 import { heatOf, SMITH_BELLOWS } from "../../pillars/mythos/fort/js/ironwork.js";
-import { drawSmith, SMITH_PARTS } from "../../pillars/mythos/fort/js/blacksmith.js";
+import { drawSmith, SMITH_PARTS, smithStock, smithLeft } from "../../pillars/mythos/fort/js/blacksmith.js";
 import { RIGS } from "../../pillars/mythos/fort/js/wardrobe.js";
 import { rig } from "../../pillars/mythos/fort/js/traffic.js";
+import { coreKey } from "../../pillars/mythos/fort/js/estate.js";
 
 const LV = [1, 2, 3, 4, 5];
 const draw = (fn, l, lod = 0) => { const B = new Mesh(lod); fn(B, l); return B; };
@@ -189,4 +190,71 @@ test("smithy fire, bellows, smoke, sparks, flash, and crew respond strictly to a
     assert.equal(off.auxCrew.length, 0, `${mode} no bellows apprentice`);
     if (mode === "idle") assert.equal(off.parts.filter(([n]) => n === "smithEmbers").length, 0, "idle coals stay cold");
   }
+});
+
+test("big_smithyyard clears decorative props, keeps .63x.63 pickup bay open, and conserves physical inventory 1:1", () => {
+  assert.equal(coreKey("smithy", true), "big_smithyyard");
+  assert.ok(typeof BIG.smithyyard === "function");
+  for (const l of LV) {
+    const preview = draw(BIG.smithy, l, 0);
+    const live = draw(BIG.smithyyard, l, 0);
+    assert.ok(live.idx.length > 0 && live.idx.length < preview.idx.length, `L${l} live clears static props`);
+    assert.ok(live.p.every(Number.isFinite));
+    assert.ok(placeOn(reliefOf(live.p, live.idx, 3, 3), .63, .63), `L${l} big_smithyyard needs .63x.63 pickup bay`);
+  }
+
+  const runStock = (level, tray, goods, run = null) => {
+    const b = { id: "sm-inv", type: "smithy", x: 2500, y: 2500, rotation: 0, level, foot: footFor("smithy", 0) };
+    const y = { b, tray: { ...tray }, goods: { ...goods }, run };
+    const before = structuredClone(y);
+    const laid = [];
+    const S = {
+      land: { heightAt: () => 0 },
+      cam: { z: 120 },
+      w: 1440,
+      h: 900,
+      project: () => [720, 450],
+      laid: { heap: (key, stamp, fn) => fn((...args) => laid.push(args)) },
+    };
+    const ok = smithStock(S, y);
+    const rest = smithLeft(y);
+    assert.equal(ok, true);
+    assert.deepEqual(y, before, "smithStock and smithLeft never mutate yard state");
+    return { laid, rest };
+  };
+
+  // Empty tray, empty goods, no run -> zero staged items and empty remainder
+  const empty = runStock(5, {}, {}, null);
+  assert.equal(empty.laid.length, 0);
+  assert.deepEqual(empty.rest, {});
+
+  // Partial & overflow stock at L5: exact 1:1 staging + strict conservation
+  const goods = { tools: 15, arms: 12, shoes: 14, mail: 6, arrows: 37, food: 4 };
+  const full = runStock(5, { logs: 4, planks: 3, feathers: 15, coal: 5 }, goods, { need: { iron: 20 }, out: { arms: 2 }, t: 10, T: 24 });
+  const countKit = name => full.laid.filter(([n]) => n === name).length;
+  assert.equal(countKit("splitLog"), 4);
+  assert.equal(countKit("ys_plank"), 3);
+  assert.equal(countKit("p_feathers"), 2);
+  assert.equal(countKit("fireCoal"), 13);
+  assert.equal(countKit("smithBenchTool"), 12);
+  assert.equal(countKit("smithRackSword"), 9);
+  assert.equal(countKit("smithPegShoe"), 10);
+  assert.equal(countKit("smithStandMail"), 4);
+  assert.equal(countKit("smithArrowSheaf"), 3);
+  assert.deepEqual(full.rest, { tools: 3, arms: 3, shoes: 4, mail: 2, arrows: 7, food: 4 });
+
+  // Verify L1 lower fixture caps and conservation
+  const lv1 = runStock(1, {}, { tools: 5, arms: 5, shoes: 6, mail: 3, arrows: 12 });
+  assert.equal(lv1.laid.filter(([n]) => n === "smithRackSword").length, 3);
+  assert.equal(lv1.laid.filter(([n]) => n === "smithPegShoe").length, 4);
+  assert.equal(lv1.laid.filter(([n]) => n === "smithStandMail").length, 1);
+  assert.deepEqual(lv1.rest, { tools: 0, arms: 2, shoes: 2, mail: 2, arrows: 2 });
+
+  // Intermediate WIP bars + half-batch blank appear in drawSmith during active batch
+  const parts = [];
+  const y = { b: { id: "sm-wip", type: "smithy", level: 5 }, tray: { iron: 20 }, goods: {}, run: { need: { iron: 20 }, out: { arms: 2 }, t: 14, T: 24 } };
+  const R = { stopped: {}, fires: { shut: () => false }, instant: false, trades: { pace: () => 1 } };
+  drawSmith((...args) => parts.push(args), y, heatOf(R, y), () => true, true, () => {});
+  assert.ok(parts.some(([n]) => n === "smithPreHeat"), "pre-heating bar visible in hearth");
+  assert.ok(parts.some(([n]) => n === "hotBladeCold"), "cooled half-batch blank visible beside anvil");
 });
