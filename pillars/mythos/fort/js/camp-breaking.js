@@ -2,9 +2,11 @@
    Two of them fetch the handcart to its tail, knock the irons off, draw the hoops and the stakes, and carry the boards to the stockpile, as many as hands hold. The wheels are rolled over to the long wagon, which is kept, and leaned there as its spare ones.
    Axles and pole go onto the handcart, which takes them to the logs: nobody has a log in his hands. When a warehouse stands, all of it rides there instead. Of the tumbril the floor stays, set down on its two end boards: a bench for the camp.
    What it gives is what it always gave (opening-founding.js, wagonDismantleYield). It is booked piece by piece as it is laid down, and not before. Only counts and places here; drawn in opening-arrival-gl.js. */
-import { Day, DOES, PARK, CARTSTOP, LADEN, OUT, IN, LOADED, BESIDE, TOWARD, atWagon, face, strikePlan } from "./camp-raising.js";
+import { Day, DOES, PARK, PARKED, CARTSTOP, LADEN, OUT, IN, LOADED, BESIDE, TOWARD, atWagon, face, strikePlan, parkFrom } from "./camp-raising.js";
 import { handCap } from "./carry-caps.js";
 import { moveEnd, hands } from "./camp-moving.js";
+import { closeEnd, standing, lying } from "./camp-life.js";
+import { leadOver, BENCHED } from "./camp-closing.js";
 const PI = Math.PI, hyp = Math.hypot, soft = (v) => ((v = v < 0 ? 0 : v > 1 ? 1 : v), v * v * (3 - 2 * v)), mix = (a, b, k) => a + (b - a) * k;
 const near = (a, b, k) => { let d = (b - a) % (2 * PI); if (d > PI) d -= 2 * PI; if (d < -PI) d += 2 * PI; return a + d * k; };
 
@@ -27,7 +29,7 @@ const STANDS = [null, [-.30, -.85, 0], [0, -.85, 0]];
 
 /* ---------- who does what ---------- */
 const split = (n, most) => { const o = []; for (; n > 0; n -= most) o.push(Math.min(n, most)); return o; };
-/* w: which wagon. o: { crew: [a, b], yields, slot, homes: if they have gone home since, where each comes from, store: when a warehouse stands, { way, end, door } } */
+/* w: which wagon. o: { crew: [a, b], yields, slot, homes: if they have gone home since, where each comes from, kept: the camp has been given up meanwhile: { slot: which place its horses get with the others, park: the handcart is not wanted any more }, store: when a warehouse stands, { way, end, door } } */
 export function breakPlan(loads, w, o) {
   const D = new Day(loads, { x: CARTSTOP[0], y: CARTSTOP[1], yaw: CARTSTOP[2] }), t = D.t, [a, b] = o.crew, q = PARK[w], all = PIECES[w], held = [], wheels = [], events = [], Y = o.yields, S = o.store;
   for (let i = 0; i < 9; i++) if (i !== a && i !== b) { D.p[i] = [99, 99 + i]; t[i] = 1e9; }
@@ -60,13 +62,18 @@ export function breakPlan(loads, w, o) {
   if (S) {
     const E = S.end, from = w === 1 ? [] : [[-1.2, 1.98], [-.9, 2.0]]; D.pushCart([a, b], E, face(S.way[S.way.length - 2] || D.cart.pos, E), [...(S.side === "west" ? [...(w === 1 ? [[-1.3, 2.03]] : []), [-2.12, 2.02], [-2.45, 1.65], [-2.45, 1.1], [-2.3, .45]] : [...from, [.10, 2.03], ...OUT[S.side]]), ...S.way.slice(1, -1)]); slide(timber, S.door, .14);
     for (const c of rest) { const i = t[a] <= t[b] ? a : b, s = i === a ? -1 : 1; D.go(i, beside(s, 0)); const e = rec([i], c.g, c.n, c.ids, t[i] + .2); D.act(i, .55, DOES.take, { once: 1, face: D.cart.yaw - s * PI / 2 }); D.go(i, [S.door[0] + s * .05, S.door[1]], { v: LADEN, act: DOES.carry }); land(e, S.door, t[i] + .3); D.act(i, .5, DOES.put, { once: 1 }); book(e.t3, c.g, c.n); }
-    D.pushCart([a, b], CARTSTOP.slice(0, 2), CARTSTOP[2], [...S.way.slice(1, -1).reverse(), ...(S.side === "west" ? [[-2.3, .45]] : [...OUT[S.side]].reverse().concat(IN[S.side].slice(-1), [[-1.3, 2.03], [-2.05, 1.85], [-2.25, 1.3], [-2.2, .7], [-2.05, .62]]))]);
+    if (o.kept?.park) D.pushCart([a, b], PARKED.slice(0, 2), PARKED[2], [...S.way.slice(1, -1).reverse(), ...parkFrom(S.side === "west" ? [[-2.3, .45], [-2.45, 1.1], [-2.45, 1.65], [-2.12, 2.0], [-1.3, 2.03]] : IN[S.side])]); else D.pushCart([a, b], CARTSTOP.slice(0, 2), CARTSTOP[2], [...S.way.slice(1, -1).reverse(), ...(S.side === "west" ? [[-2.3, .45]] : [...OUT[S.side]].reverse().concat(IN[S.side].slice(-1), [[-1.3, 2.03], [-2.05, 1.85], [-2.25, 1.3], [-2.2, .7], [-2.05, .62]]))]);
   } else {
     D.pushCart([a, b], BESIDE.logs, PI, [...(w === 1 ? [] : [[-1.2, 1.98]]), LOADED, ...TOWARD]); slide(timber, "yard", .16);
-    D.pushCart([a, b], CARTSTOP.slice(0, 2), CARTSTOP[2], [[.80, .72], [.60, .76], [-.2, .76], [-1.0, .68], [-1.72, .52], [-1.98, .62]]);
+    if (o.kept?.park) D.pushCart([a, b], PARKED.slice(0, 2), PARKED[2], [[.80, .72], [.60, .76], [-.2, .76], [-1.0, .68], [-1.75, .55], [-2.2, .75], [-2.3, 1.3], ...parkFrom(null)]); else D.pushCart([a, b], CARTSTOP.slice(0, 2), CARTSTOP[2], [[.80, .72], [.60, .76], [-.2, .76], [-1.0, .68], [-1.72, .52], [-1.98, .62]]);
+  }
+  /* nobody sits there any more: the bench goes onto the long wagon with the rest, and its horses are led over to the others */
+  const led = []; if (o.kept) { D.around = 1;
+    if (w === 2) { const P = all.map((p, k) => [p[0], k]), lay = (i, kit, to, how) => { const s = kit === "cb_bed" ? -1 : 1; D.go(i, side(s, 0)[0], { dwell: 1 }); const c = rec([i], how, 1, P.filter(([k]) => k === kit).map(([, k]) => k), t[i] + .2); D.act(i, .7, DOES.take, { once: 1, face: side(s, 0)[1] }); D.skirt(i, D.behind(0, 0), { v: LADEN, act: DOES.carry }); D.reach(i, [0, 1, -1].map((k) => ({ to: D.behind(0, k * 1.3) })), { v: LADEN, act: DOES.carry, dwell: .8 }); land(c, to, t[i] + .32); D.act(i, .55, DOES.put, { once: 1, face: PARK[0].yaw }); }; lay(a, "cb_bed", [BENCHED[0]], "planks"); lay(b, "cb_end", BENCHED.slice(1), ""); }
+    led.push({ ...leadOver(D, a, w, o.kept.slot), who: a }); /* and home: to the west round behind them, and not between them */ const h = o.homes?.[0]; if (!h || D.doorway(h, 0)[0][0] < -1) for (const p of [[3.42, .42], [3.30, -.36]]) D.go(a, p, { dwell: .1 });
   }
   D.dismiss([a, b], o.homes);
-  return { w, T: Math.max(t[a], t[b]), crew: [a, b], people: D.L, held, bench, wheels, events: events.sort((x, z) => x.t - z.t), cartAt: (u) => D.cartAt(u), bad: D.bad };
+  return { w, led, T: Math.max(t[a], t[b]), crew: [a, b], people: D.L, held, bench, wheels, events: events.sort((x, z) => x.t - z.t), cartAt: (u) => D.cartAt(u), bad: D.bad };
 }
 
 /* ---------- a moment of it ---------- */
@@ -80,8 +87,8 @@ export function piecesAt(P, u, at, lies) {
   const home = ([kit, , a, v, h]) => { let e = h, z = v; if (kit === "cb_axle" || kit === "cb_pole") e -= sunk(v); else if (P.bench && kit === "cb_bed") e = mix(h, .060, k2); else if (P.bench && kit === "cb_end") { z = mix(v, v * .66, k2); e = mix(h, 0, k2); } const [x, y] = atWagon(P.w, a, z); return [x, y, e, q.yaw]; };
   const ride = (r) => { const [a, v, h] = onCart(r), s = Math.sin(c.yaw), n = Math.cos(c.yaw); return [c.x + n * a + s * v, c.y - s * a + n * v, h, c.yaw]; };
   PIECES[P.w].forEach((p, k) => {
-    let V = home(p), b = base; for (const h of P.held) { const j = h.ids.indexOf(k); if (j < 0) continue; if (u < h.t0) break; const from = V, to = h.to === "cart" ? ride(h.rel + j) : h.to === "yard" ? [...lies(h.g, j), PI] : [h.to[0], h.to[1], .05 + j * .015, c.yaw];
-      if (u >= h.t3) { if (h.to !== "cart") { V = null; break; } V = to; b = [c.x, c.y]; continue; } b = null;
+    let V = home(p), b = base; for (const h of P.held) { const j = h.ids.indexOf(k); if (j < 0) continue; if (u < h.t0) break; const from = V, to = h.to === "cart" ? ride(h.rel + j) : h.to === "yard" ? [...lies(h.g, j), PI] : Array.isArray(h.to[0]) ? h.to[j] : [h.to[0], h.to[1], .05 + j * .015, c.yaw];
+      if (u >= h.t3) { if (Array.isArray(h.to[0])) { V = h.to[j]; b = atWagon(0, 0, 0); continue; } if (h.to !== "cart") { V = null; break; } V = to; b = [c.x, c.y]; continue; } b = null;
       if (!h.who.length) { V = between(from, to, soft((u - h.t0) / (h.t3 - h.t0)), .03); break; }
       /* boards on the shoulder, irons and rods in the arms, the axles between the two of them */
       const A = at(h.who[0]), B = h.who[1] !== undefined ? at(h.who[1]) : null, f = [Math.sin(A.a), Math.cos(A.a)], r = [f[1], -f[0]], m = .262 * (A.k || 1); let H;
@@ -105,15 +112,15 @@ export function breakUp(R, id) {
   const J = op.journey, L = J.breaking ||= [], [cx, cy] = op.campCenter(), now = R.t;
   /* a warehouse: all of it goes there, as the town's own carriers would go */
   let store = null; const house = (R.w?.town?.() || []).find((b) => b.type === "warehouse" && !R.works?.[b.id]); if (house) { const f = house.foot || [0, 0, 1, 1], X = house.x - f[0] + f[2] / 2, Z = house.y - f[1] + f[3] / 2, half = Math.min(f[2], f[3]) / 2, dx = cx - X, dy = cy - Z, d = hyp(dx, dy) || 1, end = [X + dx / d * (half + .75) - cx, Z + dy / d * (half + .75) - cy], side = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "west" : "east") : dy < 0 ? "south" : "west", e = OUT[side][OUT[side].length - 1]; let way = [e, end]; try { const P = R.haul.way([cx + e[0], cy + e[1]], [cx + end[0], cy + end[1]]).P; if (P.length > 1) way = P.map((p) => [p[0] - cx, p[1] - cy]); } catch (_) { /* no way there yet: straight over */ } store = { way, end, side, door: [X + dx / d * (half + .12) - cx, Z + dy / d * (half + .12) - cy] }; }
-  const t0 = Math.max(now + .4, breakEnd(op) + .5, ...(J.life?.down || []).map((d) => d.t + strikePlan(op.plan, d.k).T + .5), moveEnd(R, op) + .5);
-  L.push({ w, t0, ...hands(op, 2), store, slot: L.length, yields: { ...res.yields }, got: 0 }); return { ...res, wait: t0 - now };
+  const V = J.life, over = V && (V.close || V.kept), H = hands(R, 2), t0 = Math.max(now + .4, H.ready, V?.close && !V.kept ? closeEnd(V) + .5 : 0, breakEnd(op) + .5, ...(J.life?.down || []).map((d) => d.t + strikePlan(op.plan, d.k).T + .5), moveEnd(R, op) + .5);
+  L.push({ w, t0, crew: H.crew, homes: H.homes, store, ...(over ? { kept: { slot: (V.herd ||= []).push(w) - 1, park: !standing(op).length && (!lying(J) || J.move?.run) ? 1 : 0 } } : {}), slot: L.length, yields: { ...res.yields }, got: 0 }); return { ...res, wait: t0 - now };
 }
 /* what has been laid down by now is his, and not before (realm.js, step). give: storeGoods */
 export function breaking(R, give) {
   const op = R.opening; for (const q of list(op)) {
     if (q.done) continue; const P = planOf(op, q), u = R.t - q.t0;
     while (q.got < P.events.length && P.events[q.got].t <= u) { const e = P.events[q.got++]; op.ledger?.recordTransfer({ commodity: e.g, qty: e.n, fromLocation: { kind: "yard", id: "temp_staging" }, toLocation: { kind: "warehouse", id: "main" }, carrierId: op.refugees[P.crew[0]]?.id, tick: Math.round(op.elapsedSec) }); give(R, { [e.g]: e.n }, { mode: "keep" }); }
-    if (u >= P.T && q.got >= P.events.length) q.done = 1;
+    if (u >= P.T && q.got >= P.events.length) { q.done = 1; if (q.kept?.park && op.journey.life) op.journey.life.parked = Math.sin(P.cartAt(P.T).yaw) < 0 ? -1 : 1; }
   }
 }
 /* how far a wagon is. null: it stands whole; { P, u, busy }: they are at it, or done; false: it was broken up before this was kept, and nothing is left of it */

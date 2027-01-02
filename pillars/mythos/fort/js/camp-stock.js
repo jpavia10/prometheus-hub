@@ -15,14 +15,14 @@ const TALL = .44; /* no stack is higher than a man can reach up to with a load *
 const COVER = .245, under = (b) => b.x > SHED.x0 && b.x < SHED.x1, most = (b) => b.c * b.r * Math.floor((under(b) ? COVER : TALL) / b.h + 1e-6);
 /* how many things are seen for so many units */
 export const shownOf = (g, n) => { const b = BAYS[g]; return b ? Math.min(most(b), Math.ceil(n / (b.one || 1) - 1e-6)) : 0; };
-/* q: { x, z, bays } as stockyard.js has them for the open camp: where one stands before the stockpile, and how much of each good lies there. Returns what it can't show */
+/* q: { x, z, bays } as stockyard.js has them for the open camp: where one stands before the stockpile, and how much of each good lies there; still: it is being carried off, and the sheet over it is not down yet (camp-moving.js). Returns what it can't show */
 export function campYard(sites, q) {
   if (sites.S.campView) sites.S.campView.lying = Object.fromEntries(q.bays.map((b) => [b.g, b.count])); const { S, L } = sites, [x0, y0] = [q.x - DEPOT[0], q.z - DEPOT[1]], rest = []; let any = false;
   for (const bay of q.bays) {
     const n = shownOf(bay.g, bay.count); if (!BAYS[bay.g]) { rest.push(bay); continue; } if (!n) continue; any = true;
     S.laid.heap("rack/camp/" + bay.g, [q.x, q.z, n].join("/"), (add) => { for (let k = 0; k < n; k++) { const [u, v, h] = onStack(bay.g, k), X = x0 + u, Y = y0 + v; add(BAYS[bay.g].kit, X, L.heightAt(X, Y) + h, Y, bay.g === "food" ? k * 1.7 : 0, k * .618 % 1, 1); } }, true);
   }
-  mark(S, any); return rest;
+  mark(S, any || !!q.still); return rest;
 }
 /* is there anything on the stacks: then the boards, the trodden earth and the sheet over it stay (camp-gl.js) */
 export function mark(S, any) { const v = S.campView; if (v && v.stock !== any) { v.stock = any; S.dirty = true; } }

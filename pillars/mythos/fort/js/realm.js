@@ -277,7 +277,7 @@ export class Realm {
   cancel(id) { const w = this.works[id], b = this.about(id); if (w && b && this.haul) this.haul.drop(id, w, b); delete this.works[id]; this.census(); return w; }
   atWork() { let n = 0; for (const id in this.works) n += this.works[id].hands; return n; }
   /* the tiles a moved building will stand on, or a stretch is to be laid on, are spoken for */
-  promised(x, y, not) { for (const id in this.works) { const w = this.works[id]; if (id === not) continue; if (w.tiles) { const t = w.tiles.find((q) => q.x === x && q.y === y); if (t) return (t.up[0] || t.was[0]).type; } else if (w.to && tilesOf(w.to).some(([a, b]) => a === x && b === y)) return w.to.type; } return this.campHeld && this.campHeld.has(x + "," + y) ? "camp" : ""; }
+  promised(x, y, not) { for (const id in this.works) { const w = this.works[id]; if (id === not) continue; if (w.tiles) { const t = w.tiles.find((q) => q.x === x && q.y === y); if (t) return (t.up[0] || t.was[0]).type; } else if (w.to && tilesOf(w.to).some(([a, b]) => a === x && b === y)) return w.to.type; } return this.campHeld?.has(x + "," + y) || this.campWays?.has(x + "," + y) ? "camp" : ""; }
   /* the job that is to lay this tile */
   layAt(x, y) { for (const id in this.works) if (this.works[id].tiles && this.works[id].tiles.some((q) => q.x === x && q.y === y)) return id; return ""; }
   raise(dt) {

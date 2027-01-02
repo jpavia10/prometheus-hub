@@ -80,9 +80,9 @@ export function drawKerbs(B, g, S) {
 export function drawShed(B, g, S) {
   const { x0, x1, y0, y1, back, front } = SHED, H = [back, back, front, front], at = [[x0, y0], [x1, y0], [x0, y1], [x1, y1]], top = (i) => g(...at[i]) + H[i];
   at.forEach(([x, y], i) => {
-    const k = S("post" + i), go = S("drag" + i); if (!S("lay")) return; const [lx, ly] = SHED.lay[i], side = i % 2 ? 1 : -1;
+    const k = S("post" + i), go = S("drag" + i); if (!S("lay") || S.away?.(i)) return; const [lx, ly] = SHED.lay[i], side = i % 2 ? 1 : -1;
     if (k <= 0) { /* it lies, or is drawn along by its end by him who walks before it */ const q = S.trail?.(i), e = soft(go), hx = q ? q[0] : mix(lx + side * POLE / 2, x, e), hy = q ? q[1] : mix(ly, y, e), ux = q ? q[2] : -side, uy = q ? q[3] : 0, up = .11 * Math.min(1, go * 6), L = POLE * .97; B.log([hx, g(hx, hy) + .012 + up, hy], [hx + ux * L, g(hx + ux * L, hy + uy * L) + .012, hy + uy * L], .0108, { c: BARK, end: "#d2a266" }); return; }
-    const up = soft(clamp(k / .42)), deep = soft(clamp((k - .42) / .58)), a = up * PI / 2, L = POLE, out = (L - H[i]) * deep, ux = i % 2 ? 1 : -1; B.log([x, g(x, y) + .012 - out, y], [x + Math.cos(a) * L * ux, g(x, y) + .012 + Math.sin(a) * L - out, y], .0108, { c: BARK, end: "#d2a266" }); if (k < .42) return; B.fine(() => B.box(x, g(x, y) - .004, y, .05, .010, .05, { m: M.SOIL, c: "#6b5238", ao: 1, taper: .014 })); });
+    const up = soft(clamp(k / .42)), deep = soft(clamp((k - .42) / .58)), a = up * PI / 2, L = POLE, out = (L - H[i]) * deep, ux = i % 2 ? -1 : 1; /* up from the side on which it lay, and down again to it */ B.log([x, g(x, y) + .012 - out, y], [x + Math.cos(a) * L * ux, g(x, y) + .012 + Math.sin(a) * L - out, y], .0108, { c: BARK, end: "#d2a266" }); if (k < .42) return; B.fine(() => B.box(x, g(x, y) - .004, y, .05, .010, .05, { m: M.SOIL, c: "#6b5238", ao: 1, taper: .014 })); });
   if (S("roll") && S("pull") <= 0) bolt(B, (x0 + x1) / 2 - .36, (x0 + x1) / 2 + .36, g(0, y0 - .06) + .034, y0 - .06, .030, COVER);
   const d = soft(S("pull")), X0 = x0 - .055, X1 = x1 + .055, L = y1 - y0 + .11;
   if (d > 0) { /* it lies behind the back posts and is drawn up over them to the front */
@@ -95,7 +95,7 @@ export function drawShed(B, g, S) {
 export function drawFire(B, g, S) {
   const y = g(0, 0); let any = 0;
   for (let i = 0; i < 8; i++) { if (!S("stone" + i)) continue; any++; const a = PI + i * PI / 4, x = Math.sin(a) * RING, z = Math.cos(a) * RING, k = .88 + .22 * h1(i + 3); B.at(x, g(x, z) - .006, z, a + .3 * (h1(i) - .5), () => B.box(0, 0, 0, .078 * k, .046 * k, .064 * k, { m: M.RUBBLE, c: tone("#b9ae99", .86 + .22 * h1(i * 5)), ao: 1, taper: .010 })); }
-  if (any > 5 || S("wood0")) B.disc(0, y + .006, 0, .115, 9, { m: M.SOIL, c: S("smoke") ? "#4a4038" : "#8a7350", ao: 1 });
+  const ash = S("ash"); if (any > 5 || S("wood0") || ash > 0) B.disc(0, y + .006, 0, .115 * (ash || 1), 9, { m: M.SOIL, c: S("smoke") || ash ? "#4a4038" : "#8a7350", ao: 1 });
   for (let j = 0; j < 3; j++) if (S("wood" + j)) for (let i = 0; i < 3; i++) { const a = (j * 3 + i) * 2.4, r = .085 - .010 * j, t = .030 - .006 * j; B.log([Math.sin(a) * r, y + .006, Math.cos(a) * r], [-Math.sin(a) * t, y + .078 + .018 * j, -Math.cos(a) * t], .0105 + .003 * h1(j * 3 + i), { c: ["#6d5238", "#7d5f41", "#5e4732"][i], end: "#b98d58" }); }
   const lit = S("lit"); if (S("smoke") > .6) B.blob(0, y + .034, 0, .040 + .016 * lit, { m: M.GLOW, c: lit ? "#ff7a2a" : "#a8481c", sq: .6 });
   if (S("smoke") >= 1) B.smoke(0, y + .22, 0, lit ? .9 : .6); if (lit > .25) { B.flame(0, y + .066, 0, .50); B.light(0, y + .15, 0, 4.4, 1.1); }
