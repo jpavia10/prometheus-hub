@@ -7,6 +7,8 @@ import { fromSeat, SPEED } from "./camp-home.js";
 import { PIECES, piecesAt, broken } from "./camp-breaking.js";
 import { shownOf } from "./camp-stock.js";
 import { freight } from "./freight.js";
+import { tripOf, wagonOn } from "./camp-caravan.js";
+import { localXY } from "./kingdom-settlement.js";
 import { wagonAt, walkerAt, onWay } from "./camp-walkin.js";
 import { WHEELS, WHEEL_R, ROLLS, TORCH_AT } from "./camp-parts.js";
 /* Section 3 / Priority 1 — the refugees on the screen: the walk in, the unloading and the setting up of the camp.
@@ -157,11 +159,21 @@ const pairOf = (op, L, w, now, at) => { const slot = (L?.herd || []).indexOf(w);
 function caravan(crowd, T, H, op, L, at, now, put, shown, busy) {
   const C = L.kept ? null : closing(L), u = C ? now - L.close.t0 : -1, base = H(at[0] + PARK[0].x, at[1] + PARK[0].y), lay = (kit, [x, y, h, a], g = base) => T.push(T.kit(kit), [at[0] + x, g + h, at[1] + y, a], [0, .4, 0, 1]); let A = null;
   if (C && u >= 0 && u < C.T) { for (const n of C.crew) busy.set(n, 1); A = crewed(crowd, H, op, C, u, at, put, shown); if (!busy.has("cart")) { busy.set("cart", 1); const q = C.cartAt(u); handcart(T, H, at, [q.x, q.y, q.yaw]); } }
-  if (L.kept) { for (const k of DOWN) { lay("camp_roll" + k, sheetAt(k)); for (let j = 0; j < 4; j++) lay(j < 2 ? "ys_log" : "ys_beam", bundle(k, j)); } for (const [kit, q] of laden(L.bench)) lay(kit, q); } else if (C && u >= 0) for (const q of thingsAt(C, u, A)) lay(q.kit, [q.x, q.y, q.h, q.yaw], H(at[0] + q.b[0], at[1] + q.b[1]));
+  if (L.kept) { if (!tripOf(crowd.realm)) for (const [kit, q] of restOf(L)) lay(kit, q); } else if (C && u >= 0) for (const q of thingsAt(C, u, A)) lay(q.kit, [q.x, q.y, q.h, q.yaw], H(at[0] + q.b[0], at[1] + q.b[1]));
   const f = L.kept ? { at: FLAG, k: 0 } : C && u >= 0 ? C.flag(u) : null; if (f) { const p = f.who !== undefined ? inHand(A?.(f.who) || { x: FLAG[0], y: FLAG[1], a: 0 }) : f.at, X = at[0] + mix(f.at[0], p[0], f.k), Y = at[1] + mix(f.at[1], p[1], f.k); T.push(T.kit("camp_standard"), [X, H(X, Y) + mix(-.05, .03, f.k), Y, mix(0, -.35, f.k)], [0, .3, 0, 1]); }
 }
 /* where the handcart stands when nobody has it */
 const resting = (L) => (L.parked ? [PARKED[0], PARKED[1], L.parked < 0 ? -PARKED[2] : PARKED[2]] : CARTSTOP);
+/* what of the camp lies on the long wagon: seen from the middle of the camp */
+const restOf = (L) => [...DOWN.flatMap((k) => [["camp_roll" + k, sheetAt(k)], ...[0, 1, 2, 3].map((j) => [j < 2 ? "ys_log" : "ys_beam", bundle(k, j)])]), ...laden(L.bench)];
+/* and that wagon when he travels by road (camp-caravan.js): with all that lies on it, its horses, and one who walks beside it. trip: where the party is. abroad: on the other side, where his own land is not to be asked */
+export function drawKeptWagon(R, traffic, T, trip, size, k, abroad) {
+  const S = traffic.S, now = R.t + (R.acc || 0), L = R.opening?.journey?.life, H = (x, y) => traffic.deck(x, y); if (!tripOf(R)) return; const q = wagonOn(R, trip, now, (x, y) => !traffic.shut(Math.floor(x), Math.floor(y)) && traffic.L.heightAt(x, y) > -1.1); if (!q) return; if (abroad) [q.x, q.y] = localXY(q.x, q.y);
+  const p = S.project(q.x, H(q.x, q.y), q.y), z = S.cam.z; if (S.eye ? Math.hypot(q.x - S.eye.at[0], q.y - S.eye.at[2]) > 64 : p[0] < -16 * z || p[0] > S.w + 16 * z || p[1] < -16 * z || p[1] > S.h + 16 * z) return; traffic.on++; if (q.moving) traffic.rolling++;
+  q.loose = q.led > 0 ? 1 : 0; q.horse = stood(q, 0); const t = now, f = wagon(T, H, 0, q, q.roll, t, size, k), turn = q.yaw - PARK[0].yaw, c = Math.cos(PARK[0].yaw), n = Math.sin(PARK[0].yaw);
+  for (const [kit, [x, y, h, a]] of restOf(L)) { const dx = x - PARK[0].x, dy = y - PARK[0].y, [X, Y] = f.at((dx * c - dy * n) * k, (dx * n + dy * c) * k); T.push(T.kit(kit), [X, f.h + h * k, Y, a + turn], [0, .4, 0, k]); }
+  const [X, Y] = f.at(-.36 * k, (PARK[0].len - .1) * k); T.push(T.crew("bearded"), [X, H(X, Y), Y, q.yaw], [q.moving ? 1 : 0, q.moving ? q.roll * 26 : t * .8, .6, size], [...CLOTH[4], 0]); T.push(T.under, [X, H(X, Y), Y, .11 * k], [.34, 0, 0, 0]);
+}
 const handcart = (T, H, at, [x, y, a]) => { const X = at[0] + x, Y = at[1] + y; T.push(T.kit("cart"), [X, H(X, Y), Y, a], [0, .3, 0, 1]); T.push(T.under, [X, H(X, Y), Y, .26], [.42, 0, 0, 0]); };
 
 /* A wagon that is being taken apart, or has been: its pieces where they are at this moment, the two who are at it, and their handcart (camp-breaking.js). Returns whether that is how it is. busy: who sits at the fire no longer because of it */
@@ -190,7 +202,7 @@ export function drawOpeningConvoy(crowd,T,size,big,t,put,shown) {
       /* and the stockpile, when nothing lies there any more */ const M=movingNow(R,now0), bare=M?.P.bare; if (bare&&M.u>=bare.t0) { down.shed=M.u<bare.t1?bare.shed(M.u):false; down.kerbs=M.u<bare.t1?bare.kerbs(M.u):false; if (M.u<bare.t1) busy=true; }
       view.down=Object.keys(down).length?down:null; const key=(bare?(M.u>=bare.t0)+(M.u>=bare.t1):"")+life.down.map(d=>d.k+(now0>=d.t)+(now0>=d.t+strikePlan(op.plan,d.k).T)).join()+(cu>=0)+view.fade; if (view.downKey!==key) { view.downKey=key; V.dirty=true; } if (busy&&(V.camp||view.stock)&&seen) view.frame(at,H,null,0,{ stock:!!view.stock, tents:!!V.camp, down }); } }
   const busyAt=new Map(); if (complete && op.journey && site) moving(crowd,T,H,view,op,at,now0,put,shown,busyAt);
-  if (complete && (!op.journey || !site || !V.camp || !seen)) { /* fort222+PR34: original wagons never silently vanish — wagon 0 stays for the caravan, and secondary wagons stay parked until explicitly dismantled */ if (site && op.journey) { for (let i = 0; i < op.wagons.length && i < 3; i++) { const q = { x: at[0] + PARK[i].x, y: at[1] + PARK[i].y, yaw: PARK[i].yaw, s: 0, moving: false, ...(life?.kept ? { loose: 1, led: 1, pair: pairOf(op, life, i, now0, at) } : { noHorse: true }) }; q.horse = stood(q, i); const near = shown(V.project(q.x, H(q.x, q.y), q.y), 250); if (apart(crowd, T, H, view, op, i, at, now0, put, shown, busyAt)) { if (near && life?.kept) horses(T, H, i, q, 0, t, size, k); continue; } if (near) wagon(T, H, i, q, 0, t, size, k); }
+  if (complete && (!op.journey || !site || !V.camp || !seen)) { /* fort222+PR34: original wagons never silently vanish — wagon 0 stays for the caravan, and secondary wagons stay parked until explicitly dismantled */ if (site && op.journey) { for (let i = 0; i < op.wagons.length && i < 3; i++) { /* he has taken it along (camp-caravan.js) */ if (!i && tripOf(R)) continue; const q = { x: at[0] + PARK[i].x, y: at[1] + PARK[i].y, yaw: PARK[i].yaw, s: 0, moving: false, ...(life?.kept ? { loose: 1, led: 1, pair: pairOf(op, life, i, now0, at) } : { noHorse: true }) }; q.horse = stood(q, i); const near = shown(V.project(q.x, H(q.x, q.y), q.y), 250); if (apart(crowd, T, H, view, op, i, at, now0, put, shown, busyAt)) { if (near && life?.kept) horses(T, H, i, q, 0, t, size, k); continue; } if (near) wagon(T, H, i, q, 0, t, size, k); }
     /* and the camp they gave up, on that wagon and beside it */ if (life?.kept && shown(V.project(at[0] + 1.9, H(at[0] + 1.9, at[1] + 1.35), at[1] + 1.35), 4 * V.cam.z)) { caravan(crowd, T, H, op, life, at, now0, put, shown, busyAt); if (!busyAt.has("cart")) handcart(T, H, at, resting(life)); } } return false; }
   const ahead=op.elapsedSec-op.pathStart+(R.acc||0)*(op.pace||1), K=op.walk, plan=op.plan, walking=op.phase==="wagons_pathing" && ahead<K.total, clock=complete?plan.T:Math.max(0,Math.min(plan.T,ahead-K.total)), now=walking||complete?null:goodsAt(plan,clock);
 
