@@ -1,0 +1,53 @@
+# The arrival and the camp (Duet, 2 January 2027)
+
+Joseph, 2 January: "Opening arrival/camp is unplayable: build cinematic refugee wagon arrival, visible unloading paths, tents physically raised, temporary stockpile depleting through consumption/transport, wagons persist/dismantle visibly. No clipping/overlap, no pop-in resources."
+
+**Not accepted by Joseph. He has to play it on his Galaxy.** It builds on Claude's walk-in and camp (fort213 to fort228) and replaces large parts of their insides; no second system stands beside it.
+
+## What happens, in order
+
+1. He picks the clearing. Nobody is there.
+2. It goes dark for a moment. Three wagons, a handcart and nine people come out of the woods in one line, at a walk. The camera goes along with them.
+3. They draw up round the clearing and unharness. Timber rolls off the long wagon over two poles. Everything else is carried, in lots one or two people can hold, on lanes that never cross a stack.
+4. Two of them raise each tent: holes, poles, a frame lashed and stood up, the canvas unrolled, hauled over and pegged down.
+5. The rest goes onto one stockpile, the sheet is tied over the food, the fire is lit, and they sit down.
+6. The two smaller wagons can be taken apart, board by board, by two people. The timber is his as it is laid down. Or they stay. A tap on one brings the offer back.
+7. The stockpile goes down with everything the town uses. When the first warehouse or granary stands, three people bring the rest there with the handcart.
+8. As homes stand, the tents come down the way they went up.
+
+## Where things are (`pillars/mythos/fort/js/`)
+
+| File | What it holds |
+| --- | --- |
+| `camp-raising.js` | The ground plan and everybody's day as one timetable: `raisingPlan`, `strikePlan`, `movingSteps`. Pure, no drawing. Positions come out of the timetable for any moment, so a save in the middle is exact |
+| `camp-walkin.js` | The way in, each wagon and walker on its own piece of it |
+| `camp-breaking.js` (new) | Taking a wagon apart, and the booking of its timber |
+| `camp-moving.js` | The move into the first store; the plan is worked out a few milliseconds in every picture |
+| `camp-life.js`, `camp-stock.js`, `camp-gl.js`, `camp-parts.js` | What stands there afterwards: which tiles are taken, what lies on the stacks, the drawing |
+| `opening-founding.js` | The phases and the one ledger; `pace`: 1 while they walk in, 1.35 while they unload |
+| `opening-shot.js` | The camera, place by place, and the wood round the clearing |
+| `opening-arrival-gl.js` | Draws the arrival between two steps of the game, so nothing jerks |
+| `fort-live-ui.js`, `hud-phone.css` | The words at the foot of the screen and the two buttons |
+
+## How "no overlap" is measured
+
+`proofs/unit/mythos-fort-camp-clear.test.mjs` goes through the whole timetable, twenty times for every second of it, and asks whether a person, a horse, a wagon, the handcart, a stack, a tent, or a canvas or pole that lies about is in the place of another. On fort232, people and carts alone were 414 times. The branch gives none: walking in, unloading, taking a wagon apart, moving into the first store, taking the tents down. Not in the test: what people carry on a shoulder. It brushes past somebody five times in the two minutes, for a third of a second at most.
+
+## Changed on purpose, for Sebastian to know
+
+- **The founders' second load is gone.** On main the nine who came with the wagons walk in a second time when the first building stands, and bring 192 logs, 64 stone, 160 food and 24 gold again (`villagers.js`). That was the pop-in he means. The start is tighter by that much. If he finds it too hard, the place for more is the wagons' own manifest.
+- **A wagon's timber counts.** On main a dismantled wagon's timber never reached the stock.
+- **The pace.** fort238 doubled it, and everybody ran. Now they walk in at a walk, and unload at 1.35. The whole takes about two minutes; it was 81 seconds at double pace and 162 before that. "Skip the way" and "Skip ahead" are there all the time.
+- **The wood.** fort239 opened the ground, but its trees stood between him and the camp. The side he looks from stays open now (`approachWood`).
+- **The ground of the camp is taken**: nothing is built on it and the town walks round it, until it is gone.
+
+## Goes together with
+
+- #477 (sun and moon switch): merges without a conflict.
+- #476 (Hearthvale, a draft, not yet on fort232): conflicts in `main.js` and `opening-shot.js`. Both change the wood and the first picture; whoever comes second has to keep the open side.
+
+## Open
+
+- Fire, seats and horses leave only when everybody is housed and nobody looks. Nobody is seen carrying them off.
+- Once the town has carriers of its own, one of them can meet the camp's handcart on the lane.
+- Never played on a phone.

@@ -26,6 +26,7 @@ import {
   POPULATION_OUTLET_TYPES,
 } from "./other-lands-influence.js";
 import { OPENING_OBJECTIVE_CHAIN, wagonDismantleYield } from "./opening-founding.js";
+import { breakUp } from "./camp-breaking.js"; import { PARK } from "./camp-raising.js";
 import { createWorldCivicSheets, ensureWorldCivicSystems } from "./fort-world-civic-ui.js";
 
 /* Contract-layer status badges surfaced honestly in UI/audit helpers */
@@ -383,16 +384,19 @@ export function installFortLiveUI({
         ? (op.wagons || []).filter((w) => w.dismantlable && w.state !== "dismantled" && !Object.values(w.manifest || {}).some((q) => q > 0))
         : [];
       if (!spare.length) { host.hidden = true; lastMarkup = ""; return; }
-      const markup = '<div class="arrival-caption"><h2 aria-live="polite">The spare wagons</h2><p>Break one down for camp timber, or keep it parked.</p>' +
-        spare.map((w) => { const y=wagonDismantleYield(w); return '<button type="button" data-op-dismantle="' + w.id + '">Dismantle ' + w.label + ' (' + y.logs + ' logs, ' + y.planks + ' planks, ' + y.iron + ' iron)</button>'; }).join("") +
-        '<button type="button" data-op-keep="1">Keep the wagons</button></div>';
+      /* A few words at the foot of the screen, no more: the camp they have just set up is what there is to see. Put away, it comes back when he taps one of them */
+      const short = (w) => (w.label || "Wagon").replace(/^.*& /, "").replace(/^./, (c) => c.toUpperCase());
+      const markup = '<div class="arrival-caption wagon-offer"><h2 aria-live="polite">' + (spare.length > 1 ? "Two wagons to spare" : "A wagon to spare") + '</h2><p>' + (spare.length > 1 ? "Take one apart for its timber, or keep them." : "Take it apart for its timber, or keep it.") + '</p><span class="arrival-acts">' +
+        spare.map((w) => { const y=wagonDismantleYield(w); return '<button type="button" data-op-dismantle="' + w.id + '" aria-label="Take the ' + w.label.toLowerCase() + ' apart"><b>' + short(w) + '</b><small>' + y.logs + ' logs, ' + y.planks + ' planks, ' + y.iron + ' iron</small></button>'; }).join("") +
+        '<button type="button" data-op-keep="1"><b>Keep</b></button></span></div>';
       host.hidden = false;
       if (markup === lastMarkup) return;
       lastMarkup = host.innerHTML = markup;
       for (const btn of host.querySelectorAll("[data-op-dismantle]")) {
         btn.onclick = () => {
-          const res = op.dismantleWagon(btn.dataset.opDismantle);
-          toast?.(res.ok ? "Wagon broken down into camp timber and iron." : res.reason, 4200);
+          /* two of them take it apart where it stands, and what it gives is booked as they lay it down (camp-breaking.js) */
+          const res = breakUp(R, btn.dataset.opDismantle);
+          toast?.(!res.ok ? res.reason : res.wait > 4 ? "They'll take it apart as soon as the handcart is free." : "Two of them are taking the wagon apart. Its timber is yours as they stack it.", 4200);
           if (res.ok) { C.count?.(); C.keep?.(); wake?.(2000); }
           lastMarkup = ""; renderOpeningHud();
         };
@@ -432,20 +436,28 @@ export function installFortLiveUI({
       const wp = Math.max(0, Math.min(1, (op.elapsedSec - (op.pathStart || 0)) / Math.max(1, op.walk?.total || 20)));
       action = '<progress aria-label="'+title+'" max="100" value="'+Math.round(100*wp)+'"></progress>';
     } else {
-      /* fort238: one monotonic fraction over unloading; old bar reset 4%->0 and lied about tents/hearth */
+      /* fort238: one monotonic fraction over unloading. What is said beside it is what they are at just now, by the plan they work by (camp-raising.js) */
       const unloaded = op.wagons.reduce((n,w)=>n+w.unloadProgress,0)/op.wagons.length;
       const pct = Math.round(100*Math.max(0, Math.min(1, unloaded)));
-      title = pct < 85 ? "Unloading supplies" : pct < 100 ? "Raising the tents" : "Lighting the hearth";
-      note = pct < 85 ? "Carrying the supplies to the stockpile — "+pct+"% ashore." : "A place to sleep before nightfall.";
+      const P = op.journey && op.plan, at = op.journey?.unloadTime || 0, all = P ? [0,1,2].flatMap(k => Object.values(P.parts["tent"+k])) : null;
+      const now = !P ? (pct < 85 ? 0 : pct < 100 ? 1 : 3) : at < Math.min(...[0,1,2].map(k => P.parts["tent"+k].hole0[0])) ? 0 : at < Math.max(...all.map(q => q[1])) ? 1 : at < P.unloaded ? 2 : 3;
+      [title, note] = [["Unloading supplies", "First what the tents are made of."], ["Raising the tents", "A place to sleep before nightfall."], ["Filling the stockpile", "Everything they saved, piece by piece."], ["Lighting the hearth", "Soon we’ll need timber for our homes."]][now];
       action = '<progress aria-label="'+title+'" max="100" value="'+pct+'"></progress>';
     }
     if (doc.body?.dataset && doc.body.dataset.arrival !== phase) doc.body.dataset.arrival = phase;
     if (host.hidden) host.hidden = false;
+    /* they come and set up by themselves; he looks on, looks round, or goes on to where they are done */
+    if (!picking) action += '<span class="arrival-acts">' + (S?.handsOn ? '<button type="button" data-op-act="follow">Follow along</button>' : "") + '<button type="button" data-op-act="skip">' + (phase === "wagons_pathing" ? "Skip the way" : "Skip ahead") + '</button></span>';
     const markup = '<div class="arrival-caption"><h2 aria-live="polite">'+title+'</h2><p>'+note+'</p>'+action+'</div>';
     // Keep focus and pointer capture intact while the game is running.
     if (markup === lastMarkup) return;
-    lastMarkup = host.innerHTML = markup;
+    // The bar moves by itself; the buttons under his thumb are not made anew for it.
+    const bare = (m) => m.replace(/ value="\d+"/, ""), bar = host.querySelector?.("progress"), had = lastMarkup; lastMarkup = markup;
+    if (bar && bare(had) === bare(markup)) { bar.value = +/ value="(\d+)"/.exec(markup)[1]; return; }
+    host.innerHTML = markup;
     for(const btn of host.querySelectorAll("[data-op-act]")) {
+      if (btn.dataset.opAct === "skip") { btn.onclick = () => { if (S?.directArrival) S.passing ||= { t: S.time }; else op.hurry(); wake?.(4000); }; continue; }
+      if (btn.dataset.opAct === "follow") { btn.onclick = () => { S.handsOn = false; S.returning = 1; wake?.(4000); renderOpeningHud(); }; continue; }
       btn.onclick = () => {
         const at = op.previewSite;
         if (!at?.valid || !isPickingClearing()) return;
@@ -458,6 +470,13 @@ export function installFortLiveUI({
         renderOpeningHud();
       };
     }
+  }
+
+  /* he taps one of the two smaller wagons: what can be done with it comes back. x, y: where, on the land */
+  function tapWagon(x, y) {
+    const R = getR(), op = R?.opening; if (!op?.journey || op.established || op.phase !== "camp_complete") return false;
+    const [cx, cy] = op.campCenter(), i = [1, 2].find((k) => Math.hypot(x - cx - PARK[k].x, y - cy - PARK[k].y) < .42); if (!i || !op.wagons[i] || op.wagons[i].state === "dismantled") return false;
+    wagonsDismissed = false; lastMarkup = ""; renderOpeningHud(); return !doc.getElementById("fort-opening-host")?.hidden;
   }
 
   /* ---------- Town Hall & Development Sheet ---------- */
@@ -743,6 +762,7 @@ export function installFortLiveUI({
     renderOpeningHud,
     previewClearingAt,
     isPickingClearing,
+    tapWagon,
     openRealmHubSheet,
     openTownHallSheet,
     openEconomySheet,

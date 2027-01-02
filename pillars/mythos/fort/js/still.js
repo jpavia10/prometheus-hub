@@ -97,7 +97,7 @@ export class Still {
   /* is there anything about this moment that has to be drawn whole */
   still() { const S = this.S, U = S.U; return this.on && this.can && S.tempo !== "hold" && !S.open && !S.under && !(U.uCutBox.value.z > 0) && (!S.rising || this.dear) && !S.changing && S.w > 0; }
   /* everything that, changed, makes the picture wrong and not only a little late */
-  sign() { const S = this.S, c = S.cam, U = S.U, s = U.uSel.value, z = U.uSelS.value; return [S.canvas.width, S.canvas.height, S.w, S.h, c.yaw, U.uFine.value, U.uPhoto.value, U.uTreePh.value, S.quality, S.shadowSize, U.uBuild.value.x, Math.round(S.hour*4), Math.round(U.uLamp.value*20), Math.round(U.uExpo.value*20), ...(U.uBuild.value.x > .01 ? [s.x, s.y, s.z, s.w, z.x, z.y] : [])].join(); }
+  sign() { const S = this.S, c = S.cam, U = S.U, s = U.uSel.value, z = U.uSelS.value; return [S.canvas.width, S.canvas.height, S.w, S.h, c.yaw, /* how steeply it is looked at, while the eye comes up from near the ground (opening-shot.js): a picture taken at another slope has its ground somewhere else, and it was gone, all black, as soon as he touched the map during the arrival */ c.low ? Math.round(c.pitch * 1000) : 0, U.uFine.value, U.uPhoto.value, U.uTreePh.value, S.quality, S.shadowSize, U.uBuild.value.x, Math.round(S.hour*4), Math.round(U.uLamp.value*20), Math.round(U.uExpo.value*20), ...(U.uBuild.value.x > .01 ? [s.x, s.y, s.z, s.w, z.x, z.y] : [])].join(); }
   /* whether this device has to be spared the whole scene. What it took the last times is measured (step); before that, its level of detail says enough */
   get dear() { return this.cost === undefined ? (this.S.every || 1) < 1 : this.cost > DEAR; }
   /* how long the last frame took, if it drew everything */
