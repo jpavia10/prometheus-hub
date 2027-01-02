@@ -1,3 +1,9 @@
+## LATEST OWNER DIRECTION — 2027-01-01 — organic placement, roads and living vegetation
+
+**J-DIRECT:** Buildings must rotate beyond 90-degree increments, including 45 degrees and finer increments (Joseph suggested approximately 12.5 degrees, exact increment open). This affects road/path design; address the shared geometry early. Existing road-building animation is unacceptable and must be improved. Recover Joseph's detailed Instagram/Facebook living-tree/plant-growth reference from Sebastian feedback and incorporate its relevant techniques; neither defer until late development nor prematurely overbuild it.
+
+**Astra proposal, not locked:** 11.25-degree snapping (32 orientations), optional free rotation if viable; shared oriented footprints, entrances, collision, foundations, interiors, worker paths, construction and reconstruction. Curved terrain-following road network with entrance connectors, junctions and physical staged construction (clearing, grading, delivered materials, progressive surfacing), optional upgrades. Establish geometry contract before expanding building catalog. Keep persistent tree species/seed/age/stump and planting/spread state now; prototype detailed branch/canopy growth on a small stand, then scale with instancing/LOD and phone measurements. Exact reel not recovered; do not substitute an unrelated reference as Joseph's. Coordinate with Claude/Sebastian before shared geometry changes; no claim of implementation or owner acceptance.
+
 ## LATEST — fort229 portraits 2,200/2,500 (2027-01-01, Joseph approved merge, not owner-accepted)
 
 ## LATEST — fort230 (2027-01-01): Neon PR32-35 merged by Sebastian
