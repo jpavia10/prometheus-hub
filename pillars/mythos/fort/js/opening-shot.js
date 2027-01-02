@@ -49,7 +49,9 @@ const PITCH = .66; /* how steeply the town is looked at from near by (scene.js) 
 
 /* ahead: how far the picture is before the game's own tenth of a second */
 export function trackOpening(S, op, still = false, ahead = 0) {
-  if (!op || op.established || op.phase === "camp_complete" || op.phase === "convoy_arriving") return;
+  if (!op || op.established || op.phase === "convoy_arriving") return;
+  /* it is done, and he was still being taken along, perhaps by a leap: the whole camp, where the last of these pictures would have ended */
+  if (op.phase === "camp_complete") { const s = op.selectedSite; if (s && op.plan && op.journey && !S.handsOn && !["camp_complete", undefined, null].includes(S.lastArrival)) { const x = s.x+.5, y = s.y+.5, f = framing(S, false), q = still ? { x: .15, y: 1.15, z: f.camp, yaw: front(op, x, y), low: PITCH } : shot(S, f, op.plan, op.plan.T, front(op, x, y)); Object.assign(S.cam, over(S, x+q.x, y+q.y, q.z, q.yaw, f, q.low, S.h*.02)); S.view(); } S.lastArrival = op.phase; return; }
   const choosing = op.phase === "site_selection", c = S.cam, f = framing(S, choosing), site = op.selectedSite || op.previewSite;
   const cx = site ? site.x+.5 : op.entryPoint[0]+12.5;
   const cy = site ? site.y+.5 : op.entryPoint[1]+.5;

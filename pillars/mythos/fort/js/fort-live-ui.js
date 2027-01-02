@@ -26,7 +26,7 @@ import {
   POPULATION_OUTLET_TYPES,
 } from "./other-lands-influence.js";
 import { OPENING_OBJECTIVE_CHAIN, wagonDismantleYield } from "./opening-founding.js";
-import { breakUp } from "./camp-breaking.js";
+import { breakUp } from "./camp-breaking.js"; import { PARK } from "./camp-raising.js";
 import { createWorldCivicSheets, ensureWorldCivicSystems } from "./fort-world-civic-ui.js";
 
 /* Contract-layer status badges surfaced honestly in UI/audit helpers */
@@ -384,9 +384,11 @@ export function installFortLiveUI({
         ? (op.wagons || []).filter((w) => w.dismantlable && w.state !== "dismantled" && !Object.values(w.manifest || {}).some((q) => q > 0))
         : [];
       if (!spare.length) { host.hidden = true; lastMarkup = ""; return; }
-      const markup = '<div class="arrival-caption"><h2 aria-live="polite">The spare wagons</h2><p>Have one taken apart for its timber, or keep it parked.</p>' +
-        spare.map((w) => { const y=wagonDismantleYield(w); return '<button type="button" data-op-dismantle="' + w.id + '">Dismantle ' + w.label + ' (' + y.logs + ' logs, ' + y.planks + ' planks, ' + y.iron + ' iron)</button>'; }).join("") +
-        '<button type="button" data-op-keep="1">Keep the wagons</button></div>';
+      /* A few words at the foot of the screen, no more: the camp they have just set up is what there is to see. Put away, it comes back when he taps one of them */
+      const short = (w) => (w.label || "Wagon").replace(/^.*& /, "").replace(/^./, (c) => c.toUpperCase());
+      const markup = '<div class="arrival-caption wagon-offer"><h2 aria-live="polite">' + (spare.length > 1 ? "Two wagons to spare" : "A wagon to spare") + '</h2><p>Take one apart for its timber, or keep them.</p><span class="arrival-acts">' +
+        spare.map((w) => { const y=wagonDismantleYield(w); return '<button type="button" data-op-dismantle="' + w.id + '" aria-label="Take the ' + w.label.toLowerCase() + ' apart"><b>' + short(w) + '</b><small>' + y.logs + ' logs, ' + y.planks + ' planks, ' + y.iron + ' iron</small></button>'; }).join("") +
+        '<button type="button" data-op-keep="1"><b>Keep</b></button></span></div>';
       host.hidden = false;
       if (markup === lastMarkup) return;
       lastMarkup = host.innerHTML = markup;
@@ -468,6 +470,13 @@ export function installFortLiveUI({
         renderOpeningHud();
       };
     }
+  }
+
+  /* he taps one of the two smaller wagons: what can be done with it comes back. x, y: where, on the land */
+  function tapWagon(x, y) {
+    const R = getR(), op = R?.opening; if (!op?.journey || op.established || op.phase !== "camp_complete") return false;
+    const [cx, cy] = op.campCenter(), i = [1, 2].find((k) => Math.hypot(x - cx - PARK[k].x, y - cy - PARK[k].y) < .42); if (!i || !op.wagons[i] || op.wagons[i].state === "dismantled") return false;
+    wagonsDismissed = false; lastMarkup = ""; renderOpeningHud(); return !doc.getElementById("fort-opening-host")?.hidden;
   }
 
   /* ---------- Town Hall & Development Sheet ---------- */
@@ -753,6 +762,7 @@ export function installFortLiveUI({
     renderOpeningHud,
     previewClearingAt,
     isPickingClearing,
+    tapWagon,
     openRealmHubSheet,
     openTownHallSheet,
     openEconomySheet,

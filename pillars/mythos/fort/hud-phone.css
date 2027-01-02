@@ -349,6 +349,16 @@ body[data-arrival]:not([data-arrival=site_selection]) .arrival-caption progress 
   body:not([data-arrival]) :is(#top,#side,#dock,#stores) {animation:town-light .7s ease-out}
   @keyframes town-light {from{opacity:0}to{opacity:1}}
 }
+/* what is left to choose once the camp stands: small, and off the camp itself */
+#fort-opening-host:has(.wagon-offer) {left:0;right:0;width:auto;padding:26px 12px 8px;text-align:center;pointer-events:none;background:linear-gradient(180deg,transparent,#100e0cb0 42%,#100e0ce0)}
+.arrival-caption.wagon-offer {max-width:none;display:block}
+.wagon-offer h2 {font-size:21px;margin:0 0 2px}
+.wagon-offer h2:before {display:none}
+.wagon-offer p {font-size:14px;line-height:1.35}
+.arrival-caption.wagon-offer .arrival-acts {gap:8px}
+.arrival-caption.wagon-offer .arrival-acts button {padding:5px 11px;min-height:48px;line-height:1.2}
+.wagon-offer button b {display:block;font-weight:600}
+.wagon-offer button small {display:block;font-size:12px;font-weight:400;color:#ffe9bdc4;white-space:nowrap}
 .arrival-caption progress::-webkit-progress-bar {background:#baa88752}
 .arrival-caption progress::-webkit-progress-value {background:linear-gradient(90deg,#ce8f44,#ffe8a2)}
 body[data-plan] #goal {visibility:hidden}

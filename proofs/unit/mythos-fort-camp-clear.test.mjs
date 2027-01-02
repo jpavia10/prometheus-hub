@@ -68,3 +68,8 @@ test("the nine who came with the wagons come once: when the first building stand
   assert.equal(r.people.L.length, 9); assert.equal(r.people.arrivalScene, null, "nobody is seen coming"); assert.equal(r.people.news.filter((e) => e.k === "came").length, 0); for (const g of ["food", "logs", "stone", "gold"]) assert.ok((r.res[g] || 0) <= (had[g] || 0) + .01, g + " out of nowhere");
   /* whoever comes later does come, and brings what newcomers bring */ r.people.family("wh", 3); assert.ok(r.people.arrivalScene);
 });
+
+test("touching the map while they arrive: a picture of the land taken at another slope is never used again (the ground was black)", async () => {
+  const { Still } = await import("../../pillars/mythos/fort/js/still.js"), u = (value) => ({ value }), S = (cam) => ({ cam: { yaw: .1, z: 90, ...cam }, canvas: { width: 768, height: 1664 }, w: 384, h: 832, quality: 1, shadowSize: 1024, hour: 15, U: { uSel: u({}), uSelS: u({}), uFine: u(1), uPhoto: u(1), uTreePh: u(0), uBuild: u({ x: 0 }), uLamp: u(0), uExpo: u(1) } }), sign = (cam) => Still.prototype.sign.call({ S: S(cam) });
+  assert.notEqual(sign({ low: .58, pitch: .58 }), sign({ low: .58, pitch: .62 })); assert.equal(sign({ low: .58, pitch: .58 }), sign({ low: .58, pitch: .58 })); assert.equal(sign({ low: 0, pitch: .66 }), sign({ low: 0, pitch: .67 }), "and otherwise the slope goes by how near he is, which it knows already");
+});
