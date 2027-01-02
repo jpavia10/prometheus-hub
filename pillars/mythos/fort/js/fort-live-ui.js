@@ -434,11 +434,12 @@ export function installFortLiveUI({
       const wp = Math.max(0, Math.min(1, (op.elapsedSec - (op.pathStart || 0)) / Math.max(1, op.walk?.total || 20)));
       action = '<progress aria-label="'+title+'" max="100" value="'+Math.round(100*wp)+'"></progress>';
     } else {
-      /* fort238: one monotonic fraction over unloading; old bar reset 4%->0 and lied about tents/hearth */
+      /* fort238: one monotonic fraction over unloading. What is said beside it is what they are at just now, by the plan they work by (camp-raising.js) */
       const unloaded = op.wagons.reduce((n,w)=>n+w.unloadProgress,0)/op.wagons.length;
       const pct = Math.round(100*Math.max(0, Math.min(1, unloaded)));
-      title = pct < 85 ? "Unloading supplies" : pct < 100 ? "Raising the tents" : "Lighting the hearth";
-      note = pct < 85 ? "Carrying the supplies to the stockpile — "+pct+"% ashore." : "A place to sleep before nightfall.";
+      const P = op.journey && op.plan, at = op.journey?.unloadTime || 0, all = P ? [0,1,2].flatMap(k => Object.values(P.parts["tent"+k])) : null;
+      const now = !P ? (pct < 85 ? 0 : pct < 100 ? 1 : 3) : at < Math.min(...[0,1,2].map(k => P.parts["tent"+k].hole0[0])) ? 0 : at < Math.max(...all.map(q => q[1])) ? 1 : at < P.unloaded ? 2 : 3;
+      [title, note] = [["Unloading supplies", "First what the tents are made of."], ["Raising the tents", "A place to sleep before nightfall."], ["Filling the stockpile", "Everything they saved, piece by piece."], ["Lighting the hearth", "Soon we’ll need timber for our homes."]][now];
       action = '<progress aria-label="'+title+'" max="100" value="'+pct+'"></progress>';
     }
     if (doc.body?.dataset && doc.body.dataset.arrival !== phase) doc.body.dataset.arrival = phase;
@@ -448,7 +449,10 @@ export function installFortLiveUI({
     const markup = '<div class="arrival-caption"><h2 aria-live="polite">'+title+'</h2><p>'+note+'</p>'+action+'</div>';
     // Keep focus and pointer capture intact while the game is running.
     if (markup === lastMarkup) return;
-    lastMarkup = host.innerHTML = markup;
+    // The bar moves by itself; the buttons under his thumb are not made anew for it.
+    const bare = (m) => m.replace(/ value="\d+"/, ""), bar = host.querySelector?.("progress"), had = lastMarkup; lastMarkup = markup;
+    if (bar && bare(had) === bare(markup)) { bar.value = +/ value="(\d+)"/.exec(markup)[1]; return; }
+    host.innerHTML = markup;
     for(const btn of host.querySelectorAll("[data-op-act]")) {
       if (btn.dataset.opAct === "skip") { btn.onclick = () => { if (S?.directArrival) S.passing ||= { t: S.time }; else op.hurry(); wake?.(4000); }; continue; }
       if (btn.dataset.opAct === "follow") { btn.onclick = () => { S.handsOn = false; S.back = 1; wake?.(4000); renderOpeningHud(); }; continue; }
