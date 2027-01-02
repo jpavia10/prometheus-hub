@@ -44,8 +44,8 @@ const hearth = (B, x, z, h, big = 1, lv = 1) => {
   if (B.lod === 2) {
     B.box(x, 0, z, w, .45, d, { m: sm, c: sc, skip: "b" });
     B.box(x, .45, z - .02, w * .92, .20, d * .88, { m: M.METAL, c: "#4d453f", taper: .14, bottom: 1 });
-    B.chimney(x, .63, z - .02, h, { m: bm, c: bc, w: cw, smoke: 1.7 });
-    B.light(x, .35, z + .2, 3, 1.15, 2);
+    B.chimney(x, .63, z - .02, h, { m: bm, c: bc, w: cw, smoke: 0 });
+    B.light(x, .35, z + .2, 2.8, .9, 2);
     return;
   }
   // Lower masonry plinth flanking a recessed dark coal/ash vault on +z.
@@ -62,10 +62,9 @@ const hearth = (B, x, z, h, big = 1, lv = 1) => {
     for (const s of [-1, 1]) B.box(x + s * (w * .38), .204, z - .04, .06, .27, .20, { m: sm, c: sc });
     // Forged iron poker/tongs rest bar across the front lip.
     B.bar([x - w * .45, .186, z + d * .52], [x + w * .45, .186, z + d * .52], .009, { m: M.METAL, c: IRON });
-    for (let i = 0; i < 7; i++) B.blob(x + (h1(i) - .5) * .20 * big, .210, z + (h1(i + 5) - .5) * .12, .024, { m: M.CLOTH, c: i % 3 ? "#1f1a18" : "#7a2c12", seed: i, tiny: 1 });
+    for (let i = 0; i < 7; i++) B.blob(x + (h1(i) - .5) * .20 * big, .210, z + (h1(i + 5) - .5) * .12, .024, { m: M.CLOTH, c: i % 3 ? "#1f1a18" : "#3a2520", seed: i, tiny: 1 });
   });
-  B.blob(x, .202, z, .085 * big, { m: M.GLOW, c: "#ff7a2a", sq: .32, half: 1, seed: 2, tiny: 1 });
-  B.flame(x, .25, z, .55);
+  // Live embers, flame, and chimney smoke plume are emitted by drawSmith() when active.
   // Brick voussoir fire-arch framing the firebox opening.
   B.mid(() => {
     const ar = .135 * big;
@@ -88,28 +87,31 @@ const hearth = (B, x, z, h, big = 1, lv = 1) => {
     B.poly([[-a, .004, -b], [a, .004, -b], [a, .004, b], [-a, .004, b]], { m: M.METAL, c: "#2b2622", ao: .5 });
   });
   // Stepped brick & stone stack with iron tension bands at L2+.
-  B.chimney(x, .63, z - .02, h, { m: bm, c: bc, w: cw, smoke: 1.7 });
+  B.chimney(x, .63, z - .02, h, { m: bm, c: bc, w: cw, smoke: 0 });
   if (lv >= 2) B.mid(() => {
     const bands = lv >= 4 ? [.28, .58, .82] : [.35, .72];
     for (const f of bands) B.box(x, .63 + h * f, z - .02, cw + .022, .022, cw + .022, { m: M.METAL, c: IRON, bottom: 1 });
     B.box(x, .63 + h - .02, z - .02, cw + .065, .040, cw + .065, { m: M.ASHLAR, c: "#b5aa96", bottom: 1 });
     if (lv >= 4) for (const s of [-1, 1]) B.cyl(x + s * .048, .63 + h + .02, z - .02, .034, .09, 8, { m: M.BRICK, c: "#9a523c" });
   });
-  B.light(x, .35, z + .2, 3, 1.15, 2);
+  B.light(x, .35, z + .2, 2.8, .9, 2);
 };
 
-export const bellows = (B, x, z, a = 0) => B.at(x, 0, z, a, () => {
-  if (B.lod === 2) { B.box(0, 0, 0, .22, .29, .30, { m: M.PLANK, c: "#6a4630", skip: "b" }); return; }
+export const bellows = (B, x, z, a = 0, bare = false) => B.at(x, 0, z, a, () => {
+  if (B.lod === 2) { B.box(0, 0, 0, .22, bare ? .22 : .29, .30, { m: M.PLANK, c: "#6a4630", skip: "b" }); return; }
   for (const s of [-1, 1]) {
     B.box(s * .10, 0, .10, .052, .026, .052, { m: M.ASHLAR, c: "#a89d8a" });
     post(B, s * .10, .10, .34, DARKW, .032);
   }
   B.box(0, .20, 0, .17, .018, .31, { m: M.PLANK, c: WOOD, ao: 1, bottom: 1 });
-  B.box(0, .218, .01, .142, .058, .26, { m: M.CLOTH, c: "#6a4630", ao: 1, taper: .02 });
-  B.box(0, .276, .01, .156, .016, .29, { m: M.PLANK, c: "#9a7448", ao: 1, bottom: 1 });
   B.mid(() => {
     B.bar([0, .21, -.15], [0, .20, -.28], .026, { m: M.METAL, c: IRON });
     B.bar([-.10, .32, .10], [.10, .32, .10], .014, { m: M.METAL, c: IRON });
+  });
+  if (bare) return;
+  B.box(0, .218, .01, .142, .058, .26, { m: M.CLOTH, c: "#6a4630", ao: 1, taper: .02 });
+  B.box(0, .276, .01, .156, .016, .29, { m: M.PLANK, c: "#9a7448", ao: 1, bottom: 1 });
+  B.mid(() => {
     B.bar([0, .32, .10], [0, .42, .26], .018, { m: M.LOG, c: "#7a5a3c" });
     B.bar([0, .42, .26], [0, .28, .26], .008, { m: M.METAL, c: IRON });
   });
@@ -206,7 +208,7 @@ export const SMITHS = {
       x: -1.00, z: -.54, w: .82, d: 1.24, turned: 0, n: l > 2 ? 2 : 1,
       W: l < 2 ? { m: M.LOG, c: "#7a5a3c" } : l < 5 ? { m: M.TIMBER, c: "#dfd0b0", bays: .19 } : { m: M.TIMBER, c: "#e6d8bc", bays: .17 },
       R, win: { w: .095, h: .135, shut: l >= 3 ? "#4b382b" : "#5a3a2c" },
-      doors: [{ u: 0, c: "#4a3322" }], chimneys: l >= 5 ? [[-.28, -.16]] : [], jetty: l >= 3 ? .035 : 0,
+      doors: [{ u: 0, c: "#4a3322" }], chimneys: l >= 5 ? [[-.28, -.12]] : [], jetty: l >= 3 ? .035 : 0,
       dormers: l >= 3 ? { n: 1 } : null
     });
     // Forge hall rear wall, low rubble dwarf wall on east, and open front bay posts / arcade.
@@ -307,7 +309,7 @@ export const SMITHS = {
     // Main hearth at [.92, .20], bellows at [1.28, .24]; twin vaulted hearth at L4+.
     const [fx, fz] = FIRE;
     hearth(B, fx + .62, .20, l > 3 ? 1.18 : l > 2 ? 1.02 : .84, 1, l);
-    bellows(B, fx + .62 + .36, .24, PI * .5 + .2);
+    bellows(B, fx + .62 + .36, .24, PI * .5 + .2, true);
     if (l >= 4) hearth(B, -.26, -.54, l === 5 ? 1.16 : 1.00, .86, l);
     void fz;
     // Primary anvil [.30, .36], quench trough [.30, .72], secondary anvil [-.24, .50].
@@ -432,7 +434,16 @@ function workAt(c,T,y,put,shown,night){
     T.push(T.under,[o.x+k*u+s*v,o.h+h,o.z+k*v-s*u,r],[0,-1-opacity,0,0]);
   };
   const draw=b.type==="forge"?drawBloomery:b.type==="charcoal"?drawBurner:drawSmith;
-  draw(rig,y,p,man,S.cam.z>46,vapour);
+  const aux=b.type==="smithy"&&(b.level||1)>=2&&p.active&&operator&&R.people&&night<=.9
+    && c.part(b.id+"/bellows",w=>w.w===b.id&&w.id!==operator.id&&R.people.age(w)>=16);
+  const auxMan=aux?(u,v,a,act,phase,gear=null)=>{
+    if(!p.active||!R.people||night>.9)return false;
+    const k=Math.cos(o.yaw),s=Math.sin(o.yaw);
+    put("man",o.x+k*u+s*v,o.z+k*v-s*u,o.h+.026,o.yaw+a,act,phase,.58,[.14,.09,.06],gear,1,aux);
+    return true;
+  }:null;
+  if(b.type==="smithy")draw(rig,y,p,man,S.cam.z>46,vapour,auxMan);
+  else draw(rig,y,p,man,S.cam.z>46,vapour);
   if(p.product==="shoes" && b.level>1 && night<.9){
     const co=Math.cos(o.yaw),si=Math.sin(o.yaw);
     beast(T,S,c.L,"horse",o.x+.94*co+1.02*si,o.z+1.02*co-.94*si,o.yaw+.1,0,

@@ -16,6 +16,7 @@ const waits={still:"Waiting for workers",full:"Waiting for pickup",enough:"Deman
 export const FURNACE={x:-.64,z:.37,hinge:-.375,base:.137,handle:.40,stand:.45};
 export const ANVIL_TOP=.189;
 export const BLOW=.76;
+export const SMITH_BELLOWS={x:.92+.36,z:.24,a:Math.PI*.5+.2,hinge:-.145,base:.218};
 
 export function heatOf(R,y){
   const {id,type}=y.b, run=y.run;
@@ -51,6 +52,10 @@ export function heatOf(R,y){
     p.grind=product==="arms"&&y.b.level>1;
     p.wheel=p.grind?3*tau*unit((progress-.82)/.12):0;
     p.quench=smooth((progress-(p.grind?.94:.82))/(p.grind?.06:.18));
+    const pumpCycle=progress<.13?2*tau*unit(progress/.13):turns*tau*.5;
+    p.bellows=active?.07+.20*(.5-.5*Math.cos(pumpCycle)):.06;
+    p.blast=active?Math.max(0,-Math.sin(pumpCycle)):0;
+    p.ember=active?(progress<.13?.85+.15*p.blast:progress<.78?.62+.30*p.blast:.35*(1-p.quench)):(run?.18:0);
     p.stage ||= progress<.13?"Heating the iron":progress<.72?"Hammering "+tasks[product]:
       p.grind&&progress<.94?"Grinding the edge":"Quenching "+tasks[product];
   }

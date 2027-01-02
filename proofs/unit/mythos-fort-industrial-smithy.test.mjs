@@ -9,6 +9,10 @@ import { Crafted } from "../../pillars/mythos/fort/js/crafted.js";
 import { plot } from "../../pillars/mythos/fort/js/site.js";
 import { model } from "../../pillars/mythos/fort/js/draw.js";
 import { FOOT } from "../../pillars/mythos/fort/js/pieces.js";
+import { heatOf, SMITH_BELLOWS } from "../../pillars/mythos/fort/js/ironwork.js";
+import { drawSmith, SMITH_PARTS } from "../../pillars/mythos/fort/js/blacksmith.js";
+import { RIGS } from "../../pillars/mythos/fort/js/wardrobe.js";
+import { rig } from "../../pillars/mythos/fort/js/traffic.js";
 
 const LV = [1, 2, 3, 4, 5];
 const draw = (fn, l, lod = 0) => { const B = new Mesh(lod); fn(B, l); return B; };
@@ -108,4 +112,81 @@ test("smithy delegates menu preview, exposes furnished interior rooms, supports 
   };
   const j = plot(desc, null, 600);
   assert.ok(j && j.cues.length > 15, "construction cues generated");
+});
+
+test("smithy animation parts register cleanly and static mesh carries no perpetual smoke or flame", () => {
+  for (const name of Object.keys(SMITH_PARTS)) {
+    assert.ok(RIGS[name], `missing RIGS entry for ${name}`);
+    const g = rig(name);
+    assert.ok(g.idx.length > 0 && g.p.every(Number.isFinite), `${name} invalid geometry`);
+  }
+  for (const l of LV) {
+    const B = draw(BIG.smithy, l, 0);
+    assert.equal(B.smokes.length, 0, `L${l} should not emit static smoke`);
+    assert.equal(B.flames.length, 0, `L${l} should not emit static flame`);
+  }
+  assert.ok(Math.abs(SMITH_BELLOWS.x) < 1.5 && Math.abs(SMITH_BELLOWS.z) < 1.5);
+});
+
+test("smithy fire, bellows, smoke, sparks, flash, and crew respond strictly to active production state", () => {
+  const sample = (mode, progress = 10 / 24) => {
+    const b = { id: "sm-test", type: "smithy", level: 5 };
+    const y = {
+      b,
+      tray: { iron: 12 },
+      goods: {},
+      run: mode === "idle" ? null : { need: { iron: 20 }, out: { arms: 2 }, t: 24 * progress, T: 24 },
+    };
+    const R = {
+      stopped: { [b.id]: mode === "pause" },
+      fires: { shut: () => mode === "fire" },
+      instant: mode === "instant",
+      trades: { pace: () => (mode === "unstaffed" ? 0 : 1) },
+    };
+    const parts = [], crew = [], auxCrew = [], vapours = [];
+    const p = heatOf(R, y);
+    drawSmith(
+      (...args) => parts.push(args),
+      y,
+      p,
+      (...args) => { crew.push(args); return true; },
+      true,
+      (...args) => vapours.push(args),
+      (...args) => { auxCrew.push(args); return true; }
+    );
+    return { p, parts, crew, auxCrew, vapours };
+  };
+
+  // Active forging (mid-batch)
+  const act = sample("active", 10 / 24);
+  assert.equal(act.p.active, true);
+  const lid = act.parts.find(([n]) => n === "millSpinSmithLid");
+  assert.ok(lid && lid[4] > .06, "bellows lid lifts when active");
+  assert.equal(act.parts.filter(([n]) => n === "smithFire").length, 2, "twin hearth flames at L5");
+  assert.ok(act.parts.some(([n]) => n === "smithEmbers"), "embers glow when active");
+  assert.ok(act.vapours.length > 0, "chimney smoke puffs rise when active");
+  assert.equal(act.crew.length, 1);
+  assert.equal(act.auxCrew.length, 1);
+  assert.equal(act.auxCrew[0][3], 34, "bellows apprentice uses actor 34");
+  assert.ok(Math.abs(act.auxCrew[0][0]) < 1.5 && Math.abs(act.auxCrew[0][1]) < 1.5, "apprentice stays inside 3x3 lot");
+
+  // Hammer strike moment emits anvil flash and spark burst
+  const hit = sample("active", .13 + .59 * (4.79 / 12));
+  assert.ok(hit.parts.some(([n]) => n === "smithAnvilFlash"), "anvil flash on impact");
+  assert.ok(hit.parts.some(([n]) => n === "coalSpark"), "sparks emitted on impact");
+
+  // Paused, fire-closed, unstaffed, instant, and idle all halt cleanly
+  for (const mode of ["pause", "fire", "unstaffed", "instant", "idle"]) {
+    const off = sample(mode, .13 + .59 * (4.79 / 12));
+    assert.equal(off.p.active, false, `${mode} should be inactive`);
+    const offLid = off.parts.find(([n]) => n === "millSpinSmithLid");
+    assert.equal(offLid?.[4], .06, `${mode} bellows rests closed`);
+    assert.equal(off.parts.filter(([n]) => n === "smithFire").length, 0, `${mode} no hearth fire`);
+    assert.equal(off.parts.filter(([n]) => n === "coalSpark").length, 0, `${mode} no sparks`);
+    assert.equal(off.parts.filter(([n]) => n === "smithAnvilFlash").length, 0, `${mode} no anvil flash`);
+    assert.equal(off.vapours.length, 0, `${mode} no chimney smoke or steam`);
+    assert.equal(off.crew.length, 0, `${mode} no active smith`);
+    assert.equal(off.auxCrew.length, 0, `${mode} no bellows apprentice`);
+    if (mode === "idle") assert.equal(off.parts.filter(([n]) => n === "smithEmbers").length, 0, "idle coals stay cold");
+  }
 });
