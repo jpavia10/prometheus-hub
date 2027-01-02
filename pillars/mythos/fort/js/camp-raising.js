@@ -464,6 +464,8 @@ const FETCH = [
   [[-.655, -1.30, PI], [[-2.10, .85], [-1.75, .52], [-1.0, .62], [-.58, .45], [-.545, -.30]], [[-.55, -1.90], [.2, -2.14], [1.1, -1.96], [2.0, -1.45], [2.62, -.5], [2.66, 1.6], [2.45, 2.7], [2.05, 2.9]]],
   [[1.70, -.40, PI + .12], [[-2.10, .85], [-1.75, .50], [-1.0, .66], [-.2, .74], [.50, .70], [.80, .46], [1.10, .12], [1.52, -.02]], [[1.90, -.96], [2.42, -.98], [2.66, -.3], [2.66, 1.6], [2.45, 2.7], [2.05, 2.9]]],
 ];
+/* the ground those ways need, tent by tent, and the cart's own way back: nothing may be built on it while it is wanted (camp-life.js) */
+export const STRIKEWAYS = FETCH.map(([stop, there, home]) => [[CARTSTOP, ...there, stop, ...home, [1.89, 2.44]], [[1.89, 2.44], ...HOME, CARTSTOP]]);
 export function strikePlan(plan, k) {
   let all = struck.get(plan); if (!all) struck.set(plan, all = {}); if (all[k]) return all[k];
   const D = new Day(plan.loads, { x: CARTSTOP[0], y: CARTSTOP[1], yaw: CARTSTOP[2] }), t = D.t, [a, b] = CREW[k], q = TENTS[k], P = plan.parts["tent" + k], l = q.l / 2, s = q.side, at = (u, v) => atTent(k, u, v), T1 = Math.max(P.door0[1], P.door1[1]) - .05, T0 = P.raise[0], turnOf = Math.atan2(s, 0) + q.yaw;
