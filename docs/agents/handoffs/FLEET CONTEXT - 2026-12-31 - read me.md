@@ -1,3 +1,7 @@
+## J-DIRECT — selective reuse and dependency discipline (2027-01-01)
+
+Joseph explicitly approves extracting, adapting and building on useful existing code rather than importing entire applications. Optimize for Fort's actual needs; avoid unused capabilities, redundant engines, unnecessary dependencies and bloat. Apply across all systems, not just trees. Prefer small native adapters or offline asset generation, retain required license notices and provenance, measure shipped bytes, memory and frame performance, and remove unused imported components. Do not sacrifice useful quality merely to minimize bytes. This approves the reuse approach, not any untested library integration or visual acceptance.
+
 ## Reuse-first implementation preparation — 2027-01-01
 
 J-DIRECT: reuse existing proven code rather than reinventing systems. Carbon unavailable approximately five days; no dependency on Carbon. Cancel proposed from-scratch tree generator.
