@@ -2,6 +2,20 @@
  "about": "Visual review sets (tools/review/shoot.py via .github/workflows/visual-review.yml). Newest first.",
  "sets": [
   {
+   "label": "duet-fort-camp-leaves-20270102-1015",
+   "repo": "jpavia10/prometheus-hub",
+   "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/53283333045",
+   "before": {
+    "ref": "main",
+    "commit": "707888b69f983dca95040ec52ca04ae526bcbec3"
+   },
+   "after": {
+    "ref": "duet/fort-camp-leaves",
+    "commit": "91151f7865f59ee315eeb73213dd085f14e82db0"
+   },
+   "taken": "2027-01-02T10:20:12Z"
+  },
+  {
    "label": "duet-fort-camp-leaves-20270102-0959",
    "repo": "jpavia10/prometheus-hub",
    "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/53280668763",
