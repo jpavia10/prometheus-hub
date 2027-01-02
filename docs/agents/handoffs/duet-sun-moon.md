@@ -4,9 +4,11 @@ Joseph, 31 Dec 2026: "Sun/moon eclipse switch. One tap day↔night with eclipse 
 
 **Not accepted by Joseph. He has to try it on his Galaxy.**
 
+**Moved on 2 January 2027.** Joseph: "Move the sun and moon thing into the settings ao it doesnt take up so much space". It lies first on the page that opens with a tap on the hour (`skySheet()` in `main.js`), and the map's corner has its room back. On a tap the sky comes up over the open page; while it is dark the page closes, and the small switch goes off into the plate with the hour. Who lets the Moon roll back before the middle is on the page again. The eclipse itself is as it was.
+
 ## What he sees
 
-- Under the hour, in the same brass as everything else, lies a small switch: a Moon on the left, the Sun on the right. By night the Moon covers the Sun and a bright ring stands round it.
+- At the top of "Hour and season" (until 2 January: under the hour on the map), in the same brass as everything else, lies a small switch: a Moon on the left, the Sun on the right. By night the Moon covers the Sun and a bright ring stands round it.
 - A tap: the switch comes up large, the Moon rolls over the Sun, the light goes from white through violet to brown, and the moment the Sun is covered gold sparks fly out in three curved tongues. They turn into a vortex of red, blue and white streaks and come to rest as stars. Then the stars fade, and below lies his town by night.
 - A second tap is the same backwards: a red sliver of Sun, the streaks run back, turn red and brown as it gets light, and fall into the Sun. It is morning.
 - He can also take the Moon with his finger. Everything follows the finger; past the middle it goes on by itself, before that it rolls back.
