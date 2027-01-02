@@ -407,7 +407,9 @@ export function installFortLiveUI({
       }
       return;
     }
+    const prevPhase = lastOpeningPhase;
     const phase = lastOpeningPhase = op.phase;
+    if (prevPhase && prevPhase !== phase) C.keep?.();
     const ps = op.previewSite;
     const picking = phase === "site_selection";
     let title, note, action = "";

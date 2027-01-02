@@ -675,6 +675,15 @@ export class Realm {
     if (!this.free && this.any && this.res.wood < 5 && this.res.stone < 5 && this.res.gold < 10 && (this.rate && this.rate.wood || 0) <= .1) {
       return { id: "urgent_economy", urgent: true, priority: 4, say: "Restore basic material production (lumber camp or quarry)", reason: "Timber, stone, and gold are exhausted.", now: 0, done: false, gift: c(0) };
     }
+    const arrearsNow = (this.deepEconomy && this.deepEconomy.totals && this.deepEconomy.totals.wagesArrears) || 0;
+    if (!this.free && (this.folk || 0) > 0 && !(this.has && (this.has.market || this.has.stall)) && (((this.rate && this.rate.gold) || 0) < -0.05 || arrearsNow > 0)) {
+      return {
+        id: "urgent_market", urgent: true, priority: 4.5,
+        say: "Open a market or stall for gold income",
+        reason: arrearsNow > 0 ? `Wages are in arrears (${arrearsNow}g owed) with no market or stall.` : "Gold is draining with no market or stall bringing in coin.",
+        now: 0, done: false, gift: c(0),
+      };
+    }
     return null;
   }
   blockingNeedFor(g) {
@@ -732,7 +741,7 @@ export class Realm {
     const late = (this.later || []).map((id) => GOALS.find((q) => q.id === id)).find((q) => q && !q.wait(this)), g = late || GOALS[this.next || 0];
     const urg = this.urgentGoal();
     if (urg) {
-      const covered = g && ((urg.id === "urgent_food" && (g.id === "fields" || g.id === "granary")) || (urg.id === "urgent_housing" && g.id === "homes") || (urg.id === "urgent_fuel" && g.id === "wood") || (urg.id === "urgent_defense" && ["barracks", "four", "bows", "knights", "win"].includes(g.id)) || (urg.id === "urgent_economy" && (g.id === "wood" || g.id === "stone")));
+      const covered = g && ((urg.id === "urgent_food" && (g.id === "fields" || g.id === "granary")) || (urg.id === "urgent_housing" && g.id === "homes") || (urg.id === "urgent_fuel" && g.id === "wood") || (urg.id === "urgent_defense" && ["barracks", "four", "bows", "knights", "win"].includes(g.id)) || (urg.id === "urgent_economy" && (g.id === "wood" || g.id === "stone")) || (urg.id === "urgent_market" && g.id === "market"));
       if (!covered) return { ...urg, nextGoal: g ? g.id : null };
     }
     const blocked = this.blockingNeedFor(g);
@@ -747,11 +756,21 @@ export class Realm {
       if (done) return { ...g, now, done };
       const waiting = d.breachedGates > 0;
       const close = !d.enclosed && (gate || now >= g.n);
+      const gapNote = d.gapTiles && d.gapTiles.length ? ` (${d.gapTiles.length} gap${d.gapTiles.length === 1 ? "" : "s"} — tap Next to jump to opening)` : " (connect wall ends into a closed ring)";
       const extra = waiting ? { say: "Gate under repair", n: undefined, mending: true }
-        : close ? { say: `Close the perimeter · ${d.wallCount} walls built`, n: undefined, closeWall: true,
+        : close ? { say: `Close the perimeter · ${d.wallCount} walls built${gapNote}`, n: undefined, closeWall: true,
                     wallTarget: d.gapTiles[0] }
         : {};
       return { ...g, now, done, hint:d.feedback, ...extra };
+    }
+    if (g.id === "fields") {
+      const n = Math.min(g.n, g.count(this.has, this));
+      let laying = 0;
+      for (const w of Object.values(this.works || {})) {
+        if (w && w.tiles && w.b && ["farm", "orchard", "pasture"].includes(w.b.type)) laying += w.tiles.length;
+      }
+      const say = laying > 0 && n < g.n ? `Sow eight fields (${n}/${g.n} built, ${laying} laying)` : g.say;
+      return { ...g, say, now: n, laying, done: n >= g.n };
     }
     const n = g.count ? Math.min(g.n, g.count(this.has, this)) : 0;
     return { ...g, now:n, done:g.count ? n >= g.n : !!g.ok(this.has, this) };

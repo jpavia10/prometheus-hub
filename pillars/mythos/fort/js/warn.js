@@ -22,6 +22,16 @@ const list = (o) => { const L = Object.entries(o).filter(([, n]) => n >= 1).map(
 /* how far somebody still has to walk */ export const left = (m) => { const P = m.path; if (!P || !P.length) return 0; let x = m.x, y = m.y, n = 0; for (let i = m.pi || 0; i < P.length; i++) { n += hyp(P[i][0] - x, P[i][1] - y); x = P[i][0]; y = P[i][1]; } return n; };
 const FOUND = { hawks: "Your hawks have gone up over raiders", hounds: "Your hounds have scented raiders", lantern: "A guest at the Red Lantern talked. Raiders are coming" };
 /* the raid as it stands, or nothing. by: who saw them first. rank: how grave it is beside the other warnings; stage: how far it has got, and one he has put away comes back at the next */
+
+/* Live active raider target so "See it" / "Show me" tracks moving raiders instead of stale spawn points (PR44 #26) */
+export function liveRaiderTarget(R, fallback = null) {
+  const L = (R && Array.isArray(R.men) ? R.men : []).filter((m) => m && m.side === 1 && !m.lair && m.hp > 0 && !m.asks && !m.goes);
+  if (!L.length) return fallback;
+  const C = (R.centre && R.centre()) || [L[0].x, L[0].y];
+  const m = L.slice().sort((a, b) => hyp(a.x - C[0], a.y - C[1]) - hyp(b.x - C[0], b.y - C[1]))[0];
+  return { x: Number.isFinite(m.rx) ? m.rx : m.x, y: Number.isFinite(m.ry) ? m.ry : m.y, m };
+}
+
 export function raidOf(R, by = "") {
   const L = R.men.filter((m) => m.side === 1 && !m.lair && m.hp > 0 && !m.asks && !m.goes), men = R.mine ? R.mine().length : 0;
   if (!L.length) { /* seen, and not here yet */ if (!R.raid || !R.raid.said || R.siege || R.peace) return null; const s = R.raid.at - R.t; return s > 0 && s < 1e4 ? { k: "raid", id: "raid" + (R.raid.n + 1), at: "seen", rank: 75, stage: 0, tone: "bad", icon: "raid", text: `${FOUND[by] || "Your scouts have seen raiders"}, ${off(s + 40)}.`, act: men ? ["Your soldiers", "army"] : null } : null; }
@@ -63,13 +73,46 @@ export function coldOf(R, was = false) {
   const H = R.hearths; if (!H || R.free || !(R.chill > .1) || !(R.folk > 6)) return null; const go = R.has && R.has.lumber ? ["Cut firewood", "camp"] : ["Cut firewood", "wood"], o = { k: "cold", id: "cold", tone: "warn", icon: "cold", act: go }; if (H.cold()) return { ...o, at: "cold", rank: 50, stage: 1, text: "Your people's homes are cold. There is no firewood left." };
   const d = H.burns() - H.income() - H.gather(); if (!(d > .2)) return null; const m = (R.res.firewood || 0) / d; return m < (was ? 28 : 20) ? { ...o, at: "low", rank: m < 6 ? 48 : 28, stage: 0, text: `Firewood runs out in ${mins(m)}, and then the homes go cold.` } : null;
 }
+export function capHaltOf(R) {
+  if (!R || R.free || !R.cap || !R.res) return null;
+  for (const r of ["stone", "wood", "food"]) {
+    const cap = Number(R.cap[r]) || 0;
+    const val = Number(R.res[r]) || 0;
+    if (!(cap > 0) || val < cap * 0.99) continue;
+    const rate = (R.rate && Number(R.rate[r])) || 0;
+    const made = (R.made && Number(R.made[r])) || 0;
+    const netMade = r === "food" ? made - (Number(R.eaten) || 0) : made;
+    if (!(rate > 0.05 || netMade > 0.05)) continue;
+    const build = r === "food" ? ["Build granary", "granary"] : ["Build warehouse", "warehouse"];
+    const label = r === "food" ? "Food" : r === "wood" ? "Wood" : "Stone";
+    return {
+      k: "cap_" + r, id: "cap:" + r, at: "full", tone: "warn", icon: r === "food" ? "food" : "store",
+      rank: 22, stage: 0, act: build,
+      text: `${label} storage is full (${Math.floor(val)}/${Math.floor(cap)}) — production is halted until you expand storage.`,
+    };
+  }
+  return null;
+}
+export function builderBottleneckOf(R) {
+  if (!R || R.free) return null;
+  const queued = R.works ? Object.keys(R.works).length : 0;
+  const crewN = Number(R.crew) || 2;
+  if (crewN <= 2 && queued >= crewN + 2) {
+    return {
+      k: "builders", id: "builders", at: "queue", tone: "warn", icon: "build",
+      rank: 20, stage: 0, act: ["Build workshop", "workshop"],
+      text: `${queued} build sites are queued with only ${crewN} builders — build a Workshop to add builders.`,
+    };
+  }
+  return null;
+}
 
 /* ---------- which of them shows ---------- */
 export class Watch {
   constructor() { this.by = ""; this.off = new Map(); this.done = []; this.was = {}; this.turn = 0; this.key = ""; this.tale = null; }
   /* what the realm says as it happens. Returns true when the strip tells it, so that nobody says it a second time */
   hear(e, now) {
-    if (e.type === "scouts") { this.by = e.by || ""; return true; } if (e.type === "raid") { this.tale = e.word ? { t: e.word, until: now + 9000 } : null; return true; } if (["robbed", "forced", "fire", "hungry"].includes(e.type)) return true;
+    if (e.type === "scouts") { this.by = e.by || ""; return true; } if (e.type === "raid") { this.tale = e.word ? { t: e.word, until: now + 9000 } : null; return false; } if (["robbed", "forced", "fire", "hungry"].includes(e.type)) return true;
     if (e.type === "over") { this.ends({ k: "raid", tone: e.won ? "good" : "warn", icon: e.won ? "done" : "raid", act: ["Report", "report"], text: raidOutcome(e) }); return true; }
     if (e.type === "fireout") { this.ends({ k: "fire", tone: "good", icon: "done", text: `The fire at the ${(TYPES[e.b.type] ? TYPES[e.b.type].label : e.b.type).toLowerCase()} is out. It will be mended in ${e.mins < 2 ? "a minute" : `${say(e.mins)} minutes`}.` }); return true; } return false;
   }
@@ -77,7 +120,7 @@ export class Watch {
   ends(o) { this.done = this.done.filter((d) => d.k !== o.k); this.done.push({ ...o, id: "end:" + o.k, at: "end", rank: 45, stage: 0, act: o.act || null, end: 1, left: 10000 }); }
   /* everything there is, the gravest first, without what he has put away. Something he has put away comes back only when it has become worse */
   list(R, now) {
-    const L = [raidOf(R, this.by), fireOf(R), foodOf(R, this.was.food), coldOf(R, this.was.cold)].filter(Boolean); this.was = Object.fromEntries(L.map((w) => [w.k, true])); if (!L.some((w) => w.k === "raid")) this.tale = null; if (this.tale) { const w = L.find((w) => w.k === "raid"); if (now > this.tale.until || w.at !== "come") this.tale = null; else w.text = this.tale.t; }
+    const L = [raidOf(R, this.by), fireOf(R), foodOf(R, this.was.food), coldOf(R, this.was.cold), capHaltOf(R), builderBottleneckOf(R)].filter(Boolean); this.was = Object.fromEntries(L.map((w) => [w.k, true])); if (!L.some((w) => w.k === "raid")) this.tale = null; if (this.tale) { const w = L.find((w) => w.k === "raid"); if (now > this.tale.until || w.at !== "come") this.tale = null; else w.text = this.tale.t; }
     for (const id of [...this.off.keys()]) if (!L.some((w) => w.id === id)) this.off.delete(id); const dt = Math.min(1000, Math.max(0, now - (this.now || now))); this.now = now; const out = [...L.filter((w) => !(this.off.get(w.id) >= w.stage)), ...this.done.filter((d) => !L.some((w) => w.k === d.k))].sort((a, b) => b.rank - a.rank); const top = out[this.at(out)]; if (top && top.end) { const d = this.done.find((q) => q.k === top.k); d.left -= dt; if (d.left <= 0) { this.done = this.done.filter((q) => q !== d); return out.filter((q) => q !== top); } } return out;
   }
   at(L) { /* a new one, or one that has become worse, comes to the front by itself */ const key = L.length ? L[0].id + L[0].stage : ""; if (key !== this.key) { this.key = key; this.turn = 0; } return L.length ? this.turn % L.length : 0; }
@@ -137,7 +180,7 @@ export function markAt(p, W, H, boxes = [], r = 31) {
 }
 
 /* ====================== on the page ====================== */
-const ICONS = { raid: "M12 3l7 2.500v5.500c0 5-3 8-7 10-4-2-7-5-7-10V5.500zM9 9l6 6M15 9l-6 6", fire: "M12 21c-4 0-6.500-2.600-6.500-6 0-4 3.500-5.500 4-10 3 1.500 4.500 4 4.500 6.500 1-.5 1.500-1.500 1.700-2.700 1.800 1.700 2.800 3.900 2.800 6.200 0 3.400-2.500 6-6.500 6z", food: "M12 21V9M12 9c-3 0-4-2-4-5 3 0 4 2 4 5zm0 0c3 0 4-2 4-5-3 0-4 2-4 5zM12 15c-3 0-4-2-4-5 3 0 4 2 4 5zm0 0c3 0 4-2 4-5-3 0-4 2-4 5z", cold: "M12 3v18M4.200 7.500l15.600 9M19.800 7.500l-15.600 9M9.500 4.500L12 7l2.500-2.500M9.500 19.500L12 17l2.500 2.500", done: "M12 3l7 2.500v5.500c0 5-3 8-7 10-4-2-7-5-7-10V5.500zM8.500 11.500l2.500 2.500 4.500-5" }, svg = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const ICONS = { raid: "M12 3l7 2.500v5.500c0 5-3 8-7 10-4-2-7-5-7-10V5.500zM9 9l6 6M15 9l-6 6", fire: "M12 21c-4 0-6.500-2.600-6.500-6 0-4 3.500-5.500 4-10 3 1.500 4.500 4 4.500 6.500 1-.5 1.500-1.500 1.700-2.700 1.800 1.700 2.800 3.900 2.800 6.200 0 3.400-2.500 6-6.500 6z", food: "M12 21V9M12 9c-3 0-4-2-4-5 3 0 4 2 4 5zm0 0c3 0 4-2 4-5-3 0-4 2-4 5zM12 15c-3 0-4-2-4-5 3 0 4 2 4 5zm0 0c3 0 4-2 4-5-3 0-4 2-4 5z", cold: "M12 3v18M4.200 7.500l15.600 9M19.800 7.500l-15.600 9M9.500 4.500L12 7l2.500-2.500M9.500 19.500L12 17l2.500 2.500", done: "M12 3l7 2.500v5.500c0 5-3 8-7 10-4-2-7-5-7-10V5.500zM8.500 11.500l2.500 2.500 4.500-5", store: "M4 10l8-5 8 5v9H4v-9zm4 9v-5h8v5", build: "M14.5 5.5l4 4-9 9-4-4 9-9zM7 7l3 3" }, svg = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 /* the topmost page that is open over the town, if one is. Whatever isn't in it can't be seen or tapped */
 const over = () => { const L = document.querySelectorAll("dialog[open]"); return L[L.length - 1] || null; };
 export class Voice {
@@ -259,7 +302,7 @@ export class Strip {
     this.box = el("section", { id: "warn", "aria-label": "Warning", hidden: true }, this.sign, this.text, el("div", { class: "do" }, this.go, this.more, this.x)); $("#stores").after(this.box);
     /* what the realm says is heard here first. What the strip tells isn't said again, and everything else is news */ const V = this.voice, hear = C.heard; C.heard = (e) => { const told = !this.quiet && this.W.hear(e, performance.now()); V.tell(e.type, () => hear.call(C, e), told); if (told) this.frame(true); }; for (const [q, m] of [[C, "tribute"], [C, "welcome"], [C.folk, "news"], [C.bazaar, "tell"]]) if (q && q[m]) { const f = q[m]; q[m] = (...a) => V.tell(m, () => f.apply(q, a)); }
   }
-  act() { const w = this.shown; if (!w || !w.act) return; if (this.leave) this.leave(); const d = over(); if (d) d.close(); const f = this.does[w.act[1]]; if (f) f(w); this.frame(true); }
+  act() { const w = this.shown; if (!w || !w.act) return; if (this.leave) this.leave(); const d = over(); if (d) d.close(); const f = this.does[w.act[1]]; if (f) f(w); else if (this.C && typeof this.C.next === 'function') this.C.next({ id: w.act[1] }); this.frame(true); }
   /* four times a second is enough */
   frame(now) {
     const t = performance.now(); if (!now && t - (this.t || 0) < 240) return; this.t = t; if (this.live) this.live(); if (this.quiet) { this.voice.tick(); this.voice.perch(); return; } const { show: w, more } = this.W.look(this.C.R, t), b = this.box, d = over(), body = document.body;

@@ -1,3 +1,9 @@
+## 2027-01-02 — Sebastian · fort244 Neon PR43-46 negatives sprint integrated
+
+Joseph approved processing Neon PR43-46 (entire 38-item scope). Four Drive patches SHA-256 matched handoff (PR43 64ffd146, PR44 b1a2da3d, PR45 eafcedcc, PR46 a8684f78), applied sequentially PR43->44->45->46 on fort243 main, zero conflicts. Tests: fort-pr40..46 suites 34/34 pass; winter+peace 41 pass/3 fail, identical 3 on clean main (pre-existing). Locked constants untouched (food cap 700, hand caps, RECIPE 34, EARLY_SPRING 0.18); provisional economy.early_stall_gold_per_min=0.75 and economy.quarry_stone_per_tile_min=2.4 flagged NOT Joseph-approved. Stamp/cache fort244.
+
+- Recount 38: DONE 26 (1,2,6,7,10,11,12,13,15,17-32,38), PART 9 (3 SW/4G timing, 4 black terrain, 5 portrait void, 8 tent clipping, 9 cart overlap, 33 phone UI, 34 bands/night, 35 founding/load pacing, 36 film/timber) pending live 412x915/Galaxy screenshot proofs — Neon sent none (sandbox localhost blocked), Sebastian capturing. BLOCKED 3: 14 wages vs stall + 16 quarry rate (Joseph balance), 37 terrain/scale (Astra #476). Duet blockers: animated unloading overlap, founding pacing, timber framing. Not owner-accepted; Joseph Galaxy close/reopen owed.
+
 ## 2027-01-02 — Sebastian · fort242 early-spring start (J-DIRECT)
 
 Joseph: "The game should always start early spring." New towns anchor their year at early spring on founding (Hearths.springAt, saved with the town); summer about 1.7 days later, first winter about 5.2 days after founding. Existing towns carry no anchor and keep the old shared season clock, so no standing town's season jumps; fixed-season and real-season choices still override after start. Joseph Galaxy acceptance owed, not owner-accepted.

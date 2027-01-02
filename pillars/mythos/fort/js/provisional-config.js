@@ -285,6 +285,20 @@ const REGISTRY = Object.freeze({
     status: PROVISIONAL_STATUS,
     awaitsDecision: "Joseph approval on provisional household tax rate after playable economy slice",
   },
+  "economy.early_stall_gold_per_min": {
+    value: 0.75,
+    unit: "gold_per_min_per_stall",
+    section: "Section 9",
+    status: PROVISIONAL_STATUS,
+    awaitsDecision: "Joseph balance ruling (#14): early market stall gold income vs worker wage_per_cycle (4g)",
+  },
+  "economy.quarry_stone_per_tile_min": {
+    value: 2.4,
+    unit: "stone_per_min_per_quarry_tile",
+    section: "Section 9",
+    status: PROVISIONAL_STATUS,
+    awaitsDecision: "Joseph balance ruling (#16): 4x4 quarry stone rate (+153 to +340/min with FINE=4) vs early stone demand",
+  },
   "influence.envoy_cost_gold": {
     value: 15,
     unit: "gold_per_envoy",

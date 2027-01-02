@@ -421,11 +421,37 @@ export class DeepEconomyLedger {
     const paymasterStops = [];
     const unpaidWorkers = [];
 
-    for (const w of this.workers.values()) {
+    /* fort242+ PR45 (#13): when treasuryGold < totalOwed, distribute pro-rata across all
+       workers instead of letting worker 0 drain 100% and starving the rest. Strict conservation. */
+    const payroll = [...this.workers.values()].map((w) => {
       const prevArrears = Math.max(0, Number(w.arrears) || 0);
-      const owed = w.wagePerCycle + prevArrears;
+      return { w, prevArrears, owed: w.wagePerCycle + prevArrears };
+    });
+    const totalOwed = payroll.reduce((sum, item) => sum + item.owed, 0);
+    const partialPool = this.treasuryGold < totalOwed ? Math.max(0, Math.floor(this.treasuryGold)) : null;
+    const shares = new Map();
+    if (partialPool !== null && totalOwed > 0 && partialPool > 0) {
+      let distributed = 0;
+      for (const item of payroll) {
+        const share = Math.min(item.owed, Math.floor((partialPool * item.owed) / totalOwed));
+        shares.set(item.w.id, share);
+        distributed += share;
+      }
+      let rem = partialPool - distributed;
+      for (const item of payroll) {
+        if (rem <= 0) break;
+        const cur = shares.get(item.w.id) || 0;
+        if (cur < item.owed) {
+          shares.set(item.w.id, cur + 1);
+          rem--;
+        }
+      }
+    }
+
+    for (const { w, prevArrears, owed } of payroll) {
       const household = this.households.get(w.householdId);
-      if (this.treasuryGold >= owed) {
+      const payAmt = partialPool === null ? owed : (shares.get(w.id) || 0);
+      if (payAmt >= owed) {
         this.treasuryGold -= owed;
         if (household) household.gold += owed;
         w.arrears = 0;
@@ -438,11 +464,16 @@ export class DeepEconomyLedger {
         });
         ledgerTransfer(this.originLedger, "gold", owed, LOC.treasury, LOC.household(w.householdId), "paymaster", currentDay);
       } else {
-        const partial = this.treasuryGold;
+        const partial = Math.min(this.treasuryGold, payAmt);
         if (partial > 0) {
-          this.treasuryGold = 0;
+          this.treasuryGold -= partial;
           if (household) household.gold += partial;
           cyclePaid += partial;
+          paymasterStops.push({
+            workerId: w.id,
+            route: ["treasury", w.workplaceId, w.householdId],
+            paid: partial,
+          });
           ledgerTransfer(this.originLedger, "gold", partial, LOC.treasury, LOC.household(w.householdId), "paymaster", currentDay);
         }
         const shortfall = owed - partial;

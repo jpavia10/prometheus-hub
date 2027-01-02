@@ -459,13 +459,13 @@ export class OpeningFoundingController {
     if (type === "sawmill" && (existingHas.lumber || 0) < 1) {
       return {
         allowed: false,
-        reason: "Decide and place the Lumber Camp before placing the Sawmill.",
+        reason: "Finish building the Lumber Camp before placing the Sawmill.",
       };
     }
     if (type === "house" && ((existingHas.lumber || 0) < 1 || (existingHas.sawmill || 0) < 1)) {
       return {
         allowed: false,
-        reason: "Place the Lumber Camp and Sawmill before building the three starting houses.",
+        reason: "Finish building the Lumber Camp and Sawmill before building the three starting houses.",
       };
     }
     return { allowed: true };

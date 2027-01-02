@@ -25,7 +25,7 @@ const LOOK = `
 #door button.low{min-height:48px;background:#1d130b99;font-size:15.5px}#door button:focus-visible{outline:3px solid #fff3cf;outline-offset:2px}#door button:active{transform:translateY(1px)}#door button:disabled{opacity:.55}
 #door:focus{outline:none}#door p{margin:2px 4px 4px;color:#e6d3ab;font-size:14px;line-height:1.4;text-align:center}#boot.door a{margin-top:8px;min-height:44px;color:#d9c49a}
 @media(orientation:landscape) and (max-height:520px){#boot.door>div{align-items:flex-end;padding-right:max(40px,env(safe-area-inset-right,0px));background:linear-gradient(90deg,#0d080500 34%,#0d0805e0 72%)}#boot.door i{display:none}#boot.door b{font-size:44px}#door{margin-top:10px;gap:8px}#door button{min-height:50px}}
-@media(prefers-reduced-motion:no-preference){#boot.door #door{animation:door .45s ease-out both}@keyframes door{from{opacity:0;transform:translateY(10px)}}}`;
+@media(prefers-reduced-motion:no-preference){#boot.door #door{animation:door .28s ease-out both}@keyframes door{from{opacity:1;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}}`;
 
 /* o: { el, boot: the loading screen, here: what is saved, vault, film(): gives an Overture that is loading or null, settings(): opens his settings, anew(): asks about a new town and clears the land (it opens the page again), back(o): brings one back that he set aside,
    fresh: he has just cleared the land and the page has opened again for the new town, begin(how): the game goes on from here }. Gives how he came in: "load", "new", and how the film ended */
