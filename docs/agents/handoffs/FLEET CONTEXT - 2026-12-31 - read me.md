@@ -1,3 +1,7 @@
+## LATEST — fort240 (2027-01-01): Neon PR40-42 merged, recursive loop continues
+
+Joseph authorized recursive play->log->fix->deploy->restart loop without permission, constant updates. fort233-239 loop fixes landed earlier tonight; fort240 merges Neon PR40 (garrisonCounts single source, spare-wagon choice persisted), PR41 (quarry filled 4x4, camp clearance zero overlaps), PR42 (black-terrain non-MSAA soil RT, economy legibility/payday ledger). Patch SHAs verified, tests rerun, stamp fort240. Not owner-accepted; Joseph Galaxy decides (black terrain Adreno check owed). Astra PR #476 rebase onto fort240, terrain not approved. Detail in ledger fort240 entry.
+
 ## LATEST — fort232 (2027-01-01): Neon PR36-38 merged, portrait catalog complete 2,500/2,500
 
 Batch013 final npc_0481-0500 merged (100 portraits, catalog ends npc_0500 unless Joseph extends); rendered pool extended to 500 with meta; PR38 round-2 truth (urgent_defense priority, raid.said reset, carrier visibility, veil thresholds provisional). Tests 31/31. Not owner-accepted; Joseph Galaxy decides. Astra PR #476 rebase onto fort232, terrain not approved. Neon next engineering/3D framework, no more portrait batches. Detail in ledger fort232 entry.

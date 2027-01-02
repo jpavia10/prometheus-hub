@@ -1,10 +1,12 @@
 /* How they come in (Joseph, 31 Dec 2026: "the caravans literally raced in"; "the animation of walking in needs to be way better"). He has chosen the clearing, and now nine people walk to it out of the woods, beside three wagons,
    in one move that never breaks off: along the ruts of the old lane, out into the grass, round to where each wagon is to stand. Everybody has a place in the line (MARCH, camp-raising.js), a stride of his own, and wanders a little in it.
    All of it follows from the clearing and the clock, like the minute that comes after it. Nothing is simulated, so nothing can be out of step: wheels, hooves and feet turn by the ground they have covered. */
-import { PARK, MARCH, LEADER, atWagon } from "./camp-raising.js";
+import { PARK, MARCH, LEADER, CARTEND, HITCH, atWagon } from "./camp-raising.js";
 const hyp = Math.hypot, PI = Math.PI, clamp = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v), soft = (v) => ((v = clamp(v)), v * v * (3 - 2 * v));
-/* how far behind the first wagon the others are, the seconds it takes to get going and to come to rest */
-const GAP = 2.15, SPEEDUP = 1.1, STOP = 2;
+/* how far behind the first wagon the others are, so that no horse walks into what goes before it; where on the track the first one is when they are first seen; the seconds it takes to get going and to come to rest */
+const BEHIND = [0, 3.55, 6.45], CART = 1.62, AHEAD = 6.3, SPEEDUP = 1.1, STOP = 2;
+/* everything that comes to a stand here: the three wagons, he who goes ahead, and the handcart */
+const ENDS = [...PARK, { x: LEADER[0], y: LEADER[1], yaw: .9 }, { ...CARTEND, len: .25 }];
 
 /* ---------- the track ---------- */
 /* It is looked for on the land itself: from the clearing outward, over dry and even ground where nothing is built, between the trees as far from their trunks as can be, until it is long enough for three wagons and the walk. No place on
@@ -20,10 +22,10 @@ function look(world, camp, TRUNK, OUT) {
   /* how far the nearest trunk is */
   const wood = new Map(), key = (x, y) => Math.floor(x) + "," + Math.floor(y); for (const q of world?.trees?.(camp[0], camp[1], FAR * 1.42) || []) { if (q.k === "shrub") continue; const k = key(q.x, q.y); wood.has(k) ? wood.get(k).push(q) : wood.set(k, [q]); }
   const room = (x, y) => { let d = 9; const X = Math.floor(x), Y = Math.floor(y); for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) for (const q of wood.get((X + i) + "," + (Y + j)) || []) d = Math.min(d, hyp(q.x - x, q.y - y)); return d; };
-  const free = (P, d = TRUNK) => P.every(([x, y]) => !shut(x, y) && room(x, y) > d), cost = new Float32Array(w * w); for (let k = 0; k < w * w; k++) { const [x, y] = at(k), u = x - camp[0], v = y - camp[1]; /* the ground of the camp itself is not driven over */ if (Math.abs(u) < 2.5 && v > -2.6 && v < 3.6) { cost[k] = 1e9; continue; } const d = shut(x, y) ? 0 : room(x, y); cost[k] = d < TRUNK ? 1e9 : 1 + 3.2 * Math.max(0, 1 - d / AIRY); }
+  const free = (P, d = TRUNK) => P.every(([x, y]) => !shut(x, y) && room(x, y) > d), cost = new Float32Array(w * w); for (let k = 0; k < w * w; k++) { const [x, y] = at(k), u = x - camp[0], v = y - camp[1]; /* the ground of the camp itself is not driven over */ if (Math.abs(u) < 2.5 && v > -2.6 && v < 4) { cost[k] = 1e9; continue; } const d = shut(x, y) ? 0 : room(x, y); cost[k] = d < TRUNK ? 1e9 : 1 + 3.2 * Math.max(0, 1 - d / AIRY); }
   const lane = world?.entryPoint, near = lane && hyp(lane[0] - camp[0], lane[1] - camp[1]) < FAR - 2;
   let second = null; for (const [gu, gv, yaw] of GATES) {
-    const gate = [camp[0] + gu, camp[1] + gv, yaw], fan = [...PARK.map((p) => [p.x, p.y, p.yaw]), [...LEADER, .9]].map(([x, y, a]) => curve(gate, [camp[0] + x, camp[1] + y, a])); if (!fan.every((P) => free(P))) continue;
+    const gate = [camp[0] + gu, camp[1] + gv, yaw], fan = ENDS.map((q) => into(gate, q, camp)); if (!fan.every((P) => free(P))) continue;
     /* outward from there, always the cheapest first */
     const D = new Float32Array(w * w).fill(1e9), L = new Float32Array(w * w), from = new Int32Array(w * w).fill(-1), heap = [], k0 = Math.round(gu / CELL) + n + (Math.round(gv / CELL) + n) * w; const push = (k, d) => { let i = heap.length; heap.push([d, k]); while (i) { const p = (i - 1) >> 1; if (heap[p][0] <= heap[i][0]) break; [heap[p], heap[i]] = [heap[i], heap[p]]; i = p; } }, pop = () => { const o = heap[0], e = heap.pop(); if (heap.length) { heap[0] = e; let i = 0; for (;;) { let c = 2 * i + 1; if (c >= heap.length) break; if (c + 1 < heap.length && heap[c + 1][0] < heap[c][0]) c++; if (heap[i][0] <= heap[c][0]) break; [heap[c], heap[i]] = [heap[i], heap[c]]; i = c; } } return o; };
     D[k0] = 0; push(k0, 0); let best = -1, bs = 1e9; while (heap.length) {
@@ -35,18 +37,20 @@ function look(world, camp, TRUNK, OUT) {
     }
     if (best < 0 || bs > 1e5) continue; let P = []; for (let k = best; k >= 0; k = from[k]) P.push(at(k)); P[P.length - 1] = [gate[0], gate[1]];
     /* the steps of the lattice are pulled straight where there is room, and the corners rounded off as a wagon takes them */
-    const line = (a, b) => { const m = Math.ceil(hyp(b[0] - a[0], b[1] - a[1]) / .2), o = []; for (let i = 0; i <= m; i++) o.push([a[0] + (b[0] - a[0]) * i / m, a[1] + (b[1] - a[1]) * i / m]); return o; }, airy = (a, b) => line(a, b).every(([x, y], i, A) => { const e = i * .2, f = (A.length - 1 - i) * .2, u = x - camp[0], v = y - camp[1]; return !shut(x, y) && room(x, y) > (e < .6 || f < .6 ? .30 : .52) && !(Math.abs(u) < 2.5 && v > -2.6 && v < 3.6); });
+    const line = (a, b) => { const m = Math.ceil(hyp(b[0] - a[0], b[1] - a[1]) / .2), o = []; for (let i = 0; i <= m; i++) o.push([a[0] + (b[0] - a[0]) * i / m, a[1] + (b[1] - a[1]) * i / m]); return o; }, airy = (a, b) => line(a, b).every(([x, y], i, A) => { const e = i * .2, f = (A.length - 1 - i) * .2, u = x - camp[0], v = y - camp[1]; return !shut(x, y) && room(x, y) > (e < .6 || f < .6 ? .30 : .52) && !(Math.abs(u) < 2.5 && v > -2.6 && v < 4); });
     const Q = [P[0]]; for (let i = 0; i < P.length - 1;) { let j = i + 1; for (let e = Math.min(P.length - 1, i + 12); e > i + 1; e--) if (airy(P[i], P[e])) { j = e; break; } Q.push(P[j]); i = j; }
     const e = Q[Q.length - 1], back = [e[0] - Math.sin(yaw) * .9, e[1] - Math.cos(yaw) * .9]; if (free([back], .30) && Q.length > 2 && hyp(Q[Q.length - 2][0] - e[0], Q[Q.length - 2][1] - e[1]) > 1.3) Q.splice(Q.length - 1, 0, back);
     let R = Q.flatMap((q, i) => (i ? line(Q[i - 1], q).slice(1) : [q])); for (let k = 0; k < 40; k++) R = R.map((q, i) => { if (!i || i === R.length - 1) return q; const o = [(R[i - 1][0] + 2 * q[0] + R[i + 1][0]) / 4, (R[i - 1][1] + 2 * q[1] + R[i + 1][1]) / 4]; return free([o], Math.min(.34, room(...q) - .002)) ? o : q; });
-    R = R.filter((_, i) => i % 2 === 0 || i === R.length - 1).map((q) => q.map((v) => +v.toFixed(3))); const o = { gate: gate.map((v) => +v.toFixed(3)), P: R, /* and how far the next trunk is, so that nobody walks into one */ room: R.map(([x, y]) => +Math.min(1, room(x, y)).toFixed(2)) }, ways = PARK.map((p) => lay(o, [camp[0] + p.x, camp[1] + p.y, p.yaw]).P); if (ways.every((P) => free(P, .22))) return o; if (ways.every((P) => free(P, .15))) second ||= o;
+    R = R.filter((_, i) => i % 2 === 0 || i === R.length - 1).map((q) => q.map((v) => +v.toFixed(3))); const o = { gate: gate.map((v) => +v.toFixed(3)), P: R, /* and how far the next trunk is, so that nobody walks into one */ room: R.map(([x, y]) => +Math.min(1, room(x, y)).toFixed(2)) }, ways = PARK.map((p) => lay(o, p, camp).P); if (ways.every((P) => free(P, .22))) return o; if (ways.every((P) => free(P, .15))) second ||= o;
   }
   return second;
 }
 /* from one place and direction to another, as corners */
-function curve(a, b) { const L = hyp(b[0] - a[0], b[1] - a[1]), h = L * .36, c = [a[0] + Math.sin(a[2]) * h, a[1] + Math.cos(a[2]) * h], d = [b[0] - Math.sin(b[2]) * h, b[1] - Math.cos(b[2]) * h], n = Math.max(8, Math.ceil(L * 5)), P = []; for (let i = 0; i <= n; i++) { const t = i / n, q = 1 - t; P.push([0, 1].map((j) => q * q * q * a[j] + 3 * q * q * t * c[j] + 3 * q * t * t * d[j] + t * t * t * b[j])); } return P; }
-/* the track, and from its end the curve to where this one is to stand */
-function lay(track, end) { let P = [...track.P, ...curve(track.gate, end).slice(1)]; /* the joint is rounded too */ for (let k = 0; k < 6; k++) P = P.map((q, i) => (i > track.P.length - 6 && i < track.P.length + 4 && i < P.length - 1 && i > 0 ? [(P[i - 1][0] + 2 * q[0] + P[i + 1][0]) / 4, (P[i - 1][1] + 2 * q[1] + P[i + 1][1]) / 4] : q)); const D = [0]; for (let i = 1; i < P.length; i++) D.push(D[i - 1] + hyp(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])); return { P, D, L: D[D.length - 1], trunk: D[track.P.length - 1], room: track.room || [] }; }
+function curve(a, b, bow = .36) { const L = hyp(b[0] - a[0], b[1] - a[1]), h = L * bow, c = [a[0] + Math.sin(a[2]) * h, a[1] + Math.cos(a[2]) * h], d = [b[0] - Math.sin(b[2]) * h, b[1] - Math.cos(b[2]) * h], n = Math.max(8, Math.ceil(L * 5)), P = []; for (let i = 0; i <= n; i++) { const t = i / n, q = 1 - t; P.push([0, 1].map((j) => q * q * q * a[j] + 3 * q * q * t * c[j] + 3 * q * t * t * d[j] + t * t * t * b[j])); } return P; }
+/* from the gate to where it is to stand, round the corner it takes on the way if it has one */
+function into(gate, q, camp) { const on = ([x, y, a]) => [camp[0] + x, camp[1] + y, a], end = on([q.x, q.y, q.yaw]); return q.via ? [...curve(gate, on(q.via)), ...curve(on(q.via), end, .50).slice(1)] : curve(gate, end); }
+/* the track, and from its end that curve */
+function lay(track, q, camp) { let P = [...track.P, ...into(track.gate, q, camp).slice(1)]; /* the joint is rounded too */ for (let k = 0; k < 6; k++) P = P.map((q, i) => (i > track.P.length - 6 && i < track.P.length + 4 && i < P.length - 1 && i > 0 ? [(P[i - 1][0] + 2 * q[0] + P[i + 1][0]) / 4, (P[i - 1][1] + 2 * q[1] + P[i + 1][1]) / 4] : q)); const D = [0]; for (let i = 1; i < P.length; i++) D.push(D[i - 1] + hyp(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])); return { P, D, L: D[D.length - 1], trunk: D[track.P.length - 1], room: track.room || [] }; }
 /* where that is after s tiles; before its beginning and after its end it goes straight on */
 export function onWay(w, s) {
   const { P, D, L } = w; let i; if (s <= 0) i = 1; else if (s >= L) i = P.length - 1; else { let a = 1, b = P.length - 1; while (a < b) { const m = (a + b) >> 1; if (D[m] < s) a = m + 1; else b = m; } i = a; }
@@ -57,10 +61,10 @@ const aside = (w, s, u) => { let lo = 1, hi = w.room.length - 1, m = 1; if (hi <
 const course = (w, s, r = .16) => { const a = onWay(w, s - r), b = onWay(w, s + r); return Math.atan2(b[0] - a[0], b[1] - a[1]); };
 /* everything about one walk. track: findTrack; camp: the middle of the camp */
 export function trek(track, camp, { speed = .85 } = {}) {
-  const W = [...PARK.map((p) => [p.x, p.y, p.yaw]), [...LEADER, .9]].map(([x, y, a]) => lay(track, [camp[0] + x, camp[1] + y, a]));
-  /* all set off at once and in their order, the last with its tail just on the track; the first keeps the pace, and the others close up on the way */
-  const off = Math.min(2 * GAP + .5, W[0].trunk * .55), s0 = [0, 1, 2].map((i) => off - i * Math.min(GAP, off / 2.1)); s0.push(off + MARCH[8].v);
-  const R = W.map((w, i) => w.L - s0[i]), flat = (i, v) => R[i] / v + SPEEDUP / 2 + STOP / 2, T0 = flat(0, speed), LAG = 1.5, T = [T0, T0 + .5, T0 + 1.3, flat(3, speed)], lag = [0, 0, LAG, 0], V = R.map((r, i) => r / (T[i] - lag[i] - SPEEDUP / 2 - STOP / 2));
+  const W = ENDS.map((q) => lay(track, q, camp));
+  /* all set off at once and in their order, the last a little way down the track; the first keeps the pace, and each of the others comes to rest when it has room */
+  const s0 = [...BEHIND.map((d) => AHEAD - d), AHEAD + MARCH[8].v, AHEAD - CART];
+  const R = W.map((w, i) => w.L - s0[i]), flat = (i, v) => R[i] / v + SPEEDUP / 2 + STOP / 2, T0 = flat(0, speed), LAG = 1.5, T = [T0, T0 + .5, T0 + 1.6, flat(3, speed), T0 + .45], lag = [0, 0, LAG, 0, 0], V = R.map((r, i) => r / (T[i] - lag[i] - SPEEDUP / 2 - STOP / 2));
   /* the soft spot, a good way before the camp: the last and heaviest wagon all but sticks in it */
   const mire = { t0: T[2] * .50, t1: T[2] * .50 + 3.1 };
   const gone = (i, t) => { const v = V[i], q = T[i] - lag[i]; t = clamp(t, 0, T[i]); if (i === 2) t -= LAG * soft((t - mire.t0) / (mire.t1 - mire.t0)); return t < SPEEDUP ? v * t * t / (2 * SPEEDUP) : t > q - STOP ? R[i] - v * (q - t) * (q - t) / (2 * STOP) : v * (t - SPEEDUP / 2); };
@@ -68,8 +72,8 @@ export function trek(track, camp, { speed = .85 } = {}) {
 }
 /* a wagon at a moment: its middle, which way it stands, how far it has come (for its wheels), and its two horses, who are round the bend before it is */
 export function wagonAt(K, i, t) {
-  const s = K.at(i, t), w = K.W[i], n = PARK[i].len * .62, a = onWay(w, s - n), b = onWay(w, s + n), stand = t >= K.T[i], v = PARK[i].len + .36;
-  const end = soft((s - (w.L - 1.1)) / 1.1), yaw = near(Math.atan2(b[0] - a[0], b[1] - a[1]), PARK[i].yaw, end), x = (a[0] + b[0]) / 2, y = (a[1] + b[1]) / 2, c = onWay(w, s + v), hy = near(course(w, s + v), PARK[i].yaw, end);
+  const Q = ENDS[i], s = K.at(i, t), w = K.W[i], n = Q.len * .62, a = onWay(w, s - n), b = onWay(w, s + n), stand = t >= K.T[i], v = Q.len + HITCH.v;
+  const end = soft((s - (w.L - 1.1)) / 1.1), yaw = near(Math.atan2(b[0] - a[0], b[1] - a[1]), Q.yaw, end), x = (a[0] + b[0]) / 2, y = (a[1] + b[1]) / 2, c = onWay(w, s + v), hy = near(course(w, s + v), Q.yaw, end);
   return { x, y, yaw, s, moving: !stand, horse: [x + (c[0] - x) * (1 - end) + Math.sin(yaw) * v * end, y + (c[1] - y) * (1 - end) + Math.cos(yaw) * v * end, hy] };
 }
 const near = (a, b, k) => { let d = (b - a) % (2 * PI); if (d > PI) d -= 2 * PI; if (d < -PI) d += 2 * PI; return a + d * k; };
@@ -77,6 +81,8 @@ const near = (a, b, k) => { let d = (b - a) % (2 * PI); if (d > PI) d -= 2 * PI;
 export function walkerAt(K, i, t) {
   const m = MARCH[i], w = m.way ? 3 : m.w, T = K.T[w], left = T - t, env = clamp(left / 2.5), W = K.W[w], h = i * 2.17 + .6;
   if (m.ride) { const q = wagonAt(K, w, t); return { x: q.x + Math.sin(q.yaw) * m.v, y: q.y + Math.cos(q.yaw) * m.v, yaw: q.yaw, act: 10, ph: t * 2, h: m.ride }; }
+  /* the two who push the handcart have it by the handles */
+  if (m.cart) { const q = wagonAt(K, 4, t), c = Math.cos(q.yaw), n = Math.sin(q.yaw); return { x: q.x + c * m.u + n * m.v, y: q.y - n * m.u + c * m.v, yaw: q.yaw, act: left <= 0 ? 0 : 19, ph: t * 2, walked: left <= 0 ? undefined : K.gone(4, t), h: 0, step: m.step }; }
   if (m.way && left <= 0) return { x: W.P[W.P.length - 1][0], y: W.P[W.P.length - 1][1], yaw: near(.9, -2.2, soft(-left / .7)), act: left < -.9 ? 11 : 0, ph: t * 2.1, h: 0 };
   const stuck = w === 2 ? soft((t - K.mire.t0 + .2) / .7) * (1 - soft((t - K.mire.t1) / .8)) : 0, dv = (.055 * Math.sin(.53 * t + h) + .03 * Math.sin(1.1 * t + 2 * h)) * env * (1 - stuck) + (m.push ? .07 * stuck : 0), du = (.035 * Math.sin(.41 * t + 1.7 * h)) * env * (1 - stuck);
   const s = K.at(w, t) + (m.way ? 0 : m.v) + dv, u = m.way ? 0 : aside(W, s, m.u) + du, yaw0 = near(course(W, s, .45), m.way ? .9 : PARK[w].yaw, m.way ? 0 : soft((s - m.v - dv - (W.L - 1.1)) / 1.1)), [x, y] = place(K, w, m, s, u, dv, t, yaw0);

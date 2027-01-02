@@ -3,7 +3,7 @@
    Pictures, fonts, sounds and models (2026-11-25, c9, the phone pass): from their own cache at once, refreshed behind for next time.
    That cache outlives builds (its name does not start "prometheus-hub-"), so a new build no longer re-downloads every painting, and on a
    phone a page no longer waits on the network for its font and its painting (the late font was reflowing the text). */
-var CACHE = "prometheus-hub-deck-d194-atlas3-camera1-parallax1-worlds1-finder1-market1-r5fix1-boot-resource1-sharedworld1-swguard1-r9finder1-aether1-return-clock1-living5-v42a-table33-motion1-workspaces1-sky1-vaultstock1-full8k1-journeys1-kinload1-archive1-calliope1-desk1-iris1-academia1-archimedes1-elysium1-dionysia1-orpheus1-aesthetica1-daedalus1-ambrosia1-demeter1-artemis1-chronicle1-roomback1-savedata1-tasks1-privacyhonesty1-splash2-lag1-lights2-ptx1-athenaeum2-sky1-ptxroom1-astra4live1-astra4public2-sharpdoor1-film2-roomlights1-tiles1-roomentry1-flightguard1-fort181-places9-highwater3-arguscatalog1-argustitan1-entrance1-fort232-hubload1-astrasplash1-fort233-fort234-fort235-fort236-fort237-fort238-fort239";
+var CACHE = "prometheus-hub-deck-d194-atlas3-camera1-parallax1-worlds1-finder1-market1-r5fix1-boot-resource1-sharedworld1-swguard1-r9finder1-aether1-return-clock1-living5-v42a-table33-motion1-workspaces1-sky1-vaultstock1-full8k1-journeys1-kinload1-archive1-calliope1-desk1-iris1-academia1-archimedes1-elysium1-dionysia1-orpheus1-aesthetica1-daedalus1-ambrosia1-demeter1-artemis1-chronicle1-roomback1-savedata1-tasks1-privacyhonesty1-splash2-lag1-lights2-ptx1-athenaeum2-sky1-ptxroom1-astra4live1-astra4public2-sharpdoor1-film2-roomlights1-tiles1-roomentry1-flightguard1-fort181-places9-highwater3-arguscatalog1-argustitan1-entrance1-fort232-hubload1-astrasplash1-fort233-fort234-fort235-fort236-fort237-fort238-fort239-fort240-fort241-load1-fort242";
 var MEDIA = "prometheus-media-v1", MEDIA_RE = /\.(webp|png|jpe?g|gif|svg|woff2?|webm|m4a|mp3|glb)$/i;
 /* D5 precache safety. CRITICAL is the smallest shell that can boot the city
    and the classic deck offline; every entry is also in SHELL below and the
@@ -280,6 +280,8 @@ var SHELL = [
   "./pillars/mythos/fort/js/log-haul-physics.js", "./pillars/mythos/fort/js/opening-founding-ui.js", "./pillars/mythos/fort/js/origin-ledger.js",
   "./pillars/mythos/fort/js/assignment-contract.js", "./pillars/mythos/fort/js/opening-founding.js", "./pillars/mythos/fort/js/opening-arrival-gl.js",
   "./pillars/mythos/fort/js/provisional-config.js", "./pillars/mythos/fort/js/routes.js", "./pillars/mythos/fort/js/traffic.js",
+  "./pillars/mythos/fort/js/garrison-counts.js",
+  "./pillars/mythos/fort/data/npc-batch-001-manifest.json",
   "./pillars/mythos/fort/js/army.js", "./pillars/mythos/fort/js/crowd.js", "./pillars/mythos/fort/js/camp.js",
   "./pillars/mythos/fort/js/carry.js", "./pillars/mythos/fort/js/cloud.js", "./pillars/mythos/fort/js/plan.js",
   "./pillars/mythos/fort/js/homes.js", "./pillars/mythos/fort/js/sizing.js", "./pillars/mythos/fort/js/site.js",
@@ -298,7 +300,7 @@ var SHELL = [
   "./pillars/mythos/fort/js/grades.js", "./pillars/mythos/fort/js/ward.js", "./pillars/mythos/fort/js/takes.js",
   "./pillars/mythos/fort/js/carry-caps.js", "./pillars/mythos/fort/js/camp-raising.js", "./pillars/mythos/fort/js/camp-walkin.js",
   "./pillars/mythos/fort/js/camp-parts.js", "./pillars/mythos/fort/js/camp-gl.js", "./pillars/mythos/fort/js/camp-stock.js",
-  "./pillars/mythos/fort/js/camp-life.js", "./pillars/mythos/fort/js/camp-moving.js",
+  "./pillars/mythos/fort/js/camp-life.js", "./pillars/mythos/fort/js/camp-home.js", "./pillars/mythos/fort/js/camp-closing.js", "./pillars/mythos/fort/js/camp-moving.js","./pillars/mythos/fort/js/camp-breaking.js",
   "./pillars/mythos/research-r6.js",
   "./pillars/mythos/research-r7.js",
   "./pillars/observatory/research-r6.js",
@@ -413,6 +415,9 @@ if (FORT_ONLY) {
       ["./deck/access.js","./deck/entrance.css","./deck/entrance.js"].includes(file);
   });
   CRITICAL = Array.from(new Set(SHELL.filter(function(file) {
+    // The opening roster should work offline, but a dropped response for
+    // these optional biographies must not block installation of the game.
+    if (file.endsWith("/data/npc-batch-001-manifest.json")) return false;
     return !file.includes("/art/") || /\/(surfaces|relief|trees-[cn])\.webp$/.test(file);
   })));
 }
@@ -420,9 +425,19 @@ if (FORT_ONLY) {
 self.addEventListener("install", function (event) {
   event.waitUntil(
     caches.open(CACHE).then(function (cache) {
-      /* Gate first: addAll is atomic, so a critical failure caches none of
-         CRITICAL, rejects install, and never reaches skipWaiting. */
-      return cache.addAll(CRITICAL).then(function () {
+      /* Gate first: every CRITICAL entry must land or install rejects and
+         never reaches skipWaiting. Copy from the previous cache when we
+         already hold a file: re-downloading the whole shell (~1000 entries,
+         ~320 for a Fort-only scope) on every update starved the boot that
+         triggered it on a phone link and stranded the Fort on its loading
+         screen (fort241-load1). Only misses hit the network; copied code
+         refreshes behind the next boot via stale-while-revalidate. */
+      var fill = function (url) {
+        return caches.match(url, { ignoreSearch: true }).then(function (hit) {
+          return hit ? cache.put(url, hit) : cache.add(url);
+        });
+      };
+      return Promise.all(CRITICAL.map(fill)).then(function () {
         var rest = SHELL.filter(function (url) { return CRITICAL.indexOf(url) === -1; });
         /* Best-effort shell in small batches: firing hundreds of precache
            requests at once can starve the navigation that triggered the
@@ -431,7 +446,7 @@ self.addEventListener("install", function (event) {
         for (var i = 0; i < rest.length; i += 8) {
           (function (batch) {
             chain = chain.then(function () {
-              return Promise.allSettled(batch.map(function (url) { return cache.add(url); }));
+              return Promise.allSettled(batch.map(fill));
             });
           })(rest.slice(i, i + 8));
         }
@@ -482,7 +497,11 @@ self.addEventListener("fetch", function (event) {
      (stale-while-revalidate) instead of 300 network revalidations per boot. */
   if (/\.(js|css)$/.test(url.pathname)) {
     event.respondWith(caches.match(request, { ignoreSearch: true }).then(function (hit) {
-      var net = fetch(request, { cache: "no-cache" }).then(function (response) {
+      /* On a hit, hold the revalidation back: firing one no-cache fetch per
+         module (~150) at boot competes with the few files that are actually
+         missing on a phone link. Refresh behind the boot instead. */
+      var net = (hit ? new Promise(function (r) { setTimeout(r, 20000); }) : Promise.resolve())
+        .then(function () { return fetch(request, { cache: "no-cache" }); }).then(function (response) {
         if (response && response.ok && response.type === "basic") { var copy = response.clone(); caches.open(CACHE).then(function (cache) { cache.put(request, copy); }); }
         return response;
       });

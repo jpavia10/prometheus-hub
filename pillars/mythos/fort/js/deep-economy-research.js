@@ -417,16 +417,19 @@ export class DeepEconomyLedger {
 
     let cyclePaid = 0;
     let cycleUnpaid = 0;
+    let arrearsCleared = 0;
     const paymasterStops = [];
     const unpaidWorkers = [];
 
     for (const w of this.workers.values()) {
-      const owed = w.wagePerCycle + w.arrears;
+      const prevArrears = Math.max(0, Number(w.arrears) || 0);
+      const owed = w.wagePerCycle + prevArrears;
       const household = this.households.get(w.householdId);
       if (this.treasuryGold >= owed) {
         this.treasuryGold -= owed;
         if (household) household.gold += owed;
         w.arrears = 0;
+        arrearsCleared += prevArrears;
         cyclePaid += owed;
         paymasterStops.push({
           workerId: w.id,
@@ -493,6 +496,7 @@ export class DeepEconomyLedger {
       cycleRents,
       paymasterStops,
       unpaidWorkers,
+      arrearsCleared,
       arrearsTotal: this.totals.wagesArrears,
       moralePenalty: this.moralePenalty,
       researchSpeedMultiplier: this.researchSpeedMultiplier,
@@ -569,10 +573,18 @@ export class DeepEconomyLedger {
     e.lastPaydayDay = data?.lastPaydayDay || 0;
     if (Array.isArray(data?.paydayHistory)) e.paydayHistory = data.paydayHistory.slice();
     if (data?.totals) e.totals = { ...e.totals, ...data.totals };
-    e.moralePenalty = data?.moralePenalty || 0;
-    e.researchSpeedMultiplier = data?.researchSpeedMultiplier ?? 1.0;
+    /* PR #42: reconcile totals.wagesArrears with capped per-worker arrears on reload */
+    e.totals.wagesArrears = [...e.workers.values()].reduce((s, w) => s + (Number(w.arrears) || 0), 0);
+    if (e.totals.wagesArrears <= 0) {
+      e.moralePenalty = 0;
+      e.researchSpeedMultiplier = 1.0;
+      e.specialistDepartureRisk = false;
+    } else {
+      e.moralePenalty = data?.moralePenalty || 0;
+      e.researchSpeedMultiplier = data?.researchSpeedMultiplier ?? 1.0;
+      e.specialistDepartureRisk = Boolean(data?.specialistDepartureRisk);
+    }
     e.unrestScore = data?.unrestScore || 0;
-    e.specialistDepartureRisk = Boolean(data?.specialistDepartureRisk);
     return e;
   }
 }

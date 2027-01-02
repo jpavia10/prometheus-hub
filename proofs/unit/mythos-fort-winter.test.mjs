@@ -87,3 +87,35 @@ test("A blocked rack one log short of capacity still has a single winter relief 
   assert.ok(R.res.firewood>0);
   assert.equal(y.goods.logs,419);
 });
+
+test("every new town starts in early spring, whenever it is founded; towns already standing keep their clock", async () => {
+  const { EARLY_SPRING } = await import(J + "winter.js");
+  assert.ok(EARLY_SPRING > .17 && EARLY_SPRING < .25, "just inside spring");
+  const anchor = DAWN + 9 * YEAR + 10 * 36e5; /* ten hours into the shared clock's snow */
+  assert.equal(seasonAt(anchor), "winter");
+  assert.equal(seasonAt(anchor, anchor), "spring");
+  assert.equal(seasonAt(anchor + 1.6 * day, anchor), "spring");
+  assert.equal(seasonAt(anchor + 1.8 * day, anchor), "summer");
+  assert.equal(seasonAt(anchor + 5.1 * day, anchor), "autumn");
+  assert.equal(seasonAt(anchor + 5.3 * day, anchor), "winter");
+  assert.equal(seasonAt(anchor + YEAR, anchor), "spring", "and again the next year");
+  const u = untilWinter(anchor, anchor);
+  assert.ok(Math.abs(u - 5.18 * 24 * 60) < 1, `first winter ${u} minutes out`);
+  assert.equal(seasonAt(anchor + (u + 1) * 6e4, anchor), "winter");
+  const n = nextTurn(anchor, anchor);
+  assert.equal(n.s, "summer"); assert.ok(Math.abs(n.at - anchor - 1.68 * day) < 6e4);
+  /* no anchor: the old shared clock, exactly */
+  for (const d of [0, .5, 2, 4, 5.5, 6.7]) { const t = DAWN + 9 * YEAR + d * day; assert.equal(seasonAt(t, null), seasonAt(t)); assert.equal(seasonAt(t, undefined), seasonAt(t)); assert.equal(untilWinter(t, null), untilWinter(t)); assert.equal(nextTurn(t, null).at, nextTurn(t).at); }
+  /* a brand-new town stamps its anchor and keeps it through a save; an old save has none and gains none */
+  const fresh = new Hearths({ res: {} }, null);
+  assert.ok(Number.isFinite(fresh.springAt) && Math.abs(fresh.springAt - Date.now()) < 6e4);
+  assert.equal(seasonAt(fresh.springAt, fresh.springAt), "spring");
+  const again = new Hearths({ res: {} }, JSON.parse(JSON.stringify(fresh.save())));
+  assert.equal(again.springAt, fresh.springAt);
+  const old = new Hearths({ res: {} }, { w: 1, k: 0, c: {} });
+  assert.equal(old.springAt, null); assert.equal(old.save().s, undefined);
+  assert.equal(new Hearths({ res: {} }).springAt, null);
+  fresh.turns = true;
+  assert.equal(fresh.chill(fresh.springAt), CHILL.spring);
+  assert.equal(fresh.chill(fresh.springAt + 5.3 * day), CHILL.winter);
+});
