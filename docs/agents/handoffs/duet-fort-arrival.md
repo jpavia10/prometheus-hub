@@ -13,7 +13,10 @@ Joseph, 2 January: "Opening arrival/camp is unplayable: build cinematic refugee 
 5. The rest goes onto one stockpile, the sheet is tied over the food, the fire is lit, and they sit down.
 6. The two smaller wagons can be taken apart, board by board, by two people. The timber is his as it is laid down. Or they stay. A tap on one brings the offer back.
 7. The stockpile goes down with everything the town uses. When the first warehouse or granary stands, three people bring the rest there with the handcart.
-8. As homes stand, the tents come down the way they went up.
+8. When nothing lies there any more, the same three untie the sheet, pull its poles, knock out the boards between the stacks and bring all of it in as the last load.
+9. As homes stand, people walk to their own doors, and the tents come down the way they went up. A house may stand right beside the camp; only one on top of it ends the camp at once.
+10. When the last tent is down, three people give up the camp: earth on the fire, the torches, the seat, the burnt wood and the stones onto the long wagon, the banner set up beside it. The horses of wagons that were taken apart are led over to the others.
+11. The long wagon stays, laden with the camp, with its horses, the banner and the handcart: for a caravan.
 
 ## Where things are (`pillars/mythos/fort/js/`)
 
@@ -22,6 +25,8 @@ Joseph, 2 January: "Opening arrival/camp is unplayable: build cinematic refugee 
 | `camp-raising.js` | The ground plan and everybody's day as one timetable: `raisingPlan`, `strikePlan`, `movingSteps`. Pure, no drawing. Positions come out of the timetable for any moment, so a save in the middle is exact |
 | `camp-walkin.js` | The way in, each wagon and walker on its own piece of it |
 | `camp-breaking.js` (new) | Taking a wagon apart, and the booking of its timber |
+| `camp-home.js` (new) | Whose bed is where, and the way from the fire to that door |
+| `camp-closing.js` (new) | Giving up the camp, what comes to lie on the long wagon, where the horses stand |
 | `camp-moving.js` | The move into the first store; the plan is worked out a few milliseconds in every picture |
 | `camp-life.js`, `camp-stock.js`, `camp-gl.js`, `camp-parts.js` | What stands there afterwards: which tiles are taken, what lies on the stacks, the drawing |
 | `opening-founding.js` | The phases and the one ledger; `pace`: 1 while they walk in, 1.35 while they unload |
@@ -31,7 +36,7 @@ Joseph, 2 January: "Opening arrival/camp is unplayable: build cinematic refugee 
 
 ## How "no overlap" is measured
 
-`proofs/unit/mythos-fort-camp-clear.test.mjs` goes through the whole timetable, twenty times for every second of it, and asks whether a person, a horse, a wagon, the handcart, a stack, a tent, or a canvas or pole that lies about is in the place of another. On fort232, people and carts alone were 414 times. The branch gives none: walking in, unloading, taking a wagon apart, moving into the first store, taking the tents down. Not in the test: what people carry on a shoulder. It brushes past somebody five times in the two minutes, for a third of a second at most.
+`proofs/unit/mythos-fort-camp-clear.test.mjs` goes through the whole timetable, twenty times for every second of it, and asks whether a person, a horse, a wagon, the handcart, a stack, a tent, or a canvas or pole that lies about is in the place of another. On fort232, people and carts alone were 414 times. The branch gives none: walking in, unloading, taking a wagon apart, moving into the first store, taking the tents down. The same holds for giving up the camp (24 ways it can come to that), for the move into the first store (18: three sides, three crews, two places for the handcart, with bricks and ashlar) and for a wagon taken apart after the camp is gone (12). Not in the test: what people carry on a shoulder. Measured apart, a plank brushes past somebody else three times while they unload, for a moment each time.
 
 ## Changed on purpose, for Sebastian to know
 
