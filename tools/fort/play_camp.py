@@ -32,7 +32,7 @@ with sync_playwright() as p:
     for _ in range(60):
         if say()["phase"] == "camp_complete": break
         q.wait_for_timeout(500)
-    q.wait_for_timeout(3500); step("camp"); print("camera", q.evaluate("(({ x, y, z, yaw, low }) => ({ x, y, z, yaw, low }))(window.__fort.S.cam)"), q.evaluate("window.__fort.C.R.opening.campCenter()")); shot("11-camp")
+    q.wait_for_timeout(7000); step("camp"); print("camera", q.evaluate("(({ x, y, z, yaw, low }) => ({ x, y, z, yaw, low }))(window.__fort.S.cam)"), q.evaluate("window.__fort.C.R.opening.campCenter()")); shot("11-camp")
     bt = q.locator(".wagon-offer button"); print("offer", [b.bounding_box() for b in bt.all()], q.locator(".wagon-offer").bounding_box()); q.locator("[data-op-keep]").tap(); q.wait_for_timeout(800); print("put away", q.evaluate("document.querySelector('#fort-opening-host').hidden")); shot("12-clear")
     at = q.evaluate("async () => { const F = window.__fort, op = F.C.R.opening, c = op.campCenter(), P = (await import('./js/camp-raising.js')).PARK[1], x = c[0] + P.x, y = c[1] + P.y; return F.S.project(x, F.C.R.w.h ? F.C.L?.heightAt?.(x, y) ?? 0 : 0, y); }"); print("wagon at", at); q.touchscreen.tap(at[0], at[1]); q.wait_for_timeout(900); print("back by a tap on it", q.evaluate("!document.querySelector('#fort-opening-host').hidden"))
     d = q.locator("[data-op-dismantle]"); print("dismantle buttons", d.count(), flush=True)

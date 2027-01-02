@@ -5,6 +5,7 @@ NAME, SITE, W, H = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4]);
 with sync_playwright() as p:
     b = p.chromium.launch(args=["--no-sandbox"]); phone = W < 760; c = b.new_context(viewport={"width": W, "height": H}, device_scale_factor=2 if phone else 1, has_touch=phone, is_mobile=phone, service_workers="block"); q = c.new_page(); er = []; q.on("pageerror", lambda e: er.append(str(e)[:300])); q.set_default_timeout(60000)
     def shot(name): t = base64.b64encode(q.screenshot(type="jpeg", quality=82, timeout=120000)).decode(); print(f"@@switch-{TAG}-{name} {len(t)}"); [print("@" + t[i:i + 4000]) for i in range(0, len(t), 4000)]; print("@@end", flush=True)
+    fresh = lambda: (q.evaluate("() => { const F = window.__fort; for (let i = 0; i < 3; i++) { F.S.dirty = true; F.draw(F.S.time + .1); } }"), q.wait_for_timeout(400))
     tap = lambda s: q.locator(s).tap() if phone else q.locator(s).click()
     q.goto(SITE + "pillars/mythos/fort/?keep=1&hour=15", wait_until="load"); q.wait_for_function("window.__fortReady === true", timeout=150000); q.wait_for_timeout(800)
     q.evaluate("() => { const F = window.__fort, R = F.C.R, op = R.opening; op.survey(); const a = op.previewSite; op.confirmCampSite(a.x, a.y); let n = 0; while (op.phase !== 'camp_complete' && n++ < 4000) R.step(.1); F.S.dirty = true; F.draw(F.S.time + .1); }"); q.wait_for_selector("#when", state="visible"); q.wait_for_timeout(2500)
@@ -17,7 +18,7 @@ with sync_playwright() as p:
             s = say()
             if s["hour"] > 21 or not s["sky"]: break
             q.wait_for_timeout(120)
-        print("turned", s); shot("sky"); q.wait_for_function("!document.querySelector('#eclipse')", timeout=120000); q.wait_for_timeout(800); print("night", say()); shot("night")
+        print("turned", s); shot("sky"); q.wait_for_function("!document.querySelector('#eclipse')", timeout=120000); q.wait_for_timeout(800); print("night", say()); fresh(); shot("night")
         tap("#when"); q.wait_for_timeout(500); bx = q.locator("#daynight").bounding_box(); print("box", bx); shot("settings-night")
         # a pull on the Moon, the whole way back to the day
         x, y = bx["x"] + bx["width"] * .68, bx["y"] + bx["height"] / 2; t = c.new_cdp_session(q); m = "touch" if phone else "mouse"
@@ -26,5 +27,5 @@ with sync_playwright() as p:
         for i in range(1, 13): ev("touchMove", x - i * 3); q.wait_for_timeout(80)
         print("pulled", say()); shot("pulled")
         for i in range(13, 26): ev("touchMove", x - i * 3); q.wait_for_timeout(60)
-        ev("touchEnd", x - 78); q.wait_for_function("!document.querySelector('#eclipse')", timeout=120000); q.wait_for_timeout(500); print("day", say()); shot("day")
+        ev("touchEnd", x - 78); q.wait_for_function("!document.querySelector('#eclipse')", timeout=120000); q.wait_for_timeout(500); print("day", say()); fresh(); shot("day")
     print("errors", er); b.close()
