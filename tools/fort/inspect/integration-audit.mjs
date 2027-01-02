@@ -159,7 +159,7 @@ export function runFinalIntegrationAudit() {
   const prov = auditProvisionalRegistry();
   const satireDefault = getProvisional("oppressor.satire_explicitness");
   if (
-    prov.count === 46 &&
+    prov.count === 49 &&
     // Distance comes from the chosen track. Actual walking, handling and
     // cart trips determine unloading time in the walk-in camp.
     [

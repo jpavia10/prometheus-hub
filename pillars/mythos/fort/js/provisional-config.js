@@ -51,13 +51,13 @@ const REGISTRY = Object.freeze({
          camp8+lumber26). The sawmill logs171 are the lumber camp first work.
          PROVISIONAL amounts/capacity await Joseph playtest. */
       Object.freeze({ kind: "timber_wagon", label: "Timber & Sawn Wood Wagon", presentationNote: "Placeholder wagon model — awaits Claude/Astra 3D wagon asset", capacity: 461, manifest: Object.freeze({ logs: 164, planks: 163, beams: 134 }) }),
-      Object.freeze({ kind: "provision_wagon", label: "Provisions & Bedding Wagon", presentationNote: "Placeholder wagon model — awaits Claude/Astra 3D wagon asset", capacity: 140, manifest: Object.freeze({ food: 120, firewood: 20 }) }),
+      Object.freeze({ kind: "provision_wagon", label: "Provisions & Bedding Wagon", presentationNote: "Placeholder wagon model — awaits Claude/Astra 3D wagon asset", capacity: 432, manifest: Object.freeze({ tools: 12, food: 45, eggs: 15, beans: 15, fruit: 20, honey: 15, meat: 20, cheese: 18, smoked: 18, clothes: 18, cloth: 18, firewood: 20, leaf: 180 }) /* Joseph 1 Jan 2027: original settlers bring a generous smokeleaf supply; existing comforts system (pipe policy, evening morale, slow mornings, curing barn) consumes/trades it, no modern drug framing */ }),
       Object.freeze({ kind: "stone_tool_wagon", label: "Stone & Tools Wagon", presentationNote: "Placeholder wagon model — awaits Claude/Astra 3D wagon asset", capacity: 120, manifest: Object.freeze({ stone: 74, iron: 12, gold: 25 }) }),
     ]),
     unit: "wagon_templates",
     section: "Section 3",
     status: PROVISIONAL_STATUS,
-    awaitsDecision: "Joseph 1 Jan 2027 directed more starting refined wood, costs unchanged: timber load covers camp + lumber L1 + sawmill L1 beams/planks exactly (beams134/planks163); sawmill logs171 come from lumber camp. Stone covers camp, lumber and sawmill exactly. Joseph to playtest loads, wagon capacity 461 and unloading pace.",
+    awaitsDecision: "Joseph 1 Jan 2027 directed more starting refined wood, costs unchanged: timber load covers camp + lumber L1 + sawmill L1 beams/planks exactly (beams134/planks163); sawmill logs171 come from lumber camp. Stone covers camp, lumber and sawmill exactly. Joseph to playtest loads, wagon capacity 461 and unloading pace. Provision wagon also carries leaf180 generous smokeleaf and a varied table (Joseph 1 Jan 2027): bread45, eggs15, cooked beans15, apples20, honey15, fish/meat20 in the larder (130 food; Joseph 1 Jan 2027: no unrefined wheat/barley — founders have no mill yet, so everything carried is ready to eat), plus cheese18 and smoked fish/meat18 as keeping wares, and spare clothes18 + cloth18 for blankets (Joseph 1 Jan 2027: enough for at least 12 people, carried into each house as it stands; past that, sheep/wool/cloth/tailor); amounts provisional.",
   },
   "opening.camp_cart": {
     /* Logs and beams are cart-only (Joseph hand caps). One handcart, slid on and off, never shouldered.
@@ -95,7 +95,7 @@ const REGISTRY = Object.freeze({
        vacancy is the trigger, travel takes time (food surplus and the town's
        good name shorten it, hunger lengthens it), and homes do not fill the
        instant they stand. Amounts PROVISIONAL, await Joseph playtest. */
-    value: Object.freeze({ earlyPop: 40, travelSeconds: 60, perAdult: Object.freeze({ food: 20, logs: 24, stone: 8, gold: 3 }) }),
+    value: Object.freeze({ earlyPop: 40, travelSeconds: 60, perAdult: Object.freeze({ food: 20, logs: 24, stone: 8, gold: 3 }), cowFoodPerFolk: 6, cowFoodPerMin: 0.55, cowMeat: 24 }), /* Joseph 1 Jan 2027: later settlers (not the founding nine) may bring a cow when food is tight, to help balance a slow start; she walks in with them, grazes pasture/common, gives milk/food, and can be slaughtered for meat. Amounts provisional. */
     unit: "settler_arrival",
     section: "Section 3",
     status: PROVISIONAL_STATUS,
@@ -111,6 +111,13 @@ const REGISTRY = Object.freeze({
     section: "Section 3",
     status: PROVISIONAL_STATUS,
     awaitsDecision: "Joseph playtest of first-raid earliest time (25 minutes) against longer building times",
+  },
+  "opening.wagon_dismantle_yield": {
+    value: Object.freeze({ logs: 12, planks: 16, iron: 4 }),
+    unit: "materials_per_secondary_wagon",
+    section: "Section 3",
+    status: PROVISIONAL_STATUS,
+    awaitsDecision: "Joseph playtest of dismantled secondary wagon timber/iron yield (PR #34)",
   },
   "opening.camp_build_cost": {
     value: Object.freeze({ logs: 10, planks: 16, beams: 6, stone: 8 }),
@@ -203,6 +210,20 @@ const REGISTRY = Object.freeze({
     section: "Section 15",
     status: PROVISIONAL_STATUS,
     awaitsDecision: "Joseph ruling: completely hidden vs next-horizon hint vs silhouette/teaser",
+  },
+  "progression.veil_lift_folk": {
+    value: 25,
+    unit: "people",
+    section: "Section 15",
+    status: PROVISIONAL_STATUS,
+    awaitsDecision: "Joseph playtest lock on town population threshold that lifts the build-menu progression veil (if no townhall yet)",
+  },
+  "progression.early_clothing_folk": {
+    value: 12,
+    unit: "people",
+    section: "Section 15",
+    status: PROVISIONAL_STATUS,
+    awaitsDecision: "Joseph playtest lock on population threshold (>12) that unveils pasture/weaver/tailor while town is still veiled",
   },
 
   /* Section 8 — Raids, Garrison & Celestial Judgment */

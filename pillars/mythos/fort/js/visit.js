@@ -1,5 +1,5 @@
 /* The cards of the three heroes and of the raiders' chief when he comes to ask (24 Dec 2026): who it is, what he is doing at this moment, and what he is good for. The rules are in companions.js and nemesis.js. */
-import { WHO, IDS, counsel } from "./companions.js"; import { WHO as ENVOY } from "./envoys.js"; import { U } from "./realm.js";
+import { WHO, IDS, counsel } from "./companions.js"; import { WHO as ENVOY } from "./envoys.js"; import { U } from "./realm.js"; import { npcIdOf, resolveAgeStage, hydrateNpcPortraits, loadBatchManifestCached } from "./npc-identity.js";
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 export class Visit {
   /* o: { C, S, el, $, faces, act, closeX, toast, goTo, choose, setMode, wake } */
@@ -35,7 +35,26 @@ export class Visit {
     c.hidden = false; const z = Math.max(this.S.cam.z, 96), d = innerHeight * (innerWidth < 760 ? .2 : 0) / z / this.S.sp, [x, y] = T.place; this.goTo(x - this.S.fwd[0] * d, y - this.S.fwd[2] * d, z, 1.2); this.wake(1500); return true;
   }
   /* a stone, and what is written on it (graves.js) */
-  grave(g, go = false) { const { el, act } = this, G = this.C.R.graves, s = G.says(g), c = this.$("#card"); this.choose(null); this.on = null; if (go) { const d = innerHeight * (innerWidth < 760 ? .16 : 0) / 130 / this.S.sp; this.goTo(g.x - this.S.fwd[0] * d, g.y - this.S.fwd[2] * d, 130, 1.1); } c.replaceChildren(el("div", { class: "r stone" }, el("div", {}, el("h3", {}, s.name), el("p", {}, s.years)), this.closeX(() => this.choose(null))), ...(s.line || s.of ? [el("p", {}, [s.line, s.of].filter(Boolean).join(" "))] : []), el("div", { class: "acts" }, act("Everyone who lies here", () => this.yard()))); c.hidden = false; this.wake(1200); return true; }
+  grave(g, go = false) {
+    const { el, act } = this, G = this.C.R.graves, s = G.says(g), c = this.$("#card"); this.choose(null); this.on = null;
+    if (go) { const d = innerHeight * (innerWidth < 760 ? .16 : 0) / 130 / this.S.sp; this.goTo(g.x - this.S.fwd[0] * d, g.y - this.S.fwd[2] * d, 130, 1.1); }
+    const lifeHost = el("div", { class: "npc-life grave-life" });
+    if (s.ev && s.ev.length) lifeHost.append(el("p", { class: "bio" }, `Life in this town: ${s.ev.join("; ")}.`));
+    c.replaceChildren(el("div", { class: "r stone" }, el("div", {}, el("h3", {}, s.name), el("p", {}, s.years)), this.closeX(() => this.choose(null))), ...(s.line || s.of ? [el("p", {}, [s.line, s.of].filter(Boolean).join(" "))] : []), ...(s.npc || (s.ev && s.ev.length) ? [lifeHost] : []), el("div", { class: "acts" }, act("Everyone who lies here", () => this.yard())));
+    c.hidden = false; this.wake(1200);
+    if (s.npc) {
+      loadBatchManifestCached(Math.ceil(s.npc / 40)).then((manifest) => {
+        const rec = manifest && (manifest.identities || []).find((x) => x.id === npcIdOf(s.npc));
+        if (!rec || !lifeHost.isConnected) return;
+        const slot = rec.stages[resolveAgeStage(s.ageAtDeath)] || rec.stages.adult;
+        const img = el("img", { class: "npc-portrait", alt: `${s.name} (${s.years})`, "data-portrait-path": slot.assetPath, width: 72, height: 72 });
+        img.style.cssText = "width:72px;height:72px;object-fit:cover;border-radius:10px;float:left;margin:0 10px 6px 0";
+        lifeHost.prepend(img);
+        hydrateNpcPortraits(lifeHost);
+      }).catch(() => {});
+    }
+    return true;
+  }
   yard() { const { el } = this, G = this.C.R.graves, L = [...G.L].reverse(); this.choose(null); this.sheet("graves", "Who lies here", el("p", {}, L.length ? "The dead of your town, the last first. Tap a name to go to the stone." : "Nobody yet."), el("div", { class: "rolls" }, ...L.map((g) => { const s = G.says(g); return el("button", { type: "button", onclick: () => { this.sheet(); this.grave(g, true); } }, el("b", {}, s.name), el("small", {}, `${s.years}${s.line ? ". " + s.line : ""}`)); }))); }
   /* the stone under his finger */
   stoneAt(p) { const G = this.C.R.graves, S = this.S; if (!G || S.cam.z < 16) return null; let b = null, bd = clamp(S.cam.z * .16, 12, 26); for (const g of G.L) { const s = S.project(g.x, S.land.heightAt(g.x, g.y) + .06, g.y), d = Math.hypot(s[0] - p[0], s[1] - p[1]); if (d < bd) { bd = d; b = g; } } return b; }

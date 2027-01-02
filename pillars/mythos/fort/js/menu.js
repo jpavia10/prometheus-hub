@@ -1,7 +1,7 @@
 /* The build menu (Joseph, 24 Dec 2026: "The build menu for the town has about 26 items, cut-off tabs and no labels on the costs"; homework FD-23). Thirteen groups a person thinks in, none with more than thirteen things, a price that
    says what it is made of, and a search that knows what each thing makes and what it is for.
    The first half is only rules and words, for the page and the tests alike; Menu below is what he sees. main.js holds the piece in his hand and puts it on the land. */
-import { TYPES, FOOT, coreFor, plainPlan } from "./pieces.js"; import { WOOD, CALL, WARE, WARES, asCost } from "./goods.js"; import { RES, TRAINS, U, MAKES, costOf, facts, lodges } from "./realm.js"; import { ASFOOD, SAYS, RECIPE } from "./trades.js"; import { readPlan, pull, planFoot, YARD } from "./plan.js"; import { addOf } from "./adds.js";
+import { TYPES, FOOT, coreFor, plainPlan } from "./pieces.js"; import { WOOD, CALL, WARE, WARES, asCost } from "./goods.js"; import { RES, TRAINS, U, MAKES, costOf, facts, lodges } from "./realm.js"; import { ASFOOD, SAYS, RECIPE } from "./trades.js"; import { readPlan, pull, planFoot, YARD } from "./plan.js"; import { addOf } from "./adds.js"; import { getProvisional } from "./provisional-config.js";
 const num = (n) => Math.round(n).toLocaleString("en-US"), cap = (s) => s[0].toUpperCase() + s.slice(1), and = (L, w = "and") => (L.length > 1 ? `${L.slice(0, -1).join(", ")} ${w} ${L[L.length - 1]}` : L[0] || ""), COUNT = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"], word = (n) => COUNT[n] || num(n);
 
 /* ---------- the groups ---------- */
@@ -32,8 +32,10 @@ export const groupOf = (t) => HOME[t] || GROUPS[0].id;
    Anything already built stays visible, and a free/sandbox town sees all.
    Threshold and early list are PROVISIONAL, await Joseph playtest. */
 export const EARLY = new Set("cottage house tent farm granary lumber quarry sawmill forester stall market warehouse well wall gate palisade barracks range road street lantern campfire tree garden".split(" "));
-export const veiledTown = (R) => !!R && !R.free && !(R.has && R.has.townhall) && (R.folk || 0) < 25;
-export const shownInMenu = (R, t) => !veiledTown(R) || EARLY.has(t) || !!(R.has && R.has[t]);
+export const EARLY_CLOTHING = new Set(["pasture", "weaver", "tailor"]);
+export const veiledTown = (R) => !!R && !R.free && !(R.has && R.has.townhall) && (R.folk || 0) < getProvisional("progression.veil_lift_folk");
+export const shownInMenu = (R, t) => !veiledTown(R) || EARLY.has(t) || ((R.folk || 0) > getProvisional("progression.early_clothing_folk") && EARLY_CLOTHING.has(t)) || !!(R.has && R.has[t]);
+export const visibleGroups = (R) => GROUPS.filter((g) => g.list.some((t) => shownInMenu(R, t)));
 
 /* ---------- what each thing is for ---------- */
 /* One sentence, two lines at most on a phone. Whatever is a number comes out of the rules, so the menu can't promise what the town doesn't keep. A thing that isn't here has said it well enough itself (TYPES[t].say) */
@@ -174,7 +176,7 @@ export class Menu {
   /* the tray has been away, or holds other things now: where he left it. sight: moved as far as the thing in his hand needs to be seen */
   back(sight) { const L = this.list; if (!L.clientHeight) return; L.scrollTop = this.seek ? 0 : this.tops[this.at] || 0; const q = sight && !this.seek && this.tiles.get(this.piece); if (q) { const a = q.b.offsetTop - L.offsetTop, z = a + q.b.offsetHeight; if (a < L.scrollTop) L.scrollTop = a - 4; else if (z > L.scrollTop + L.clientHeight) L.scrollTop = z - L.clientHeight + 14; this.tops[this.at] = L.scrollTop; } this.edge(); const C = this.cats, b = [...C.children].find((e) => e.dataset.c === this.at), w = b ? b.offsetWidth : 0, x = b ? b.offsetLeft - C.offsetLeft : 0; if (w && (x < C.scrollLeft - 2 || x + w > C.scrollLeft + C.clientWidth + 2)) C.scrollLeft = Math.max(0, x - 2 * w); this.arrow(); }
   /* a group by its name: what he last had of it, or what his goal asks for, or the first thing in it */
-  open(id) { const g = GROUPS.find((q) => q.id === id), n = this.next(), R = this.realm(), shown = g.list.filter((q) => shownInMenu(R, q)); this.pick(shown.includes(n) ? n : shown.includes(this.last[id]) ? this.last[id] : shown[0] || g.list[0]); }
+  open(id) { const g = GROUPS.find((q) => q.id === id), n = this.next(), R = this.realm(), shown = g.list.filter((q) => shownInMenu(R, q)); if (!shown.length) { if (this.seek) this.look(false, true); this.at = id; this.veiled = true; this.fill([]); this.list.append(this.el("button", { type: "button", class: "veiled", "aria-label": "More to come as your town grows", onclick: () => this.hint.replaceChildren(this.el("b", {}, "Not yet"), " ", this.el("span", {}, "More opens as your town grows.")) }, this.el("span", {}, this.el("b", {}, "···"), this.el("small", {}, "As your town grows")))); this.list.setAttribute("aria-label", g.name); [...this.cats.children].forEach((b) => { const on = b.dataset.c === id; b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1; }); this.hint.replaceChildren(this.el("b", {}, "Not yet"), " ", this.el("span", {}, "More opens as your town grows.")); this.put1.hidden = true; this.cost.replaceChildren(); return; } this.pick(shown.includes(n) ? n : shown.includes(this.last[id]) ? this.last[id] : shown[0]); }
   turn() { const C = this.cats, end = C.scrollLeft + C.clientWidth > C.scrollWidth - 4, w = C.children[0].offsetWidth || 1; C.scrollTo({ left: end ? 0 : C.scrollLeft + Math.floor(C.clientWidth / w + .1) * w, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }
   arrow() { const C = this.cats; if (!C.clientWidth) return; const end = C.scrollLeft + C.clientWidth > C.scrollWidth - 4; if (this.end === end) return; this.end = end; this.more.replaceChildren(this.icon(end ? LEFT : RIGHT)); this.more.setAttribute("aria-label", end ? "Back to the first groups" : "More groups"); }
   /* the last row in sight fades while there is more under it */ edge() { const L = this.list; L.classList.toggle("on", L.scrollTop + L.clientHeight < L.scrollHeight - 6); }

@@ -1,3 +1,80 @@
+## LATEST — fort232 (2027-01-01): Neon PR36-38 merged, portrait catalog complete 2,500/2,500
+
+Batch013 final npc_0481-0500 merged (100 portraits, catalog ends npc_0500 unless Joseph extends); rendered pool extended to 500 with meta; PR38 round-2 truth (urgent_defense priority, raid.said reset, carrier visibility, veil thresholds provisional). Tests 31/31. Not owner-accepted; Joseph Galaxy decides. Astra PR #476 rebase onto fort232, terrain not approved. Neon next engineering/3D framework, no more portrait batches. Detail in ledger fort232 entry.
+
+## LATEST — fort231 quick-win/reuse (2027-01-01, Sebastian, not owner-accepted)
+
+Astra owns orientation/organic roads/terrain/vegetation; no competing systems. Wagon dismantle HUD wired (Claude: dismantle animation yours), cloak/beard clearance, raid-trial floor tests fixed, registry/sack stale tests fixed. Living-tree reference: https://www.instagram.com/reel/DhllbOUxhk6/ Florasynth grown trees for Astra vegetation. Neon Batch013 final 100 next. Detail in ledger fort231 entry.
+
+## J-DIRECT — selective reuse and dependency discipline (2027-01-01)
+
+Joseph explicitly approves extracting, adapting and building on useful existing code rather than importing entire applications. Optimize for Fort's actual needs; avoid unused capabilities, redundant engines, unnecessary dependencies and bloat. Apply across all systems, not just trees. Prefer small native adapters or offline asset generation, retain required license notices and provenance, measure shipped bytes, memory and frame performance, and remove unused imported components. Do not sacrifice useful quality merely to minimize bytes. This approves the reuse approach, not any untested library integration or visual acceptance.
+
+## Reuse-first implementation preparation — 2027-01-01
+
+J-DIRECT: reuse existing proven code rather than reinventing systems. Carbon unavailable approximately five days; no dependency on Carbon. Cancel proposed from-scratch tree generator.
+
+Verified upstream candidates: https://github.com/SkyeShark/SeedThree (MIT, beta) and https://github.com/dgreenheck/ez-tree (MIT). SeedThree source inspected: src/core/grow-up.js (blob 2b2f9df95a62e11f69e2f000357bda3f71853d81) implements normalized age 0..1, persistent branch origins, tip extension, radial growth, juvenile shoots and pruning; imports three/webgpu and rng.js. src/core/phone-tree.js (08ae137144e4b59211c8bdae11635d694f768c3f) budgets geometry by silhouette and visibility. docs/engine-export.md (cea2ff8b2c1d8a5086a03c2c66c878a1d980e332) documents GLB metre/Y-up, LOD0..3, impostor atlas, web/engine packs and mobile levels. Prefer offline export/baking of age stages and seed variants, then adapt to native Fort renderer rather than shipping a second engine. Preserve source MIT notice and verify each selected texture/audio asset provenance separately; pin upstream revision before import. English oak, birch, pine, beech and willow are candidate species, not locked. Prototype oak first; same seed across age stages, consistent ground origin, compare close/strategic view, shadow, alpha coverage, memory, frame time and actual felling/replanting. No runtime network dependency. EZ-Tree raw BufferGeometry generation is fallback, not a second simultaneous implementation.
+
+Fort source inspected on main: pillars/mythos/fort/js/woods.js (tree keys, species, growth, harvest), forest-ecology.js (separate ecology registry; reconcile actual authority before wiring), flora.js/scene.js (rendering per woods header), glsl.js (native shared lighting and TREE_VERT/TREE_FRAG/TREE_DEPTH), build.js (native Mesh/material IDs, +z front, 1 tile units), routes.js (existing line smoothing and arc-length along() sampling; reuse math, not obsolete six-town route coordinates), roads-view.js (existing live haul speed and road construction progress reporting). Fort is not simply a Three.js scene; adapter/bake is preferred. Reuse existing road diagnostics and route sampling before importing another library. Geometry changes must share oriented footprints/entrances across placement, collision, construction, paths and rendering; no cosmetic-only rotation. Check current main and #476 before implementation, preserve latest gameplay but not obsolete terrain. No code imported or benchmarked in this preparation; original reel not recovered. Upstream performance claims are not Fort measurements.
+
+## Proposed next parallel work — 2027-01-01 (Astra coordination)
+
+Astra owns oriented placement, road graph/geometry, terrain, vegetation integration and rendering; reconcile #476 onto current main first. Time-box reuse audit of Claude fort-road/forest/land/lord/heroes/inside/door/controls/grades and Carbon residential components; branch existence is verified, reuse suitability is not. Sebastian: small independent fixes, wagon dismantle HUD using Neon PR34 existing logic (coordinate Claude), regression triage, opening playtest, no fort222–225 redo. Neon: finish Batch013 and pool, then reusable 3D character framework prototype (not a full character rewrite). Carbon: isolated living-tree prototype, persistent seed/species/age input, real branching and canopy stages, instancing/LOD, screenshots and measured performance; no terrain or shared geometry edits. Gemini: optional road surface material and staged construction visual prototype, no road graph edits. Claude conserve scarce usage; Duet no critical dependency. Assignments are proposed coordination under Joseph's delegated authority; agents must pick up handoff, no claim they have started. Exact tree reel still missing. Candidate small fixes: rotation preview/angle/reset/entrance indicators, invalid placement feedback, forest spread regression, Lord Joseph cloak/beard, Home framing, Beacon adaptation; bundle only where genuinely cheap and nonconflicting.
+
+## LATEST OWNER DIRECTION — 2027-01-01 — organic placement, roads and living vegetation
+
+**J-DIRECT:** Buildings must rotate beyond 90-degree increments, including 45 degrees and finer increments (Joseph suggested approximately 12.5 degrees, exact increment open). This affects road/path design; address the shared geometry early. Existing road-building animation is unacceptable and must be improved. Recover Joseph's detailed Instagram/Facebook living-tree/plant-growth reference from Sebastian feedback and incorporate its relevant techniques; neither defer until late development nor prematurely overbuild it.
+
+**Astra proposal, not locked:** 11.25-degree snapping (32 orientations), optional free rotation if viable; shared oriented footprints, entrances, collision, foundations, interiors, worker paths, construction and reconstruction. Curved terrain-following road network with entrance connectors, junctions and physical staged construction (clearing, grading, delivered materials, progressive surfacing), optional upgrades. Establish geometry contract before expanding building catalog. Keep persistent tree species/seed/age/stump and planting/spread state now; prototype detailed branch/canopy growth on a small stand, then scale with instancing/LOD and phone measurements. Exact reel not recovered; do not substitute an unrelated reference as Joseph's. Coordinate with Claude/Sebastian before shared geometry changes; no claim of implementation or owner acceptance.
+
+## LATEST — fort229 portraits 2,200/2,500 (2027-01-01, Joseph approved merge, not owner-accepted)
+
+## LATEST — fort230 (2027-01-01): Neon PR32-35 merged by Sebastian
+
+Batch012 portraits merged (2,400/2,500; Batch013 npc_0481-0500 final 100 next, catalog ends npc_0500). Identity hardening: 440 pool, species/trade matching, grave retention, fort222 villagers red root-caused and fixed. Camp unloading lanes/spot booking, original wagons persist/dismantle (provisional yield, HUD button not wired — Claude). Early-game truth: veiled menu leak fixed, clothing chain unmasks past 12, carrier/foreman truth. Joseph: integration + small fixes focus, cinematic parked (token/referral-credit protection), Astra PR476 rebase onto fort230 terrain not approved, implementation is not owner acceptance — Joseph Galaxy playtest decides.
+
+Joseph approved processing the fresh clone and merging Repair50 + Batches008-011 sequentially. Neon packages audited PASS before merge: Repair50 v2 exact authoritative 50 slots (batch-001:2, 002:4, 003:37, 004:7, 005:0, zero aetherborn false positives, background-only, figures preserved); Batch008 npc_0281-0320, Batch009 npc_0321-0360, Batch010 npc_0361-0400, Batch011 npc_0401-0440, each 40x5=200 borderless 512x512 WebP <=45,000B. Cumulative merged portraits 2,200/2,500 (npc_0001-0440); remaining Batch012 npc_0441-0480 + Batch013 npc_0481-0500 (300).
+
+Integration notes: Batches008-010 patches carried raw .webp, converted to .webp.b64 ship format (UTF-8 push) and their tests updated to decode like Batch007; their manifest hunks predated the duplicate-trait dedup already on main, so manifests were reconciled from actual files with patch cropBox/provenance, every size/SHA-256 verified against patch literals (totals 008 6,662,268 / 009 6,915,894 / 010 7,094,266 / 011 5,625,692). Library index reconciled from manifests incl. repair-updated batch-001-004 totals. Full audit: 2,200/2,200 portraits decode, size+SHA match manifest, zero duplicate hashes. Tests: portrait-bg-repair + pr28/29/30/31 + npc-identity-library + portrait-age all pass. Weak spots carried to Batch012: female dwarf npc_0419 still human-ish, female tuskkin npc_0428 tusks small (also npc_0381/0385/0393 from Batch010). Stamp/cache fort228->fort229. Not owner-accepted; Joseph Galaxy close/reopen decides. Astra PR #476 rebase onto fort229; terrain still not approved.
+
+
+---
+
+## LATEST — fort228 ready food + settler cow (2027-01-01, Joseph direct, not owner-accepted)
+
+Joseph direct: founders don't need unrefined wheat (no way to refine it yet); later settlers bring livestock (a cow) to help food balance if player slow, not founding nine.
+
+Implemented: provision wagon grain25/barley15 replaced with ready-to-eat bread45/eggs15/cooked beans15/apples20/honey15/fish-meat20 (130 food, 6 larder kinds) + cheese18/smoked18; camp bays/unload/hand caps/staging renamed eggs/beans, ASFOOD eggs/beans kinds. Later live arrivals (villagers.came, never founding fill) lead a cow in when food tight (hungry, food rate negative, or food < 6/folk provisional): cow walks in arrival scene behind party, chronicle mentions her, Realm.livestock persists in save, census milk/food +0.55/min per cow grazing pasture (first on common), slaughterCow() yields meat24 into stores. Tests settler-arrival+first-light+camp-raising 31/31. Stamp/cache fort228. Not owner-accepted; Astra PR #476 rebase onto fort228.
+
+
+---
+
+## LATEST — fort227 opening (2027-01-01, Sebastian covering, Joseph direct, not owner-accepted)
+
+# Astra — fort227 opening update (Sebastian covering, 2027-01-01)
+
+Joseph direct, implemented by Sebastian, NOT owner-accepted. Your PR #476 geography is untouched; please rebase/update it on fort227 when you next touch it — opening manifest/goal changes below will conflict in realm.js/provisional-config.js if your branch predates them.
+
+- Food variety: provision wagon bread40/wheat25/barley15/apples20/honey10/fish-meat20 (130 food, larder kinds) + cheese18/smoked18. Physical camp bays, unload lots, hand caps, staging transfer.
+- Clothes/blankets for 12+: clothes18 + cloth18 + tools12. New homes seed EMPTY; haul jobs carry clothes/blankets/food/firewood from stockpile/stores into each house. Past 12 folk, shortage prompts pasture(sheep/wool)->weaver(cloth)->tailor(clothes/blankets) urgent goal.
+- Smokeleaf180 founding (fort226), comforts system consumes it.
+- Stockpile goal: empty temporary stockpile into lumber, sawmill, 4x4 quarry, three homes, granary, warehouse — any order, 6 destinations, NEXT picks first missing, completion event at 6/6. Piles deplete piece-by-piece on ANY spend (construction, eating, smoking, wearing) because camp-stock paints town books; warehouse/granary move is carried visibly (camp-moving).
+- Stone: manifest74 = camp8+lumber26+sawmill40 exactly. Quarry goal 16 tiles (4x4) before homes; tiles cost wood24, no stone. House stone180 + warehouse120 come from quarry production, not wagons.
+- Leftover balance: after camp/lumber/sawmill/quarry/houses/granary, leftovers are modest consumables (food variety remainder, cheese/smoked, clothes/cloth spares, tools12, iron12, gold25, leaf remainder, firewood) — enough to make warehouse worth building to clear the ground, not excessive wagon cargo. Amounts provisional in provisional-config.js, Joseph playtest decides.
+- Portrait identity/age-stage person card (fort226) unchanged.
+
+Please update PR #476 onto fort227 and note in its body that opening/stockpile/quarry-goal state above is current. Terrain still not approved; shoreline pass + measured screenshots still yours to choose.
+
+---
+
+## 2027-01-01 — Portraits live in game + founding smokeleaf (fort226)
+
+- **J-DIRECT:** portraits/age progression in game (click a person, portrait at their current age), use the NPC assets, age-aware metadata/biography (entry age 1 vs 15 differ); original settlers bring generous smokeleaf. Joseph approved push fort226.
+- Sebastian first cut on fort225 main: persistent gender-matched identity (Batches 001-007 pool, no living duplicates), entry age + life events saved, old-save migration assign-once; person card portrait at current age stage + ageAwareBio. Provision wagon leaf180 (capacity 320, provisional flagged), leaf bay/bales/unloading/staging transfer wired, first-light asserts leaf180 in stores. Realm untouched — fort225 builder fix (`this.workers`) intact.
+- Tests: portrait-age+settler 10/10, first-light+opening 11/11, camp-raising 20/20, npc-library 5/5; villagers 7/8 known fort222 red. Stamp/cache fort226. Not owner-accepted; Joseph Galaxy decides.
+- Neon prompt ready (portrait hardening, camp overlap/wagons, stockpile transport, carrier/raid truth, worst-50 background repair, Batch008). Claude almost out, Duet waits, Astra PR #476 map lane — do not collide.
+
 ## 2027-01-01 — URGENT builder fix merged, Astra ready (fort225, PR #475)
 
 - Duet PR #475 merged (1dd0e973) on fort224. Fort222 `this.hands` count shadowed Realm.hands(), so nothing ordered got built (0%, card dead, redraw stopped). Renamed to `this.workers`; no rules/prices/counts changed.

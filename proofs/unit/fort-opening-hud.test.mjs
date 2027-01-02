@@ -60,7 +60,10 @@ test("The live HUD asks for the clearing first, then shows the walk in, and lead
   }
   assert.ok(sawProgress);
   assert.equal(R.opening.phase, "camp_complete");
-  assert.equal(host.hidden,true);
+  /* fort231: camp_complete offers spare-wagon dismantling in the HUD */
+  assert.equal(host.hidden,false);
+  assert.match(host.innerHTML, /data-op-dismantle="wagon_2"/);
+  assert.match(host.innerHTML, /data-op-keep/);
   assert.equal(doc.body.dataset.arrival,undefined);
   assert.doesNotMatch(host.innerHTML,/data-build-piece/);
 });

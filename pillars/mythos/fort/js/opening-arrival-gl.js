@@ -47,7 +47,7 @@ const PI = Math.PI, fr = (x) => x - Math.floor(x), clamp = (v, a = 0, b = 1) => 
 const near = (a, b, k) => { let d = (b - a) % (2 * PI); if (d > PI) d -= 2 * PI; if (d < -PI) d += 2 * PI; return a + d * k; };
 const BODIES = ["camp_wain", "camp_cover", "camp_tumbril"], MAN = .262;
 /* one bundle as it is carried: how many side by side */
-const WIDE = { logs: 8, beams: 8, planks: 2, stone: 2, firewood: 3, iron: 2, food: 1, gold: 1 };
+const WIDE = { logs: 8, beams: 8, planks: 2, stone: 2, firewood: 3, iron: 2, food: 1, gold: 1, leaf: 1 };
 /* the models this needs, so that they can be made while the loading picture is up */
 export const KITS = [...BODIES, "cart", "millSpinCampWheel", "camp_hood", "camp_fold", "camp_roll0", "camp_roll1", "camp_roll2", "camp_rollhood", "camp_sack", "camp_torch", "camp_standard", "camp_stick", "hawkfly0", "hawkfly1", "hawkfly2", "hawkfly3", ...new Set(Object.values(BAYS).map((b) => b.kit))];
 export const FIGURES = ["woman", "man", "farmer", "bearded", "horse", "hammer", "hoe"];
@@ -129,7 +129,7 @@ export function drawOpeningConvoy(crowd,T,size,big,t,put,shown) {
     const over=life.down.length===3&&life.gone.length===9&&life.down.every(d=>now0>d.t+strikePlan(op.plan,d.k).T)&&life.gone.every(g=>now0>g.t+40); if (over&&!life.packed&&!seen) life.packed=1; if (life.packed&&V.camp) { V.camp=false; V.dirty=true; }
     if (view) { const down={}; let busy=false; for (const d of life.down) { const P=strikePlan(op.plan,d.k), u=now0-d.t; down["tent"+d.k]=u<0?null:u<P.T&&u>=0?(busy=true,P.S(u)):false; } view.down=life.down.length?down:null; const key=life.down.map(d=>d.k+(now0>=d.t)+(now0>=d.t+strikePlan(op.plan,d.k).T)).join(); if (view.downKey!==key) { view.downKey=key; V.dirty=true; } if (busy&&V.camp&&seen) view.frame(at,H,null,0,{ stock:!!view.stock, tents:true, down }); } }
   if (complete && op.journey && site) moving(crowd,T,H,view,op,at,size,t,put,shown,now0);
-  if (complete && (!op.journey || !site || !V.camp || !seen)) { /* fort222: the first wagon stays — saved for the caravan, never vanished (Joseph) */ if (site && op.journey) { const q = { x: at[0] + PARK[0].x, y: at[1] + PARK[0].y, yaw: PARK[0].yaw, s: 0, moving: false, noHorse: true }; if (shown(V.project(q.x, H(q.x, q.y), q.y), 250)) wagon(T, H, 0, q, 0, t, size, k); } return false; }
+  if (complete && (!op.journey || !site || !V.camp || !seen)) { /* fort222+PR34: original wagons never silently vanish — wagon 0 stays for the caravan, and secondary wagons stay parked until explicitly dismantled */ if (site && op.journey) { for (let i = 0; i < op.wagons.length && i < 3; i++) { if (op.wagons[i]?.state === "dismantled") continue; const q = { x: at[0] + PARK[i].x, y: at[1] + PARK[i].y, yaw: PARK[i].yaw, s: 0, moving: false, noHorse: true }; if (shown(V.project(q.x, H(q.x, q.y), q.y), 250)) wagon(T, H, i, q, 0, t, size, k); } } return false; }
   const ahead=op.elapsedSec-op.pathStart+(R.acc||0), K=op.walk, plan=op.plan, walking=op.phase==="wagons_pathing" && ahead<K.total, clock=complete?plan.T:Math.max(0,Math.min(plan.T,ahead-K.total)), now=walking||complete?null:goodsAt(plan,clock);
 
   const person=(i,x,y,h,a,act,ph,gear,kk)=>{ if(shown(V.project(x,h,y),125)) put((SPECIES_MODEL[op.refugees[i].species]||SPECIES_MODEL.human)[i%2],x,y,h,a,act,ph,fr(i*.377+.13),CLOTH[i%CLOTH.length],gear,kk); };
@@ -138,6 +138,7 @@ export function drawOpeningConvoy(crowd,T,size,big,t,put,shown) {
   /* ---- the wagons ---- */
   const rolled=[];
   for (let i=0;i<op.wagons.length&&i<3;i++) {
+    if (op.wagons[i]?.state === "dismantled") { rolled.push(K.W[i].L); continue; }
     const q=walking?wagonAt(K,i,ahead):{x:at[0]+PARK[i].x,y:at[1]+PARK[i].y,yaw:PARK[i].yaw,s:K.W[i].L,moving:false}; rolled.push(q.s);
     q.horse??=[q.x+Math.sin(q.yaw)*(PARK[i].len+.36),q.y+Math.cos(q.yaw)*(PARK[i].len+.36),q.yaw];
     if(!shown(V.project(q.x,H(q.x,q.y),q.y),250)) continue;

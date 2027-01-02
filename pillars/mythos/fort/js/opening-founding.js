@@ -267,10 +267,20 @@ export class OpeningFoundingController {
       const tpl = templates[i % templates.length];
       const wagonId = `wagon_${i + 1}`;
       const manifest = this.established ? {} : { ...(shared?.[i] || tpl.manifest) };
+      const WAGON_ROLES = [
+        { role: "caravan_cart", use: "Saved for town caravan and heavy hauling", dismantlable: false },
+        { role: "camp_store_wagon", use: "Parked dry-goods shelter wagon (dismantlable)", dismantlable: true },
+        { role: "salvage_wagon", use: "Parked haulage tumbril (dismantlable)", dismantlable: true },
+      ];
+      const meta = WAGON_ROLES[i] || WAGON_ROLES[2];
       this.wagons.push({
         id: wagonId,
         kind: tpl.kind,
         label: tpl.label,
+        role: meta.role,
+        use: meta.use,
+        dismantlable: meta.dismantlable,
+        salvagedYield: null,
         capacity: tpl.capacity,
         manifest,
         pos: [this.entryPoint[0] - i * 2.2, this.entryPoint[1]],
@@ -447,7 +457,7 @@ export class OpeningFoundingController {
     if (this.stagingTransferredToStores || this.phase !== "camp_complete") return {};
     const moved = {};
     const stagingKey = { kind: "yard", id: "temp_staging" };
-    const commodities = ["logs", "wood", "stone", "food", "iron", "gold", "planks", "beams", "firewood"];
+    const commodities = ["logs", "wood", "stone", "food", "eggs", "beans", "fruit", "honey", "meat", "cheese", "smoked", "clothes", "cloth", "tools", "iron", "gold", "planks", "beams", "firewood", "leaf"];
     for (const c of commodities) {
       const qty = this.ledger.locationQty(stagingKey, c);
       if (qty > 0) {
@@ -594,6 +604,33 @@ export class OpeningFoundingController {
       if (!Object.values(w.manifest || {}).some((q) => q > 0)) { w.state = "parked_empty"; w.unloadProgress = 1; const bay = this.selectedSite?.wagonBays?.[i]; if (bay) w.pos = [bay.x, bay.y]; }
     });
   }
+  /* Secondary wagons (wagon_2, wagon_3) can be visibly dismantled into camp material with explicit OriginLedger provenance; wagon_1 always persists as the caravan cart. */
+  dismantleWagon(wagonId) {
+    if (this.phase !== "camp_complete") return { ok: false, reason: "Finish founding the camp before dismantling a wagon." };
+    const w = this.wagons.find((q) => q.id === wagonId);
+    if (!w) return { ok: false, reason: `Unknown wagon "${wagonId}".` };
+    if (!w.dismantlable) return { ok: false, reason: `${w.label} is reserved as the town caravan cart and cannot be dismantled.` };
+    if (w.state === "dismantled") return { ok: false, reason: `${w.label} is already dismantled.` };
+    if (Object.values(w.manifest || {}).some((q) => q > 0)) return { ok: false, reason: `Unload ${w.label} before dismantling it.` };
+    const yields = { ...getProvisional("opening.wagon_dismantle_yield") };
+    for (const [commodity, qty] of Object.entries(yields)) {
+      if (qty > 0) {
+        this.ledger.recordCreation({
+          commodity,
+          qty,
+          originType: "wagon_dismantle",
+          originRef: { wagonId: w.id },
+          location: { kind: "yard", id: "temp_staging" },
+          tick: Math.round(this.elapsedSec),
+        });
+      }
+    }
+    w.state = "dismantled";
+    w.role = "dismantled_for_camp";
+    w.use = "Dismantled into camp timber and iron";
+    w.salvagedYield = yields;
+    return { ok: true, wagonId: w.id, yields };
+  }
   settle() {
     if (this.wagons.some((w) => Object.values(w.manifest || {}).some((q) => q > 0))) return;
     this.phase = "camp_complete";
@@ -641,7 +678,7 @@ export class OpeningFoundingController {
       }
     }
     const stagingTotals = {};
-    for (const c of ["logs", "stone", "food", "wood", "iron", "gold", "planks", "beams", "firewood"]) {
+    for (const c of ["logs", "stone", "food", "eggs", "beans", "fruit", "honey", "meat", "cheese", "smoked", "clothes", "cloth", "tools", "wood", "iron", "gold", "planks", "beams", "firewood", "leaf"]) {
       const q = this.ledger.locationQty({ kind: "yard", id: "temp_staging" }, c);
       if (q > 0) stagingTotals[c] = q;
     }
@@ -656,6 +693,10 @@ export class OpeningFoundingController {
       wagons: this.wagons.map((w) => ({
         id: w.id,
         label: w.label,
+        role: w.role || "parked_wagon",
+        use: w.use || "Parked at camp",
+        dismantlable: Boolean(w.dismantlable),
+        salvagedYield: w.salvagedYield ? { ...w.salvagedYield } : null,
         state: w.state,
         status: w.state,
         pos: [...w.pos],
@@ -731,7 +772,13 @@ export class OpeningFoundingController {
       origin: r.origin || "refugee_convoy",
       assignment: r.assignment || (r.routine ? `camp_routine:${r.routine}` : "camp_settler"),
     }));
-    ctrl.wagons = structuredClone(raw.wagons || []);
+    ctrl.wagons = structuredClone(raw.wagons || []).map((w, i) => ({
+      role: i === 0 ? "caravan_cart" : i === 1 ? "camp_store_wagon" : "salvage_wagon",
+      use: i === 0 ? "Saved for town caravan and heavy hauling" : i === 1 ? "Parked dry-goods shelter wagon (dismantlable)" : "Parked haulage tumbril (dismantlable)",
+      dismantlable: i > 0,
+      salvagedYield: null,
+      ...w,
+    }));
     if (ctrl.phase === "convoy_arriving") ctrl.phase = "site_selection";
     if (ctrl.journey && ctrl.journey.order !== 2) ctrl.reorder();
     return ctrl;

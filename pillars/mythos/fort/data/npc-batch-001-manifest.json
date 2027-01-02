@@ -37,8 +37,8 @@
             "heightPx": 512,
             "format": "webp",
             "targetMaxBytes": 45000,
-            "fileSizeBytes": 30330,
-            "sha256": "3eaa461bb18f0b09a701b657cd4e1ef7bc0fc8281b4247d1b4a527f04769119c",
+            "fileSizeBytes": 35508,
+            "sha256": "7831ca5ce484983f15ad3cc468a7b57a1857c0d27194a928c2573e0c4a62be4f",
             "cropBox": [
               4,
               170,
@@ -46,7 +46,15 @@
               291
             ],
             "qaStatus": "passed",
-            "provenance": "neon-pr20-batch001-borderless-square-crop-20261231"
+            "provenance": "neon-pr20-batch001-borderless-square-crop-20261231",
+            "backgroundRepair": {
+              "date": "2027-01-01",
+              "pass": "authoritative-worst50-bg-only",
+              "listRank": 28,
+              "listIndex": 22,
+              "previousSha256": "3eaa461bb18f0b09a701b657cd4e1ef7bc0fc8281b4247d1b4a527f04769119c",
+              "previousFileSizeBytes": 30330
+            }
           }
         },
         "teenager": {
@@ -1959,8 +1967,8 @@
             "heightPx": 512,
             "format": "webp",
             "targetMaxBytes": 45000,
-            "fileSizeBytes": 40250,
-            "sha256": "49406f15ebd4899a5479ffaf6a207d534eb7d4b180deabb5dd442f2e85ab2460",
+            "fileSizeBytes": 43212,
+            "sha256": "08fd6333d19108c0d4e872c85596720078efbedb446f8549bec16ddc2f39fddb",
             "cropBox": [
               1644,
               36,
@@ -1968,7 +1976,15 @@
               398
             ],
             "qaStatus": "passed",
-            "provenance": "neon-pr20-batch001-borderless-square-crop-20261231"
+            "provenance": "neon-pr20-batch001-borderless-square-crop-20261231",
+            "backgroundRepair": {
+              "date": "2027-01-01",
+              "pass": "authoritative-worst50-bg-only",
+              "listRank": 47,
+              "listIndex": 40,
+              "previousSha256": "49406f15ebd4899a5479ffaf6a207d534eb7d4b180deabb5dd442f2e85ab2460",
+              "previousFileSizeBytes": 40250
+            }
           }
         }
       },
@@ -8100,5 +8116,5 @@
   "framingRuling": "borderless_square_crop (Sebastian recommendation, Joseph delegated 2026-12-31)",
   "renderedSlots": 200,
   "qaPassedSlots": 200,
-  "totalRenderedBytes": 6929026
+  "totalRenderedBytes": 6937166
 }

@@ -263,6 +263,7 @@ export function installFortLiveUI({
   let lastMarkup = "";
   let lastOpeningPhase = C.R.opening?.phase || null;
   let lastUnlockedCount = 0;
+  let wagonsDismissed = false; /* fort231: dismantle offer shown once per session */
 
   function getR() {
     const cur = C?.R || null;
@@ -368,13 +369,38 @@ export function installFortLiveUI({
     const host = doc.getElementById("fort-opening-host");
     if (!host) return;
     if (!op || op.established || op.phase === "camp_complete") {
-      host.hidden = true;
       if (doc.body?.dataset) delete doc.body.dataset.arrival;
       if (op?.phase === "camp_complete" && lastOpeningPhase && lastOpeningPhase !== op.phase) {
         lastOpeningPhase = op.phase;
         onOpeningChange?.();
         C.count?.();
         C.keep?.();
+      }
+      /* fort231: wire Neon PR34 dismantleWagon into the HUD (Claude camp
+         lane coordinated via ledger). Secondary wagons only; wagon 1 stays
+         the caravan cart. Offer stands until dismissed or none remain. */
+      const spare = (!op?.established && op?.phase === "camp_complete" && !wagonsDismissed)
+        ? (op.wagons || []).filter((w) => w.dismantlable && w.state !== "dismantled" && !Object.values(w.manifest || {}).some((q) => q > 0))
+        : [];
+      if (!spare.length) { host.hidden = true; lastMarkup = ""; return; }
+      const y = getProvisional("opening.wagon_dismantle_yield");
+      const markup = '<div class="arrival-caption"><h2 aria-live="polite">The spare wagons</h2><p>Break one down for camp timber (' +
+        (y.logs || 0) + ' logs, ' + (y.planks || 0) + ' planks, ' + (y.iron || 0) + ' iron), or keep it parked.</p>' +
+        spare.map((w) => '<button type="button" data-op-dismantle="' + w.id + '">Dismantle ' + w.label + '</button>').join("") +
+        '<button type="button" data-op-keep="1">Keep the wagons</button></div>';
+      host.hidden = false;
+      if (markup === lastMarkup) return;
+      lastMarkup = host.innerHTML = markup;
+      for (const btn of host.querySelectorAll("[data-op-dismantle]")) {
+        btn.onclick = () => {
+          const res = op.dismantleWagon(btn.dataset.opDismantle);
+          toast?.(res.ok ? "Wagon broken down into camp timber and iron." : res.reason, 4200);
+          if (res.ok) { C.count?.(); C.keep?.(); wake?.(2000); }
+          lastMarkup = ""; renderOpeningHud();
+        };
+      }
+      for (const btn of host.querySelectorAll("[data-op-keep]")) {
+        btn.onclick = () => { wagonsDismissed = true; lastMarkup = ""; renderOpeningHud(); };
       }
       return;
     }

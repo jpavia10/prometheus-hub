@@ -65,16 +65,20 @@ test("Defense drives ceiling and frequency, with occasional full raids and no wi
 });
 
 test("Ordinary game uses Astra numbers on elapsed time or early strength",()=>{
+  /* fort220: first raid never before the provisional 25-minute floor,
+     however fast the rating climbs; muster runs after the floor */
+  const FIRST=1500+MUSTER;
   const normal=settlement(["keep"],false);
-  normal.raids();assert.equal(normal.raid.at,MUSTER);
-  normal.t=MUSTER;normal.raids();assert.ok(normal.siege?.story && normal.siege.n<=normal.siege.ceiling);
-  const early=settlement(["keep"]);early.raids();assert.equal(early.raid.at,MUSTER);
-  early.t=MUSTER;early.raids();
+  normal.raids();assert.equal(normal.raid.at,FIRST);
+  normal.t=FIRST;normal.raids();assert.ok(normal.siege?.story && normal.siege.n<=normal.siege.ceiling);
+  const early=settlement(["keep"]);early.raids();assert.equal(early.raid.at,FIRST);
+  early.t=MUSTER;early.raids();assert.ok(!early.siege,"no raid inside the floor");
+  early.t=FIRST;early.raids();
   assert.ok(early.siege.n<=early.siege.ceiling);
-  const weak=settlement(["house"]);weak.raids();assert.equal(weak.raid.at,900);
-  weak.t=900;weak.raids();assert.ok(weak.siege && weak.siege.n<=weak.siege.ceiling);
+  const weak=settlement(["house"]);weak.raids();assert.equal(weak.raid.at,FIRST);
+  weak.t=FIRST;weak.raids();assert.ok(weak.siege && weak.siege.n<=weak.siege.ceiling);
   const home=settlement(Array(12).fill("house"),false);
-  home.t=home.raid.at;home.raids();assert.ok(home.siege?.story && home.siege.n>=2 && home.siege.n<=home.siege.ceiling);
+  home.raids();home.t=home.raid.at;home.raids();assert.ok(home.siege?.story && home.siege.n>=2 && home.siege.n<=home.siege.ceiling);
   assert.ok(home.raid.at>home.t);
 });
 
@@ -115,6 +119,7 @@ test("Fireballs cross wall cover, telegraph the target and allow a defender to m
 test("The raid clock sends the rolled company, with one caster only for a wizard story",()=>{
   for(const [roll,story] of [[.1,"wizard"],[.31,"revolt"],[.7,"bandits"]]){
     const R=settlement(["keep","townhall","magetower"]);
+    R.raids(); /* settle the fort220 first-raid floor before the clock test */
     R.t=R.raid.at;
     const next=R.rnd.bind(R);let first=true;
     R.rnd=()=>{if(!first)return next();first=false;return roll};

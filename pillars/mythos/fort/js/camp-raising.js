@@ -23,8 +23,15 @@ export const ROW = { y: 1.02, d: .25, x0: -1.50, x1: 1.60, pass: [-1.02, -.74] }
 export const BAYS = {
   logs: { x: 1.045, c: 20, r: 1, u: .0215, v: .45, h: .0205, kit: "ys_log" }, beams: { x: 1.435, c: 11, r: 1, u: .0215, v: .45, h: .0206, kit: "ys_beam" },
   planks: { x: .675, c: 6, r: 1, u: .0325, v: .45, h: .0148, kit: "ys_plank" }, firewood: { x: .43, c: 5, r: 2, u: .0305, v: .215, h: .0262, kit: "ys_billet" },
-  food: { x: .075, c: 4, r: 3, u: .108, v: .125, h: .078, kit: "camp_sack", one: 10 }, gold: { x: -.235, y: 1.10, c: 1, r: 2, u: .09, v: .14, h: .052, kit: "p_coffer", one: 25 },
-  iron: { x: -.375, y: 1.10, c: 4, r: 3, u: .037, v: .078, h: .021, kit: "p_iron" }, stone: { x: -1.26, c: 5, r: 5, u: .070, v: .088, h: .046, kit: "p_stone" },
+  /* a varied table (Joseph, 1 Jan 2027): bread, eggs, cooked beans, apples, honey, fish/meat, cheese and smoked fish/meat — all ready to eat, no unrefined grain (Joseph) in sacks under the sheet beside the smokeleaf */
+  honey: { x: -.16, c: 1, r: 3, u: .05, v: .09, h: .060, kit: "camp_sack", one: 5 }, eggs: { x: -.11, c: 1, r: 3, u: .05, v: .09, h: .070, kit: "camp_sack", one: 10 },
+  beans: { x: -.06, c: 1, r: 3, u: .05, v: .09, h: .070, kit: "camp_sack", one: 10 }, meat: { x: -.01, c: 1, r: 3, u: .05, v: .09, h: .060, kit: "camp_sack", one: 10 },
+  cheese: { x: .04, c: 1, r: 3, u: .05, v: .09, h: .050, kit: "camp_sack", one: 6 }, smoked: { x: .09, c: 1, r: 3, u: .05, v: .09, h: .050, kit: "camp_sack", one: 6 },
+  /* spare clothes and cloth for blankets, enough for twelve and more (Joseph, 1 Jan 2027) */
+  tools: { x: -.29, c: 1, r: 3, u: .02, v: .09, h: .050, kit: "camp_sack", one: 2 }, clothes: { x: .14, c: 1, r: 3, u: .05, v: .09, h: .050, kit: "camp_sack", one: 2 }, cloth: { x: .19, c: 1, r: 3, u: .05, v: .09, h: .050, kit: "camp_sack", one: 2 },
+  fruit: { x: .225, c: 1, r: 3, u: .04, v: .09, h: .060, kit: "camp_sack", one: 10 }, food: { x: .30, c: 1, r: 3, u: .108, v: .125, h: .078, kit: "camp_sack", one: 10 }, gold: { x: -.235, y: 1.10, c: 1, r: 2, u: .09, v: .14, h: .052, kit: "p_coffer", one: 25 }, iron: { x: -.375, y: 1.10, c: 4, r: 3, u: .037, v: .078, h: .021, kit: "p_iron" },
+  /* smokeleaf bales under the sheet with the food, where they keep dry (Joseph, 1 Jan 2027: the founders bring a generous supply) */
+  leaf: { x: -.56, c: 2, r: 2, u: .085, v: .125, h: .060, kit: "camp_sack", one: 10 }, stone: { x: -1.26, c: 5, r: 5, u: .070, v: .088, h: .046, kit: "p_stone" },
   /* nobody brought any, but a town without a warehouse may come to have some */
   brick: { x: -1.64, c: 4, r: 8, u: .037, v: .055, h: .0176, kit: "ys_brick" }, ashlar: { x: -1.86, c: 4, r: 6, u: .052, v: .078, h: .029, kit: "yard_ashlar" },
 };
@@ -67,6 +74,9 @@ export function onWagon(w, g, k, load = {}) {
   }
   if (g === "food") return [(k % 2 - .5) * .122, -.20 + Math.floor(k / 2) % 4 * .118, .112 + Math.floor(k / 8) * .078];
   if (g === "firewood") return [(k % 7 - 3) * .0290, -.235, .190 + Math.floor(k / 7) * .0262];
+  if (g === "leaf") return [(k % 2 - .5) * .122, .02 + Math.floor(k / 2) % 3 * .11, .112 + Math.floor(k / 6) * .060];
+  const PROV = { eggs: 0, beans: 3, fruit: 5, honey: 7, meat: 9, cheese: 11, smoked: 14, clothes: 17, cloth: 26, tools: 35 };
+  if (g in PROV) { const i = PROV[g] + k; return [(i % 2 - .5) * .122, -.28 + Math.floor(i / 2) % 5 * .13, .19 + Math.floor(i / 10) * .070]; }
   if (g === "gold") return [.055, .215, .112 + k * .05];
   if (g === "iron") return [-.055 + (k % 4 - 1.5) * .037, .215, .112 + Math.floor(k / 4) * .021];
   return [(k % 3 - 1) * .078, -.245 + Math.floor(k / 3) % 6 * .070, .112 + Math.floor(k / 18) * .046];
@@ -106,7 +116,7 @@ const FLY = .22; /* how long a piece is on its way from where it lay into his ha
 
 class Day {
   constructor(loads) {
-    Object.assign(this, { loads, L: Array.from({ length: 9 }, () => []), t: Array(9).fill(0), p: [], f: [], E: [], C: [], P: {}, tail: [0, 0, 0], turn: [0, 0, 0], trips: 0, carts: [{ free: 0, segs: [], pos: [-1.84, 1.34], yaw: -PI / 2 }, { free: 0, segs: [], pos: [-1.84, 1.78], yaw: -PI / 2 }] });
+    Object.assign(this, { loads, L: Array.from({ length: 9 }, () => []), t: Array(9).fill(0), p: [], f: [], E: [], C: [], P: {}, tail: [0, 0, 0], turn: [0, 0, 0], spotBusy: Array.from({ length: 3 }, () => [[], [], [], [], [], []]), bayFree: new Map(), trips: 0, carts: [{ free: 0, segs: [], pos: [-1.84, 1.34], yaw: -PI / 2 }, { free: 0, segs: [], pos: [-1.84, 1.78], yaw: -PI / 2 }] });
     /* they stand where they walked */
     MARCH.forEach((m, i) => { this.p.push(m.way ? LEADER : atWagon(m.w, m.ride ? .30 : m.u, m.v)); this.f[i] = m.way ? -2.2 : PARK[m.w].yaw; });
   }
@@ -139,16 +149,43 @@ class Day {
   /* ---- unloading ---- */
   behind(w, k = 0) { return atWagon(w, k * .105, -PARK[w].len - .12); }
   front(g, k = 0) { return [BAYS[g].x + k * .12, ROW.y + .40]; }
-  /* four can be at one tail: two behind it and one at each corner */
-  spot(w) { const k = this.turn[w] = (this.turn[w] + 1) % 4, e = k % 2 ? 1 : -1; return k < 2 ? [this.behind(w, e * .9), PARK[w].yaw] : [atWagon(w, e * (w ? .27 : .31), -PARK[w].len + .07), PARK[w].yaw - e * PI / 2]; }
+  /* six separated spots at each tail: pick a slot free during [eta, eta+1.2] so nobody ever stands on top of a teammate */
+  spot(w, i) {
+    const posOf = (k) => { const e = k % 2 ? 1 : -1; return k < 2 ? [this.behind(w, e * 1.45), PARK[w].yaw] : k < 4 ? [atWagon(w, e * (w ? .35 : .39), -PARK[w].len + .07), PARK[w].yaw - e * PI / 2] : [atWagon(w, e * .24, -PARK[w].len - .34), PARK[w].yaw]; };
+    const busy = (k, t0, t1) => this.spotBusy[w][k].some(([a, b]) => t0 <= b + .15 && t1 >= a - .15);
+    const start = (this.turn[w] + 1) % 4;
+    for (let o = 0; o < 6; o++) {
+      const k = o < 4 ? (start + o) % 4 : o, [at, f] = posOf(k), eta = this.t[i] + long(route(this.p[i], at)) / WALK;
+      if (!busy(k, eta, eta + 1.2)) { this.turn[w] = k; return [at, f, k, eta]; }
+    }
+    const k = (this.turn[w] = (this.turn[w] + 1) % 6), [at, f] = posOf(k);
+    return [at, f, k, this.t[i] + long(route(this.p[i], at)) / WALK];
+  }
+  /* reserve a non-overlapping standing spot along the stockpile front */
+  baySpot(g, i, atT) {
+    const base = this.front(g, [-1.0, .6, -.3, 1.0][this.trips++ % 4] * Math.min(1, BAYS[g].c * BAYS[g].u / .24));
+    const offsets = [[0, 0], [.20, .02], [-.20, .02], [0, .20], [.20, .20], [-.20, .20]];
+    const busy = (x, y) => {
+      for (const [px, py, t0, t1] of this.bayFree.values()) if (atT >= t0 - .6 && atT <= t1 + .6 && hyp(px - x, py - y) < .19) return true;
+      for (let o = 0; o < this.p.length; o++) if (o !== i && Math.abs(this.t[o] - atT) < 2.0 && hyp(this.p[o][0] - x, this.p[o][1] - y) < .19) return true;
+      return false;
+    };
+    for (const [dx, dy] of offsets) {
+      const x = base[0] + dx, y = base[1] + dy;
+      if (!busy(x, y)) { this.bayFree.set(this.trips + ":" + i, [x, y, atT, atT + 1.1]); return [x, y]; }
+    }
+    const x = base[0] + ((i % 3) - 1) * .24, y = base[1] + .26;
+    this.bayFree.set(this.trips + ":" + i, [x, y, atT, atT + 1.1]);
+    return [x, y];
+  }
   /* one man and as much as he can hold */
-  trip(i, w, g, n, how) { const [at, f] = this.spot(w); this.go(i, at); const c = this.take([i], w, g, n, how, { face: f }); this.go(i, this.front(g, [-.8, .5, -.2, .9][this.trips++ % 4] * Math.min(1, BAYS[g].c * BAYS[g].u / .24)), { v: LADEN, act: CARRY }); this.put([i], c, "yard", { face: PI }); }
+  trip(i, w, g, n, how) { const [at, f, sk, eta] = this.spot(w, i); const rec = [eta, eta + 1.2]; this.spotBusy[w][sk].push(rec); this.go(i, at); const c = this.take([i], w, g, n, how, { face: f }); rec[1] = Math.max(rec[1], this.t[i] + .15); const dst = this.baySpot(g, i, this.t[i] + long(route(this.p[i], this.front(g, 0))) / LADEN); this.go(i, dst, { v: LADEN, act: CARRY }); this.put([i], c, "yard", { face: PI }); }
   /* two men and a bundle between them: the first goes ahead, the other follows at the length of it */
 both(who, w, g, n, how) { this.lift(who, w, g, n, how); this.bring(who, (k) => this.front(g, k)); this.put(who, this.C[this.C.length - 1], "yard", { face: PI, T: .6 }); }
   lift([a, b], src, g, n, how) { const yard = src === "yard", at = (k) => (yard ? this.front(g, k) : this.behind(src, k)); this.go(a, at(-1)); this.go(b, at(1)); return this.take([a, b], src, g, n, how, { face: yard ? PI : PARK[src].yaw }); }
   bring([a, b], to) { this.go(a, to(-1), { v: LADEN, act: CARRY }); this.act(b, .36, STAND, { rate: 2 }); this.go(b, to(1), { v: LADEN, act: CARRY }); }
   /* ---- the handcarts: logs and beams are cart-only (Joseph hand caps), slid on and off, never shouldered ---- */
-  cartAt(u, k = 0) { const cart = this.carts[k], lane = k ? .035 : -.035; let q = null; for (const r of cart.segs) if (r.t0 <= u && (!q || r.t0 > q.t0)) q = r; if (!q) return { x: cart.pos[0], y: cart.pos[1], yaw: cart.yaw, s: 0 }; if (u >= q.t1) return { x: q.to[0], y: q.to[1], yaw: q.yaw1, s: q.L }; const w = clamp((u - q.t0) / (q.t1 - q.t0)) * q.L, p0 = along(q.W, w); const [yaw, pyaw] = cartHeading(q, w), p = [p0[0] + lane * Math.min(1, w / 1.5, Math.max(0, q.L - w) / 1.5), p0[1] + lane * .6 * Math.min(1, w / .6, Math.max(0, q.L - w) / .6)]; return { x: p[0], y: p[1], yaw, pyaw, s: w }; } /* fort222: the two handcarts keep opposite sides of the shared way, never through each other (Joseph: carts overlapping) */
+  cartAt(u, k = 0) { const cart = this.carts[k], lane = k ? .095 : -.095; let q = null; for (const r of cart.segs) if (r.t0 <= u && (!q || r.t0 > q.t0)) q = r; if (!q) return { x: cart.pos[0], y: cart.pos[1], yaw: cart.yaw, s: 0 }; if (u >= q.t1) return { x: q.to[0], y: q.to[1], yaw: q.yaw1, s: q.L }; const w = clamp((u - q.t0) / (q.t1 - q.t0)) * q.L, p0 = along(q.W, w); const [yaw, pyaw] = cartHeading(q, w), fade = Math.min(1, w / 1.0, Math.max(0, q.L - w) / 1.0), p = [p0[0] + lane * fade, p0[1] + lane * 1.45 * fade]; return { x: p[0], y: p[1], yaw, pyaw, s: w }; } /* fort222+PR34: handcarts keep separated lanes and never overlap at shared bays */
   pushCart(cart, k, crew, to, yaw) {
     const W = route(cart.pos, to), L = long(W), t0 = this.meet(crew), T = Math.max(.35, L / CART.pushSpeed, Math.abs(nearA(nearA(cart.yaw, face(along(W, Math.max(0, L - .6)), to), 1), yaw, 1) - cart.yaw) / 1.6), seg = { t0, t1: t0 + T, W, L, to, yaw0: cart.yaw, yaw1: yaw };
     cart.segs.push(seg);
@@ -157,15 +194,19 @@ both(who, w, g, n, how) { this.lift(who, w, g, n, how); this.bring(who, (k) => t
   }
   /* crew fetches a cart, pushes it to src, pieces slide on, pushes to dest, pieces slide off. src/dest: {at, yaw, eventAt, what, lay} */
   cartTrip(crew, src, dest, g, n) {
-    const k = this.carts[0].free <= this.carts[1].free ? 0 : 1, cart = this.carts[k];
+    const k = this.carts[0].free <= this.carts[1].free ? 0 : 1, cart = this.carts[k], other = this.carts[1 - k];
+    const srcAt = typeof src.at === "function" ? src.at(k) : src.at;
+    const destAt = typeof dest.at === "function" ? dest.at(k) : dest.at;
+    const srcStop = turn(srcAt[0], srcAt[1], src.yaw, 0, -.42);
+    const destStop = turn(destAt[0], destAt[1], dest.yaw, 0, -.42);
     for (const i of crew) this.till(i, cart.free);
     crew.forEach((i, j) => this.go(i, turn(cart.pos[0], cart.pos[1], cart.yaw, crew.length > 1 ? (j ? .09 : -.09) : 0, -.36)));
-    this.pushCart(cart, k, crew, turn(src.at[0], src.at[1], src.yaw, 0, -.42), src.yaw);
+    this.pushCart(cart, k, crew, srcStop, src.yaw);
     const slide = .35 + CART.slideSecPerPiece * n, tLoad = this.meet(crew);
     if (src.eventAt !== null && src.eventAt !== undefined) this.ev(tLoad + .1, src.eventAt, g, -n, crew[0], src.what);
     const c = this.load(crew, "cart", src.eventAt ?? "ground", tLoad + .1, { g, n, lay: src.lay, cart: k }); c.t1 = tLoad + slide;
     for (const i of crew) this.act(i, slide, HAND, { rate: 3, face: src.yaw });
-    this.pushCart(cart, k, crew, turn(dest.at[0], dest.at[1], dest.yaw, 0, -.42), dest.yaw);
+    this.pushCart(cart, k, crew, destStop, dest.yaw);
     const tUnload = this.meet(crew), end = tUnload + slide;
     this.lands(c, end - .1, dest.lay || dest.eventAt); c.t2 = tUnload;
     if (dest.eventAt !== null && dest.eventAt !== undefined) this.ev(end - .1, dest.eventAt, g, n, crew[0], dest.what);
@@ -177,24 +218,25 @@ both(who, w, g, n, how) { this.lift(who, w, g, n, how); this.bring(who, (k) => t
 
 /* How much is taken at a time, and how it is held: Joseph's hand caps (carry-caps.js) hold here too. Two stones, four boards, a sack;
    logs and beams never by hand at all — they slide on and off the one handcart. Nothing is taken from under something else */
-export const LOTS = { logs: CART.lotLogs, beams: CART.lotBeams, planks: 4, stone: 2, food: 1, firewood: 6, iron: 2, gold: 1 }; const HOW = { logs: "cart", beams: "cart", stone: "arms", planks: "shoulder", food: "sack", firewood: "arms", iron: "arms", gold: "arms" };
-const UNIT = (g) => BAYS[g].one || 1, EACH = [[0, "planks"], [1, "food"], [1, "firewood"], [2, "stone"], [2, "iron"], [2, "gold"]];
+export const LOTS = { logs: CART.lotLogs, beams: CART.lotBeams, planks: 4, stone: 2, food: 1, firewood: 6, iron: 2, gold: 1, leaf: 1, eggs: 1, beans: 1, fruit: 1, honey: 1, meat: 1, cheese: 1, smoked: 1, clothes: 1, cloth: 1, tools: 1 }; const HOW = { logs: "cart", beams: "cart", stone: "arms", planks: "shoulder", food: "sack", firewood: "arms", iron: "arms", gold: "arms", leaf: "sack", eggs: "sack", beans: "sack", fruit: "sack", honey: "sack", meat: "sack", cheese: "sack", smoked: "sack", clothes: "sack", cloth: "sack", tools: "arms" };
+const UNIT = (g) => BAYS[g].one || 1, EACH = [[0, "planks"], [1, "food"], [1, "eggs"], [1, "beans"], [1, "fruit"], [1, "honey"], [1, "meat"], [1, "cheese"], [1, "smoked"], [1, "clothes"], [1, "cloth"], [1, "tools"], [1, "firewood"], [1, "leaf"], [2, "stone"], [2, "iron"], [2, "gold"]];
 
 export function raisingPlan(loads) {
   const D = new Day(loads), t = D.t, left = loads.map((l) => ({ ...l })), held = {}; /* left: nobody has been sent for it yet; held: kept back on the stacks for somebody */
   const open = (w, g) => left[w]?.[g] > 0 && !(w === 0 && g === "logs" && loads[0].logs - left[0].logs >= TOPS && (left[0].beams > 0 || left[0].planks > 0));
   const grab = (w, g) => { let cap = LOTS[g] * UNIT(g); if (w === 0 && g === "logs" && (left[0].beams > 0 || left[0].planks > 0)) cap = Math.min(cap, TOPS - (loads[0].logs - left[0].logs)); const n = Math.min(left[w][g], cap); left[w][g] -= n; return n; };
   const lies = (g, n, at) => D.count("yard", g, at) - (held[g] || 0) >= n, keep = (g, n) => { held[g] = (held[g] || 0) + n; }, fetched = (g, n) => { held[g] -= n; };
-  const cartUnload = (who, g) => { if (!open(0, g)) return false; D.cartTrip(who, { at: D.behind(0, 0), yaw: PARK[0].yaw, eventAt: 0, what: "take" }, { at: D.front(g, 0), yaw: PI, eventAt: "yard", what: "put" }, g, grab(0, g)); return true; };
+  const cartBayAt = (g, k) => { const base = D.front(g, g === "beams" ? .55 : g === "logs" ? -.55 : 0); return [base[0] + (k ? -.18 : .18), base[1]]; };
+  const cartUnload = (who, g) => { if (!open(0, g)) return false; D.cartTrip(who, { at: (k) => D.behind(0, k ? 2.1 : -2.1), yaw: PARK[0].yaw, eventAt: 0, what: "take" }, { at: (k) => cartBayAt(g, k), yaw: PI, eventAt: "yard", what: "put" }, g, grab(0, g)); return true; };
   const beams = (who) => cartUnload(who, "beams"), logsCart = (who) => cartUnload(who, "logs");
-  const cartDraw = (who, g, n, destAt, lay, yaw, use = true) => D.cartTrip(who, { at: D.front(g, 0), yaw: PI, eventAt: "yard", what: "draw" }, { at: destAt, yaw, eventAt: use ? "use" : null, what: "use", lay }, g, n);
+  const cartDraw = (who, g, n, destAt, lay, yaw, use = true) => D.cartTrip(who, { at: (k) => cartBayAt(g, k), yaw: PI, eventAt: "yard", what: "draw" }, { at: destAt, yaw, eventAt: use ? "use" : null, what: "use", lay }, g, n);
   /* each goes where most is left to carry, so that the three wagons are empty at about the same time */
   const single = (i, list = EACH) => { const L = list.filter(([w, g]) => open(w, g) && HAND_CAP[g] > 0).sort((a, b) => left[b[0]][b[1]] / LOTS[b[1]] / UNIT(b[1]) - left[a[0]][a[1]] / LOTS[a[1]] / UNIT(a[1])); if (!L.length) return false; const [w, g] = L[0]; D.trip(i, w, g, grab(w, g), HOW[g]); return true; };
   const [A, B, C, E] = PAIRS;
 
   /* ---- a tent, by two of them. First its canvas, off the wagon ---- */
   const roll = (m, k) => {
-    const s = TENTS[k].side, u = s * (TENTS[k].w / 2 + .27); D.go(m, D.behind(1, m % 2 ? .8 : -.8)); const at = D.turnAt(1, [m], .7), c = D.load([m], "roll", 1, at + .3, { roll: k }); D.act(m, .9, TAKE, { once: 1, face: PARK[1].yaw }); D.part("rolls", k, c.t0);
+    const s = TENTS[k].side, u = s * (TENTS[k].w / 2 + .27); D.go(m, D.behind(1, k % 2 ? 1.45 : -1.45)); const at = D.turnAt(1, [m], .7), c = D.load([m], "roll", 1, at + .3, { roll: k }); D.act(m, .9, TAKE, { once: 1, face: PARK[1].yaw }); D.part("rolls", k, c.t0);
     D.go(m, atTent(k, u, -TENTS[k].l / 2 - .16), { v: LADEN, act: CARRY }); D.part("tent" + k, "roll", D.lands(c, t[m] + .45, [[...atTent(k, u, -TENTS[k].l / 2), .03, TENTS[k].yaw]])); D.act(m, .8, PUT, { once: 1, face: TENTS[k].yaw });
   };
   const FOOT = (q) => 2 * q.h - .45; /* where the middle of a post lies: its head at the ridge, the rest of it beyond the hole */
@@ -244,7 +286,7 @@ export function raisingPlan(loads) {
   };
   /* ---- the fire: eight stones off the stack, two at a time, and dead wood from the edge of the clearing ---- */
   const ring = (m, k) => {
-    D.go(m, D.front("stone", .6)); const c = D.take([m], "yard", "stone", 2, "arms", { face: PI }), a = PI + (k * 2 + .5) * PI / 4; fetched("stone", 2); c.drops = []; D.go(m, [Math.sin(a) * .31, Math.cos(a) * .31], { v: LADEN, act: CARRY });
+    D.go(m, [BAYS.stone.x - .28, ROW.y + .40]); const c = D.take([m], "yard", "stone", 2, "arms", { face: PI }), a = PI + (k * 2 + .5) * PI / 4; fetched("stone", 2); c.drops = []; D.go(m, [Math.sin(a) * .31, Math.cos(a) * .31], { v: LADEN, act: CARRY });
     for (const j of [0, 1]) { const t0 = t[m], at = t0 + .37; D.act(m, .66, PUT, { once: 1, face: a + PI }); D.ev(at, "use", "stone", 1, m, "use"); D.part("fire", "stone" + (k * 2 + j), at); c.drops.push(at); } D.lands(c, c.drops[1], "built");
   };
   const sticks = (m) => {

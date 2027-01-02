@@ -25,7 +25,7 @@ test("fort222: settlers on the road are visible, first wagon persists", () => {
   const army = fs.readFileSync(new URL("../../pillars/mythos/fort/js/army.js", import.meta.url), "utf8");
   assert.match(army, /settlers on the road/);
   const gl = fs.readFileSync(new URL("../../pillars/mythos/fort/js/opening-arrival-gl.js", import.meta.url), "utf8");
-  assert.match(gl, /the first wagon stays — saved for the caravan, never vanished/);
+  assert.match(gl, /original wagons never silently vanish/); /* PR34 comment */
   assert.match(gl, /noHorse: true/);
 });
 

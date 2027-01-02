@@ -4155,8 +4155,8 @@
             "heightPx": 512,
             "format": "webp",
             "targetMaxBytes": 45000,
-            "fileSizeBytes": 35002,
-            "sha256": "3e06aeda27cdf72d3e3b9d06e52c64e8b69a4d67a6a928dc752f042e8c860fc8",
+            "fileSizeBytes": 39226,
+            "sha256": "0e62f20407aa299659d29a57da9d75906fc9bade79c3f73ab71479278bf545a9",
             "cropBox": [
               1235,
               36,
@@ -4164,7 +4164,15 @@
               398
             ],
             "qaStatus": "passed",
-            "provenance": "neon-pr21-batch002-borderless-square-crop-20261231"
+            "provenance": "neon-pr21-batch002-borderless-square-crop-20261231",
+            "backgroundRepair": {
+              "date": "2027-01-01",
+              "pass": "authoritative-worst50-bg-only",
+              "listRank": 52,
+              "listIndex": 44,
+              "previousSha256": "3e06aeda27cdf72d3e3b9d06e52c64e8b69a4d67a6a928dc752f042e8c860fc8",
+              "previousFileSizeBytes": 35002
+            }
           }
         },
         "old_age": {
@@ -4709,8 +4717,8 @@
             "heightPx": 512,
             "format": "webp",
             "targetMaxBytes": 45000,
-            "fileSizeBytes": 43154,
-            "sha256": "9e046649a74817672a489fb8247bab50da80ffc1e3d95e74108d0450f384fce1",
+            "fileSizeBytes": 43242,
+            "sha256": "194a0d27541ee053f938bfb5e3f675a3189eaca593cce2531b84298b2eaec80f",
             "cropBox": [
               416,
               48,
@@ -4718,7 +4726,15 @@
               398
             ],
             "qaStatus": "passed",
-            "provenance": "neon-pr21-batch002-borderless-square-crop-20261231"
+            "provenance": "neon-pr21-batch002-borderless-square-crop-20261231",
+            "backgroundRepair": {
+              "date": "2027-01-01",
+              "pass": "authoritative-worst50-bg-only",
+              "listRank": 16,
+              "listIndex": 14,
+              "previousSha256": "9e046649a74817672a489fb8247bab50da80ffc1e3d95e74108d0450f384fce1",
+              "previousFileSizeBytes": 43154
+            }
           }
         },
         "young_adult": {
@@ -4761,8 +4777,8 @@
             "heightPx": 512,
             "format": "webp",
             "targetMaxBytes": 45000,
-            "fileSizeBytes": 44612,
-            "sha256": "5e21a2505aca9d94e589a69262f4e3efa4089f6af17858acefe94c41c1bbf1c7",
+            "fileSizeBytes": 43112,
+            "sha256": "54a3ced1b089288f6425d878ed75fd5818c5c8f4f1e2df42e7f63196acb95951",
             "cropBox": [
               1235,
               36,
@@ -4770,7 +4786,15 @@
               398
             ],
             "qaStatus": "passed",
-            "provenance": "neon-pr21-batch002-borderless-square-crop-20261231"
+            "provenance": "neon-pr21-batch002-borderless-square-crop-20261231",
+            "backgroundRepair": {
+              "date": "2027-01-01",
+              "pass": "authoritative-worst50-bg-only",
+              "listRank": 51,
+              "listIndex": 43,
+              "previousSha256": "5e21a2505aca9d94e589a69262f4e3efa4089f6af17858acefe94c41c1bbf1c7",
+              "previousFileSizeBytes": 44612
+            }
           }
         },
         "old_age": {
@@ -6703,8 +6727,8 @@
             "heightPx": 512,
             "format": "webp",
             "targetMaxBytes": 45000,
-            "fileSizeBytes": 40104,
-            "sha256": "caf59bc20c5530ba1c18015101ebf9e4a9e725b82296d442cc83a372038f992b",
+            "fileSizeBytes": 33814,
+            "sha256": "3109f1005397e13af2a039e0a59e1aa70a2bde65e9e2098d1341b76e5b8c0e24",
             "cropBox": [
               6,
               62,
@@ -6712,7 +6736,15 @@
               398
             ],
             "qaStatus": "passed",
-            "provenance": "neon-pr21-batch002-borderless-square-crop-20261231"
+            "provenance": "neon-pr21-batch002-borderless-square-crop-20261231",
+            "backgroundRepair": {
+              "date": "2027-01-01",
+              "pass": "authoritative-worst50-bg-only",
+              "listRank": 31,
+              "listIndex": 25,
+              "previousSha256": "caf59bc20c5530ba1c18015101ebf9e4a9e725b82296d442cc83a372038f992b",
+              "previousFileSizeBytes": 40104
+            }
           }
         },
         "teenager": {
@@ -8100,5 +8132,5 @@
   "framingRuling": "borderless_square_crop (Sebastian recommendation, Joseph delegated 2026-12-31)",
   "renderedSlots": 200,
   "qaPassedSlots": 200,
-  "totalRenderedBytes": 6971670
+  "totalRenderedBytes": 6968192
 }

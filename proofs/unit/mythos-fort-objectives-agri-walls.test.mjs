@@ -60,8 +60,9 @@ test("NEON-FIX-05: state-aware objectives override prestige goals during food, h
   assert.equal(gDef.id, "urgent_defense");
   assert.equal(gDef.urgent, true);
 
-  // Clear raid threat -> returns to keep
+  // Clear raid threat (and satisfy fort227 clothing/blanket stock for 18 folk) -> returns to keep
   R.raid = { at: R.t + 900, n: 1 };
+  R.res.clothes = 30; R.res.cloth = 30;
   assert.equal(R.goal().id, "keep");
 });
 

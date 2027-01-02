@@ -40,7 +40,7 @@ const FALL = { up: "Going up", grow: "Being changed", down: "Coming down", move:
 /* What a site really waits for, in a few words. "Waits for stone" with a thousand stone in the store was not true (Joseph, 31 Dec 2026): it waited for somebody to bring it. So: how much of it is on its way, is being fetched, or that nobody has a hand free; and only when there is none, that it waits for the stuff itself. short: without the numbers, for the sign over the site */
 export function waitsFor(R, id, w, g, short = false) {
   const H = R.haul; if (!g) return "Waits for a load"; const thing = CALL[g], amt = (h) => (h.drops && h.drops.length ? h.drops.reduce((a, d) => a + (d.id === id ? d.load?.[g] || 0 : 0), 0) : h.w === id && h.load ? h.load[g] || 0 : 0), L = H && H.hands ? H.hands.filter((h) => amt(h) > 0) : [], n = short ? "" : `, ${big(Math.floor(w.got && w.got[g] || 0))} of ${big(w.need && w.need[g] || 0)} there`;
-  if (L.some((h) => h.st === "carry" || h.st === "drop")) return `${Cap(thing)} on the way${n}`; if (L.some((h) => h.st === "go" || h.st === "load")) return `${Cap(thing)} being fetched${n}`; return H && R.res && R.res[g] >= 1 ? `Waits for a carrier${n}` : `Waits for ${thing}${n}`;
+  if (L.some((h) => h.st === "carry" || h.st === "drop")) return `${Cap(thing)} on the way${n}`; if (L.some((h) => h.st === "go" || h.st === "load")) return `${Cap(thing)} being fetched${n}`; const inStore = (H && typeof H.left === "function" && (H.left(id, w)?.[g] || 0) > 0.5) || (R.res && R.res[g] >= 1); return H && inStore ? `Waits for a carrier${n}` : `Waits for ${thing}${n}`;
 }
 /* everything there is to say about one: k says which kind of waiting it is (held, line, load, walk, short, work), badge is the word over the site, line the sentence on the card and the page, more what else he may want to know,
    men who is at it, and left the seconds of work, only when they can be known: when nothing is missing and somebody is at it. brief: only the badge is wanted, and there may be hundreds */
@@ -76,7 +76,7 @@ export function bring(R, id, w, g) {
     return `${Cap(who(on))} ${on.length===1?"is":"are"} bringing ${big(n(on))}${when}.`;
   }
   if (off.length) return `${Cap(who(off))} ${off.length === 1 ? "is" : "are"} fetching ${big(n(off))} from the stores.`;
-  if (sum(H.lies(w)) + sum(H.coming(id)) > 520) return "There is no more room beside the site until they have used some."; const { c, first } = taken(R); if (c.busy >= c.n) { return `${Cap(all(c.n, "carrier"))} ${c.n === 1 ? "is" : "are"} busy${first && !first[1].load ? ` with ${called(R, first[0], first[1])}` : first ? " loading a cart" : ""}.`; } return "Somebody is about to fetch it.";
+  if (sum(H.lies(w)) + sum(H.coming(id)) > 520) return "There is no more room beside the site until they have used some."; const reserved = typeof H.left === "function" ? (H.left(id, w)?.[g] || 0) : 0; if (reserved <= 0.5 && !(R.res && (R.res[g] || 0) >= 1) && !(H.lies(w)?.[g] > 0.5)) return `No ${CALL[g]} in stores — waiting for production.`; const { c, first } = taken(R); if (c.busy >= c.n) { return `${Cap(all(c.n, "carrier"))} ${c.n === 1 ? "is" : "are"} busy${first && !first[1].load ? ` with ${called(R, first[0], first[1])}` : first ? " loading a cart" : ""}.`; } return "Somebody is about to fetch it.";
 }
 /* all of them together, for the line under the stores: one is named, more are counted, and when some of them wait it says so */
 export function worksLine(R) {

@@ -1249,8 +1249,8 @@
             "heightPx": 512,
             "format": "webp",
             "targetMaxBytes": 45000,
-            "fileSizeBytes": 39804,
-            "sha256": "2337aafcf2ec00d368153f9d075d4393a2f9bfa11eb70ee95196960447ce520c",
+            "fileSizeBytes": 28586,
+            "sha256": "57287ec0ea9f3c5b00dd2eb792ab2aa20fff722e86d3510db4b5759dacd80ca0",
             "cropBox": [
               6,
               62,
@@ -1258,7 +1258,15 @@
               398
             ],
             "qaStatus": "passed",
-            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231"
+            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231",
+            "backgroundRepair": {
+              "date": "2027-01-01",
+              "pass": "authoritative-worst50-bg-only",
+              "listRank": 44,
+              "listIndex": 37,
+              "previousSha256": "2337aafcf2ec00d368153f9d075d4393a2f9bfa11eb70ee95196960447ce520c",
+              "previousFileSizeBytes": 39804
+            }
           }
         },
         "teenager": {
@@ -1477,8 +1485,8 @@
             "heightPx": 512,
             "format": "webp",
             "targetMaxBytes": 45000,
-            "fileSizeBytes": 44440,
-            "sha256": "048215c5c5ccfe4a89f6e04a705fb04e6ba664bebab772fab452be7fb2ab0569",
+            "fileSizeBytes": 37796,
+            "sha256": "74be1e3dc73f342a1337d19eb784127665f5ddd639c71c597fe50866df5d16bb",
             "cropBox": [
               416,
               48,
@@ -1486,7 +1494,15 @@
               398
             ],
             "qaStatus": "passed",
-            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231"
+            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231",
+            "backgroundRepair": {
+              "date": "2027-01-01",
+              "pass": "authoritative-worst50-bg-only",
+              "listRank": 54,
+              "listIndex": 46,
+              "previousSha256": "048215c5c5ccfe4a89f6e04a705fb04e6ba664bebab772fab452be7fb2ab0569",
+              "previousFileSizeBytes": 44440
+            }
           }
         },
         "young_adult": {
@@ -1757,8 +1773,8 @@
             "heightPx": 512,
             "format": "webp",
             "targetMaxBytes": 45000,
-            "fileSizeBytes": 38266,
-            "sha256": "e8fa2a4b54dfbcf68a12417fb2e4167be1d9ff9450d41a02fa507d9d12b7e9c7",
+            "fileSizeBytes": 31114,
+            "sha256": "bd8985587f02ebe7601e98e86f811fcf3e358812e462a89ce1519c731baec2d0",
             "cropBox": [
               1644,
               36,
@@ -1766,7 +1782,15 @@
               398
             ],
             "qaStatus": "passed",
-            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231"
+            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231",
+            "backgroundRepair": {
+              "date": "2027-01-01",
+              "pass": "authoritative-worst50-bg-only",
+              "listRank": 1,
+              "listIndex": 1,
+              "previousSha256": "e8fa2a4b54dfbcf68a12417fb2e4167be1d9ff9450d41a02fa507d9d12b7e9c7",
+              "previousFileSizeBytes": 38266
+            }
           }
         }
       },
@@ -2259,8 +2283,8 @@
             "heightPx": 512,
             "format": "webp",
             "targetMaxBytes": 45000,
-            "fileSizeBytes": 38660,
-            "sha256": "a495269703fba52a46566f54ec568423c6473d10288ede41b906b74515e0fa11",
+            "fileSizeBytes": 26606,
+            "sha256": "17c95f60bccc310b75c5bd9a267a99de41f40ce23f61fbba54f1edd77fd2f85c",
             "cropBox": [
               6,
               62,
@@ -2268,7 +2292,15 @@
               398
             ],
             "qaStatus": "passed",
-            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231"
+            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231",
+            "backgroundRepair": {
+              "date": "2027-01-01",
+              "pass": "authoritative-worst50-bg-only",
+              "listRank": 29,
+              "listIndex": 23,
+              "previousSha256": "a495269703fba52a46566f54ec568423c6473d10288ede41b906b74515e0fa11",
+              "previousFileSizeBytes": 38660
+            }
           }
         },
         "teenager": {
@@ -2285,8 +2317,8 @@
             "heightPx": 512,
             "format": "webp",
             "targetMaxBytes": 45000,
-            "fileSizeBytes": 41782,
-            "sha256": "46952b267374e5c4fe4fb6491f74b860ab6f7309c618f76655fc0d0903f96cb4",
+            "fileSizeBytes": 33264,
+            "sha256": "4b99e3d681abc0173f2422616b3d7287de4dd6c660b29ac05145eaafdd5f1b1d",
             "cropBox": [
               416,
               48,
@@ -2294,7 +2326,15 @@
               398
             ],
             "qaStatus": "passed",
-            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231"
+            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231",
+            "backgroundRepair": {
+              "date": "2027-01-01",
+              "pass": "authoritative-worst50-bg-only",
+              "listRank": 9,
+              "listIndex": 9,
+              "previousSha256": "46952b267374e5c4fe4fb6491f74b860ab6f7309c618f76655fc0d0903f96cb4",
+              "previousFileSizeBytes": 41782
+            }
           }
         },
         "young_adult": {
@@ -2311,8 +2351,8 @@
             "heightPx": 512,
             "format": "webp",
             "targetMaxBytes": 45000,
-            "fileSizeBytes": 39304,
-            "sha256": "1029da5063f65fe099b542e15051c5fea27946831d8a4a5a232718b3cfc57e0e",
+            "fileSizeBytes": 33916,
+            "sha256": "51921fec8cc3728f9e33d41a6a631b564e2e53d92e9b20a1aa6c408883f0774d",
             "cropBox": [
               825,
               36,
@@ -2320,7 +2360,15 @@
               398
             ],
             "qaStatus": "passed",
-            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231"
+            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231",
+            "backgroundRepair": {
+              "date": "2027-01-01",
+              "pass": "authoritative-worst50-bg-only",
+              "listRank": 10,
+              "listIndex": 10,
+              "previousSha256": "1029da5063f65fe099b542e15051c5fea27946831d8a4a5a232718b3cfc57e0e",
+              "previousFileSizeBytes": 39304
+            }
           }
         },
         "adult": {
@@ -2337,8 +2385,8 @@
             "heightPx": 512,
             "format": "webp",
             "targetMaxBytes": 45000,
-            "fileSizeBytes": 40512,
-            "sha256": "f7248648004826e0f34cfbf63a69ad50494ae42babcad66acad5952aae0ce7b9",
+            "fileSizeBytes": 31774,
+            "sha256": "d0ca1e8203bf3cc19e6e8265272b89c38b6e28b3e8cdc7ef5771511c075995b8",
             "cropBox": [
               1235,
               36,
@@ -2346,7 +2394,15 @@
               398
             ],
             "qaStatus": "passed",
-            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231"
+            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231",
+            "backgroundRepair": {
+              "date": "2027-01-01",
+              "pass": "authoritative-worst50-bg-only",
+              "listRank": 42,
+              "listIndex": 35,
+              "previousSha256": "f7248648004826e0f34cfbf63a69ad50494ae42babcad66acad5952aae0ce7b9",
+              "previousFileSizeBytes": 40512
+            }
           }
         },
         "old_age": {
@@ -2363,8 +2419,8 @@
             "heightPx": 512,
             "format": "webp",
             "targetMaxBytes": 45000,
-            "fileSizeBytes": 43802,
-            "sha256": "b965cc04e7c4d5162055925b19f865cd614a1ff06d4effd8a2d6098d9efc8a35",
+            "fileSizeBytes": 41564,
+            "sha256": "0a2072dd414288fee0df7038ba6d3b1ec1c653d88a5af5122b2160f6ab7d14f2",
             "cropBox": [
               1644,
               36,
@@ -2372,7 +2428,15 @@
               398
             ],
             "qaStatus": "passed",
-            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231"
+            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231",
+            "backgroundRepair": {
+              "date": "2027-01-01",
+              "pass": "authoritative-worst50-bg-only",
+              "listRank": 11,
+              "listIndex": 11,
+              "previousSha256": "b965cc04e7c4d5162055925b19f865cd614a1ff06d4effd8a2d6098d9efc8a35",
+              "previousFileSizeBytes": 43802
+            }
           }
         }
       },
@@ -3269,8 +3333,8 @@
             "heightPx": 512,
             "format": "webp",
             "targetMaxBytes": 45000,
-            "fileSizeBytes": 43346,
-            "sha256": "c23eb86ab06edc9d0f9ae4066e34810d9dfeb088890b8f12dfaab3293999a9e7",
+            "fileSizeBytes": 38056,
+            "sha256": "f66292e2f9739ea88720818d7e6e8d37a5c15124d2de245e95f786a81123af44",
             "cropBox": [
               6,
               62,
@@ -3278,7 +3342,15 @@
               398
             ],
             "qaStatus": "passed",
-            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231"
+            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231",
+            "backgroundRepair": {
+              "date": "2027-01-01",
+              "pass": "authoritative-worst50-bg-only",
+              "listRank": 53,
+              "listIndex": 45,
+              "previousSha256": "c23eb86ab06edc9d0f9ae4066e34810d9dfeb088890b8f12dfaab3293999a9e7",
+              "previousFileSizeBytes": 43346
+            }
           }
         },
         "teenager": {
@@ -3549,8 +3621,8 @@
             "heightPx": 512,
             "format": "webp",
             "targetMaxBytes": 45000,
-            "fileSizeBytes": 41100,
-            "sha256": "3a11dc518f88a01a146ee30975bc9436e3f89d77da30e6b74a357478dfe34328",
+            "fileSizeBytes": 39006,
+            "sha256": "5903f491b0e7f3f61fcba72a69b9918424dbb1aca63ab62364e3bced19ec4120",
             "cropBox": [
               1235,
               36,
@@ -3558,7 +3630,15 @@
               398
             ],
             "qaStatus": "passed",
-            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231"
+            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231",
+            "backgroundRepair": {
+              "date": "2027-01-01",
+              "pass": "authoritative-worst50-bg-only",
+              "listRank": 50,
+              "listIndex": 42,
+              "previousSha256": "3a11dc518f88a01a146ee30975bc9436e3f89d77da30e6b74a357478dfe34328",
+              "previousFileSizeBytes": 41100
+            }
           }
         },
         "old_age": {
@@ -3575,8 +3655,8 @@
             "heightPx": 512,
             "format": "webp",
             "targetMaxBytes": 45000,
-            "fileSizeBytes": 42142,
-            "sha256": "30e783687af3017f11ccacf25cce45c6430c7eb07817e07ee0dbce684f22960d",
+            "fileSizeBytes": 40750,
+            "sha256": "e9dd833a9097676fc479e18d27fae5410778131a4dc607e87977ed35d2c35dfd",
             "cropBox": [
               1644,
               36,
@@ -3584,7 +3664,15 @@
               398
             ],
             "qaStatus": "passed",
-            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231"
+            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231",
+            "backgroundRepair": {
+              "date": "2027-01-01",
+              "pass": "authoritative-worst50-bg-only",
+              "listRank": 40,
+              "listIndex": 33,
+              "previousSha256": "30e783687af3017f11ccacf25cce45c6430c7eb07817e07ee0dbce684f22960d",
+              "previousFileSizeBytes": 42142
+            }
           }
         }
       },
@@ -3673,8 +3761,8 @@
             "heightPx": 512,
             "format": "webp",
             "targetMaxBytes": 45000,
-            "fileSizeBytes": 39336,
-            "sha256": "5066b8512b2df6ae0ebffb03ada1e3deca2406f3bbcd3c66e1643fc8b2e239a1",
+            "fileSizeBytes": 33440,
+            "sha256": "ff6d8238c64e096c2ee0197d9e7d90257717d42769b747455cf84cb56658a831",
             "cropBox": [
               6,
               62,
@@ -3682,7 +3770,15 @@
               398
             ],
             "qaStatus": "passed",
-            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231"
+            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231",
+            "backgroundRepair": {
+              "date": "2027-01-01",
+              "pass": "authoritative-worst50-bg-only",
+              "listRank": 20,
+              "listIndex": 17,
+              "previousSha256": "5066b8512b2df6ae0ebffb03ada1e3deca2406f3bbcd3c66e1643fc8b2e239a1",
+              "previousFileSizeBytes": 39336
+            }
           }
         },
         "teenager": {
@@ -3699,8 +3795,8 @@
             "heightPx": 512,
             "format": "webp",
             "targetMaxBytes": 45000,
-            "fileSizeBytes": 39706,
-            "sha256": "ad0ba8edfab3a85c6f33e21d09873e06b766594dc2b96c24db322ea3976ca33f",
+            "fileSizeBytes": 31442,
+            "sha256": "4f1b12f77ac3a4b4a477baa460979066303a59dba5e34e35d947c416029cfb77",
             "cropBox": [
               416,
               48,
@@ -3708,7 +3804,15 @@
               398
             ],
             "qaStatus": "passed",
-            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231"
+            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231",
+            "backgroundRepair": {
+              "date": "2027-01-01",
+              "pass": "authoritative-worst50-bg-only",
+              "listRank": 43,
+              "listIndex": 36,
+              "previousSha256": "ad0ba8edfab3a85c6f33e21d09873e06b766594dc2b96c24db322ea3976ca33f",
+              "previousFileSizeBytes": 39706
+            }
           }
         },
         "young_adult": {
@@ -3725,8 +3829,8 @@
             "heightPx": 512,
             "format": "webp",
             "targetMaxBytes": 45000,
-            "fileSizeBytes": 37514,
-            "sha256": "0ea0ca1bef3e7347b5726a3736823a0516d23db5887328984f5918405de82d8d",
+            "fileSizeBytes": 32240,
+            "sha256": "212a6b507770f06b06905874b298b83325e4a8600fbbdf511a49b1cf3af7ea3d",
             "cropBox": [
               825,
               36,
@@ -3734,7 +3838,15 @@
               398
             ],
             "qaStatus": "passed",
-            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231"
+            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231",
+            "backgroundRepair": {
+              "date": "2027-01-01",
+              "pass": "authoritative-worst50-bg-only",
+              "listRank": 58,
+              "listIndex": 49,
+              "previousSha256": "0ea0ca1bef3e7347b5726a3736823a0516d23db5887328984f5918405de82d8d",
+              "previousFileSizeBytes": 37514
+            }
           }
         },
         "adult": {
@@ -3751,8 +3863,8 @@
             "heightPx": 512,
             "format": "webp",
             "targetMaxBytes": 45000,
-            "fileSizeBytes": 41220,
-            "sha256": "fe50398f19b42b9593f7ac89733f364d892a9a5edb8ecc1a89d2b29158275f13",
+            "fileSizeBytes": 34640,
+            "sha256": "b8e0fceef045d34b768dc0deab3621da4656042d9126efc09f427a501a2c253a",
             "cropBox": [
               1235,
               36,
@@ -3760,7 +3872,15 @@
               398
             ],
             "qaStatus": "passed",
-            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231"
+            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231",
+            "backgroundRepair": {
+              "date": "2027-01-01",
+              "pass": "authoritative-worst50-bg-only",
+              "listRank": 38,
+              "listIndex": 31,
+              "previousSha256": "fe50398f19b42b9593f7ac89733f364d892a9a5edb8ecc1a89d2b29158275f13",
+              "previousFileSizeBytes": 41220
+            }
           }
         },
         "old_age": {
@@ -3777,8 +3897,8 @@
             "heightPx": 512,
             "format": "webp",
             "targetMaxBytes": 45000,
-            "fileSizeBytes": 44718,
-            "sha256": "77084c5709f231d1eb51898fe90d6bb5fdad97bbf16855c6a758f27ebcd911bd",
+            "fileSizeBytes": 42378,
+            "sha256": "74ad63a58cce37a11020532c7f1987b5bb1ad1ebac87d5bdaaca6e93c204b835",
             "cropBox": [
               1644,
               36,
@@ -3786,7 +3906,15 @@
               398
             ],
             "qaStatus": "passed",
-            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231"
+            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231",
+            "backgroundRepair": {
+              "date": "2027-01-01",
+              "pass": "authoritative-worst50-bg-only",
+              "listRank": 56,
+              "listIndex": 47,
+              "previousSha256": "77084c5709f231d1eb51898fe90d6bb5fdad97bbf16855c6a758f27ebcd911bd",
+              "previousFileSizeBytes": 44718
+            }
           }
         }
       },
@@ -4761,8 +4889,8 @@
             "heightPx": 512,
             "format": "webp",
             "targetMaxBytes": 45000,
-            "fileSizeBytes": 40798,
-            "sha256": "84c171d00a4c0a728582bd9bc4776fc0eec83716ff309a2aa1baba88945eda79",
+            "fileSizeBytes": 40470,
+            "sha256": "fde0bf7c6a5f1195dd874fb011d79da546aa47cc807e7a4a11ff455546806b68",
             "cropBox": [
               1235,
               36,
@@ -4770,7 +4898,15 @@
               398
             ],
             "qaStatus": "passed",
-            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231"
+            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231",
+            "backgroundRepair": {
+              "date": "2027-01-01",
+              "pass": "authoritative-worst50-bg-only",
+              "listRank": 48,
+              "listIndex": 41,
+              "previousSha256": "84c171d00a4c0a728582bd9bc4776fc0eec83716ff309a2aa1baba88945eda79",
+              "previousFileSizeBytes": 40798
+            }
           }
         },
         "old_age": {
@@ -4787,8 +4923,8 @@
             "heightPx": 512,
             "format": "webp",
             "targetMaxBytes": 45000,
-            "fileSizeBytes": 41670,
-            "sha256": "f8c78012a4e9ea30a660ce42d82a8210bf9176909741de0214e85b59809bd915",
+            "fileSizeBytes": 42890,
+            "sha256": "6471224333634bf3c9496eeaaa8c8718e0845ba7ddde3232775e80f229e6d26e",
             "cropBox": [
               1644,
               36,
@@ -4796,7 +4932,15 @@
               398
             ],
             "qaStatus": "passed",
-            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231"
+            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231",
+            "backgroundRepair": {
+              "date": "2027-01-01",
+              "pass": "authoritative-worst50-bg-only",
+              "listRank": 36,
+              "listIndex": 29,
+              "previousSha256": "f8c78012a4e9ea30a660ce42d82a8210bf9176909741de0214e85b59809bd915",
+              "previousFileSizeBytes": 41670
+            }
           }
         }
       },
@@ -5491,8 +5635,8 @@
             "heightPx": 512,
             "format": "webp",
             "targetMaxBytes": 45000,
-            "fileSizeBytes": 40878,
-            "sha256": "f420ca4f46ce7f532d67d32424eae934a62ed1ed3e9306227b3b510d44596b5f",
+            "fileSizeBytes": 36464,
+            "sha256": "a51971ab76005aedfc9e852ba86dd5f27646275d62c19e93012f308bcaef887a",
             "cropBox": [
               6,
               62,
@@ -5500,7 +5644,15 @@
               398
             ],
             "qaStatus": "passed",
-            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231"
+            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231",
+            "backgroundRepair": {
+              "date": "2027-01-01",
+              "pass": "authoritative-worst50-bg-only",
+              "listRank": 5,
+              "listIndex": 5,
+              "previousSha256": "f420ca4f46ce7f532d67d32424eae934a62ed1ed3e9306227b3b510d44596b5f",
+              "previousFileSizeBytes": 40878
+            }
           }
         },
         "teenager": {
@@ -5517,8 +5669,8 @@
             "heightPx": 512,
             "format": "webp",
             "targetMaxBytes": 45000,
-            "fileSizeBytes": 39582,
-            "sha256": "f0f2db74f9135089b19368cb961280ba142f74ba865bb76971810f8d02d7ca5e",
+            "fileSizeBytes": 38096,
+            "sha256": "d806737e45f795eb3dcc1d8a6ba1ec0163e2cd93012e9d098fad07c47d9bdce3",
             "cropBox": [
               416,
               48,
@@ -5526,7 +5678,15 @@
               398
             ],
             "qaStatus": "passed",
-            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231"
+            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231",
+            "backgroundRepair": {
+              "date": "2027-01-01",
+              "pass": "authoritative-worst50-bg-only",
+              "listRank": 6,
+              "listIndex": 6,
+              "previousSha256": "f0f2db74f9135089b19368cb961280ba142f74ba865bb76971810f8d02d7ca5e",
+              "previousFileSizeBytes": 39582
+            }
           }
         },
         "young_adult": {
@@ -5543,8 +5703,8 @@
             "heightPx": 512,
             "format": "webp",
             "targetMaxBytes": 45000,
-            "fileSizeBytes": 38514,
-            "sha256": "e6480fb1857410afe94ddd702587aa0023c2959c90f2db49a7753e5e5921cbef",
+            "fileSizeBytes": 41596,
+            "sha256": "0d8d5fdb9e2a6df33637a98851a1767241d4fdb4e4d6030348c052b5984b2fe5",
             "cropBox": [
               825,
               36,
@@ -5552,7 +5712,15 @@
               398
             ],
             "qaStatus": "passed",
-            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231"
+            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231",
+            "backgroundRepair": {
+              "date": "2027-01-01",
+              "pass": "authoritative-worst50-bg-only",
+              "listRank": 46,
+              "listIndex": 39,
+              "previousSha256": "e6480fb1857410afe94ddd702587aa0023c2959c90f2db49a7753e5e5921cbef",
+              "previousFileSizeBytes": 38514
+            }
           }
         },
         "adult": {
@@ -5569,8 +5737,8 @@
             "heightPx": 512,
             "format": "webp",
             "targetMaxBytes": 45000,
-            "fileSizeBytes": 39326,
-            "sha256": "035940c3db8ef596e7a6018fc4c3040a6149059523df92139a9089ddb33c0a4b",
+            "fileSizeBytes": 43536,
+            "sha256": "a7715758282af8b4d2a9bc20dfe98be933b981489a9fcdca4a91afac9bf3937e",
             "cropBox": [
               1235,
               36,
@@ -5578,7 +5746,15 @@
               398
             ],
             "qaStatus": "passed",
-            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231"
+            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231",
+            "backgroundRepair": {
+              "date": "2027-01-01",
+              "pass": "authoritative-worst50-bg-only",
+              "listRank": 41,
+              "listIndex": 34,
+              "previousSha256": "035940c3db8ef596e7a6018fc4c3040a6149059523df92139a9089ddb33c0a4b",
+              "previousFileSizeBytes": 39326
+            }
           }
         },
         "old_age": {
@@ -5999,8 +6175,8 @@
             "heightPx": 512,
             "format": "webp",
             "targetMaxBytes": 45000,
-            "fileSizeBytes": 40398,
-            "sha256": "c667869537b2a27fa4d49b9398badc40c0b8d476625a3bd648f8ac328e0bf14e",
+            "fileSizeBytes": 44452,
+            "sha256": "cc522e8c153f8ea2b7e1a74c9337598909dff9d4b40ed8729799a47ee4f1db56",
             "cropBox": [
               1644,
               36,
@@ -6008,7 +6184,15 @@
               398
             ],
             "qaStatus": "passed",
-            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231"
+            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231",
+            "backgroundRepair": {
+              "date": "2027-01-01",
+              "pass": "authoritative-worst50-bg-only",
+              "listRank": 35,
+              "listIndex": 28,
+              "previousSha256": "c667869537b2a27fa4d49b9398badc40c0b8d476625a3bd648f8ac328e0bf14e",
+              "previousFileSizeBytes": 40398
+            }
           }
         }
       },
@@ -6377,8 +6561,8 @@
             "heightPx": 512,
             "format": "webp",
             "targetMaxBytes": 45000,
-            "fileSizeBytes": 43422,
-            "sha256": "0b8f5b3457f81f659715058bc7e71501a3b6bb04425663ff1d0163bc4f66d2e0",
+            "fileSizeBytes": 43672,
+            "sha256": "27bfb3dab5d2d4fea5139e612f6c0c1ffb9f7d4fac9bd6dfd1173d2efb95707e",
             "cropBox": [
               1235,
               36,
@@ -6386,7 +6570,15 @@
               398
             ],
             "qaStatus": "passed",
-            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231"
+            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231",
+            "backgroundRepair": {
+              "date": "2027-01-01",
+              "pass": "authoritative-worst50-bg-only",
+              "listRank": 3,
+              "listIndex": 3,
+              "previousSha256": "0b8f5b3457f81f659715058bc7e71501a3b6bb04425663ff1d0163bc4f66d2e0",
+              "previousFileSizeBytes": 43422
+            }
           }
         },
         "old_age": {
@@ -6501,8 +6693,8 @@
             "heightPx": 512,
             "format": "webp",
             "targetMaxBytes": 45000,
-            "fileSizeBytes": 45000,
-            "sha256": "fffe5c3a83ec4da4125c222f5f1780e56b968f5dc0add20408faf390143bbdd9",
+            "fileSizeBytes": 27342,
+            "sha256": "6475359686e37a8c9efffc4e034704bdbd069ed190e1f6d805411a4273a06cfb",
             "cropBox": [
               6,
               62,
@@ -6510,7 +6702,15 @@
               398
             ],
             "qaStatus": "passed",
-            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231"
+            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231",
+            "backgroundRepair": {
+              "date": "2027-01-01",
+              "pass": "authoritative-worst50-bg-only",
+              "listRank": 4,
+              "listIndex": 4,
+              "previousSha256": "fffe5c3a83ec4da4125c222f5f1780e56b968f5dc0add20408faf390143bbdd9",
+              "previousFileSizeBytes": 45000
+            }
           }
         },
         "teenager": {
@@ -6527,8 +6727,8 @@
             "heightPx": 512,
             "format": "webp",
             "targetMaxBytes": 45000,
-            "fileSizeBytes": 44030,
-            "sha256": "a1a977a370b4f46fe989e051124b92e709952ab707a35cfb32e7a82f707c3a99",
+            "fileSizeBytes": 31134,
+            "sha256": "7327b7396cc7d1922d33634132fb262c6ee231f83899ab7f1f40f0ca2809323b",
             "cropBox": [
               416,
               48,
@@ -6536,7 +6736,15 @@
               398
             ],
             "qaStatus": "passed",
-            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231"
+            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231",
+            "backgroundRepair": {
+              "date": "2027-01-01",
+              "pass": "authoritative-worst50-bg-only",
+              "listRank": 2,
+              "listIndex": 2,
+              "previousSha256": "a1a977a370b4f46fe989e051124b92e709952ab707a35cfb32e7a82f707c3a99",
+              "previousFileSizeBytes": 44030
+            }
           }
         },
         "young_adult": {
@@ -6553,8 +6761,8 @@
             "heightPx": 512,
             "format": "webp",
             "targetMaxBytes": 45000,
-            "fileSizeBytes": 44738,
-            "sha256": "1113ba902692ce1536468301ff41a942f2ad2e9fc0f9b4416c4b161c9d627229",
+            "fileSizeBytes": 36468,
+            "sha256": "b03e291b8852a443c5dafd20483908af3f3a04d55b4764b3e9229ef7256f2b7d",
             "cropBox": [
               825,
               36,
@@ -6562,7 +6770,15 @@
               398
             ],
             "qaStatus": "passed",
-            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231"
+            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231",
+            "backgroundRepair": {
+              "date": "2027-01-01",
+              "pass": "authoritative-worst50-bg-only",
+              "listRank": 8,
+              "listIndex": 8,
+              "previousSha256": "1113ba902692ce1536468301ff41a942f2ad2e9fc0f9b4416c4b161c9d627229",
+              "previousFileSizeBytes": 44738
+            }
           }
         },
         "adult": {
@@ -6579,8 +6795,8 @@
             "heightPx": 512,
             "format": "webp",
             "targetMaxBytes": 45000,
-            "fileSizeBytes": 40670,
-            "sha256": "7ef1628a2ec846f40c69fbede4e1cd222d5043f9b1f60fbf836a801f74ab86ac",
+            "fileSizeBytes": 43434,
+            "sha256": "571b63a6ce7f3c5e6a35782af63f41b0037092b6bfc65c650a96fa1c9b3e5700",
             "cropBox": [
               1235,
               36,
@@ -6588,7 +6804,15 @@
               398
             ],
             "qaStatus": "passed",
-            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231"
+            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231",
+            "backgroundRepair": {
+              "date": "2027-01-01",
+              "pass": "authoritative-worst50-bg-only",
+              "listRank": 12,
+              "listIndex": 12,
+              "previousSha256": "7ef1628a2ec846f40c69fbede4e1cd222d5043f9b1f60fbf836a801f74ab86ac",
+              "previousFileSizeBytes": 40670
+            }
           }
         },
         "old_age": {
@@ -6605,8 +6829,8 @@
             "heightPx": 512,
             "format": "webp",
             "targetMaxBytes": 45000,
-            "fileSizeBytes": 40724,
-            "sha256": "abb82642041165d66d472e83bc6f1146a2b37b0cfebac6fd0744950a4d6bf6d8",
+            "fileSizeBytes": 42288,
+            "sha256": "2969e6663ffb16ff38ecf7cfd43c27789897aba1ae1e770ab065b54f65848db5",
             "cropBox": [
               1644,
               36,
@@ -6614,7 +6838,15 @@
               398
             ],
             "qaStatus": "passed",
-            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231"
+            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231",
+            "backgroundRepair": {
+              "date": "2027-01-01",
+              "pass": "authoritative-worst50-bg-only",
+              "listRank": 7,
+              "listIndex": 7,
+              "previousSha256": "abb82642041165d66d472e83bc6f1146a2b37b0cfebac6fd0744950a4d6bf6d8",
+              "previousFileSizeBytes": 40724
+            }
           }
         }
       },
@@ -7107,8 +7339,8 @@
             "heightPx": 512,
             "format": "webp",
             "targetMaxBytes": 45000,
-            "fileSizeBytes": 39580,
-            "sha256": "b05ca6f33b4f02ca0b4daa56f59f9e4d374e75eb1847bd505dc9b5b11ac942b5",
+            "fileSizeBytes": 35220,
+            "sha256": "5dbc54b90e70c13b097e0d3fff7055d6b714b602e350a9b9be400f226799adb0",
             "cropBox": [
               6,
               62,
@@ -7116,7 +7348,15 @@
               398
             ],
             "qaStatus": "passed",
-            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231"
+            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231",
+            "backgroundRepair": {
+              "date": "2027-01-01",
+              "pass": "authoritative-worst50-bg-only",
+              "listRank": 22,
+              "listIndex": 18,
+              "previousSha256": "b05ca6f33b4f02ca0b4daa56f59f9e4d374e75eb1847bd505dc9b5b11ac942b5",
+              "previousFileSizeBytes": 39580
+            }
           }
         },
         "teenager": {
@@ -7133,8 +7373,8 @@
             "heightPx": 512,
             "format": "webp",
             "targetMaxBytes": 45000,
-            "fileSizeBytes": 36990,
-            "sha256": "8bf011500309667bbb8b651f0c6264ae1ca1778a28fe1d9e6982c435e3a1948a",
+            "fileSizeBytes": 36144,
+            "sha256": "5e336890b1f260e316b3d92d9e6aa2564a8390f06f8a501025fbdfd75f4cc036",
             "cropBox": [
               416,
               48,
@@ -7142,7 +7382,15 @@
               398
             ],
             "qaStatus": "passed",
-            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231"
+            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231",
+            "backgroundRepair": {
+              "date": "2027-01-01",
+              "pass": "authoritative-worst50-bg-only",
+              "listRank": 37,
+              "listIndex": 30,
+              "previousSha256": "8bf011500309667bbb8b651f0c6264ae1ca1778a28fe1d9e6982c435e3a1948a",
+              "previousFileSizeBytes": 36990
+            }
           }
         },
         "young_adult": {
@@ -7159,8 +7407,8 @@
             "heightPx": 512,
             "format": "webp",
             "targetMaxBytes": 45000,
-            "fileSizeBytes": 35032,
-            "sha256": "a6a550c3c046b6118e04ec93a8fa90a09156083f50828351af83b3a71cc376bb",
+            "fileSizeBytes": 35752,
+            "sha256": "92fc4f33e919367257d16a79934c104d382aaf36693147e278e97851476dfc38",
             "cropBox": [
               825,
               36,
@@ -7168,7 +7416,15 @@
               398
             ],
             "qaStatus": "passed",
-            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231"
+            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231",
+            "backgroundRepair": {
+              "date": "2027-01-01",
+              "pass": "authoritative-worst50-bg-only",
+              "listRank": 59,
+              "listIndex": 50,
+              "previousSha256": "a6a550c3c046b6118e04ec93a8fa90a09156083f50828351af83b3a71cc376bb",
+              "previousFileSizeBytes": 35032
+            }
           }
         },
         "adult": {
@@ -7185,8 +7441,8 @@
             "heightPx": 512,
             "format": "webp",
             "targetMaxBytes": 45000,
-            "fileSizeBytes": 36644,
-            "sha256": "b54e1f60b27d089ac2e5681d85bd8f57b7131f1223239b27371e47e3ed1a948d",
+            "fileSizeBytes": 34046,
+            "sha256": "6eb0711eee068d88fb9eaf5c686921af904f8c3ec9e85a99300b2b6eef223791",
             "cropBox": [
               1235,
               36,
@@ -7194,7 +7450,15 @@
               398
             ],
             "qaStatus": "passed",
-            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231"
+            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231",
+            "backgroundRepair": {
+              "date": "2027-01-01",
+              "pass": "authoritative-worst50-bg-only",
+              "listRank": 13,
+              "listIndex": 13,
+              "previousSha256": "b54e1f60b27d089ac2e5681d85bd8f57b7131f1223239b27371e47e3ed1a948d",
+              "previousFileSizeBytes": 36644
+            }
           }
         },
         "old_age": {
@@ -7309,8 +7573,8 @@
             "heightPx": 512,
             "format": "webp",
             "targetMaxBytes": 45000,
-            "fileSizeBytes": 40276,
-            "sha256": "f3a96a572f5ad49d5c68cba3fa4c4cc5b8b71857fab6c0f607ce34c4c68ad239",
+            "fileSizeBytes": 31616,
+            "sha256": "9f868d05d82789d53b79b37a03131729493bf519612892d8939f5c00bd81ec79",
             "cropBox": [
               6,
               62,
@@ -7318,7 +7582,15 @@
               398
             ],
             "qaStatus": "passed",
-            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231"
+            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231",
+            "backgroundRepair": {
+              "date": "2027-01-01",
+              "pass": "authoritative-worst50-bg-only",
+              "listRank": 17,
+              "listIndex": 15,
+              "previousSha256": "f3a96a572f5ad49d5c68cba3fa4c4cc5b8b71857fab6c0f607ce34c4c68ad239",
+              "previousFileSizeBytes": 40276
+            }
           }
         },
         "teenager": {
@@ -7713,8 +7985,8 @@
             "heightPx": 512,
             "format": "webp",
             "targetMaxBytes": 45000,
-            "fileSizeBytes": 37002,
-            "sha256": "8324ef09a98fd89881518b2f042c24c0341bfc412550e50cc9c972d59ee50200",
+            "fileSizeBytes": 37624,
+            "sha256": "a15399ccace327337ace871ef8dc7fdee5fe3b293fef7a7c097ca0aedfcb58fb",
             "cropBox": [
               6,
               62,
@@ -7722,7 +7994,15 @@
               398
             ],
             "qaStatus": "passed",
-            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231"
+            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231",
+            "backgroundRepair": {
+              "date": "2027-01-01",
+              "pass": "authoritative-worst50-bg-only",
+              "listRank": 24,
+              "listIndex": 20,
+              "previousSha256": "8324ef09a98fd89881518b2f042c24c0341bfc412550e50cc9c972d59ee50200",
+              "previousFileSizeBytes": 37002
+            }
           }
         },
         "teenager": {
@@ -7739,8 +8019,8 @@
             "heightPx": 512,
             "format": "webp",
             "targetMaxBytes": 45000,
-            "fileSizeBytes": 34412,
-            "sha256": "6db04dc4767b852476c91a058940f73fed39f3d3bf5e377ec8065440a7fa8d9e",
+            "fileSizeBytes": 41992,
+            "sha256": "5d100ece47e8c7d755ac677368f5ef4a5955304e08bc31f45a6ed92f17584129",
             "cropBox": [
               416,
               48,
@@ -7748,7 +8028,15 @@
               398
             ],
             "qaStatus": "passed",
-            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231"
+            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231",
+            "backgroundRepair": {
+              "date": "2027-01-01",
+              "pass": "authoritative-worst50-bg-only",
+              "listRank": 34,
+              "listIndex": 27,
+              "previousSha256": "6db04dc4767b852476c91a058940f73fed39f3d3bf5e377ec8065440a7fa8d9e",
+              "previousFileSizeBytes": 34412
+            }
           }
         },
         "young_adult": {
@@ -7765,8 +8053,8 @@
             "heightPx": 512,
             "format": "webp",
             "targetMaxBytes": 45000,
-            "fileSizeBytes": 35908,
-            "sha256": "89e44504fcfa7e978874555f20fe7d2f348fbaa0c96291e5a918fa86971b6a13",
+            "fileSizeBytes": 41002,
+            "sha256": "e9d2889a8c4016a7d02d53b826ee63a2937a7be8a040f9521bd7081ca34c3027",
             "cropBox": [
               825,
               36,
@@ -7774,7 +8062,15 @@
               398
             ],
             "qaStatus": "passed",
-            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231"
+            "provenance": "neon-pr22-batch003-borderless-square-crop-20261231",
+            "backgroundRepair": {
+              "date": "2027-01-01",
+              "pass": "authoritative-worst50-bg-only",
+              "listRank": 26,
+              "listIndex": 21,
+              "previousSha256": "89e44504fcfa7e978874555f20fe7d2f348fbaa0c96291e5a918fa86971b6a13",
+              "previousFileSizeBytes": 35908
+            }
           }
         },
         "adult": {
@@ -8100,5 +8396,5 @@
   "framingRuling": "borderless_square_crop (Sebastian recommendation, Joseph delegated 2026-12-31)",
   "renderedSlots": 200,
   "qaPassedSlots": 200,
-  "totalRenderedBytes": 7933618
+  "totalRenderedBytes": 7804182
 }
