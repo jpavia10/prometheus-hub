@@ -68,9 +68,9 @@ export function breakPlan(loads, w, o) {
     if (o.kept?.park) D.pushCart([a, b], PARKED.slice(0, 2), PARKED[2], [[.80, .72], [.60, .76], [-.2, .76], [-1.0, .68], [-1.75, .55], [-2.2, .75], [-2.3, 1.3], ...parkFrom(null)]); else D.pushCart([a, b], CARTSTOP.slice(0, 2), CARTSTOP[2], [[.80, .72], [.60, .76], [-.2, .76], [-1.0, .68], [-1.72, .52], [-1.98, .62]]);
   }
   /* nobody sits there any more: the bench goes onto the long wagon with the rest, and its horses are led over to the others */
-  const led = []; if (o.kept) {
-    if (w === 2) { const P = all.map((p, k) => [p[0], k]), lay = (i, kit, to, how) => { const s = kit === "cb_bed" ? -1 : 1; D.go(i, side(s, 0)[0], { dwell: 1 }); const c = rec([i], how, 1, P.filter(([k]) => k === kit).map(([, k]) => k), t[i] + .2); D.act(i, .7, DOES.take, { once: 1, face: side(s, 0)[1] }); D.reach(i, [0, 1, -1].map((k) => ({ to: D.behind(0, k * 1.3) })), { v: LADEN, act: DOES.carry, dwell: .8 }); land(c, to, t[i] + .32); D.act(i, .55, DOES.put, { once: 1, face: PARK[0].yaw }); }; lay(a, "cb_bed", [BENCHED[0]], "planks"); lay(b, "cb_end", BENCHED.slice(1), ""); }
-    led.push({ ...leadOver(D, a, w, o.kept.slot), who: a });
+  const led = []; if (o.kept) { D.around = 1;
+    if (w === 2) { const P = all.map((p, k) => [p[0], k]), lay = (i, kit, to, how) => { const s = kit === "cb_bed" ? -1 : 1; D.go(i, side(s, 0)[0], { dwell: 1 }); const c = rec([i], how, 1, P.filter(([k]) => k === kit).map(([, k]) => k), t[i] + .2); D.act(i, .7, DOES.take, { once: 1, face: side(s, 0)[1] }); D.skirt(i, D.behind(0, 0), { v: LADEN, act: DOES.carry }); D.reach(i, [0, 1, -1].map((k) => ({ to: D.behind(0, k * 1.3) })), { v: LADEN, act: DOES.carry, dwell: .8 }); land(c, to, t[i] + .32); D.act(i, .55, DOES.put, { once: 1, face: PARK[0].yaw }); }; lay(a, "cb_bed", [BENCHED[0]], "planks"); lay(b, "cb_end", BENCHED.slice(1), ""); }
+    led.push({ ...leadOver(D, a, w, o.kept.slot), who: a }); /* and home: to the west round behind them, and not between them */ const h = o.homes?.[0]; if (!h || D.doorway(h, 0)[0][0] < -1) for (const p of [[3.42, .42], [3.30, -.36]]) D.go(a, p, { dwell: .1 });
   }
   D.dismiss([a, b], o.homes);
   return { w, led, T: Math.max(t[a], t[b]), crew: [a, b], people: D.L, held, bench, wheels, events: events.sort((x, z) => x.t - z.t), cartAt: (u) => D.cartAt(u), bad: D.bad };

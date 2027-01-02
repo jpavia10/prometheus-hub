@@ -41,7 +41,7 @@ export const BAYS = {
   clothes: { x: -.05, y: FORE, c: 3, r: 1, u: .066, v: .06, h: .042, kit: "p_clothes", one: 2 }, cloth: { x: .16, y: FORE, c: 5, r: 1, u: .036, v: .10, h: .033, kit: "p_cloth", one: 2 }, tools: { x: .35, y: FORE, c: 2, r: 1, u: .070, v: .12, h: .020, kit: "p_tools", one: 2 },
   stone: { x: -1.465, y: 1.40, c: 7, r: 3, u: .070, v: .088, h: .046, kit: "p_stone" }, iron: { x: .59, y: 1.42, c: 4, r: 2, u: .037, v: .078, h: .021, kit: "p_iron" }, gold: { x: .59, y: 1.20, c: 1, r: 1, u: .09, v: .14, h: .052, kit: "p_coffer", one: 25, deep: 1 },
   /* nobody brought any, but a town without a warehouse may come to have some: across the lane, one on either side of the two small wagons, because where they lay before stands the handcart (PR #41) */
-  brick: { x: .65, y: 2.95, at: 3.30, c: 4, r: 8, u: .037, v: .055, h: .0176, kit: "ys_brick" }, ashlar: { x: -1.85, y: 2.80, at: 3.16, c: 4, r: 6, u: .052, v: .078, h: .029, kit: "yard_ashlar" },
+  brick: { x: .65, y: 2.95, at: 2.58, look: 0, c: 4, r: 8, u: .037, v: .055, h: .0176, kit: "ys_brick" }, ashlar: { x: -1.85, y: 2.80, at: 3.16, c: 4, r: 6, u: .052, v: .078, h: .029, kit: "yard_ashlar" },
 };
 /* the boards on edge between them, two high: sixteen of the planks they brought. The last two stop what is rolled. x, y; and where he stands who knocks them in */
 const STOPPED = .948, KERB = (x) => [x, 1.30, x, 1.68, PI]; export const KERBING = [KERB(-1.735), KERB(-1.212), KERB(-1.038), KERB(-.717), KERB(.495), KERB(.692), [STOPPED, .835, STOPPED - .13, .835, PI / 2], [STOPPED, 1.375, STOPPED - .13, 1.375, PI / 2]];
@@ -229,10 +229,10 @@ export class Day {
   }
   /* The same for one man on his way, asked thousands of times: when somebody is in his way first, or -1. He waits for d seconds where he is and then walks along P, L long; nobody has come to where he waits before `known`. With `most` it is counted instead, as crowd does */
   first(i, P, L, d, v, to, until, known = -1, most = 0) {
-    const t0 = this.t[i], a = this.p[i], set = t0 + d, C = this.cart, near = this.neat || .7, last = Math.floor(until / TICK), count = most > 0, T = this.t, Q = this.p, bar = this.neat ? WIDER : BARROW, cs = Math.sin(C.yaw), cc = Math.cos(C.yaw); let n = 0, j = 1, s0 = 0, l = P.length > 1 ? hyp(P[1][0] - P[0][0], P[1][1] - P[0][1]) : 0;
+    const t0 = this.t[i], a = this.p[i], set = t0 + d, C = this.cart, near = this.neat || .7, last = Math.floor(until / TICK), count = most > 0, T = this.t, Q = this.p, bar = this.neat ? WIDER : BARROW, cs = Math.sin(C.yaw), cc = Math.cos(C.yaw), pad = this.patient ? .005 : 0; let n = 0, j = 1, s0 = 0, l = P.length > 1 ? hyp(P[1][0] - P[0][0], P[1][1] - P[0][1]) : 0;
     for (let k = Math.max(Math.floor(t0 / TICK), Math.floor(known / TICK - .5)); k <= last; k++) {
       const t = clamp((k + .5) * TICK, t0, until), w = (t - set) * v; let x, y; if (w >= L) [x, y] = to; else if (w <= 0) [x, y] = a; else { while (w - s0 > l && j < P.length - 1) { s0 += l; j++; l = hyp(P[j][0] - P[j - 1][0], P[j][1] - P[j - 1][1]); } const e = l ? clamp((w - s0) / l) : 0; x = P[j - 1][0] + (P[j][0] - P[j - 1][0]) * e; y = P[j - 1][1] + (P[j][1] - P[j - 1][1]) * e; }
-      const R = this.room[k]; let hit = false; if (R) for (let n = 0; n < R.length; n += 4) { const dx = R[n] - x, dy = R[n + 1] - y, m = R[n + 2] + BODY; if (dx * dx + dy * dy < m * m && R[n + 3] !== i) { hit = true; break; } }
+      const R = this.room[k]; let hit = false; if (R) for (let n = 0; n < R.length; n += 4) { const dx = R[n] - x, dy = R[n + 1] - y, m = R[n + 2] + BODY + pad; if (dx * dx + dy * dy < m * m && R[n + 3] !== i) { hit = true; break; } }
       if (!hit) for (let o = 0; o < 9; o++) if (o !== i && t > T[o] && t < T[o] + near) { const dx = Q[o][0] - x, dy = Q[o][1] - y; if (dx * dx + dy * dy < 4 * BODY * BODY) { hit = true; break; } }
       if (!hit && t > C.free) for (let b = 0; b < bar.length; b++) { const [u, w2, q] = bar[b], dx = C.pos[0] + cc * u + cs * w2 - x, dy = C.pos[1] - cs * u + cc * w2 - y, m = BODY + q; if (dx * dx + dy * dy < m * m) { hit = true; break; } }
       if (hit) { this.met = [x, y]; if (!count) return t; if (++n >= most) return n; }
@@ -259,11 +259,11 @@ export class Day {
   /* ---- one man ---- */
   act(i, T, act, o = {}) { if (T <= 1e-6) return this; const f = o.face ?? this.f[i], p = this.p[i]; this.L[i].push({ t0: this.t[i], t1: this.t[i] + T, p, f0: this.f[i], f, act, rate: o.rate || 0, once: o.once || 0, gear: o.gear || null }); this.hold(i, this.t[i], this.t[i] + T, () => [...p, f], o.body); this.f[i] = f; this.t[i] += T; return this; }
   go(i, to, o = {}) {
-    if (!o.door && round(...to)) o = { ...o, door: toFire(...to) }; let w = o.plan || this.way(i, to, o); if (!w) return this; if (!o.plan) for (let k = 0; k < (this.patient ? 40 : 20) && w && w.n; k++) { if (!(this.neat && (k < 8 || !this.patient) && this.aside(i, w))) /* not to and fro for ever: then he lets them by */ this.rest(i, .3, o); w = this.way(i, to, o); } if (!w) return this; this.bad += w.n; if (w.d > 1e-6) this.act(i, w.d, o.act === CARRY ? CARRY : STAND, { rate: o.act === CARRY ? .01 : 2, body: o.body }); const { P, L } = w, v = o.v || WALK, t0 = this.t[i];
+    if (this.around && !o.plan && !o.corner) this.skirt(i, to, o); if (!o.door && round(...to)) o = { ...o, door: toFire(...to) }; let w = o.plan || this.way(i, to, o); if (!w) return this; if (!o.plan) for (let k = 0; k < (this.patient ? 40 : 20) && w && w.n; k++) { if (!(this.neat && (k < 8 || !this.patient) && this.aside(i, w))) /* not to and fro for ever: then he lets them by */ this.rest(i, .3, o); w = this.way(i, to, o); } if (!w) return this; this.bad += w.n; if (w.d > 1e-6) this.act(i, w.d, o.act === CARRY ? CARRY : STAND, { rate: o.act === CARRY ? .01 : 2, body: o.body }); const { P, L } = w, v = o.v || WALK, t0 = this.t[i];
     this.L[i].push({ t0, t1: t0 + L / v, P, L, f0: this.f[i], act: o.act || GO, gear: o.gear || null, f: o.face }); this.hold(i, t0, t0 + L / v, (t) => w.on(t), o.body); const a = along(P, L - .04); this.f[i] = o.face ?? face(a, to); this.p[i] = to; this.t[i] += L / v; this.out[i] = o.door || null; return this;
   }
-  /* the handcart stands in his way there: first round its corners */
-  skirt(i, to) { const at = [...this.cart.pos, this.cart.yaw], out = this.out[i], R = out ? [this.p[i], ...route(out, to)] : route(this.p[i], to); for (let k = 1; k < R.length; k++) for (const q of roundCart(R[k - 1], R[k], at)) this.go(i, q, { dwell: .1 }); return this; }
+  /* the handcart stands in his way there: first round its corners. around: everybody does, wherever he goes */
+  skirt(i, to, o = {}) { const at = [...this.cart.pos, this.cart.yaw], out = this.out[i], R = out ? [this.p[i], ...route(out, to)] : route(this.p[i], to); for (let k = 1; k < R.length; k++) for (const q of roundCart(R[k - 1], R[k], at)) this.go(i, q, { ...o, dwell: .1, corner: 1 }); return this; }
   /* He waits a moment; and if somebody is coming by where he stands, he steps aside for him */
   rest(i, T, o = {}) {
     const [x, y] = this.p[i], t = this.t[i], act = o.act === CARRY ? CARRY : STAND, more = { rate: act === CARRY ? .01 : 2, body: o.body }; if (!this.crowd(i, t, t + T + .6, () => this.p[i], MAN, 1)) return this.act(i, T, act, more);
@@ -297,10 +297,15 @@ export class Day {
   put(a, c, to, o = {}) { const T = o.T || .46, t = this.meet(a), at = this.lands(c, t + T * .56, to); for (const i of a) this.act(i, T, PUT, { once: 1, face: o.face, body: c.how === "shoulder" && !this.neat ? BOARDS : undefined }); this.ev(at, to === "yard" ? "yard" : "use", c.g, c.n, a[0], to === "yard" ? "put" : "use"); return at; }
 
   /* ---- a few of them are called to some work in the camp they live in, and go back when it is done: from the fire and to it; or, if they have a bed by now, from their own door. homes: where that is, for each ---- */
+  /* one after another; and if one of them cannot get past those who have yet to go, in another order: that in which nobody is in anybody's way, and of those the quickest. f: (who, which of them) */
+  inTurn(who, f) {
+    const ready = () => Math.max(...who.map((i) => this.t[i])), t0 = ready(), go = (o) => { const m = this.mark(), bad = this.bad; for (const j of o) f(who[j], j); return { o, m, n: this.bad - bad, at: ready() }; }, n = who.map((_, j) => j); let B = go(n); if (!B.n && B.at < t0 + 6 || who.length > 3) return; this.undo(B.m);
+    const all = (L) => (L.length < 2 ? [L] : L.flatMap((x, k) => all([...L.slice(0, k), ...L.slice(k + 1)]).map((R) => [x, ...R]))); for (const o of all(n).slice(1)) { const A = go(o); this.undo(A.m); if (A.n < B.n || A.n === B.n && A.at < B.at - .2) B = A; } go(B.o);
+  }
   doorway(h, j) { return typeof h[0] === "number" ? [gateTo(h, j), h] : h; } /* a save from before the ways were kept says only where the door is */
-  stroll(i, P, o = {}) { const L = long(P), v = o.v || WALK, n = P.length; if (L < 1e-6) return; if (o.wait) { let bd = 0, bn = 1e9; for (let d = 0; d < 4; d += .25) { const c = this.crowd(i, this.t[i] + d, this.t[i] + d + L / v, (t) => along(P, (t - this.t[i] - d) * v), MAN, bn); if (c < bn) { bn = c; bd = d; } if (!c) break; } this.act(i, bd, STAND, { rate: 2 }); } const t0 = this.t[i]; this.L[i].push({ t0, t1: t0 + L / v, P, L, f0: this.f[i], act: o.act || GO }); this.hold(i, t0, t0 + L / v, (t) => along(P, (t - t0) * v)); this.t[i] += L / v; this.p[i] = P[n - 1]; this.f[i] = face(P[n - 2], P[n - 1]); this.out[i] = null; }
+  stroll(i, P, o = {}) { const L = long(P), v = o.v || WALK, n = P.length; if (L < 1e-6) return; if (o.wait) { let bd = 0, bn = 1e9; for (let d = 0; d < 4; d += .25) { const c = this.crowd(i, this.t[i] + d, this.t[i] + d + L / v, (t) => along(P, (t - this.t[i] - d) * v), MAN, bn); if (c < bn) { bn = c; bd = d; } if (!c) break; } this.bad += bn; this.act(i, bd, STAND, { rate: 2 }); } const t0 = this.t[i]; this.L[i].push({ t0, t1: t0 + L / v, P, L, f0: this.f[i], act: o.act || GO }); this.hold(i, t0, t0 + L / v, (t) => along(P, (t - t0) * v)); this.t[i] += L / v; this.p[i] = P[n - 1]; this.f[i] = face(P[n - 2], P[n - 1]); this.out[i] = null; }
   muster(who, homes) { this.neat = 2.5; /* there is room now: they keep a hand's breadth from every corner */ who.forEach((i, j) => { const h = homes?.[j]; this.L[i] = []; if (h) { const P = this.doorway(h, j).slice().reverse(); this.f[i] = face(P[0], P[1]); this.stroll(i, P); } else { this.p[i] = SEATS[i].slice(0, 2); this.f[i] = SEATS[i][2]; this.out[i] = round(...this.p[i]) ? toFire(...this.p[i]) : null; } }); }
-  dismiss(who, homes) { who.forEach((i, j) => { const h = homes?.[j]; if (h) { const P = this.doorway(h, j); this.go(i, P[0]); this.stroll(i, P, { wait: 1 }); return; } const [x, y, f, act] = SEATS[i]; this.go(i, [x, y]); this.act(i, .4, act === CALL ? STAND : act, { face: f, rate: 1 }); }); }
+  dismiss(who, homes) { this.inTurn(who, (i, j) => { const h = homes?.[j]; if (h) { const P = this.doorway(h, j); if (this.patient) this.skirt(i, P[0]); this.go(i, P[0]); this.stroll(i, P, { wait: 1 }); return; } const [x, y, f, act] = SEATS[i]; if (this.patient) this.skirt(i, [x, y]); this.go(i, [x, y], this.patient ? { dwell: 8 } : {}); this.act(i, .4, act === CALL ? STAND : act, { face: f, rate: 1 }); /* and there he stays */ this.hold(i, this.t[i], this.t[i] + 15, () => [x, y, f]); }); }
 
   /* ---- unloading ---- */
   behind(w, k = 0) { return atWagon(w, k * .105, -PARK[w].len - .13); }
@@ -519,7 +524,7 @@ export function personAt(plan, i, t) {
 /* ---------- the handcart, when nothing is left for it to do ---------- */
 /* it stands across behind the long wagon, which stays. And how it gets there: from where it stood all the while, or from the way it came back by with the last of the stockpile (from the east it stands the other way round) */
 export const PARKED = [1.92, 2.40, PI / 2], TO_PARKED = [[-2.05, 1.85], [-1.45, 2.0], [-.3, 1.97], [.50, 2.0], [1.0, 2.38], [1.45, 2.42]];
-export const parkFrom = (come) => (!come ? TO_PARKED : come[0][0] < -1 ? [...come, ...TO_PARKED.slice(2)] : come[0][0] > 2 ? [[2.5, 2.62]] : [come[0], [1.10, 2.78], [1.42, 2.44]]);
+export const parkFrom = (come) => (!come ? TO_PARKED : come[0][0] < -1 ? [...come.slice(0, -2), [-2.08, 1.75], [-1.5, 1.93], ...TO_PARKED.slice(2)] : come[0][0] > 2 ? [[2.5, 2.62]] : [come[0], [1.10, 2.78], [1.42, 2.44]]);
 
 /* ---------- a tent is struck ---------- */
 /* When three more of them have a bed at home, a tent comes down, by the two who set it up and in the order they did it, backwards: the door, the pegs, the sheet off the ridge and rolled up, the frame laid down. Then all of it is put
@@ -562,34 +567,37 @@ export const bundle = (k, j) => { const n = DOWN.indexOf(k) * 4 + j; return [...
 export const CARTFUL = CART.capacity;
 /* where the cart is loaded: in the lane before the row, and beside the timber; and by which ways it leaves the camp, the last corner outside of it */
 /* and how the cart comes from that lane alongside the timber: in a bend wide enough that none of its corners touches a stack */
-export const LOADED = [.10, 2.03], TOWARD = [[.25, 2.2], [.70, 2.35], [.80, 2.15], [.80, 1.95], [.80, 1.70], [.80, 1.45]], BESIDE = { logs: [.80, .835], beams: [.80, 1.375] }, OUT = { west: [...TOWARD, [.80, .72], [.60, .76], [-.2, .76], [-1.0, .68], [-1.75, .55], [-2.3, .45]], east: [[.55, 2.1], [1.02, 2.55], [1.6, 2.85], [2.3, 2.9], [3.0, 2.9]], south: [[.55, 2.1], [.98, 2.6], [1.12, 3.3], [1.15, 4.2]] }, IN = { west: [[-2.3, 1.3], [-2.05, 1.85], [-1.3, 2.03]], east: [[2.3, 2.9], [1.6, 2.85], [1.02, 2.55], [.55, 2.1]], south: [[1.12, 3.3], [.98, 2.6], [.55, 2.1]] };
+export const LOADED = [.10, 2.03], TOWARD = [[.25, 2.2], [.70, 2.35], [.80, 2.15], [.80, 1.95], [.80, 1.70], [.80, 1.45]], BESIDE = { logs: [.80, .835], beams: [.80, 1.375] }, OUT = { west: [...TOWARD, [.80, .72], [.60, .76], [-.2, .76], [-1.0, .68], [-1.75, .55], [-2.3, .45]], east: [[.55, 2.1], [1.02, 2.55], [1.6, 2.85], [2.3, 2.9], [3.0, 2.9]], south: [[.55, 2.1], [1.04, 2.6], [1.24, 3.3], [1.28, 4.2]] }, IN = { west: [[-2.3, 1.3], [-2.05, 1.85], [-1.3, 2.03]], east: [[2.3, 2.9], [1.6, 2.85], [1.02, 2.55], [.55, 2.1]], south: [[1.24, 3.3], [1.04, 2.6], [.55, 2.1]] };
 /* way: the corners from the camp to the store; or, given where it leaves the camp, such corners */
 export function movingPlan(...a) { const G = movingSteps(...a); let q = G.next(); while (!q.done) q = G.next(); return q.value; }
 /* the same, a little at a time: it is long, and a game that is being played must not stand still for it (camp-moving.js) */
 export function* movingSteps(goods, way, door, { crew = [0, 1, 2], homes = null, park = 0 } = {}) {
   let who = crew;
-  const D = new Day([]), t = D.t, left = { ...goods }, rolls = []; Object.assign(D.cart, { pos: CARTSTOP.slice(0, 2), yaw: CARTSTOP[2], free: 0 }); for (let i = 0; i < 9; i++) if (!who.includes(i)) { D.p[i] = [99, 99 + i]; t[i] = 1e9; } D.patient = 1; D.muster(who, homes);
+  const D = new Day([]), t = D.t, left = { ...goods }, rolls = []; Object.assign(D.cart, { pos: CARTSTOP.slice(0, 2), yaw: CARTSTOP[2], free: 0 }); for (let i = 0; i < 9; i++) if (!who.includes(i)) { D.p[i] = [99, 99 + i]; t[i] = 1e9; } D.patient = 1; D.muster(who, homes); D.neat = 12; /* who has nothing to do just now stands there for a good while */
   const thing = (g) => BAYS[g]?.one || 1, kinds = Object.keys(goods).filter((g) => BAYS[g] && goods[g] > 0), rear = (x, y, a, u, v) => turn(x, y, a, u, v), from = (e) => (typeof way === "function" ? way(e) : [e, ...way.slice(1)]);
   /* the side on which the store lies; with timber on it the cart goes round by the west, where it comes out from beside the stacks */
   const aim = Math.abs(door[0]) > Math.abs(door[1]) ? (door[0] < 0 ? "west" : "east") : door[1] > 0 ? "south" : "west", road = {}; const roadOf = (side) => (road[side] ||= (() => { const e = OUT[side][OUT[side].length - 1], R = from(e); return { R: [e, ...R.slice(1)], end: R[R.length - 1] }; })());
   let cartPos = CARTSTOP.slice(0, 2), cartYaw = CARTSTOP[2];
   const cartAt = (u) => { let q = null; for (const r of rolls) if (r.t0 <= u) q = r; if (!q) return { x: CARTSTOP[0], y: CARTSTOP[1], yaw: CARTSTOP[2], s: 0 }; if (u >= q.t1) return { x: q.to[0], y: q.to[1], yaw: q.yaw1, s: q.s0 + q.L }; const w = q.far((u - q.t0) / (q.t1 - q.t0)) * q.L, p = along(q.W, w); const [yaw, pyaw] = cartHeading(q, w); return { x: p[0], y: p[1], yaw, pyaw, s: q.s0 + w }; };
   const roll = (to, yaw, via) => {
-    const at = [[0, .47], [-.09, -.36], [.09, -.36]], grip = at.map((q) => rear(cartPos[0], cartPos[1], cartYaw, ...q)), far = (L) => L.reduce((n, i, j) => n + hyp(D.p[i][0] - grip[j][0], D.p[i][1] - grip[j][1]), 0); /* each to the handle that is nearest, so that nobody has to get past another */ who = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]].map((o) => o.map((k) => crew[k])).sort((a, b) => far(a) - far(b))[0]; /* and round its corners, not across it */ who.forEach((i, j) => { D.skirt(i, grip[j]); /* to the handle on the other side: behind him who has the near one */ const u = Math.cos(cartYaw) * (D.p[i][0] - cartPos[0]) - Math.sin(cartYaw) * (D.p[i][1] - cartPos[1]), e = Math.sign(u); if (j && e * at[j][0] < 0 && Math.abs(u) > .1) for (const q of [[e * .24, -.36], [e * .18, -.53], [at[j][0], -.53]]) D.go(i, rear(...cartPos, cartYaw, ...q), { dwell: .1 }); D.go(i, grip[j]); });
+    const at = [[0, .47], [-.09, -.36], [.09, -.36]], grip = at.map((q) => rear(cartPos[0], cartPos[1], cartYaw, ...q)), far = (L) => L.reduce((n, i, j) => n + hyp(D.p[i][0] - grip[j][0], D.p[i][1] - grip[j][1]), 0); /* each to the handle that is nearest, so that nobody has to get past another */ who = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]].map((o) => o.map((k) => crew[k])).sort((a, b) => far(a) - far(b))[0]; /* and round its corners, not across it */ 
+    const last1 = Math.max(...who.map((i) => t[i])); for (const i of who) D.till(i, last1 - 3); /* not to the handles while one of them still goes to and fro there */
+    D.inTurn(who, (i, j) => { D.skirt(i, grip[j]); /* to the handle on the other side: behind him who has the near one */ const u = Math.cos(cartYaw) * (D.p[i][0] - cartPos[0]) - Math.sin(cartYaw) * (D.p[i][1] - cartPos[1]), e = Math.sign(u); if (j && e * at[j][0] < 0 && Math.abs(u) > .1) for (const q of [[e * .24, -.36], [e * .18, -.53], [at[j][0], -.53]]) D.go(i, rear(...cartPos, cartYaw, ...q), { dwell: .1 }); D.go(i, grip[j], { dwell: 3 }); });
     const routeW = smoothWay([cartPos, ...via, to]), len = long(routeW), t0 = D.meet(who), goal = yaw ?? face(along(routeW, len - .2), to), yaw1 = nearA(cartYaw, goal, 1), last = rolls[rolls.length - 1], q = { t0, W: routeW, L: len, to, yaw0: cartYaw, yaw1, s0: last ? last.s0 + last.L : 0, near: .3 }, T = Math.max(.35, pace(q, CART.pushSpeed));
     q.t1 = t0 + T; rolls.push(q);
     who.forEach((i, j) => { D.L[i].push({ t0, t1: t0 + T, cart: cartAt, u: at[j][0], v: at[j][1], L: len, f0: D.f[i], act: j ? PUSH : GO }); D.p[i] = rear(to[0], to[1], yaw1, ...at[j]); D.f[i] = yaw1; t[i] = t0 + T; D.out[i] = null; });
     cartPos = to; cartYaw = yaw1; Object.assign(D.cart, { pos: to, yaw: yaw1, free: t0 + T });
   };
+  /* it came from the east and stands the other way round: it turns a little further from the wagon that is behind it */ const leave = (W) => (Math.sin(cartYaw) < 0 ? [[.42, 2.06], ...W.slice(1)] : W);
   const total = { ...goods }; let guard = 0, come = null;
   while (kinds.some((g) => left[g] > 0) && guard++ < 60) {
-    let room = CARTFUL; const on = {}; let bed = 0;
+    let room = CARTFUL; const on = {}, own = {}; let bed = 0; /* own: what lies outside the shed one man sees to, for there is no room for two */
     roll(LOADED, null, come || [[-2.02, 1.72], [-1.7, 2.0], [-.9, 2.03]]);
     /* hand goods carried to the cart where it stands */
     while (room > 0) {
       yield; const g = kinds.find((k) => left[k] > 0 && handCap(k) > 0); if (!g) break;
-      const n = Math.min(left[g], LOTS[g] * thing(g)), i = who.reduce((a, b) => (t[b] < t[a] ? b : a)); left[g] -= n; on[g] = (on[g] || 0) + n; room -= thing(g) > 1 ? 4 : n;
-      D.skirt(i, [BAYS[g].x, BAYS[g].at ?? 1.69]); D.reach(i, D.fronts(g), { dwell: BAYS[g].deep ? 1.9 : .7 }); D.take([i], "yard", g, n, HOW[g], { face: PI }); const c = D.C[D.C.length - 1]; c.was = total[g]; total[g] -= n;
+      const n = Math.min(left[g], LOTS[g] * thing(g)), i = (BAYS[g].at && own[g]) ?? who.reduce((a, b) => (t[b] < t[a] ? b : a)); own[g] = i; left[g] -= n; on[g] = (on[g] || 0) + n; room -= thing(g) > 1 ? 4 : n;
+      D.skirt(i, [BAYS[g].x, BAYS[g].at ?? 1.69]); D.reach(i, D.fronts(g), { dwell: BAYS[g].deep ? 1.9 : .7 }); D.take([i], "yard", g, n, HOW[g], { face: BAYS[g].look ?? PI }); const c = D.C[D.C.length - 1]; c.was = total[g]; total[g] -= n;
       const B = D.reach(i, [[.19, .02], [.19, -.14], [.19, .17], [-.19, .02], [-.19, -.14], [-.19, .17]].map(([u, v]) => ({ to: rear(cartPos[0], cartPos[1], cartYaw, u, v), f: cartYaw - Math.sign(u) * PI / 2 })), { v: LADEN, act: CARRY, dwell: .7 });
       const at = t[i] + .28, k0 = bed; bed += Math.ceil(n / thing(g)); D.lands(c, at, Array.from({ length: Math.ceil(n / thing(g)) }, (_, j) => [...rear(cartPos[0], cartPos[1], cartYaw, ((k0 + j) % 2 - .5) * .07, ((k0 + j >> 1) % 3 - 1) * .11), .16, cartYaw])); D.act(i, .5, PUT, { once: 1, face: B.f }); D.ev(at, "cart", g, n, i, "load");
     }
@@ -597,7 +605,7 @@ export function* movingSteps(goods, way, door, { crew = [0, 1, 2], homes = null,
     let side = aim, timber = false;
     for (const g of ["beams", "logs"]) while (left[g] > 0 && room > 0 && kinds.includes(g)) {
       const n = Math.min(left[g], LOTS[g], room); left[g] -= n; on[g] = (on[g] || 0) + n; room -= n;
-      if (!timber || hyp(cartPos[0] - BESIDE[g][0], cartPos[1] - BESIDE[g][1]) > .01) roll(BESIDE[g], PI, timber ? [] : TOWARD.slice(0, g === "beams" ? 5 : 6)); timber = true; side = "west";
+      if (!timber || hyp(cartPos[0] - BESIDE[g][0], cartPos[1] - BESIDE[g][1]) > .01) roll(BESIDE[g], PI, timber ? [] : leave(TOWARD.slice(0, g === "beams" ? 5 : 6))); timber = true; side = "west";
       const slide = .35 + CART.slideSecPerPiece * n, t0 = D.meet(who);
       D.ev(t0 + .1, "yard", g, -n, 0, "draw");
       const c = D.load([], "cart", "yard", t0 + .1, { by: 0, g, n }); c.was = total[g]; total[g] -= n; c.t1 = t0 + slide;
@@ -606,7 +614,7 @@ export function* movingSteps(goods, way, door, { crew = [0, 1, 2], homes = null,
       D.ev(t0 + slide, "cart", g, n, 0, "load");
     }
     /* over to the store */
-    const { R, end } = roadOf(side), ea = face(along(R, Math.max(0, long(R) - .3)), end), west = OUT.west; roll(end, ea, [...(timber ? west.slice(TOWARD.length + (cartPos[1] > 1 ? 0 : 1)) : OUT[side]), ...R.slice(1, -1)]);
+    const { R, end } = roadOf(side), ea = face(along(R, Math.max(0, long(R) - .3)), end), west = OUT.west; roll(end, ea, [...(timber ? west.slice(TOWARD.length + (cartPos[1] > 1 ? 0 : 1)) : leave(OUT[side])), ...R.slice(1, -1)]);
     /* and in: hand goods carried, logs and beams slid off the cart at the door */
     for (const g of kinds) while (on[g] > 0) {
       yield; const n = Math.min(on[g], LOTS[g] * thing(g)); on[g] -= n;
@@ -620,8 +628,8 @@ export function* movingSteps(goods, way, door, { crew = [0, 1, 2], homes = null,
       }
       const i = who.reduce((a, b) => (t[b] < t[a] ? b : a)); D.reach(i, [[.19, .04], [.19, -.14], [-.19, .04], [-.19, -.14]].map(([u, v]) => ({ to: rear(end[0], end[1], ea, u, v) })), { dwell: .6 });
       const s0 = t[i], c = D.load([i], HOW[g], "cart", s0 + .16, { g, n, lay: Array.from({ length: Math.ceil(n / thing(g)) }, () => [...end, .16, ea]) }); D.ev(s0 + .16, "cart", g, -n, i, "unload"); D.act(i, .5, TAKE, { once: 1, face: face(D.p[i], end) });
-      D.go(i, [door[0] + (who.indexOf(i) - 1) * .12 * Math.cos(ea), door[1] - (who.indexOf(i) - 1) * .12 * Math.sin(ea)], { v: LADEN, act: CARRY });
-      const a2 = t[i] + .25; D.lands(c, a2, Array.from({ length: Math.ceil(n / thing(g)) }, () => [...door, .02, ea])); D.act(i, .46, PUT, { once: 1 }); D.ev(a2, "store", g, n, i, "store"); /* and out of the door again, back beside the cart */ D.go(i, rear(end[0], end[1], ea, ...[[-.32, -.28], [.32, -.28], [.32, .24]][who.indexOf(i)]), { dwell: 1 });
+      const into = [door[0] + (who.indexOf(i) - 1) * .12 * Math.cos(ea), door[1] - (who.indexOf(i) - 1) * .12 * Math.sin(ea)]; D.skirt(i, into, { v: LADEN, act: CARRY }); D.go(i, into, { v: LADEN, act: CARRY });
+      const a2 = t[i] + .25; D.lands(c, a2, Array.from({ length: Math.ceil(n / thing(g)) }, () => [...door, .02, ea])); D.act(i, .46, PUT, { once: 1 }); D.ev(a2, "store", g, n, i, "store"); /* and out of the door again, back beside the cart */ const beside = rear(end[0], end[1], ea, ...[[-.32, -.28], [.32, -.28], [.32, .24]][who.indexOf(i)]); D.skirt(i, beside); D.go(i, beside, { dwell: 1 });
     }
     come = [...R.slice(1, -1).reverse(), R[0], ...IN[side]];
     if (!kinds.some((g) => left[g] > 0)) break;
