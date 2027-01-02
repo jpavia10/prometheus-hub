@@ -1,6 +1,8 @@
 import { layHarvest, cropCart } from "./harvest.js";
 import { pressStock, pressLeft } from "./presshouse.js";
 import { kitchenStock, bakeryLeft } from "./bakehouse.js";
+import { smithStock, smithLeft } from "./blacksmith.js";
+import { weaverStock, weaverLeft } from "./cloth.js";
 import { timberOrigin } from "./milldrive.js";
 /* The building sites on the screen: for every job in realm.works, its mesh with the parts where they are at this moment, the faint house it will be while it
    waits, the builders at it, the dust, and the sound of it. What happens when is worked out once, in site.js. */
@@ -156,6 +158,20 @@ export class Sites {
     } else if (kitchenStock(S,y)) {
       const rest=bakeryLeft(y);
       if(Object.values(rest).some(n=>n>0))pile("y"+k,rest,y.x,y.y,0,1,y.woods);
+    } else if (smithStock(S,y)) {
+      const rest=smithLeft(y);
+      if(Object.values(rest).some(n=>n>0)){
+        yards.add("y"+k);
+        if(!this.hides(y.b.x,y.b.y)&&this.yards.paint("y"+k,{...y,goods:rest},near))continue;
+        pile("y"+k,rest,y.x+.42,y.y-.12,0,1,y.woods);
+      }
+    } else if (weaverStock(S,y)) {
+      const rest=weaverLeft(y);
+      if(Object.values(rest).some(n=>n>0)){
+        yards.add("y"+k);
+        if(!this.hides(y.b.x,y.b.y)&&this.yards.paint("y"+k,{...y,goods:rest},near))continue;
+        pile("y"+k,rest,y.x+.42,y.y-.12,0,1,y.woods);
+      }
     } else if (y.b.foot || isBuilding(y.b.type)) {
       // Every workshop's goods wait in a yard staked out for all it may hold.
       yards.add("y"+k);
