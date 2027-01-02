@@ -5,6 +5,7 @@
 import { ADULT, RECRUIT_MIN, RECRUIT_MAX } from "./villagers.js";
 import { beds, bedsLine, bedsSay } from "./foreman.js";
 import { TYPES } from "./pieces.js";
+import { garrisonCounts } from "./garrison-counts.js";
 
 const cap = (s) => (s ? s[0].toUpperCase() + s.slice(1) : "");
 const fmtInt = (n) => Math.round(Number(n) || 0).toLocaleString("en-US");
@@ -77,7 +78,8 @@ export function computeTownCensus(R) {
   }
   const openAgeGatedOnly = openRegularSlots === 0 && openGatedSlots > 0;
 
-  /* Demographics */
+  /* Demographics — garrison reconciled with garrisonCounts(R) */
+  const garrison = garrisonCounts(R);
   let civilians = 0, soldiers = 0, inTraining = 0, adults = 0, children = 0, elders = 0, recruitable = 0;
   const couplePairs = new Set();
   const byHome = new Map();
@@ -240,8 +242,9 @@ export function computeTownCensus(R) {
     summary: {
       total: list.length || bedInfo.n,
       civilians,
-      soldiers,
-      inTraining,
+      soldiers: garrison.totalSoldiers > 0 || (Array.isArray(R?.men) && R.men.length > 0) ? garrison.totalSoldiers : soldiers,
+      inTraining: garrison.training > 0 || R?.queue ? garrison.training : inTraining,
+      garrison,
       adults,
       children,
       elders,

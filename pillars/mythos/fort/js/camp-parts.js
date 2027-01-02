@@ -2,7 +2,7 @@
    the people are. Nothing is made smaller and let grow (Joseph, 31 Dec 2026: "the tents grew"). camp-gl.js puts this on the screen; the finished camp is the same drawing with everything done.
    B: a Mesh (build.js). g(x, y): how much higher or lower the ground is there than in the middle of the camp. S(stage): how far that stage is, 0 to 1 */
 import { MAT as M, tone } from "./build.js";
-import { TENTS, PARK, KERBS, SHED, SKID, HITCH, BANNER, TORCHES, RING } from "./camp-raising.js";
+import { TENTS, PARK, KERBING, SHED, SKID, HITCH, BANNER, TORCHES, RING } from "./camp-raising.js";
 import { PIECES } from "./camp-breaking.js";
 const PI = Math.PI, clamp = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v), soft = (v) => ((v = clamp(v)), v * v * (3 - 2 * v)), mix = (a, b, k) => a + (b - a) * k, h1 = (n) => { const s = Math.sin(n * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); };
 const OAK = { m: M.PLANK, c: "#7a5638", ao: 1 }, DARK = { m: M.PLANK, c: "#5b412b", ao: 1 }, ASH = { m: M.PLANK, c: "#a07a50", ao: 1 }, FRESH = { m: M.BARE, c: "#c79a5e", ao: 1 }, ROPE = { m: M.BARE, c: "#cdb483", ao: 1 }, IRON = { m: M.METAL, c: "#4a4642", ao: 1 }, BARK = "#8a6a4c", UP = [[0, 1, 0], [0, 1, 0], [0, 1, 0], [0, 1, 0]];
@@ -75,7 +75,7 @@ export function wornOf(g, worn) {
   } return { P, R, I };
 }
 export function drawKerbs(B, g, S) {
-  KERBS.forEach(([x, v], i) => { const k = S("s" + i); if (!S(i)) return; const y = g(x, v), e0 = x > .9 ? -1 : 1; for (const e of [0, 1]) B.box(x, y - .006 + e * .0300, v + (e ? .004 : -.003), .0128, .0302, .448, { m: M.BARE, c: e ? "#e0bd86" : "#d2ab70", ao: 1 }); for (const z of [-.205, .205]) B.box(x + .0135 * e0, y - .02, v + z, .0135, .02 + mix(.122, .084, k), .0135, { ...OAK, taper: .002 }); });
+  KERBING.forEach(([x, v], i) => { const k = S("s" + i); if (!S(i)) return; const y = g(x, v), e0 = x > .9 ? -1 : 1; for (const e of [0, 1]) B.box(x, y - .006 + e * .0300, v + (e ? .004 : -.003), .0128, .0302, .448, { m: M.BARE, c: e ? "#e0bd86" : "#d2ab70", ao: 1 }); for (const z of [-.205, .205]) B.box(x + .0135 * e0, y - .02, v + z, .0135, .02 + mix(.122, .084, k), .0135, { ...OAK, taper: .002 }); });
 }
 export function drawShed(B, g, S) {
   const { x0, x1, y0, y1, back, front } = SHED, H = [back, back, front, front], at = [[x0, y0], [x1, y0], [x0, y1], [x1, y1]], top = (i) => g(...at[i]) + H[i];

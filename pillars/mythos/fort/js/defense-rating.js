@@ -9,6 +9,7 @@ import { tilesOf } from "./pieces.js";
 import { limits, FIRST_RATING, MUSTER, RECOVERY, EASE } from "./raid-trial.js";
 import { U, SCARE } from "./realm.js";
 import { effectiveBuilding } from "./inventory.js";
+import { garrisonCounts } from "./garrison-counts.js";
 
 /* Astra tuning weights, live by Joseph ruling 2026-12-31.
    PROVISIONAL TUNING — Joseph may change them after play. */
@@ -120,12 +121,13 @@ export function computeDefenseRating(R) {
   }
   const enclosureScore = enclosed && breachedGates === 0 ? PROPOSED_WEIGHTS.enclosureBonus : 0;
 
-  // Trained soldiers & combat heroes
+  // Trained soldiers & combat heroes (aligned with garrisonCounts(R): excludes ward, abroad, spent)
+  const gc = garrisonCounts(R);
   const men = (R && Array.isArray(R.men)) ? R.men : [];
   let soldierCount = 0, soldierScore = 0;
   let heroCount = 0, heroScore = 0;
   for (const m of men) {
-    if (!m || m.side || m.inn || m.spent>0 || !(m.hp > 0)) continue;
+    if (!m || m.side || m.inn || m.abroad || m.spent>0 || !(m.hp > 0)) continue;
     const spec = U[m.u];
     if (!spec) continue;
     if (spec.own) {
@@ -218,12 +220,13 @@ export function computeDefenseRating(R) {
     components: [
       { id: "walls", label: "Walls & gates", count: wallTiles + palisadeTiles + gateCount, detail: `${wallTiles} stone · ${palisadeTiles} palisade · ${gateCount} gate${gateCount === 1 ? "" : "s"}${enclosed ? (breachedGates ? ` (${breachedGates} breached)` : " · enclosed +25") : ""}`, score: Math.round((wallScore + palisadeScore + gateScore + enclosureScore) * 10) / 10 },
       { id: "towers", label: "Towers & batteries", count: towerCount + siegeCount, detail: `${towerCount} tower${towerCount === 1 ? "" : "s"} · ${siegeCount} siege`, score: Math.round((towerScore + siegeScore) * 10) / 10 },
-      { id: "soldiers", label: "Trained soldiers", count: soldierCount, detail: `${soldierCount} active${heroCount ? ` + ${heroCount} hero${heroCount === 1 ? "" : "es"}` : ""}`, score: Math.round((soldierScore + heroScore) * 10) / 10 },
+      { id: "soldiers", label: "Trained soldiers", count: soldierCount, detail: `${soldierCount} active${gc.ward ? ` · ${gc.ward} in ward` : ""}${gc.abroad ? ` · ${gc.abroad} abroad` : ""}${heroCount ? ` + ${heroCount} hero${heroCount === 1 ? "" : "es"}` : ""}`, score: Math.round((soldierScore + heroScore) * 10) / 10 },
       { id:"barracks", label:"Barracks", count:barracksCount, detail:barracksCount+" standing", score:Math.round(barracksScore*10)/10 },
       { id: "townhall", label: "Town Hall", count: townhallCount, detail: townhallCount ? `${townhallCount} standing (L${townhallLevel})` : "Not yet built", score: Math.round(townhallScore * 10) / 10 },
       { id: "keep", label: "Keep", count: keepCount, detail: keepCount ? `${keepCount} standing (L${keepLevel})` : "Not yet built", score: Math.round(keepScore * 10) / 10 },
       { id: "magetower", label: "Mage Tower", count: magetowerCount, detail: magetowerCount ? `${magetowerCount} standing (L${magetowerLevel})` : "Not yet built", score: Math.round(magetowerScore * 10) / 10 },
     ],
+    garrison: gc,
     wealth: {
       treasuryValue: Math.round(treasuryValue),
       bulkValue: Math.round(bulkValue),

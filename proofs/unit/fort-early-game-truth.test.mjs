@@ -218,7 +218,7 @@ test("PR #35 carrier & foreman truth: assignments report carrier ID, source, des
   H.left = () => ({ stone: 0 });
   try {
     assert.match(waitsFor(R, siteId, R.works[siteId], "stone", true), /Waits for stone/, "truly missing stone reports waiting for stone");
-    assert.match(bring(R, siteId, R.works[siteId], "stone"), /No stone in stores — waiting for production\./, "foreman.bring reports out-of-stock blockage instead of 'about to fetch'");
+    assert.match(bring(R, siteId, R.works[siteId], "stone"), /Not enough stone yet — waiting for production\./, "foreman.bring reports out-of-stock blockage instead of 'about to fetch'");
   } finally {
     H.left = origLeft;
   }
