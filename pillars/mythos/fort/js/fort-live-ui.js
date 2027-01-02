@@ -434,11 +434,15 @@ export function installFortLiveUI({
     }
     if (doc.body?.dataset && doc.body.dataset.arrival !== phase) doc.body.dataset.arrival = phase;
     if (host.hidden) host.hidden = false;
+    /* they come and set up by themselves; he looks on, looks round, or goes on to where they are done */
+    if (!picking) action += '<span class="arrival-acts">' + (S?.handsOn ? '<button type="button" data-op-act="follow">Follow along</button>' : "") + '<button type="button" data-op-act="skip">' + (phase === "wagons_pathing" ? "Skip the way" : "Skip ahead") + '</button></span>';
     const markup = '<div class="arrival-caption"><h2 aria-live="polite">'+title+'</h2><p>'+note+'</p>'+action+'</div>';
     // Keep focus and pointer capture intact while the game is running.
     if (markup === lastMarkup) return;
     lastMarkup = host.innerHTML = markup;
     for(const btn of host.querySelectorAll("[data-op-act]")) {
+      if (btn.dataset.opAct === "skip") { btn.onclick = () => { if (S?.directArrival) S.passing ||= { t: S.time }; else op.hurry(); wake?.(4000); }; continue; }
+      if (btn.dataset.opAct === "follow") { btn.onclick = () => { S.handsOn = false; S.back = 1; wake?.(4000); renderOpeningHud(); }; continue; }
       btn.onclick = () => {
         const at = op.previewSite;
         if (!at?.valid || !isPickingClearing()) return;

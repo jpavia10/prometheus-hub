@@ -16,7 +16,8 @@ const tri = (B, P, c, both = .74) => { const uv = P.map((p) => [2 + p[0] * 2, 2 
 /* a roll of it, along x */
 const bolt = (B, x0, x1, y, z, r, c) => { B.log([x0, y, z], [x1, y, z], r, { m: M.CLOTH, c, end: tone(c, .82) }); };
 const POLE = .45; /* as long as every pole and beam they brought */
-const CANVAS = ["#ddd0ae", "#ece2c6", "#cdb58c"], MADDER = "#9c3527", GILT = { m: M.METAL, c: "#c79a3c", ao: 1 }, COVER = "#d6c8a6", SEAMS = [1, .965, 1.02, .955];
+/* Joseph's colours are green and gold, with a flame and a sword */
+const CANVAS = ["#ddd0ae", "#ece2c6", "#cdb58c"], GREEN = "#2f6a3c", GOLD = "#e8c25a", GILT = { m: M.METAL, c: "#c79a3c", ao: 1 }, COVER = "#d6c8a6", SEAMS = [1, .965, 1.02, .955];
 
 /* ---------- a tent ---------- */
 export function drawTent(B, g, S, k) {
@@ -31,21 +32,21 @@ export function drawTent(B, g, S, k) {
     if (S("logs")) { const [x, y] = top(h - .006); for (const [z, e, d] of [[-l - .02, -l - .02 + POLE, 0], [l + .02 - POLE, l + .02, .012]]) B.log([x, y + lie + .010 + d * .3, z], [x, y + lie + .010 - d * .3, e], .0102, { c: BARK, end: "#d2a266" }); if (S("lash")) for (const z of [-l + .02, 0, l - .02]) for (const d of [-.008, .004]) B.bar([x - .016, y + lie - .004, z + d], [x + .016, y + lie + .024, z + d + .005], .006, ROPE); }
     /* the sheet: from its near hem along the ground and back, folded once, and from there up over the ridge as far as it has been drawn */
     const W = w + .022, sl = Math.hypot(W, h + .012), all = 2 * sl, un = S("unroll"), pull = soft(S("pull")), d = pull * all, rem = all - d, tight = S("pull") >= 1;
-    if (S("roll") && !(un >= 1)) { const r = mix(.050, .013, Math.sqrt(un)), z = -l + 2 * l * un; bolt(B, s * W, s * (W + sl), G(s * .6, z) + r + .004, z, r, c); B.fine(() => { for (const e of [.25, .75]) if (!un) B.ring(s * (W + sl * e), r + .004, z, r + .002, .004, 8, { ...ROPE, up: 1 }); }); }
+    if (S("roll") && !(un >= 1)) { const wide = mix(.5, 1, soft(un * 5)), r = mix(mix(.056, .046, soft(un * 5)), .013, Math.sqrt(un)), z = -l + 2 * l * un, m0 = W + sl / 2, x0 = m0 - sl / 2 * wide, x1 = m0 + sl / 2 * wide; bolt(B, s * x0, s * x1, G(s * .6, z) + r + .004, z, r, c); B.fine(() => { for (const e of [.25, .75]) if (!un) B.ring(s * mix(x0, x1, e), r + .004, z, r + .002, .004, 8, { ...ROPE, up: 1 }); }); }
     const at = (e) => { /* e: along the sheet from the near hem */ if (e < rem / 2) return [W + e, .006, 0]; if (e < rem) return [W + rem - e, .015, 0]; const p = e - rem; if (p <= sl) { const t = p / sl, b = Math.sin(t * PI) * (.024 * (1 - pull) - .010); return [W * (1 - t) + b * .78, (h + .012) * t + b * .6, 1]; } const t = (p - sl) / sl, b = Math.sin(t * PI) * (.030 * (1 - pull) - .010); return [-W * t - b * .78, (h + .012) * (1 - t) + b * .6, 1]; };
     if (un > 0) {
       const n = B.lod ? 8 : 16, zs = B.lod ? 2 : 4, z1 = -l - .012 + (2 * l + .024) * un, cuts = new Set(); for (let i = 0; i <= n; i++) cuts.add(all * i / n); cuts.add(rem / 2); cuts.add(rem); if (d > sl) cuts.add(rem + sl); const E = [...cuts].filter((v) => v >= 0 && v <= all + 1e-9).sort((x, y) => x - y).filter((v, i, L) => !i || v - L[i - 1] > 1e-5), rows = [];
       for (const e of E) { const [x, y, up2] = at(e), r = []; for (let j = 0; j <= zs; j++) { const v = mix(-l - .012, z1, j / zs), dip = up2 && Math.abs(x) < W - .01 ? Math.sin(j / zs * PI) * -.006 : 0; r.push([s * x, y + (up2 ? G(s * W, v) * clamp(Math.abs(x) / W) : G(s * x, v)) + dip, v]); } rows.push(r); }
       sheet(B, rows, c, { tones: SEAMS, out: s });
-      /* the founder's has a broad madder border sewn round it, and a strip of it along the ridge */
-      if (q.own) { const edge = (j, v) => rows.map((r) => r[j].map((x, i) => x + (i === 2 ? v : 0))); for (const [j, v] of [[0, 0], [zs, -.075]]) { const a = edge(j, v), b = edge(j, v + .075), up = rows.map((r, i) => { const p = r[j], o = rows[Math.min(rows.length - 1, i + 1)][j], m = rows[Math.max(0, i - 1)][j], L = Math.hypot(o[0] - m[0], o[1] - m[1]) || 1; return [-(o[1] - m[1]) / L * .0042 * s, (o[0] - m[0]) / L * .0042 * s]; }), off = (A) => A.map((p, i) => [p[0] - up[i][0] * s * s, p[1] + Math.abs(up[i][1]) + .0012, p[2]]); sheet(B, off(a).map((p, i) => [p, off(b)[i]]), MADDER, { out: s }); } }
+      /* the founder's has a broad green border sewn round it, and a strip of it along the ridge */
+      if (q.own) { const edge = (j, v) => rows.map((r) => r[j].map((x, i) => x + (i === 2 ? v : 0))); for (const [j, v] of [[0, 0], [zs, -.075]]) { const a = edge(j, v), b = edge(j, v + .075), up = rows.map((r, i) => { const p = r[j], o = rows[Math.min(rows.length - 1, i + 1)][j], m = rows[Math.max(0, i - 1)][j], L = Math.hypot(o[0] - m[0], o[1] - m[1]) || 1; return [-(o[1] - m[1]) / L * .0042 * s, (o[0] - m[0]) / L * .0042 * s]; }), off = (A) => A.map((p, i) => [p[0] - up[i][0] * s * s, p[1] + Math.abs(up[i][1]) + .0012, p[2]]); sheet(B, off(a).map((p, i) => [p, off(b)[i]]), GREEN, { out: s }); } }
       /* the two ends hang from it as it goes over: half a gable each side */
       for (const z of [l + .006, -l - .006]) for (const side of [1, -1]) {
         const near = side === s, tie = z > 0 ? soft(S(side > 0 ? "door1" : "door0")) : 0, e = near ? Math.min(d, sl) : d - sl; if (e < .01) continue; const [px, py] = at(rem + (near ? e : sl + e)), P = near ? [[side * W, G(side * W, z), z], [px * s, py, z], [px * s, 0, z]] : [[0, h + .006, z], [px * s, py, z], [0, py, z]];
         if (e < sl - 1e-6) { tri(B, side * (z > 0 ? 1 : -1) * (near ? 1 : -1) > 0 ? P : P.slice().reverse(), tone(c, .93)); continue; }
         /* tied back: the free edge is gathered to the side */
         const fold = .020 * tie, T = [0, h + .004, z], O = [side * W, G(side * W, z), z], I = [side * .70 * W * tie, .012 * tie, z + fold], Mid = [side * .53 * W * tie, h * mix(.5, .43, tie), z + fold * 1.6], f = side * (z > 0 ? 1 : -1) > 0;
-        for (const L of [[O, Mid, I], [O, T, Mid]]) tri(B, f ? L.slice().reverse() : L, q.own && L[1] !== T ? MADDER : tone(c, L[1] === T ? .95 : .90)); if (tie > .5) B.fine(() => B.bar([side * .51 * W, h * .43, z + .03], [side * .70 * W, h * .40, z + .006], .008, ROPE));
+        for (const L of [[O, Mid, I], [O, T, Mid]]) tri(B, f ? L.slice().reverse() : L, q.own && L[1] !== T ? GREEN : tone(c, L[1] === T ? .95 : .90)); if (tie > .5) B.fine(() => B.bar([side * .51 * W, h * .43, z + .03], [side * .70 * W, h * .40, z + .006], .008, ROPE));
       }
       /* the lines they haul it by */
       if (S("lines") > 0 && S("lines") < 1) for (const z of [-l * .62, l * .62]) { const [px, py] = at(all), H = [-s * (w + .26), .17, z], lead = [s * px, py, z]; if (d < sl) { B.bar(lead, [0, h + .02, z], .006, ROPE); B.bar([0, h + .02, z], H, .006, ROPE); } else B.bar(lead, H, .006, ROPE); B.bar(H, [-s * (w + .33), .012, z + .03], .006, ROPE); }
@@ -103,8 +104,11 @@ export const BANNER_H = .62; /* not two and a half times as high as he who carri
 /* the pole from its foot, leaning by so much from upright along +x, and its cloth, which hangs when it leans and flies when it stands */
 export function drawStandard(B, lean, foot = 0) {
   const X = Math.sin(lean), Y = Math.cos(lean), at = (r, o = 0) => [X * r + Y * o, foot + Y * r - X * o, 0], H = BANNER_H, n = B.lod ? 3 : 6, fly = clamp(1 - Math.abs(lean) * 1.3); B.bar(at(0), at(H), .0125, { m: M.PLANK, c: "#6b4a30", ao: 1 }); B.bar(at(H), at(H + .030), .015, { m: M.METAL, c: "#c79a3c", ao: 1 });
-  const rows = []; for (let i = 0; i <= n; i++) { const e = i / n, w = .225 * e, drop = mix(.13 * e, .008 * Math.sin(e * 5), fly), r = []; for (const v of [0, .5, 1]) { const p = at(H - .018 - v * .142 * (1 - .25 * e)); r.push([p[0] + mix(w * .28, w, fly), p[1] - drop, .011 * Math.sin(e * 6 + v)]); } rows.push(r); } sheet(B, rows, "#8f2a24", { sway: .55, free: (a) => a });
-  const a = rows[Math.round(n * .45)], z = .006; for (const s of [1, -1]) { const p = [[a[1][0], a[1][1] + .030], [a[1][0] + .022, a[1][1]], [a[1][0], a[1][1] - .030], [a[1][0] - .022, a[1][1]]].map(([x, y]) => [x, y, a[1][2] + s * z]); B.poly(s > 0 ? p.slice().reverse() : p, { m: M.CLOTH, c: "#e8c25a", ao: 1, uv: p.map((q) => [2 + q[0], 2 + q[1]]), cloth: p.map(() => .25) }); }
+  const rows = []; for (let i = 0; i <= n; i++) { const e = i / n, w = .225 * e, drop = mix(.13 * e, .008 * Math.sin(e * 5), fly), r = []; for (const v of [0, .5, 1]) { const p = at(H - .018 - v * .142 * (1 - .25 * e)); r.push([p[0] + mix(w * .28, w, fly), p[1] - drop, .011 * Math.sin(e * 6 + v)]); } rows.push(r); } sheet(B, rows, GREEN, { sway: .55, free: (a) => a });
+  /* on it a flame, and the sword that stands in it */
+  const on = (e, v) => { const i = Math.min(n - 1, Math.floor(e * n)), k = e * n - i, A = rows[i], C = rows[i + 1], p = v * 2, j = Math.min(1, Math.floor(p)), q = p - j, f = (R) => R[j].map((x, d) => mix(x, R[j + 1][d], q)); const a = f(A), b = f(C); return a.map((x, d) => mix(x, b[d], k)); };
+  const shape = (P, c, lift) => { for (const s of [1, -1]) { const q = P.map(([e, v]) => { const p = on(e, v); return [p[0], p[1], p[2] + s * lift]; }); B.poly(s > 0 ? q.slice().reverse() : q, { m: M.CLOTH, c, ao: 1, uv: q.map((p) => [2 + p[0], 2 + p[1]]), cloth: P.map(([e]) => .55 * e) }); } };
+  for (const P of [[[.30, .80], [.44, .97], [.60, .80], [.585, .55]], [[.30, .80], [.585, .55], [.50, .34], [.37, .55]], [[.33, .72], [.37, .55], [.335, .38], [.29, .60]], [[.585, .55], [.60, .80], [.655, .62], [.60, .42]]]) shape(P, GOLD, .0045); shape([[.435, .90], [.465, .90], [.462, .22], [.438, .22]], "#f4ecd8", .007); shape([[.438, .22], [.462, .22], [.45, .10], [.45, .10]], "#f4ecd8", .007); shape([[.385, .715], [.515, .715], [.515, .755], [.385, .755]], "#8a5a1e", .008);
 }
 export const CARRIED = .42; /* how far he leans it on the way */
 export function drawBanner(B, g, S) {
@@ -128,7 +132,7 @@ export function drawHood(B, back = 0) {
   const z0 = mix(-CL - .015, .10, soft(back)), z1 = .135, n = B.lod ? 6 : 10, m = B.lod ? 3 : 7, rows = []; for (let i = 0; i <= n; i++) { const r = []; for (let j = 0; j <= m; j++) { const t = j / m, z = mix(z0, z1, t), p = hoop(i, n, z, 1.02 + .05 * back * Math.abs(Math.sin(j * 2.2)) - .035 * (1 - back) * Math.abs(Math.sin((z + .30) / .20 * PI))); r.push(p); } rows.push(r); } sheet(B, rows, COVER, { tones: [1, .97, 1.02], out: 1 });
 }
 const half = (k) => Math.hypot(TENTS[k].w / 2 + .022, TENTS[k].h + .012) / 2;
-const roll = (B, k) => { const c = CANVAS[k], e = half(k); bolt(B, -e, e, 0, 0, .046, c); B.fine(() => { for (const x of [-.13, .13]) B.ring(x, 0, 0, .048, .0045, 9, { ...ROPE, up: 1 }); for (const s of [-1, 1]) B.ring(s * (e + .0005), 0, 0, .026, .003, 8, { m: M.CLOTH, c: tone(c, .7), up: 1 }); }); };
+const roll = (B, k) => { const c = CANVAS[k], e = half(k) / 2; bolt(B, -e, e, 0, 0, .054, c); B.fine(() => { for (const x of [-.07, .07]) B.ring(x, 0, 0, .056, .0045, 9, { ...ROPE, up: 1 }); for (const s of [-1, 1]) B.ring(s * (e + .0005), 0, 0, .030, .003, 8, { m: M.CLOTH, c: tone(c, .7), up: 1 }); }); };
 /* a ring that stands across x */
 const across = (fn) => (B) => B.at(0, 0, 0, PI / 2, () => fn(B));
 export const CAMP_KITS = {
