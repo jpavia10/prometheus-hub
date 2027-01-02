@@ -97,3 +97,17 @@ test("an arrival that was closed in the middle of the unloading, in the game as 
   const s = JSON.parse(JSON.stringify(r.save())); assert.equal(s.opening.journey.order, 3); s.opening.journey.order = 2; go(r, "camp_complete"); const all = whole(r); assert.ok(all.logs > 100 && all.food > 100);
   const q = new Realm(land(), s); q.step(.1); assert.equal(q.opening.phase, "camp_complete"); assert.deepEqual(whole(q), all); q.step(.1); assert.deepEqual(whole(q), all, "once"); const again = new Realm(land(), JSON.parse(JSON.stringify(q.save()))); again.step(.1); assert.deepEqual(whole(again), all);
 });
+/* ---------- the camp is given up (camp-closing.js) ---------- */
+const Q = await import(J + "camp-closing.js"), { closing, closeEnd } = await import(J + "camp-life.js"), DOORS = { east: [[3.05, 2.9], [6, 2], [6, 1.5]], west: [[-2.55, .66], [-6, 1], [-6, .4]], south: [[.45, 4.1], [1, 7], [1, 6.5]] };
+const herdOf = (led, u) => led.flatMap((l) => Q.horsesAt(l, u).map(([x, y, a], n) => box(x, y, a, .11, .40, `horse ${n} of wagon ${l.w + 1}`)));
+test("they give up the camp in plain sight, and nobody, no horse and no cart is in anybody's or anything's place while they do", () => {
+  for (const side in DOORS) for (const o of [{ bench: 1, pairs: [1, 2], park: 1 }, { bench: 1, pairs: [2], park: 0 }, { bench: 0, pairs: [1], park: 0 }, { bench: 0, pairs: [], park: 0 }]) for (const from of [null, [1, 1, 1]]) {
+    const homes = [0, 1, 2].map((j) => DOORS[side].map(([x, y], i) => (i ? [x + j * .2, y] : C.gateTo(DOORS[side][1], j)))), P = Q.closingPlan({ crew: [6, 3, 7], homes, from, ...o }), name = `${side} ${JSON.stringify(o)}${from ? ", called back" : ""}`, said = [];
+    const wagons = WAGON.filter((_, i) => !o.pairs.includes(i)), rest = horses(() => 1).filter((q) => !o.pairs.some((w) => q.n === "horse of wagon " + (w + 1))), goods = o.park ? [] : stacks({ logs: 154, beams: 128, planks: 147, stone: 66, iron: 12 });
+    for (let t = 0; t < P.T; t += STEP) { const led = herdOf(P.led, t); clash(P.crew.map((i) => [i, C.personAt(P, i, t)]), P.cartAt(t), [...wagons, ...rest, ...goods, ...led], said, t); pairs(led, [...wagons, ...rest, ...goods, ...cartBox(P.cartAt(t))], said, t); } assert.deepEqual(said, [], name);
+    /* all of it comes to lie on the wagon, and nothing jumps on its way there */
+    const who = (t) => (i) => { const a = C.personAt(P, i, t); return { x: a.p[0], y: a.p[1], a: a.a, k: 1 }; }, last = new Map(); for (let t = 0; t <= P.T; t += STEP) Q.thingsAt(P, t, who(t)).forEach((q) => { const n = q.id, b = last.get(n); if (b) assert.ok(hyp(q.x - b.x, q.y - b.y) < .16, `${name}: ${q.kit} at ${t.toFixed(2)} ${hyp(q.x - b.x, q.y - b.y)}`); last.set(n, q); }); const key = ([kit, q]) => kit + q.slice(0, 3).map((v) => v.toFixed(2)); assert.deepEqual(Q.thingsAt(P, P.T, who(P.T)).map((q) => key([q.kit, [q.x, q.y, q.h]])).sort(), Q.laden(o.bench).map(key).sort(), name);
+    for (const l of P.led) { let a = null; for (let t = 0; t <= P.T; t += STEP) { const b = Q.horsesAt(l, t); if (a) b.forEach((h, n) => assert.ok(hyp(h[0] - a[n][0], h[1] - a[n][1]) < .09, `${name}: horse ${n}`)); a = b; } a.forEach((h, n) => assert.ok(hyp(h[0] - Q.HERD[l.slot][n][0], h[1] - Q.HERD[l.slot][n][1]) < .01)); Q.grazing(l.w).forEach((h, n) => { const b = Q.horsesAt(l, 0)[n]; assert.ok(hyp(h[0] - b[0], h[1] - b[1]) < 1e-6 && Math.abs(h[2] - b[2]) < 1e-6, "from where it stood"); }); }
+    if (o.park) { const c = P.cartAt(P.T); assert.ok(hyp(c.x - C.PARKED[0], c.y - C.PARKED[1]) < .01); }
+  }
+});
