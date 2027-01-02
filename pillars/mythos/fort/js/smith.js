@@ -4,6 +4,7 @@ import { guild, grindstand, SMITH_PARTS, drawSmith } from "./blacksmith.js";
 import { FURNACE_PARTS, drawBloomery } from "./bloomery.js";
 import { heatOf, metalShop } from "./ironwork.js";
 import { localRig, timberOrigin } from "./milldrive.js";
+import { assignCrew } from "./shopwork.js";
 /* The blacksmith (Joseph, 23 Dec 2026: "we definitely need a blacksmith, like a deep"): charcoal from the burner's clamp, ore smelted at the forge, and a smithy with a bench for every kind of work: tools, weapons,
    horseshoes, armor. Front to +z. What it is all for, and the master smith, are in kit.js; who makes what of what in trades.js. */
 import { MAT as M, tone } from "./build.js"; import { BIG, wing, barrel, crate, lamp, post, table, floor } from "./big.js";
@@ -437,14 +438,9 @@ function workAt(c,T,y,put,shown,night){
     T.push(T.under,[o.x+k*u+s*v,o.h+h,o.z+k*v-s*u,r],[0,-1-opacity,0,0]);
   };
   const draw=b.type==="forge"?drawBloomery:b.type==="charcoal"?drawBurner:drawSmith;
-  const aux=b.type==="smithy"&&(b.level||1)>=2&&p.active&&operator&&R.people&&night<=.9
-    && c.part(b.id+"/bellows",w=>w.w===b.id&&w.id!==operator.id&&R.people.age(w)>=16);
-  const auxMan=aux?(u,v,a,act,phase,gear=null)=>{
-    if(!p.active||!R.people||night>.9)return false;
-    const k=Math.cos(o.yaw),s=Math.sin(o.yaw);
-    put("man",o.x+k*u+s*v,o.z+k*v-s*u,o.h+.026,o.yaw+a,act,phase,.58,[.14,.09,.06],gear,1,aux);
-    return true;
-  }:null;
+  const auxMan=b.type==="smithy"&&(b.level||1)>=2&&p.active&&operator
+    ? assignCrew(c,R,b,o,put,night,b.id+"/bellows",w=>w.w===b.id&&w.id!==operator.id&&R.people.age(w)>=16,"man",[.14,.09,.06],.58,p.active)
+    : null;
   if(b.type==="smithy")draw(rig,y,p,man,S.cam.z>46,vapour,auxMan);
   else draw(rig,y,p,man,S.cam.z>46,vapour);
   if(p.product==="shoes" && b.level>1 && night<.9){

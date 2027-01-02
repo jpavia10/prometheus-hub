@@ -3,8 +3,8 @@
 import { MAT as M } from "./build.js";
 import { ANVIL_TOP, SMITH_BELLOWS } from "./ironwork.js";
 import { stackMetal } from "./bloomery.js";
-import { timberOrigin } from "./milldrive.js";
 import { PIECE } from "./goods.js";
+import { whole, emitPlume, emitSparks, subtractStaged, stageWorkshopStock } from "./shopwork.js";
 
 const iron={m:M.METAL,c:"#38363a"}, leather={m:M.CLOTH,c:"#663923"},
   steel={m:M.METAL,c:"#abb9c1"}, oak={m:M.PLANK,c:"#8a5231"},
@@ -207,23 +207,13 @@ export function drawSmith(rig,y,p,man,detail,vapour,auxMan=null){
     const blast=p.blast??0, flicker=.78+.30*blast;
     rig("smithFire",.92,.212,.20,0,flicker,p.progress*TAU*6);
     if(l>=4)rig("smithFire",-.26,.212,-.54,0,flicker*.84,-p.progress*TAU*5);
-    if(detail&&blast>.15)for(let i=0;i<5;i++){
-      const v=(p.progress*20+i/5)%1;
-      rig("coalSpark",.92+.09*Math.sin(i*2.1)*v,.29+.22*v-.08*v*v,.20+.07*Math.cos(i*2.7)*v,0,.9*(1-v)*blast);
-    }
+    if(detail&&blast>.15)emitSparks(rig,"coalSpark",.92,.29,.20,p.progress,5,.09,.22,.9*blast,.08,20);
     if(vapour&&p.progress<.92){
-      const puffN=detail?6:3;
       const top1=.63+(l>3?1.18:l>2?1.02:.84)+.06;
-      for(let i=0;i<puffN;i++){
-        const t=((p.progress*7)+i/puffN)%1;
-        vapour(.92+.14*t*t+.03*Math.sin(i*2.2),top1+.38*t,.18+.06*t,.058+.095*t,.44*(1-t));
-      }
+      emitPlume(vapour,.92,top1,.18,p.progress*7,detail?6:3,.14,.38,.058,.095,.44,.06,.03);
       if(l>=4){
         const top2=.63+(l===5?1.16:1.00)+.06;
-        for(let i=0;i<(detail?4:2);i++){
-          const t=((p.progress*6)+i/4+.3)%1;
-          vapour(-.26+.12*t*t,top2+.34*t,-.56+.05*t,.050+.085*t,.38*(1-t));
-        }
+        emitPlume(vapour,-.26,top2,-.56,p.progress*6+.3,detail?4:2,.12,.34,.050,.085,.38,.05,.025);
       }
     }
   }
@@ -282,87 +272,48 @@ export function drawSmith(rig,y,p,man,detail,vapour,auxMan=null){
   }
 }
 
-const whole=n=>Math.max(0,Math.floor(n||0));
-function smithStaged(y){
-  const l=y.b?.level||1, g=y.goods||{};
+function smithSpecs(y){
+  const l=y.b?.level||1, g=y.goods||{}, tr=y.tray||{};
   const arrowSheaves=Math.min(3,Math.floor(whole(g.arrows)/PIECE));
-  return {
-    tools:Math.min(12,whole(g.tools)),
-    arms:Math.min(l>1?9:3,whole(g.arms)),
-    shoes:Math.min(l>1?10:4,whole(g.shoes)),
-    mail:Math.min(l>3?4:1,whole(g.mail)),
-    arrows:arrowSheaves*PIECE,
-    arrowSheaves
-  };
+  return [
+    // Input stocks (iron billets remain in drawSmith for ironworks.test.mjs compatibility).
+    { subtract:false, count:Math.min(6,whole(tr.logs)),
+      place:(i,_n,at)=>at("splitLog",-1.24,.028+Math.floor(i/3)*.038,-.02+(i%3-1)*.048,Math.PI/2,.9) },
+    { subtract:false, count:Math.min(6,whole(tr.planks)),
+      place:(i,_n,at)=>at("ys_plank",-1.24,.014+Math.floor(i/3)*.018,.20+(i%3-1)*.036,0,.62) },
+    { subtract:false, count:Math.min(3,Math.ceil(whole(tr.feathers)/PIECE)),
+      place:(i,_n,at)=>at("p_feathers",-1.26,.012,.42+(i-1)*.075,i*.6,1) },
+    { subtract:false, count:Math.min(18,whole(tr.coal)+whole(tr.charcoal)+(y.run?8:0)),
+      place:(i,_n,at)=>{ const a=i*2.4, r=.080*Math.sqrt(i/18); at("fireCoal",.92+Math.cos(a)*r,.122-r*.25,.56+Math.sin(a)*r,a,.72); } },
+    // Finished outputs placed 1:1 on the workshop fixtures, clear of the pickup bay.
+    { key:"tools", count:Math.min(12,whole(g.tools)),
+      place:(i,_n,at)=>{
+        if(i<4){ const u=-.19+i*.125, a=.06; at("smithBenchTool",-1.00+u*Math.cos(a),.147,.46-u*Math.sin(a),a,1); }
+        else at("smithBenchTool",.22-.52+(i-4)*.14,.42,-.97,Math.PI/2,1);
+      } },
+    { key:"arms", count:Math.min(l>1?9:3,whole(g.arms)),
+      place:(i,_n,at)=>{
+        if(l>1){
+          if(i<6){ const u=-.18+i*.072, a=.1; at("smithRackSword",-.40+u*Math.cos(a),.01,1.18-u*Math.sin(a),a,1); }
+          else { const j=i-6, a=-.05, v=-.045+j*.045; at("smithRackSword",-.98+v*Math.sin(a),.165,.98+v*Math.cos(a),Math.PI/2,1); }
+        } else at("smithRackSword",.72+i*.085,.01,-.96,0,.95);
+      } },
+    { key:"shoes", count:Math.min(l>1?10:4,whole(g.shoes)),
+      place:(i,_n,at)=>{
+        if(l>1){ const side=i<5?1:-1; at("smithPegShoe",1.30+side*.026,.185,.66+(i%5)*.10,side<0?Math.PI:0,1); }
+        else at("smithPegShoe",-1.12+i*.085,.175,.50,Math.PI/2,.9);
+      } },
+    { key:"mail", count:Math.min(l>3?4:1,whole(g.mail)),
+      place:(i,_n,at)=>at("smithStandMail",-.72+i*.22,0,1.24+(i%2)*.05,-.15+i*.1,.98) },
+    { key:"arrows", count:arrowSheaves, unit:PIECE,
+      place:(i,_n,at)=>at("smithArrowSheaf",-.06+i*.082,0,1.16,i*.4,1) }
+  ];
 }
 
 export function smithLeft(y){
-  const st=smithStaged(y), out={...y.goods};
-  for(const k of ["tools","arms","shoes","mail","arrows"]){
-    if(st[k]>0)out[k]=Math.max(0,(y.goods?.[k]||0)-st[k]);
-  }
-  return out;
+  return subtractStaged(y.goods,smithSpecs(y));
 }
 
 export function smithStock(S,y){
-  const b=y.b;
-  if(b?.type!=="smithy"||S.sites?.hides(b.x,b.y))return false;
-  const o=timberOrigin(b,S.land);
-  if(!o)return false;
-  const [su,sv]=S.project(o.x,o.h,o.z), margin=2*S.cam.z+70;
-  if(su< -margin||sv< -margin||su>S.w+margin||sv>S.h+margin)return true;
-  const l=b.level||1, st=smithStaged(y), tr=y.tray||{};
-  const logs=Math.min(6,whole(tr.logs));
-  const planks=Math.min(6,whole(tr.planks));
-  const feathers=Math.min(3,Math.ceil(whole(tr.feathers)/PIECE));
-  const fuel=Math.min(18,whole(tr.coal)+whole(tr.charcoal)+(y.run?8:0));
-  const total=st.tools+st.arms+st.shoes+st.mail+st.arrowSheaves+logs+planks+feathers+fuel;
-  if(!total)return true;
-  const stamp=[o.x,o.h,o.z,o.yaw,l,logs,planks,feathers,fuel,st.tools,st.arms,st.shoes,st.mail,st.arrowSheaves].join("/");
-  S.laid.heap("smith/"+b.id,stamp,add=>{
-    const c=Math.cos(o.yaw), s=Math.sin(o.yaw);
-    const at=(name,u,h,v,turn=0,k=1)=>add(name,o.x+c*u+s*v,o.h+h,o.z+c*v-s*u,o.yaw+turn,.42,k);
-    // Input stocks (iron billets remain in drawSmith for ironworks.test.mjs compatibility).
-    for(let i=0;i<logs;i++)at("splitLog",-1.24,.028+Math.floor(i/3)*.038,-.02+(i%3-1)*.048,Math.PI/2,.9);
-    for(let i=0;i<planks;i++)at("ys_plank",-1.24,.014+Math.floor(i/3)*.018,.20+(i%3-1)*.036,0,.62);
-    for(let i=0;i<feathers;i++)at("p_feathers",-1.26,.012,.42+(i-1)*.075,i*.6,1);
-    for(let i=0;i<fuel;i++){
-      const a=i*2.4, r=.080*Math.sqrt(i/18);
-      at("fireCoal",.92+Math.cos(a)*r,.122-r*.25,.56+Math.sin(a)*r,a,.72);
-    }
-    // Finished outputs placed 1:1 on the workshop fixtures, clear of the pickup bay.
-    for(let i=0;i<st.tools;i++){
-      if(i<4){
-        const u=-.19+i*.125, a=.06;
-        at("smithBenchTool",-1.00+u*Math.cos(a),.147,.46-u*Math.sin(a),a,1);
-      }else{
-        const j=i-4;
-        at("smithBenchTool",.22-.52+j*.14,.42,-.97,Math.PI/2,1);
-      }
-    }
-    for(let i=0;i<st.arms;i++){
-      if(l>1){
-        if(i<6){
-          const u=-.18+i*.072, a=.1;
-          at("smithRackSword",-.40+u*Math.cos(a),.01,1.18-u*Math.sin(a),a,1);
-        }else{
-          const j=i-6, a=-.05, v=-.045+j*.045;
-          at("smithRackSword",-.98+v*Math.sin(a),.165,.98+v*Math.cos(a),Math.PI/2,1);
-        }
-      }else{
-        at("smithRackSword",.72+i*.085,.01,-.96,0,.95);
-      }
-    }
-    for(let i=0;i<st.shoes;i++){
-      if(l>1){
-        const side=i<5?1:-1, j=i%5;
-        at("smithPegShoe",1.30+side*.026,.185,.66+j*.10,side<0?Math.PI:0,1);
-      }else{
-        at("smithPegShoe",-1.12+i*.085,.175,.50,Math.PI/2,.9);
-      }
-    }
-    for(let i=0;i<st.mail;i++)at("smithStandMail",-.72+i*.22,0,1.24+(i%2)*.05,-.15+i*.1,.98);
-    for(let i=0;i<st.arrowSheaves;i++)at("smithArrowSheaf",-.06+i*.082,0,1.16,i*.4,1);
-  });
-  return true;
+  return stageWorkshopStock(S,y,"smithy","smith/",smithSpecs(y),String(y.b?.level||1));
 }
