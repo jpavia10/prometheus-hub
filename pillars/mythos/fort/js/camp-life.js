@@ -24,3 +24,19 @@ export function campLife(R, now = R.t) {
 }
 /* is somebody still at it */
 export const striking = (plan, L, now) => L.down.find((d) => now >= d.t && now < d.t + strikePlan(plan, d.k).T);
+
+/* ---------- the ground it takes up ---------- */
+/* Nobody walks through a tent or a stack, no cart is pushed through the fire, and no house is set down on top of them: as long as something of the camp stands on a tile, the town's people go round it (realm.js, look) and nothing is built there (realm.js, promised).
+   By tiles from the camp's own. The lane before the stockpile stays open, and that is where whoever fetches from it stands (camp-raising.js, DEPOT) */
+const TAKES = { tents: [[-1, -1], [0, -1], [1, -1]], fire: [[0, 0]], stock: [[-2, 1], [-1, 1], [0, 1], [1, 1], [1, 2]], wagons: [[[2, 1], [2, 2]], [[0, 3]], [[-1, 3]]] };
+export function campTiles(R) {
+  const op = R.opening, J = op?.journey, s = op?.selectedSite; if (!J || !s || op.phase !== "camp_complete") return []; const L = J.life, out = [], packed = !!L?.packed, add = (list) => { for (const [x, y] of list) out.push((s.x + x) + "," + (s.y + y)); };
+  if (!packed) { TAKES.tents.forEach((q, k) => { const d = L?.down.find((v) => v.k === k); if (!d || R.t < d.t + strikePlan(op.plan, k).T) add([q]); }); add(TAKES.fire); }
+  if (!J.move?.lying || Object.values(J.move.lying).some((n) => n > 0)) add(TAKES.stock);
+  TAKES.wagons.forEach((q, w) => { if (op.wagons[w] && (op.wagons[w].state !== "dismantled" || w === 2 && !packed || (J.breaking || []).some((b) => b.w === w && !b.done))) add(q); }); return out;
+}
+/* looked at once a second. When something has gone, or has been set up, the ways are found anew */
+export function takeGround(R) {
+  const list = campTiles(R), key = list.join(" "); if (key === (R.campKey || "")) return; const was = R.campHeld || new Set(), now = R.campHeld = new Set(list); R.campKey = key; R.ver = (R.ver || 0) + 1;
+  if (R.nav) for (const k of new Set([...was, ...now])) if (was.has(k) !== now.has(k)) { const [x, y] = k.split(",").map(Number), q = R.q(x, y); if (q >= 0) R.nav[q] = R.look(x, y); } for (const m of R.men) if (m.path && !m.up) m.stale = 1;
+}

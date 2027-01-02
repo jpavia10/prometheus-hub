@@ -265,7 +265,7 @@ test("PR #14 Priority 1: playable real-time founding via Realm.step(dt), establi
   assert.deepEqual(pushed.kit.filter(n=>/^camp_(wain|cover|tumbril)$/.test(n)), ["camp_wain","camp_cover","camp_tumbril"], "three distinct wagons");
   assert.equal(pushed.kit.filter(n=>n==="millSpinCampWheel").length, 12, "twelve wheels, turning by themselves");
   /* what is seen on the wagons is what they carry, one by one */
-  for (const [kit, n] of [["ys_log", 164], ["ys_beam", 134], ["ys_plank", 163] /* fort217 refined wagon start, Joseph 1 Jan 2027 */, ["p_stone", 74], ["p_iron", 12], ["ys_billet", 20], ["camp_sack", 64] /* fort227/228 varied food, clothes, blankets, tools sacks */, ["p_coffer", 1]])
+  for (const [kit, n] of [["ys_log", 164], ["ys_beam", 134], ["ys_plank", 163] /* fort217 refined wagon start, Joseph 1 Jan 2027 */, ["p_stone", 74], ["p_iron", 12], ["ys_billet", 20], /* fort227/228: varied food, clothes, blankets, tools: the same 64 things, each for what it is and no longer all of them sacks */ ["camp_sack", 5], ["p_fruit", 2], ["p_pods", 2], ["p_basket", 2], ["p_honey", 3], ["p_cheeses", 3], ["p_smoked", 3], ["p_hams", 2], ["p_clothes", 9], ["p_cloth", 9], ["p_tools", 6], ["p_leaf", 18], ["p_coffer", 1]])
     assert.equal(pushed.kit.filter(k=>k===kit).length, n, kit);
   assert.equal(pushed.crew, 6, "6 pulling horses drawn in 3D");
   assert.equal(pushed.folk, 9, "all 9 named founding refugees drawn in 3D");

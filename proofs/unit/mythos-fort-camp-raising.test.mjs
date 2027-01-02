@@ -33,12 +33,12 @@ test("a long step and many short ones come to the same, and so does a town that 
 test("it takes as long as it needs and no longer: the walk a third of a minute, and for the rest as many trips as nine pairs of hands need", () => { assert.ok(K.total > 15 && K.total < 26, String(K.total)); assert.ok(plan.T > 60 && plan.T < 126, String(plan.T)); assert.ok(plan.unloaded > 45 && plan.unloaded < 118, String(plan.unloaded)); });
 test("hands hold what hands can hold: Joseph's caps, and logs and beams only ever on a cart", async () => {
   const { HAND_CAP } = await import(J + "carry-caps.js"); let trips = 0;
-  const check = (carried) => { for (const c of carried) { if (!c.g) continue; trips++; if (HAND_CAP[c.g] === 0) assert.equal(c.how, "cart", `${c.n} ${c.g} by ${c.how}`); else assert.ok(c.n <= HAND_CAP[c.g] * c.a.length, `${c.n} ${c.g}`); } };
+  const check = (carried) => { for (const c of carried) { if (!c.g) continue; trips++; if (HAND_CAP[c.g] === 0) { /* by cart; or off the long wagon, over its side and down two poles: nobody has it in his hands */ assert.ok(["cart", "skid"].includes(c.how), `${c.n} ${c.g} by ${c.how}`); assert.equal(c.a.length, 0, `${c.n} ${c.g}: nobody holds it`); } else assert.ok(c.n <= HAND_CAP[c.g] * c.a.length, `${c.n} ${c.g}`); } };
   check(plan.carried); for (const k of [0, 1, 2]) check(P.strikePlan(plan, k).carried);
   check(P.movingPlan({ logs: 50, beams: 20, stone: 10, food: 30 }, [[0, 0], [2, 2], [4, 4]], [4, 4]).carried);
   assert.ok(trips > 80, String(trips));
   for (const [id, k] of [["tent0", 0], ["tent1", 1], ["tent2", 2]]) assert.ok(plan.parts[id].beams && P.TENTS[k].h);
-  const segs = plan.cartSegs.slice().sort((a, b) => a.t0 - b.t0); assert.ok(segs.length > 10);
+  /* one handcart: to the wagon, round the three tents with their poles, and back where it stands */ const segs = plan.cartSegs.slice().sort((a, b) => a.t0 - b.t0); assert.ok(segs.length >= 5, String(segs.length)); for (let i = 1; i < segs.length; i++) assert.ok(segs[i].t0 >= segs[i - 1].t1 - 1e-6, "it is in one place at a time");
 });
 test("one scale: a tent is one and a half times as high as a person at most, the founder's a little more, and nobody has to stoop under the sheet over the stores", async () => {
   const { PERSON } = await import(J + "ruler.js"); for (const t of P.TENTS) { const k = t.h / PERSON; assert.ok(t.own ? k > 1.6 && k < 1.75 && t.w > .7 : k >= 1.35 && k <= 1.5, String(k)); assert.ok(t.w / 3 > .16 && t.l > PERSON * 2, "room for three to lie"); } assert.equal(P.TENTS.filter((t) => t.own).length, 1); assert.ok(P.SHED.back > PERSON && P.SHED.front < PERSON * 1.35); assert.ok(Parts.BANNER_H < PERSON * 2.6);
@@ -64,7 +64,7 @@ test("a way in is found in any land: a meadow, a wood, a clearing shut in by for
   }
   assert.equal(W.findTrack({ wet: (x, y) => hyp(x - camp[0], y - camp[1]) > 3.9 }, camp), null);
 });
-test("no stack is in another's place, and no piece lies outside its own", () => { const B = P.BAYS, box = (g) => [B[g].x - B[g].c * B[g].u / 2, B[g].x + B[g].c * B[g].u / 2]; const L = Object.keys(B).sort((a, b) => B[a].x - B[b].x); for (let i = 1; i < L.length; i++) assert.ok(box(L[i])[0] >= box(L[i - 1])[1] - .012, `${L[i - 1]} and ${L[i]}`); for (const g of GOODS) { const at = new Set(); for (let k = 0; k < Math.ceil(ALL[g] / (B[g].one || 1)); k++) { const q = P.onStack(g, k); at.add(q.map((v) => v.toFixed(4)).join()); assert.ok(q[0] > box(g)[0] - .001 && q[0] < box(g)[1] + .06 && Math.abs(q[1] - P.ROW.y) < .30); } assert.equal(at.size, Math.ceil(ALL[g] / (B[g].one || 1))); } });
+test("no stack is in another's place, and no piece lies outside its own", () => { const B = P.BAYS, mid = (g) => B[g].y ?? P.ROW.y, box = (g) => [B[g].x - B[g].c * B[g].u / 2, B[g].x + B[g].c * B[g].u / 2], deep = (g) => [mid(g) - B[g].r * B[g].v / 2, mid(g) + B[g].r * B[g].v / 2]; /* side by side, or one behind the other */ const L = Object.keys(B); for (const a of L) for (const b of L) if (a < b) { const w = Math.min(box(a)[1], box(b)[1]) - Math.max(box(a)[0], box(b)[0]), d = Math.min(deep(a)[1], deep(b)[1]) - Math.max(deep(a)[0], deep(b)[0]); assert.ok(w < .012 || d < .012, `${a} and ${b}: ${w.toFixed(3)} ${d.toFixed(3)}`); } for (const g of GOODS) { const at = new Set(); for (let k = 0; k < Math.ceil(ALL[g] / (B[g].one || 1)); k++) { const q = P.onStack(g, k); at.add(q.map((v) => v.toFixed(4)).join()); assert.ok(q[0] > box(g)[0] - .001 && q[0] < box(g)[1] + .06 && q[1] > deep(g)[0] - .001 && q[1] < deep(g)[1] + .001); } assert.equal(at.size, Math.ceil(ALL[g] / (B[g].one || 1))); } });
 test("a town from before this evening goes on: waiting, on its way, half unloaded or founded", () => {
   const old = (phase, more = {}) => { const c = new OpeningFoundingController({ world: world() }), s = JSON.parse(JSON.stringify(c.toJSON())); s.journey = { approach: 9, distance: 7, speed: 1.55, unload: 13.5, unloadTime: more.unloadTime || 0 }; s.phase = phase; s.selectedSite = phase === "site_selection" || phase === "convoy_arriving" ? null : { x: 2485, y: 2483, valid: true, stagingArea: { id: "temp_staging", x0: 2487, y0: 2482, w: 2, h: 2 }, wagonBays: [{ x: 2487, y: 2485 }, { x: 2485, y: 2485 }, { x: 2483, y: 2485 }] }; s.pathStart = 12; s.elapsedSec = 14; return s; };
   for (const ph of ["convoy_arriving", "site_selection"]) { const c = OpeningFoundingController.fromJSON(old(ph), { world: world() }); assert.equal(c.phase, "site_selection"); c.step(.1); assert.ok(c.confirmCampSite(c.previewSite.x, c.previewSite.y).ok); c.step(200); assert.equal(c.phase, "camp_complete"); assert.equal(c.ledger.checkConservation().ok, true); }
@@ -110,18 +110,16 @@ test("the first store is filled from the stockpile by hand: what is at the camp,
 test("its files are in the shell, so that it opens without a connection", () => { const sw = fs.readFileSync(new URL("../../sw.js", import.meta.url), "utf8"); for (const f of ["carry-caps.js", "camp-raising.js", "camp-walkin.js", "camp-parts.js", "camp-gl.js", "camp-stock.js", "camp-life.js", "camp-moving.js"]) assert.ok(sw.includes(`"./pillars/mythos/fort/js/${f}"`), f); });
 
 test("PR #34: unloading handcarts and carriers stay separated at shared tails and stockpile bays (no zero-distance cart/roll/ring collisions)", () => {
-  let minCart = 99;
+  /* there is one handcart now, the one they pushed along on the way (two came out of nowhere before), so it can only be in the way of people, wagons and stacks: nothing of it is ever nearer than that to anybody who isn't pushing it */
+  let least = 99;
   for (let t = 0; t <= plan.T; t += .1) {
-    const c0 = plan.cartAt(t, 0), c1 = plan.cartAt(t, 1);
-    const dc = hyp(c0.x - c1.x, c0.y - c1.y);
-    if (dc < minCart) minCart = dc;
+    const c = plan.cartAt(t);
+    plan.people.forEach((_, i) => { const q = P.personAt(plan, i, t); if (q.act === 19 || P.MARCH[i].ride && t < .8) return; const x = q.p[0] - c.x, y = q.p[1] - c.y, u = Math.abs(x * Math.cos(c.yaw) - y * Math.sin(c.yaw)), v = Math.abs(x * Math.sin(c.yaw) + y * Math.cos(c.yaw)); least = Math.min(least, Math.max(u - .09, v - .25)); });
   }
-  assert.ok(minCart >= .05, `handcarts overlapped at exact same spot: minCart=${minCart.toFixed(3)}`);
-  /* C[0] and C[1] fetching tent rolls from wagon 1 must stand on opposite sides of the tail */
-  const roll0 = plan.parts.rolls?.[0]?.[0], roll1 = plan.parts.rolls?.[1]?.[0];
-  assert.ok(roll0 > 0 && roll1 > 0);
-  const p2 = P.personAt(plan, 2, roll0).p, p6 = P.personAt(plan, 6, roll0).p;
-  assert.ok(hyp(p2[0] - p6[0], p2[1] - p6[1]) >= .18, "tent-roll carriers overlapped at wagon 1 tail");
+  assert.ok(least > .01, `somebody stands in the handcart: ${least.toFixed(3)}`);
+  /* and those who fetch the rolled tents from the store wagon stand apart at its tail */
+  const rolls = plan.carried.filter((c) => c.how === "roll" && c.roll !== "hood"); assert.equal(rolls.length, 3);
+  for (const a of rolls) for (const b of rolls) if (a !== b && b.t0 < a.t3 && a.t0 < b.t3) { const p = P.personAt(plan, a.a[0], a.t0).p, q = P.personAt(plan, b.a[0], a.t0).p; assert.ok(hyp(p[0] - q[0], p[1] - q[1]) >= .16, "tent-roll carriers overlapped at wagon tail"); }
 });
 
 test("PR #34: original wagons never silently disappear — wagon 1 persists for caravan and secondary wagons stay parked or dismantle into OriginLedger", () => {

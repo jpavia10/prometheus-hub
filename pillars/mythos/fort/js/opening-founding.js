@@ -21,7 +21,7 @@
 
 import { getProvisional, PROVISIONAL_STATUS } from "./provisional-config.js";
 import { OriginLedger } from "./origin-ledger.js";
-import { PARK, ROW, raisingPlan } from "./camp-raising.js";
+import { PARK, ROW, DEPOT, raisingPlan } from "./camp-raising.js";
 import { trek, wagonAt, findTrack } from "./camp-walkin.js";
 
 export const OPENING_SCHEMA_VERSION = 2;
@@ -347,7 +347,7 @@ export class OpeningFoundingController {
 
   depot() {
     const area = this.selectedSite?.stagingArea;
-    return this.journey && area ? [area.x0 + area.w / 2, area.y0 + area.h / 2] : null;
+    if (!this.journey || !area) return null; const [x, y] = this.campCenter(); return [x + DEPOT[0], y + DEPOT[1]];
   }
 
   // The route and the clearing must both be usable. No teleporting across rivers.

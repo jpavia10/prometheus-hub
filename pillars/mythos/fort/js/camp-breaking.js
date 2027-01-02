@@ -2,7 +2,7 @@
    Two of them fetch the handcart to its tail, knock the irons off, draw the hoops and the stakes, and carry the boards to the stockpile, as many as hands hold. The wheels are rolled over to the long wagon, which is kept, and leaned there as its spare ones.
    Axles and pole go onto the handcart, which takes them to the logs: nobody has a log in his hands. When a warehouse stands, all of it rides there instead. Of the tumbril the floor stays, set down on its two end boards: a bench for the camp.
    What it gives is what it always gave (opening-founding.js, wagonDismantleYield). It is booked piece by piece as it is laid down, and not before. Only counts and places here; drawn in opening-arrival-gl.js. */
-import { Day, DOES, PARK, CARTSTOP, LADEN, OUT, IN, atWagon, face, strikePlan } from "./camp-raising.js";
+import { Day, DOES, PARK, CARTSTOP, LADEN, OUT, IN, LOADED, BESIDE, TOWARD, atWagon, face, strikePlan } from "./camp-raising.js";
 import { handCap } from "./carry-caps.js";
 import { moveEnd, hands } from "./camp-moving.js";
 const PI = Math.PI, hyp = Math.hypot, soft = (v) => ((v = v < 0 ? 0 : v > 1 ? 1 : v), v * v * (3 - 2 * v)), mix = (a, b, k) => a + (b - a) * k;
@@ -40,7 +40,7 @@ export function breakPlan(loads, w, o) {
   const loosen = (i, s, v, T) => { const [p, f] = side(s, v); D.go(i, p, { dwell: T }); D.act(i, T, DOES.tap, { rate: 2.6, gear: ["hammer"], face: f }); }, lift = (i, g, n, ids) => { const c = rec([i], g, n, ids, t[i] + .2); D.act(i, .55, DOES.take, { once: 1 }); return c; }, beside = (s, v = .05) => { const [x, y] = D.cart.pos, e = D.cart.yaw; return [x + Math.cos(e) * s * .20 + Math.sin(e) * v, y - Math.sin(e) * s * .20 + Math.cos(e) * v]; };
   /* he knocks something loose, takes it, and carries it to its place on the stockpile, or lays it on the handcart */
   const stow = (c) => { c.rel = slots; slots += c.n; cartload.push(c); };
-  const store = (i, g, n) => { const c = lift(i, g, n, grab(g, n)), B = D.best(i, D.fronts(g), { v: LADEN, dwell: 1 }); D.go(i, B.q.to, { v: LADEN, act: DOES.carry, plan: B.w, door: B.q.door }); land(c, "yard", t[i] + .30); D.act(i, .5, DOES.put, { once: 1, face: PI }); book(c.t3, g, n); };
+  const store = (i, g, n) => { const c = lift(i, g, n, grab(g, n)), o2 = { v: LADEN, act: DOES.carry, dwell: 1 }; D.reach(i, D.fronts(g), o2); land(c, "yard", t[i] + .30); D.act(i, .5, DOES.put, { once: 1, face: PI }); book(c.t3, g, n); };
   const aboard = (i, s, g, n) => { const c = lift(i, g, n, grab(g, n)); D.go(i, beside(s), { v: LADEN, act: DOES.carry, dwell: .8 }); land(c, "cart", t[i] + .3); stow(c); D.act(i, .5, DOES.put, { once: 1, face: D.cart.yaw - s * PI / 2 }); };
   const wheel = (i, j) => { const [s, v] = WHEEL_AT[j], [p, f] = side(s, v); D.go(i, p, { dwell: 2 }); D.act(i, 1.5, DOES.tap, { rate: 2.6, gear: ["hammer"], face: f }); const c = { who: [i], t0: t[i] + .1, t1: t[i] + .6, t2: 1e9, t3: 1e9 }; wheels[j] = c; D.act(i, .6, DOES.hand, { rate: 3 }); D.go(i, atWagon(0, -.165 - .25, ALONG[j]), { v: LADEN, dwell: 1 }); D.act(i, .7, DOES.hand, { rate: 3, face: PARK[0].yaw + PI / 2 }); land(c, LEANS(o.slot || 0, j), t[i] - .1); };
   /* who is free first takes the next thing */
@@ -58,12 +58,12 @@ export function breakPlan(loads, w, o) {
   const slide = (list, to, each) => { t0 = D.meet([a, b]) + .2; let k = 0; for (const c of list) for (const id of c.ids) { held.push({ who: [], g: c.g, n: 1, ids: [id], t0: t0 + k * each, t1: t0 + k * each, t2: t0 + k * each, t3: t0 + k * each + .7, to }); book(t0 + k * each + .7, c.g, 1); k++; } for (const i of [a, b]) D.act(i, .4 + k * each + .7, DOES.hand, { rate: 3 }); };
   const timber = cartload.filter((c) => c.g === "logs"), rest = cartload.filter((c) => c.g !== "logs");
   if (S) {
-    const E = S.end, from = w === 1 ? [] : [[-1.2, 1.98], [-.9, 2.0]]; D.pushCart([a, b], E, face(S.way[S.way.length - 2] || D.cart.pos, E), [...(S.side === "west" ? [...(w === 1 ? [[-1.3, 2.03]] : []), [-2.05, 1.85], [-2.3, 1.3], [-2.3, .45]] : [...from, [.10, 2.03], ...OUT[S.side]]), ...S.way.slice(1, -1)]); slide(timber, S.door, .14);
+    const E = S.end, from = w === 1 ? [] : [[-1.2, 1.98], [-.9, 2.0]]; D.pushCart([a, b], E, face(S.way[S.way.length - 2] || D.cart.pos, E), [...(S.side === "west" ? [...(w === 1 ? [[-1.3, 2.03]] : []), [-2.12, 2.02], [-2.45, 1.65], [-2.45, 1.1], [-2.3, .45]] : [...from, [.10, 2.03], ...OUT[S.side]]), ...S.way.slice(1, -1)]); slide(timber, S.door, .14);
     for (const c of rest) { const i = t[a] <= t[b] ? a : b, s = i === a ? -1 : 1; D.go(i, beside(s, 0)); const e = rec([i], c.g, c.n, c.ids, t[i] + .2); D.act(i, .55, DOES.take, { once: 1, face: D.cart.yaw - s * PI / 2 }); D.go(i, [S.door[0] + s * .05, S.door[1]], { v: LADEN, act: DOES.carry }); land(e, S.door, t[i] + .3); D.act(i, .5, DOES.put, { once: 1 }); book(e.t3, c.g, c.n); }
     D.pushCart([a, b], CARTSTOP.slice(0, 2), CARTSTOP[2], [...S.way.slice(1, -1).reverse(), ...(S.side === "west" ? [[-2.3, .45]] : [...OUT[S.side]].reverse().concat(IN[S.side].slice(-1), [[-1.3, 2.03], [-2.05, 1.85], [-2.25, 1.3], [-2.2, .7], [-2.05, .62]]))]);
   } else {
-    D.pushCart([a, b], [.825, .835], PI, [...(w === 1 ? [] : [[-1.2, 1.98]]), [.10, 2.03], [.45, 2.03], [.78, 1.85], [.825, 1.5]]); slide(timber, "yard", .16);
-    D.pushCart([a, b], CARTSTOP.slice(0, 2), CARTSTOP[2], [[.825, .72], [.60, .76], [-.2, .76], [-1.0, .68], [-1.72, .52], [-1.98, .62]]);
+    D.pushCart([a, b], BESIDE.logs, PI, [...(w === 1 ? [] : [[-1.2, 1.98]]), LOADED, ...TOWARD]); slide(timber, "yard", .16);
+    D.pushCart([a, b], CARTSTOP.slice(0, 2), CARTSTOP[2], [[.80, .72], [.60, .76], [-.2, .76], [-1.0, .68], [-1.72, .52], [-1.98, .62]]);
   }
   D.dismiss([a, b], o.homes);
   return { w, T: Math.max(t[a], t[b]), crew: [a, b], people: D.L, held, bench, wheels, events: events.sort((x, z) => x.t - z.t), cartAt: (u) => D.cartAt(u), bad: D.bad };
