@@ -2,6 +2,20 @@
  "about": "Visual review sets (tools/review/shoot.py via .github/workflows/visual-review.yml). Newest first.",
  "sets": [
   {
+   "label": "astra-fort-hearthvale-geography-20270102-0917",
+   "repo": "jpavia10/prometheus-hub",
+   "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/53277278667",
+   "before": {
+    "ref": "main",
+    "commit": "707888b69f983dca95040ec52ca04ae526bcbec3"
+   },
+   "after": {
+    "ref": "astra/fort-hearthvale-geography",
+    "commit": "d30f4542b5bc34adaa8dc4cec9df1ce3ec93772c"
+   },
+   "taken": "2027-01-02T09:21:19Z"
+  },
+  {
    "label": "duet-fort-camp-leaves-20270102-0841",
    "repo": "jpavia10/prometheus-hub",
    "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/53273334187",
