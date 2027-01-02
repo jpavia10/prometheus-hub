@@ -263,7 +263,7 @@ export function installFortLiveUI({
   let lastMarkup = "";
   let lastOpeningPhase = C.R.opening?.phase || null;
   let lastUnlockedCount = 0;
-  let wagonsDismissed = false; /* fort231: dismantle offer shown once per session */
+  /* PR #40: spare wagon choice persisted on op.spareWagonsChoice (survives reload) */
 
   function getR() {
     const cur = C?.R || null;
@@ -379,7 +379,7 @@ export function installFortLiveUI({
       /* fort231: wire Neon PR34 dismantleWagon into the HUD (Claude camp
          lane coordinated via ledger). Secondary wagons only; wagon 1 stays
          the caravan cart. Offer stands until dismissed or none remain. */
-      const spare = (!op?.established && op?.phase === "camp_complete" && !wagonsDismissed)
+      const spare = (!op?.established && op?.phase === "camp_complete" && !op?.spareWagonsChoice)
         ? (op.wagons || []).filter((w) => w.dismantlable && w.state !== "dismantled" && !Object.values(w.manifest || {}).some((q) => q > 0))
         : [];
       if (!spare.length) { host.hidden = true; lastMarkup = ""; return; }
@@ -398,7 +398,7 @@ export function installFortLiveUI({
         };
       }
       for (const btn of host.querySelectorAll("[data-op-keep]")) {
-        btn.onclick = () => { wagonsDismissed = true; lastMarkup = ""; renderOpeningHud(); };
+        btn.onclick = () => { if (typeof op.keepSpareWagons === "function") op.keepSpareWagons(); else op.spareWagonsChoice = "kept"; C.keep?.(); lastMarkup = ""; renderOpeningHud(); };
       }
       return;
     }

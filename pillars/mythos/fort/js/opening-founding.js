@@ -242,6 +242,7 @@ export class OpeningFoundingController {
     this.previewSite = null;
     this.campMaterialsConsumed = this.established;
     this.stagingTransferredToStores = this.established;
+    this.spareWagonsChoice = this.established ? "kept" : null;
 
     /* Create named mixed-peoples starting refugees (1-to-1 with startingPopulation) */
     this.refugees = [];
@@ -621,6 +622,14 @@ export class OpeningFoundingController {
     });
   }
   /* Secondary wagons (wagon_2, wagon_3) can be visibly dismantled into camp material with explicit OriginLedger provenance; wagon_1 always persists as the caravan cart. */
+  keepSpareWagons() {
+    this.spareWagonsChoice = "kept";
+    return { ok: true, choice: this.spareWagonsChoice };
+  }
+  hasSpareWagonsOffer() {
+    if (this.established || this.phase !== "camp_complete" || this.spareWagonsChoice) return false;
+    return this.wagons.some((w) => w.dismantlable && w.state !== "dismantled" && !Object.values(w.manifest || {}).some((q) => q > 0));
+  }
   dismantleWagon(wagonId) {
     if (this.phase !== "camp_complete") return { ok: false, reason: "Finish founding the camp before dismantling a wagon." };
     const w = this.wagons.find((q) => q.id === wagonId);
@@ -645,7 +654,8 @@ export class OpeningFoundingController {
     w.role = "dismantled_for_camp";
     w.use = "Dismantled into camp timber and iron";
     w.salvagedYield = yields;
-    return { ok: true, wagonId: w.id, yields };
+    if (!this.wagons.some((q) => q.dismantlable && q.state !== "dismantled")) this.spareWagonsChoice = "dismantled";
+    return { ok: true, wagonId: w.id, yields, spareWagonsChoice: this.spareWagonsChoice };
   }
   settle() {
     if (this.wagons.some((w) => Object.values(w.manifest || {}).some((q) => q > 0))) return;
@@ -735,6 +745,7 @@ export class OpeningFoundingController {
       campBuildRequiredSec: this.campBuildRequiredSec,
       selectedSite: this.selectedSite,
       previewSite: this.previewSite,
+      spareWagonsChoice: this.spareWagonsChoice,
       campCenter: this.campCenter(),
     };
   }
@@ -756,6 +767,7 @@ export class OpeningFoundingController {
       previewSite: this.previewSite ? structuredClone(this.previewSite) : null,
       campMaterialsConsumed: this.campMaterialsConsumed,
       stagingTransferredToStores: this.stagingTransferredToStores,
+      spareWagonsChoice: this.spareWagonsChoice,
       refugees: structuredClone(this.refugees),
       wagons: structuredClone(this.wagons),
       ledger: this.ledger.toJSON(),
@@ -795,6 +807,10 @@ export class OpeningFoundingController {
       salvagedYield: null,
       ...w,
     }));
+    const anyLeft = ctrl.wagons.some((w) => w.dismantlable && w.state !== "dismantled");
+    ctrl.spareWagonsChoice = raw.spareWagonsChoice === "kept" || raw.spareWagonsChoice === "dismantled"
+      ? raw.spareWagonsChoice
+      : (ctrl.established ? "kept" : (!anyLeft && ctrl.wagons.some((w) => w.dismantlable) ? "dismantled" : null));
     if (ctrl.phase === "convoy_arriving") ctrl.phase = "site_selection";
     if (ctrl.journey && ctrl.journey.order !== 2) ctrl.reorder();
     return ctrl;

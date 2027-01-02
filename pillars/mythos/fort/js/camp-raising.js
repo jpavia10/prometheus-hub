@@ -22,23 +22,24 @@ export const PARK = [{ x: 1.04, y: 2.36, yaw: .74, len: .49 }, { x: -.14, y: 2.2
 export const ROW = { y: 1.02, d: .25, x0: -1.50, x1: 1.60, pass: [-1.02, -.74] };
 export const BAYS = {
   logs: { x: 1.045, c: 20, r: 1, u: .0215, v: .45, h: .0205, kit: "ys_log" }, beams: { x: 1.435, c: 11, r: 1, u: .0215, v: .45, h: .0206, kit: "ys_beam" },
-  planks: { x: .675, c: 6, r: 1, u: .0325, v: .45, h: .0148, kit: "ys_plank" }, firewood: { x: .43, c: 5, r: 2, u: .0305, v: .215, h: .0262, kit: "ys_billet" },
+  planks: { x: .69, c: 6, r: 1, u: .0325, v: .45, h: .0148, kit: "ys_plank" }, firewood: { x: .465, c: 5, r: 2, u: .0305, v: .215, h: .0262, kit: "ys_billet" },
   /* a varied table (Joseph, 1 Jan 2027): bread, eggs, cooked beans, apples, honey, fish/meat, cheese and smoked fish/meat — all ready to eat, no unrefined grain (Joseph) in sacks under the sheet beside the smokeleaf */
-  honey: { x: -.16, c: 1, r: 3, u: .05, v: .09, h: .060, kit: "camp_sack", one: 5 }, eggs: { x: -.11, c: 1, r: 3, u: .05, v: .09, h: .070, kit: "camp_sack", one: 10 },
-  beans: { x: -.06, c: 1, r: 3, u: .05, v: .09, h: .070, kit: "camp_sack", one: 10 }, meat: { x: -.01, c: 1, r: 3, u: .05, v: .09, h: .060, kit: "camp_sack", one: 10 },
-  cheese: { x: .04, c: 1, r: 3, u: .05, v: .09, h: .050, kit: "camp_sack", one: 6 }, smoked: { x: .09, c: 1, r: 3, u: .05, v: .09, h: .050, kit: "camp_sack", one: 6 },
+  honey: { x: -.16, c: 1, r: 3, u: .045, v: .09, h: .060, kit: "camp_sack", one: 5 }, eggs: { x: -.11, c: 1, r: 3, u: .045, v: .09, h: .070, kit: "camp_sack", one: 10 },
+  beans: { x: -.06, c: 1, r: 3, u: .045, v: .09, h: .070, kit: "camp_sack", one: 10 }, meat: { x: -.01, c: 1, r: 3, u: .045, v: .09, h: .060, kit: "camp_sack", one: 10 },
+  cheese: { x: .04, c: 1, r: 3, u: .045, v: .09, h: .050, kit: "camp_sack", one: 6 }, smoked: { x: .09, c: 1, r: 3, u: .045, v: .09, h: .050, kit: "camp_sack", one: 6 },
   /* spare clothes and cloth for blankets, enough for twelve and more (Joseph, 1 Jan 2027) */
-  tools: { x: -.29, c: 1, r: 3, u: .02, v: .09, h: .050, kit: "camp_sack", one: 2 }, clothes: { x: .14, c: 1, r: 3, u: .05, v: .09, h: .050, kit: "camp_sack", one: 2 }, cloth: { x: .19, c: 1, r: 3, u: .05, v: .09, h: .050, kit: "camp_sack", one: 2 },
-  fruit: { x: .225, c: 1, r: 3, u: .04, v: .09, h: .060, kit: "camp_sack", one: 10 }, food: { x: .30, c: 1, r: 3, u: .108, v: .125, h: .078, kit: "camp_sack", one: 10 }, gold: { x: -.235, y: 1.10, c: 1, r: 2, u: .09, v: .14, h: .052, kit: "p_coffer", one: 25 }, iron: { x: -.375, y: 1.10, c: 4, r: 3, u: .037, v: .078, h: .021, kit: "p_iron" },
+  tools: { x: -.29, c: 1, r: 3, u: .02, v: .09, h: .050, kit: "camp_sack", one: 2 }, clothes: { x: .14, c: 1, r: 3, u: .045, v: .09, h: .050, kit: "camp_sack", one: 2 }, cloth: { x: .19, c: 1, r: 3, u: .045, v: .09, h: .050, kit: "camp_sack", one: 2 },
+  fruit: { x: .24, c: 1, r: 3, u: .040, v: .09, h: .060, kit: "camp_sack", one: 10 }, food: { x: .315, c: 1, r: 3, u: .090, v: .125, h: .078, kit: "camp_sack", one: 10 }, gold: { x: -.235, y: 1.10, c: 1, r: 2, u: .08, v: .14, h: .052, kit: "p_coffer", one: 25 }, iron: { x: -.375, y: 1.10, c: 4, r: 3, u: .037, v: .078, h: .021, kit: "p_iron" },
   /* smokeleaf bales under the sheet with the food, where they keep dry (Joseph, 1 Jan 2027: the founders bring a generous supply) */
   leaf: { x: -.56, c: 2, r: 2, u: .085, v: .125, h: .060, kit: "camp_sack", one: 10 }, stone: { x: -1.26, c: 5, r: 5, u: .070, v: .088, h: .046, kit: "p_stone" },
   /* nobody brought any, but a town without a warehouse may come to have some */
   brick: { x: -1.64, c: 4, r: 8, u: .037, v: .055, h: .0176, kit: "ys_brick" }, ashlar: { x: -1.86, c: 4, r: 6, u: .052, v: .078, h: .029, kit: "yard_ashlar" },
 };
 /* the boards on edge between them, two high: sixteen of the planks they brought */
-export const KERBS = [1.58, 1.288, .800, .548, .325, -.72, -1.045, -1.475];
-/* the sheet over the food and the tools: front posts and back posts */
-export const SHED = { x0: -.66, x1: .30, y0: .755, y1: 1.275, back: 1.03 * PERSON, front: 1.24 * PERSON };
+export const KERBS = [1.58, 1.288, .810, .565, .375, -.72, -1.045, -1.475];
+/* the sheet over the food and the tools: front posts and back posts (PR #41: widened right post to .37 so food sacks sit cleanly inside canopy) */
+export const SHED = { x0: -.66, x1: .37, y0: .755, y1: 1.275, back: 1.03 * PERSON, front: 1.24 * PERSON };
+export const CART_PARKS = [[-1.84, 1.56], [-1.84, 2.02]]; /* PR #41: parked clear of west brick/ashlar stockpile bays and wagon_3 */
 /* where everybody is once it is done: x, y, which way he looks, what he does, and who the figure is */
 const sit = (a, who, act = 10) => [Math.sin(a) * .47, Math.cos(a) * .47, a + PI, act, who];
 export const SEATS = [sit(.5, "man"), sit(1.35, "bearded"), sit(2.5, "woman"), sit(-1.9, "farmer"), sit(-.6, "woman", 0), [.02, 1.56, PI, 0, "man"], [-.72, 2.36, 2.2, 11, "bearded"], [.50, -.50, -2.2, 0, "woman"], [.84, .42, -1.9, 11, "farmer"]];
@@ -85,7 +86,56 @@ export function onWagon(w, g, k, load = {}) {
 /* ---------- ways round what stands there ---------- */
 const box = (x, y, yaw, w, l) => ({ x, y, c: Math.cos(yaw), s: Math.sin(yaw), w: w / 2, l: l / 2 });
 const SOLID = [...TENTS.map((t) => box(t.x, t.y, t.yaw, t.w, t.l)), box((ROW.x1 + ROW.pass[1]) / 2, ROW.y, 0, ROW.x1 - ROW.pass[1], .56), box((ROW.x0 + ROW.pass[0]) / 2, ROW.y, 0, ROW.pass[0] - ROW.x0, .56), box(0, 0, 0, .36, .36),
-  ...PARK.map((p) => box(p.x + Math.sin(p.yaw) * .30, p.y + Math.cos(p.yaw) * .30, p.yaw, .34, p.len * 2 + .60))];
+  ...PARK.map((p) => box(p.x + Math.sin(p.yaw) * .30, p.y + Math.cos(p.yaw) * .30, p.yaw, .34, p.len * 2 + .60)),
+  ...CART_PARKS.map(([x, y]) => box(x, y, -PI / 2, .30, .44))];
+/* PR #41: explicit footprint collision spots & SAT OBB clearance validator */
+export const CAMP_FOOTPRINTS = [
+  ...TENTS.map((t, i) => ({ id: `tent_${i}`, kind: "tent", x: t.x, y: t.y, yaw: t.yaw, w: t.w, l: t.l })),
+  { id: "shed_canopy", kind: "canopy", x: (SHED.x0 + SHED.x1) / 2, y: (SHED.y0 + SHED.y1) / 2, yaw: 0, w: SHED.x1 - SHED.x0, l: SHED.y1 - SHED.y0 },
+  { id: "stockpile_east", kind: "stockpile", x: (ROW.x1 + ROW.pass[1]) / 2, y: ROW.y, yaw: 0, w: ROW.x1 - ROW.pass[1], l: .56 },
+  { id: "stockpile_west", kind: "stockpile", x: (ROW.x0 + ROW.pass[0]) / 2, y: ROW.y, yaw: 0, w: ROW.pass[0] - ROW.x0, l: .56 },
+  { id: "campfire", kind: "campfire", x: 0, y: 0, yaw: 0, w: .36, l: .36 },
+  ...PARK.map((p, i) => ({ id: `wagon_${i + 1}`, kind: "wagon", x: p.x + Math.sin(p.yaw) * .30, y: p.y + Math.cos(p.yaw) * .30, yaw: p.yaw, w: .34, l: p.len * 2 + .60 })),
+  ...CART_PARKS.map(([x, y], i) => ({ id: `handcart_${i}`, kind: "cart", x, y, yaw: -PI / 2, w: .30, l: .44 })),
+];
+function obbCorners(f) { const c = Math.cos(f.yaw), s = Math.sin(f.yaw), hw = f.w / 2, hl = f.l / 2; return [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([u, v]) => [f.x + u * hw * c + v * hl * s, f.y - u * hw * s + v * hl * c]); }
+function satGap(a, b) {
+  const ca = obbCorners(a), cb = obbCorners(b), axes = [];
+  for (const pts of [ca, cb]) for (let i = 0; i < 2; i++) { const dx = pts[i + 1][0] - pts[i][0], dy = pts[i + 1][1] - pts[i][1], L = Math.hypot(dx, dy) || 1; axes.push([-dy / L, dx / L]); }
+  let best = -1e9;
+  for (const [ax, ay] of axes) {
+    const pa = ca.map((p) => p[0] * ax + p[1] * ay), pb = cb.map((p) => p[0] * ax + p[1] * ay);
+    const sep = Math.max(Math.min(...pb) - Math.max(...pa), Math.min(...pa) - Math.max(...pb));
+    if (sep > best) best = sep;
+  }
+  return best;
+}
+export function campClearanceReport() {
+  const overlaps = [];
+  let minGap = Infinity;
+  for (let i = 0; i < CAMP_FOOTPRINTS.length; i++) {
+    for (let j = i + 1; j < CAMP_FOOTPRINTS.length; j++) {
+      const a = CAMP_FOOTPRINTS[i], b = CAMP_FOOTPRINTS[j];
+      /* The shed canopy intentionally shelters the east stockpile food/tools zone */
+      if ((a.id === "shed_canopy" && b.id === "stockpile_east") || (b.id === "shed_canopy" && a.id === "stockpile_east")) continue;
+      const gap = satGap(a, b);
+      if (gap < minGap) minGap = gap;
+      if (gap < 0) overlaps.push({ a: a.id, b: b.id, gap: +gap.toFixed(4) });
+    }
+  }
+  const bayList = Object.entries(BAYS).map(([k, b]) => ({ id: `bay_${k}`, kind: "bay", x: b.x, y: b.y ?? ROW.y, yaw: 0, w: b.c * b.u, l: b.r * b.v }));
+  for (let i = 0; i < bayList.length; i++) {
+    for (let j = i + 1; j < bayList.length; j++) {
+      const gap = satGap(bayList[i], bayList[j]);
+      if (gap < 0) overlaps.push({ a: bayList[i].id, b: bayList[j].id, gap: +gap.toFixed(4) });
+    }
+    for (const c of CAMP_FOOTPRINTS.filter((f) => f.kind === "cart" || f.kind === "tent" || f.kind === "wagon")) {
+      const gap = satGap(bayList[i], c);
+      if (gap < 0) overlaps.push({ a: bayList[i].id, b: c.id, gap: +gap.toFixed(4) });
+    }
+  }
+  return { ok: overlaps.length === 0, overlaps, minGap: +minGap.toFixed(4), footprints: CAMP_FOOTPRINTS };
+}
 /* does the straight way from a to b go through it */
 const hits = (q, a, b, m = .005) => {
   const P = (p) => { const x = p[0] - q.x, y = p[1] - q.y; return [x * q.c - y * q.s, x * q.s + y * q.c]; }, [x0, y0] = P(a), [x1, y1] = P(b), W = q.w - m, L = q.l - m; let t0 = 0, t1 = 1;
@@ -116,7 +166,7 @@ const FLY = .22; /* how long a piece is on its way from where it lay into his ha
 
 class Day {
   constructor(loads) {
-    Object.assign(this, { loads, L: Array.from({ length: 9 }, () => []), t: Array(9).fill(0), p: [], f: [], E: [], C: [], P: {}, tail: [0, 0, 0], turn: [0, 0, 0], spotBusy: Array.from({ length: 3 }, () => [[], [], [], [], [], []]), bayFree: new Map(), trips: 0, carts: [{ free: 0, segs: [], pos: [-1.84, 1.34], yaw: -PI / 2 }, { free: 0, segs: [], pos: [-1.84, 1.78], yaw: -PI / 2 }] });
+    Object.assign(this, { loads, L: Array.from({ length: 9 }, () => []), t: Array(9).fill(0), p: [], f: [], E: [], C: [], P: {}, tail: [0, 0, 0], turn: [0, 0, 0], spotBusy: Array.from({ length: 3 }, () => [[], [], [], [], [], []]), bayFree: new Map(), trips: 0, carts: [{ free: 0, segs: [], pos: [...CART_PARKS[0]], yaw: -PI / 2 }, { free: 0, segs: [], pos: [...CART_PARKS[1]], yaw: -PI / 2 }] });
     /* they stand where they walked */
     MARCH.forEach((m, i) => { this.p.push(m.way ? LEADER : atWagon(m.w, m.ride ? .30 : m.u, m.v)); this.f[i] = m.way ? -2.2 : PARK[m.w].yaw; });
   }
@@ -326,7 +376,7 @@ export function raisingPlan(loads) {
     for (const i of who) D.act(i, .3, STAND, { rate: 2 });
   }
   /* both carts are parked by the stockpile, where the move to the first store will find one */
-  for (const [k, who] of [[0, A], [1, B]]) { const cart = D.carts[k]; for (const i of who) D.till(i, cart.free); who.forEach((i, j) => D.go(i, turn(cart.pos[0], cart.pos[1], cart.yaw, j ? .09 : -.09, -.36))); D.pushCart(cart, k, who, [-1.84, k ? 1.78 : 1.34], -PI / 2); }
+  for (const [k, who] of [[0, A], [1, B]]) { const cart = D.carts[k]; for (const i of who) D.till(i, cart.free); who.forEach((i, j) => D.go(i, turn(cart.pos[0], cart.pos[1], cart.yaw, j ? .09 : -.09, -.36))); D.pushCart(cart, k, who, [...CART_PARKS[k]], -PI / 2); }
   /* the fire is lit when everything is in its place, and they sit down to it */
   const done = Math.max(...t.slice(0, 8)); D.till(LONE, done - 2.2); light(LONE); let end = 0; SEATS.forEach(([x, y, f, act], i) => { D.go(i, [x, y]); D.act(i, .5, act === CALL ? STAND : act, { face: f, rate: 1 }); end = Math.max(end, t[i]); }); SEATS.forEach(([, , , act], i) => D.till(i, end, act === CALL ? STAND : act, { rate: 1 }));
 
@@ -378,7 +428,7 @@ export const bundle = (k, j) => { const n = DOWN.indexOf(k) * 4 + j; return [...
 /* ---------- the stockpile is emptied into a store ---------- */
 /* Three people and a handcart. goods: what is to go; way: from the camp to the store, as corners in the camp's measure; door: where it is set down there. They carry to the cart as much as hands hold, take it over, carry it in, and come
    back for more, as often as it takes. Returns what the plans above do, and where the cart is and what lies on it */
-export const CARTFUL = CART.capacity, CARTSTOP = [-1.84, 1.34, -PI / 2];
+export const CARTFUL = CART.capacity, CARTSTOP = [...CART_PARKS[0], -PI / 2];
 export function movingPlan(goods, way, door) {
   const D = new Day([]), t = D.t, who = [0, 1, 2], left = { ...goods }, rolls = []; who.forEach((i) => { D.p[i] = [-1.5 - .2 * i, 1.75]; D.f[i] = PI; D.L[i] = []; });
   const thing = (g) => BAYS[g]?.one || 1, kinds = Object.keys(goods).filter((g) => BAYS[g] && goods[g] > 0), [CX, CY, CA] = CARTSTOP, rear = (x, y, a, u, v) => turn(x, y, a, u, v);
