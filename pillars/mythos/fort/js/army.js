@@ -127,7 +127,7 @@ export function restoreHome(o,surface) {
     new Cellars(realm, save && save.cellars);
     new Finery(realm, save && save.finery);
     new Timber(realm, save && save.timber);
-    { /* winter, and the hearths */ const H = new Hearths(realm, save && save.hearths);
+    { /* winter, and the hearths */ const H = new Hearths(realm, save ? save.hearths || {} : null); /* null: a brand-new town, founded in early spring (winter.js) */
     new HomeStores(realm, save && save.homes);
     H.turns = !!o.turns;
     realm.chill = o.chill || 0;

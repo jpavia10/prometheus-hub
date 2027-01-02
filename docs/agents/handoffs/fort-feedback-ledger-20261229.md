@@ -1,3 +1,7 @@
+## 2027-01-02 — Sebastian · fort242 early-spring start (J-DIRECT)
+
+Joseph: "The game should always start early spring." New towns anchor their year at early spring on founding (Hearths.springAt, saved with the town); summer about 1.7 days later, first winter about 5.2 days after founding. Existing towns carry no anchor and keep the old shared season clock, so no standing town's season jumps; fixed-season and real-season choices still override after start. Joseph Galaxy acceptance owed, not owner-accepted.
+
 ## 2027-01-02 — Sebastian · fort241 Duet #479 + #481 merged in order (arrival/camp rebuild, camp leaves/caravan)
 
 Joseph relayed Duet: merge #479, then #481 right after, before starting a new town. Done in that order on fort240/#480 main: #479 merged d6599f77, #481 merged 44a22578. Stamp/cache bumped fort240->fort241 in this commit. Playtest loop restarting fresh on fort241; Joseph Galaxy acceptance still owed, not owner-accepted.

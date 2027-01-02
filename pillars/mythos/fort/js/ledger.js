@@ -442,8 +442,8 @@ export function winterFoodForecast(R, { V = null, now = Date.now() } = {}) {
   const grossBurnPerMin = Math.max(0, Number(R.eaten) || 0);
   const netRatePerMin = R.rate && Number.isFinite(R.rate.food) ? R.rate.food : -grossBurnPerMin;
   const netBurnPerMin = netRatePerMin < -0.05 ? -netRatePerMin : 0;
-  const isWinter = (Number(R.chill) || 0) >= 0.9 || Boolean(R.hearths?.turns && seasonAt(now) === "winter");
-  const untilWinterMin = R.hearths?.turns ? untilWinter(now) : (isWinter ? 0 : Infinity);
+  const isWinter = (Number(R.chill) || 0) >= 0.9 || Boolean(R.hearths?.turns && seasonAt(now, R.hearths?.springAt) === "winter");
+  const untilWinterMin = R.hearths?.turns ? untilWinter(now, R.hearths?.springAt) : (isWinter ? 0 : Infinity);
   const winterSoon = !isWinter && Number.isFinite(untilWinterMin) && untilWinterMin > 0 && untilWinterMin <= 24 * 60;
 
   const daysAtNet = netBurnPerMin > 0.05 ? (totalFood / netBurnPerMin + cellarMins) / DAY_MIN : Infinity;
