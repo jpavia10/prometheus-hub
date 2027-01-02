@@ -58,3 +58,15 @@ Boards on a shoulder are measured since 2 January too (`boardsUp`, `boardsAt` in
 - The caravan stands ready and does not travel yet.
 - Once the town has carriers of its own, one of them can meet the camp's handcart on the lane.
 - Never played on a phone.
+
+## The saved wagon goes along (2 Jan 2027, branch duet/fort-saved-wagon)
+
+The long wagon that stays when the camp is given up now travels. When Joseph visits another land by road, its horses are led back to the shafts, it rolls out of its place, takes the way the carriers would take to the road, and is right behind
+his cart about half a minute after he left. On the way home it goes ahead of him, turns where there is room, backs into its place and is unhitched there. Everything that lay on it at the camp goes along; the banner stays.
+
+- `camp-caravan.js` (new): where it is, worked out from the trip that is under way (`R.campaign.journey`) and nothing else. Nothing is saved, nothing is counted.
+- `opening-arrival-gl.js`: `drawKeptWagon`; the camp doesn't draw the wagon while it is on a trip. `kingdom-trade.js`: one call in `drawTravellers`, and `position` also says which line it goes along and how far. No rule, price, cargo or time of a trip was touched.
+- Only by road, and only when the camp had been given up before he left. By ship it stays at home.
+- The goods he buys still ride on his own cart (trade is not this change's to alter; see Sebastian's note of the same day: check with Astra first).
+- Known: the one who walks beside it is there when it leaves and gone when the trip is over, like the people of the party. In a steep pass wagon and cart both stand level, as the cart did before.
+- Test: `proofs/unit/mythos-fort-saved-wagon.test.mjs` plays a whole trip, twenty pictures a second.

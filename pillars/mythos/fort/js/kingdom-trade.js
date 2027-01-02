@@ -8,6 +8,7 @@ import { ANCHORAGE, CHANNEL, PASSES } from "./kingdom-land.js";
 import { assignWork, localXY } from "./kingdom-settlement.js";
 import { along } from "./routes.js";
 import { sum, aboard } from "./goods.js";
+import { drawKeptWagon } from "./opening-arrival-gl.js";
 
 const PRICE={food:5,wood:4,iron:12,stone:6};
 const drop={sea:[2502,2718],north:[2502,2488],east:[2512,2501]};
@@ -177,13 +178,13 @@ export function position(r,progress,back,goods={},unload=0,travel=true){
     const route=sailing?map.seaway:map.path;
     const t=sea&&map.seaway?(sailing?2*f-1:1-2*f):1-f;
     const [x,y,dx,dy]=along(route,route.L*t),dir=sailing?-sign:sign;
-    return {foreign:true,x,y,dx:dx*dir,dy:dy*dir,sea:!!sailing,back,travel,unload:0,goods};
+    return {foreign:true,x,y,dx:dx*dir,dy:dy*dir,sea:!!sailing,back,travel,unload:0,goods,route,s:route.L*t};
   }
   const d=sea?0:12;
-  const [x,y,dx,dy]=along(path,d+(path.L-d)*smooth(2-2*progress));
+  const s=d+(path.L-d)*smooth(2-2*progress),[x,y,dx,dy]=along(path,s);
   const [tx,ty]=drop[gate], [ax,ay]=sea?ANCHORAGE:[x,y];
   return {foreign:false,x,y,dx:dx*sign,dy:dy*sign,sea,back,travel,unload,
-    cargo:[ax+(tx-ax)*unload,ay+(ty-ay)*unload],goods};
+    cargo:[ax+(tx-ax)*unload,ay+(ty-ay)*unload],goods,route:path,s};
 }
 export function track(r,now){
   const q=r.c.convoy;
@@ -235,6 +236,8 @@ export function drawTravellers(campaign,traffic,T,K,big,active=null){
   if(z<1.7) return;
   if(!active)drawColumn(campaign.R,T,K,big);
   for(const trip of trafficAt(campaign,active)){
+    // The camp's own wagon goes along, a little nearer home than they are.
+    if(trip.hero&&!trip.sea)drawKeptWagon(campaign.R,traffic,T,trip,K*big,big,!!active);
     const {x,y,dx,dy,sea,travel,unload,cargo,goods}=trip;
     const h=sea ? -1.2 : traffic.deck(x,y)+.01;
     const [px,py]=S.project(x,h,y);
