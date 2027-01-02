@@ -11,22 +11,32 @@ const X=.30, Z=.36, GX=-.014, GZ=.706, GY=.134, TAU=Math.PI*2;
 const blanks={tools:"hotAxe",arms:"hotBlade",mail:"hotRings",shoes:"hotShoe",arrows:"hotPoint"};
 
 export function grindstand(B){
+  if(B.lod===2){B.box(GX,0,GZ,.17,.14,.12,{m:M.PLANK,c:"#6e492e"});return;}
+  // Sturdy A-frame timber cradle resting flush on the flagstones with an oak
+  // water-drip trough underneath to keep the spinning stone centered at GY.
+  B.box(GX,.012,GZ,.19,.020,.14,{m:M.PLANK,c:"#5e4028"});
+  B.box(GX,.032,GZ,.17,.034,.11,{m:M.PLANK,c:"#6e492e"});
+  B.poly([[GX-.072,.067,GZ+.042],[GX+.072,.067,GZ+.042],[GX+.072,.067,GZ-.042],[GX-.072,.067,GZ-.042]],{m:M.WATER,c:"#3b5b6b",ao:1});
   for(const s of [-1,1]){
-    for(const sign of [-1,1])B.bar([GX+.085*sign,.026,GZ+s*.06],[GX,GY,GZ+s*.06],.023,oak);
+    for(const sign of [-1,1])B.bar([GX+.085*sign,.018,GZ+s*.06],[GX,GY,GZ+s*.06],.023,oak);
     B.box(GX-.006,GY-.01,GZ+s*.06,.041,.023,.032,iron);
   }
   B.bar([GX,GY,GZ-.09],[GX,GY,GZ+.09],.014,iron);
+  B.mid(()=>{
+    B.box(GX-.092,GY-.012,GZ,.024,.014,.095,iron);
+    B.bar([GX-.092,.028,GZ],[GX-.092,GY-.012,GZ],.012,oak);
+  });
 }
 
-// Crossed hammers, brass collars and braced arches
+// Crossed hammers, brass collars, stone arcade bosses and braced arches
 // distinguish the master shop even when the upper floor is seen from behind.
 export function guild(B,l){
   if(l<3)return;
   const coat=l===5?{m:M.SLATE,c:"#344558"}:{m:M.PLANK,c:"#72523c"};
   B.mid(()=>{
     for(const x of [-.68,-.096,.49,1.1]){
-      B.box(x,.094,-.097,.061,.035,.061,copper);
-      B.box(x,.568,-.097,.066,.025,.066,iron);
+      B.box(x,.094,-.097,.068,.036,.068,copper);
+      B.box(x,.568,-.097,.072,.026,.072,iron);
     }
     B.box(.20,.471,-.055,.338,.17,.038,coat);
     B.bar([.035,.645,-.02],[.365,.645,-.02],.014,copper);
@@ -43,6 +53,7 @@ export function guild(B,l){
         B.box(x+side*.255,.438,-.09,.05,.022,.055,copper);
       }
     }
+    // Iron-banded ridge finials crowning the twin guild roof gables.
     for(const s of [-1,1]){
       const x=.22+s*.807;
       B.box(x,1.047,-.59,.075,.143,.075,iron);
