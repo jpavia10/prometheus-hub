@@ -13,7 +13,7 @@ const STONE = (i) => on((i % 4 - 1.5) * .066, -.445 - .088 * (i >> 2), .136, .2 
 /* the banner: before the wagon, on the other side of its pole than its horses */
 export const FLAG = [1.60, .04];
 /* and where the two that were led over graze: pair by pair, across and down the map, and which way they look */
-export const HERD = [[[2.74, .30, 2.5], [3.02, .08, 2.9]], [[2.72, 1.06, 2.2], [3.02, .84, 2.6]]];
+export const HERD = [[[2.74, .30, 2.5], [3.02, .08, 2.9]], [[2.64, 1.22, 2.2], [3.10, .88, 2.6]]];
 /* the tiles all that needs, from the fire's own (camp-life.js). Two more for each pair that came over */
 export const CARAVAN = [[2, 1], [2, 2], [2, 0]], HERDS = [[[3, 0]], [[3, 1]]];
 
