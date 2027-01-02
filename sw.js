@@ -3,7 +3,7 @@
    Pictures, fonts, sounds and models (2026-11-25, c9, the phone pass): from their own cache at once, refreshed behind for next time.
    That cache outlives builds (its name does not start "prometheus-hub-"), so a new build no longer re-downloads every painting, and on a
    phone a page no longer waits on the network for its font and its painting (the late font was reflowing the text). */
-var CACHE = "prometheus-hub-deck-d194-atlas3-camera1-parallax1-worlds1-finder1-market1-r5fix1-boot-resource1-sharedworld1-swguard1-r9finder1-aether1-return-clock1-living5-v42a-table33-motion1-workspaces1-sky1-vaultstock1-full8k1-journeys1-kinload1-archive1-calliope1-desk1-iris1-academia1-archimedes1-elysium1-dionysia1-orpheus1-aesthetica1-daedalus1-ambrosia1-demeter1-artemis1-chronicle1-roomback1-savedata1-tasks1-privacyhonesty1-splash2-lag1-lights2-ptx1-athenaeum2-sky1-ptxroom1-astra4live1-astra4public2-sharpdoor1-film2-roomlights1-tiles1-roomentry1-flightguard1-fort181-places9-highwater3-arguscatalog1-argustitan1-entrance1-fort232";
+var CACHE = "prometheus-hub-deck-d194-atlas3-camera1-parallax1-worlds1-finder1-market1-r5fix1-boot-resource1-sharedworld1-swguard1-r9finder1-aether1-return-clock1-living5-v42a-table33-motion1-workspaces1-sky1-vaultstock1-full8k1-journeys1-kinload1-archive1-calliope1-desk1-iris1-academia1-archimedes1-elysium1-dionysia1-orpheus1-aesthetica1-daedalus1-ambrosia1-demeter1-artemis1-chronicle1-roomback1-savedata1-tasks1-privacyhonesty1-splash2-lag1-lights2-ptx1-athenaeum2-sky1-ptxroom1-astra4live1-astra4public2-sharpdoor1-film2-roomlights1-tiles1-roomentry1-flightguard1-fort181-places9-highwater3-arguscatalog1-argustitan1-entrance1-fort232-hubload1";
 var MEDIA = "prometheus-media-v1", MEDIA_RE = /\.(webp|png|jpe?g|gif|svg|woff2?|webm|m4a|mp3|glb)$/i;
 /* D5 precache safety. CRITICAL is the smallest shell that can boot the city
    and the classic deck offline; every entry is also in SHELL below and the
@@ -424,7 +424,18 @@ self.addEventListener("install", function (event) {
          CRITICAL, rejects install, and never reaches skipWaiting. */
       return cache.addAll(CRITICAL).then(function () {
         var rest = SHELL.filter(function (url) { return CRITICAL.indexOf(url) === -1; });
-        return Promise.allSettled(rest.map(function (url) { return cache.add(url); }));
+        /* Best-effort shell in small batches: firing hundreds of precache
+           requests at once can starve the navigation that triggered the
+           update on a phone connection, leaving a black screen. */
+        var chain = Promise.resolve();
+        for (var i = 0; i < rest.length; i += 8) {
+          (function (batch) {
+            chain = chain.then(function () {
+              return Promise.allSettled(batch.map(function (url) { return cache.add(url); }));
+            });
+          })(rest.slice(i, i + 8));
+        }
+        return chain;
       });
     }).then(function () { return self.skipWaiting(); })
   );
@@ -467,10 +478,21 @@ self.addEventListener("fetch", function (event) {
     }));
     return;
   }
-  event.respondWith(fetch(request, { cache: "no-cache" }).then(function (response) {
+  var network = fetch(request, { cache: "no-cache" }).then(function (response) {
     if (response && response.ok && response.type === "basic") { var copy = response.clone(); caches.open(CACHE).then(function (cache) { cache.put(request, copy); }); }
     return response;
-  }).catch(function () {
-    return caches.match(request, { ignoreSearch: true }).then(function (hit) { return hit || (request.mode === "navigate" ? caches.match(FORT_ONLY ? "./pillars/mythos/fort/index.html" : "./index.html") : Response.error()); });
+  });
+  var cached = function () {
+    return caches.match(request, { ignoreSearch: true }).then(function (hit) { return hit || (request.mode === "navigate" ? caches.match(FORT_ONLY ? "./pillars/mythos/fort/index.html" : "./index.html") : null); });
+  };
+  /* Network-first must not mean network-forever: a hung request on a flaky
+     phone link previously never reached the cache fallback, so the PWA sat
+     black after its splash. After 3.5s serve the cached shell if we have
+     one; the network request keeps running and refreshes the cache. */
+  event.respondWith(Promise.race([
+    network,
+    new Promise(function (resolve) { setTimeout(resolve, 3500); }).then(cached)
+  ]).then(function (hit) { return hit || network; }).catch(function () {
+    return cached().then(function (hit) { return hit || Response.error(); });
   }));
 });
