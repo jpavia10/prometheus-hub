@@ -37,7 +37,7 @@ function beats(P) {
   let L = scenes.get(P); if (L) return L; const q = P.parts, at = (id, k, e = 0, or = 0) => q[id]?.[k]?.[e] ?? or, done = P.T;
   L = [[0, .15, 1.15, 4.3, 0, 0], [3.2, 1.38, 1.20, 2.25, .22, .55]]; const add = (t, ...v) => { if (t > L[L.length-1][0]+5 && t < done-5) L.push([t, ...v]); };
   add(at("tent2", "beams", 0, 20)-7, 1.12, -.02, 2.6, .10, .58); add(at("tent2", "raise", 0, 24)-2, 1.02, -.58, 2.05, .12, .54); add(at("tent2", "pull", 1, 35)+2, .70, .95, 2.9, .12, .60);
-  add(at("tent1", "raise", 0, 50)-3, -.30, -.98, 2.5, -.10, .55); add(at("tent1", "pull", 1, 60)+2, -.45, 1.72, 2.55, -.14, .58); add(at("shed", "drag2", 0, 75)-1, -.15, 1.30, 2.2, .02, .54); add(at("shed", "tie0", 1, 92)+1, -.15, 1.22, 3.5, .10, .60);
+  add(at("tent1", "raise", 0, 50)-3, -.12, -.86, 2.8, -.06, .55); add(at("tent1", "pull", 1, 60)+2, -.45, 1.72, 2.55, -.14, .58); add(at("shed", "drag2", 0, 75)-1, -.15, 1.02, 2.35, .02, .55); add(at("shed", "tie0", 1, 92)+1, -.15, 1.00, 3.5, .10, .60);
   add(P.unloaded-6, .1, .95, 4.3, .04, 0); add(at("fire", "smoke", 0, done-3)-2.5, 0, .10, 2.7, 0, .58); scenes.set(P, L); return L;
 }
 const MOVE = 5.5; /* seconds from one to the next */
