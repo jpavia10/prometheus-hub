@@ -2,6 +2,20 @@
  "about": "Visual review sets (tools/review/shoot.py via .github/workflows/visual-review.yml). Newest first.",
  "sets": [
   {
+   "label": "carbon-fort-industrial-overhaul-2-20270102-2057",
+   "repo": "jpavia10/prometheus-hub",
+   "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/53357150313",
+   "before": {
+    "ref": "main",
+    "commit": "3bcfcd8b495d9fef51c5ea088cb2f00d8ec73119"
+   },
+   "after": {
+    "ref": "carbon/fort-industrial-overhaul-2",
+    "commit": "b511a2f02a2f4d654028ef9c232f3d9cd1adab1c"
+   },
+   "taken": "2027-01-02T21:02:26Z"
+  },
+  {
    "label": "carbon-fort-industrial-overhaul-20270102-1724",
    "repo": "jpavia10/prometheus-hub",
    "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/53329641855",
