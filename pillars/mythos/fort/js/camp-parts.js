@@ -95,7 +95,7 @@ export function drawShed(B, g, S) {
 export function drawFire(B, g, S) {
   const y = g(0, 0); let any = 0;
   for (let i = 0; i < 8; i++) { if (!S("stone" + i)) continue; any++; const a = PI + i * PI / 4, x = Math.sin(a) * RING, z = Math.cos(a) * RING, k = .88 + .22 * h1(i + 3); B.at(x, g(x, z) - .006, z, a + .3 * (h1(i) - .5), () => B.box(0, 0, 0, .078 * k, .046 * k, .064 * k, { m: M.RUBBLE, c: tone("#b9ae99", .86 + .22 * h1(i * 5)), ao: 1, taper: .010 })); }
-  if (any > 5 || S("wood0")) B.disc(0, y + .006, 0, .115, 9, { m: M.SOIL, c: S("smoke") ? "#4a4038" : "#8a7350", ao: 1 });
+  const ash = S("ash"); if (any > 5 || S("wood0") || ash > 0) B.disc(0, y + .006, 0, .115 * (ash || 1), 9, { m: M.SOIL, c: S("smoke") || ash ? "#4a4038" : "#8a7350", ao: 1 });
   for (let j = 0; j < 3; j++) if (S("wood" + j)) for (let i = 0; i < 3; i++) { const a = (j * 3 + i) * 2.4, r = .085 - .010 * j, t = .030 - .006 * j; B.log([Math.sin(a) * r, y + .006, Math.cos(a) * r], [-Math.sin(a) * t, y + .078 + .018 * j, -Math.cos(a) * t], .0105 + .003 * h1(j * 3 + i), { c: ["#6d5238", "#7d5f41", "#5e4732"][i], end: "#b98d58" }); }
   const lit = S("lit"); if (S("smoke") > .6) B.blob(0, y + .034, 0, .040 + .016 * lit, { m: M.GLOW, c: lit ? "#ff7a2a" : "#a8481c", sq: .6 });
   if (S("smoke") >= 1) B.smoke(0, y + .22, 0, lit ? .9 : .6); if (lit > .25) { B.flame(0, y + .066, 0, .50); B.light(0, y + .15, 0, 4.4, 1.1); }

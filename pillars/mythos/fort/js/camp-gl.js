@@ -1,5 +1,6 @@
 /* The settlers' camp on the screen. Each part of it (camp-parts.js) is a model of its own, drawn again only while somebody is at it, and left alone when it is done: two or three small ones at a time. Its shadow is the sun's own.
    The same object shows the finished camp for as long as they live in it. */
+import { LEFT } from "./camp-closing.js";
 import * as THREE from "../../../../kit/vendor/three/build/three.module.min.js";
 import { Mesh } from "./build.js";
 import { stage } from "./camp-raising.js";
@@ -31,11 +32,11 @@ export class CampView {
     const k = at.join(); if (this.key === k) return; this.key = k; this.clear(); const y = H(at[0], at[1]); this.at = at; this.H = H; this.place = [at[0], y, at[1], 0]; this.g = (u, v) => H(at[0] + u, at[1] + v) - y; this.S.tuftMap?.clear(); this.S.dirty = true;
   }
   /* The parts at a moment of the plan; plan null: everything is done. stock: is there anything on the stacks, or going to be */
-  frame(at, H, plan, t, { stock = true, worn = 1, hood = false, tents = true, down = null } = {}) {
+  frame(at, H, plan, t, { stock = true, worn = stock ? 1 : this.fade ?? 1, hood = false, tents = true, down = null } = {}) {
     this.settle(at, H); this.fresh = false; const lod = this.S.cam.z < FINE ? 1 : 0, g = this.g, seen = new Set(); let busy = false;
     for (const [id, draw, yard] of PARTS) {
       if (yard ? !stock : !tents) continue; seen.add(id);
-      /* a tent that is down, or coming down (camp-life.js) */ const q = down && down[id]; if (q !== undefined && q !== null) { if (!q) { seen.delete(id); continue; } let sig = lod + "down"; for (const k of STAGES) { const v = q(k); if (v > 0 && v < 1) busy = true; sig += "," + Math.round(v * 150); } this.part(id, sig, (B) => draw(B, g, q)); continue; }
+      /* a tent that is down, or coming down (camp-life.js) */ const q = down && down[id]; if (q !== undefined && q !== null) { if (!q) { seen.delete(id); continue; } let sig = lod + "down"; for (const k of LEFT[id] || STAGES) { const v = q(k); if (v > 0 && v < 1) busy = true; sig += "," + Math.round(v * 150); } this.part(id, sig, (B) => draw(B, g, q)); continue; }
       if (!plan) { this.part(id, "done" + lod, (B) => draw(B, g, DONE)); continue; }
       const keys = plan.parts[id]; let sig = lod + "", begun = false; for (const k in keys) { const v = stage(plan, id, k, t); if (v > 0) begun = true; if (v > 0 && v < 1) busy = true; sig += "," + Math.round(v * 150); } if (!begun) { seen.delete(id); continue; } const S2 = (k) => stage(plan, id, k, t); S2.trail = (i) => trailOf(plan, i, t); this.part(id, sig, (B) => draw(B, g, S2));
     }
