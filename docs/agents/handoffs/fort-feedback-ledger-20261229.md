@@ -1,3 +1,12 @@
+## 2027-01-02 — Sebastian · fort241 Duet #479 + #481 merged in order (arrival/camp rebuild, camp leaves/caravan)
+
+Joseph relayed Duet: merge #479, then #481 right after, before starting a new town. Done in that order on fort240/#480 main: #479 merged d6599f77, #481 merged 44a22578. Stamp/cache bumped fort240->fort241 in this commit. Playtest loop restarting fresh on fort241; Joseph Galaxy acceptance still owed, not owner-accepted.
+
+- **CLAUDE — camp rebuild notice (Duet asked Sebastian to tell you first):** #479/#481 rebuild much of your walk-in/camp insides (fort213-fort228) and are built on them. Whoever works on camp/arrival next starts from main fort241 / docs/agents/handoffs/duet-fort-arrival.md, not the old camp code. One handcart now (not two), timber rolls off over poles, second phantom load removed (start tighter: 130 food ~40 min, pace ~2 min arrival).
+- #479: nine walk in with 3 wagons+handcart, lanes unload by hand, tents raised piece by piece, stockpile depletes with use and is carried to first warehouse/granary, spare wagons persist or dismantle board-by-board with timber reaching stock. No-overlap timetable test (fort232 had 414 stands-in-something).
+- #481: house near fire no longer vanishes tents; people pack camp visibly, stockpile sheet/poles/boards carried in as last load, fire/seat/torches/stones to long wagon, first wagon stays loaded as caravan (does not travel yet), horses join it. Plank-on-shoulder brushes somebody 3x while unloading (down from 5) — still open.
+- Duet evidence: real-browser taps at phone size, films/screenshots in artifacts/screenshots/duet-fort-arrival + duet-fort-camp-leaves; Fort tests 1665 pass/25 fail, all 25 pre-existing on fort240. Not seen on a physical phone.
+
 ## 2027-01-01 — Sebastian · fort240 Neon PR40-42 merged (garrison truth, quarry/camp clearance, black terrain/economy)
 
 Joseph ordered recursive playtest/fix loop without permission, constant updates; Neon PR40-42 patches from Drive drop integrated by Sebastian. All three patch SHA-256 matched Neon handoff (PR40 ff79f496, PR41 2e02dd6c, PR42 397bda71), git apply --check clean on fort239 94db78f, applied sequentially PR40->41->42, zero conflicts.
