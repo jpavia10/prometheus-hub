@@ -26,6 +26,7 @@ async function compare(browser,mobile){
     await p.goto(repo+"?keep&crew&hour=15&season=summer",{waitUntil:"domcontentloaded"});
     await p.waitForFunction(()=>window.__fortReady,null,{polling:200});
     if(tag==="clearing"||tag==="old-clearing"){
+      await p.locator("#boot").waitFor({state:"detached"});
       await p.evaluate(()=>__fort.draw());
       await snap("choice");
       console.log(name,await p.evaluate(()=>({...__fort.S.cam,phase:__fort.C.R.opening.phase})));

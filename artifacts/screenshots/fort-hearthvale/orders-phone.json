@@ -1,0 +1,33 @@
+{
+  "spot": [
+    2545,
+    2472
+  ],
+  "orders": [
+    {
+      "task": "plant",
+      "key": 1012362545,
+      "x": 2545.5,
+      "y": 2472.5
+    },
+    {
+      "task": "plant",
+      "key": 1012362547,
+      "x": 2547.7,
+      "y": 2472.8
+    }
+  ],
+  "stamp": {
+    "key": 462461619,
+    "orders": 2
+  },
+  "result": {
+    "orders": 0,
+    "tree": false,
+    "newTrees": 2,
+    "wild": 2,
+    "cleared": 1,
+    "saved": true
+  },
+  "reloaded": true
+}

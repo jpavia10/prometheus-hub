@@ -70,6 +70,7 @@ test("orders survive reload without instantly creating trees, and are planted in
   const tree=[...loaded.W.expanded.values()][0];
   assert.equal(tree.x,x);assert.equal(tree.y,y);
   assert.ok(loaded.W.grown(tree.key,now)<.25);
+  assert.equal(loaded.W.count(x,y,1,now).young,1);
   assert.equal(loaded.W.grown(tree.key,now+SELF),1);
   loaded.F.away(6,0,now);
   assert.equal(loaded.W.orders.size,0);
@@ -107,4 +108,16 @@ test("cancelling after a worker departs never clears the stump",()=>{
   for(let n=0;n<400;n++)F.step(.1);
   assert.ok(W.tree(t.key));
   assert.equal(W.cleared.size,0);
+});
+test("a fruitless seed round cannot stall a dense stand, and seedlings survive a reload",()=>{
+  const {W}=village(), start=Date.now();
+  for(let i=0;i<8;i++)W.expand(start+i*180000,2);
+  assert.ok(W.expanded.size>=8,`only ${W.expanded.size} seedlings after eight rounds`);
+  const copy=village(W.save()).W;
+  assert.equal(copy.expanded.size,W.expanded.size);
+  for(const t of copy.expanded.values()){
+    assert.equal(t.planted,false);
+    assert.equal(land.campMeadow(t.x,t.y),false);
+    assert.ok(roadDistance(t.x,t.y)>=3.6);
+  }
 });

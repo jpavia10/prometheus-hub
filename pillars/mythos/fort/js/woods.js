@@ -39,6 +39,7 @@ export class Woods {
   constructor(land, roadAt, save, at, now = Date.now()) {
     this.land = land; this.at = at; this.roadAt = roadAt; this.cells = new Map(); this.ver = 0; /* squares to be drawn again */ this.news = []; this.cut = new Map(); this.expanded = new Map(); this.expSeq = 0;
     this.orders=new Map();
+    this.seedRound=0;
     this.cleared=new Set();
     if (typeof save === "string") {
       const [cutPart, expPart, cleared, orders] = save.split("|");
@@ -113,7 +114,7 @@ export class Woods {
   stump(x, y, taken, r = REACH) { let best = null, bd = r; for (const [k, c] of this.cut) { if (c.p || this.orders.has(k) || taken && taken.has(k)) continue; const t = this.tree(k); if (!t) continue; const d = hyp(t.x - x, t.y - y); if (d < bd) { bd = d; best = { ...t, d }; } } return best; }
   tree(key) { const [i, j] = cellAt(key); return this.cell(i, j).trees.find((t) => t.key === key) || null; }
   /* for the card of a camp: how many stand within its reach, how many are coming on, and how far the nearest is */
-  count(x, y, r = REACH, now = Date.now()) { let stand = 0, young = 0, stumps = 0, first = 0; const kinds = {}; for (const t of this.near(x, y, r, now, true)) { if (t.k === "shrub") continue; if (this.fit(t)) { stand++; kinds[t.k] = (kinds[t.k] || 0) + 1; if (!first) first = t.d; } else if (t.g > 0 && this.cut.has(t.key)) young++; else if (!t.g) stumps++; } return { stand, young, stumps, first, kinds }; }
+  count(x, y, r = REACH, now = Date.now()) { let stand = 0, young = 0, stumps = 0, first = 0; const kinds = {}; for (const t of this.near(x, y, r, now, true)) { if (t.k === "shrub") continue; if (this.fit(t)) { stand++; kinds[t.k] = (kinds[t.k] || 0) + 1; if (!first) first = t.d; } else if (t.g > 0 && t.g < 1) young++; else if (!t.g) stumps++; } return { stand, young, stumps, first, kinds }; }
   // The forester visits a marked site before any change to the world.
   // A tile marked clear never sprouts, even if its original cell is rebuilt.
   allowed(x,y) {
@@ -207,11 +208,14 @@ export class Woods {
       }
     }
     if (!pool.length) return [];
-    const created = [], step = Math.max(1, Math.floor(pool.length / 24));
-    for (let idx = 0; idx < pool.length && created.length < Math.min(maxNew,budget); idx += step) {
-      const parent = pool[(idx + this.expSeq * 7) % pool.length];
-      const ang = hash2(Math.round(parent.x * 10), Math.round(parent.y * 10), 80 + this.expSeq) * 6.283;
-      const dist = 2.1 + hash2(Math.round(parent.y * 10), Math.round(parent.x * 10), 90 + this.expSeq) * 2.1;
+    // Rotate the sample even after a miss. Using only the number of
+    // successful sprouts would retry the same blocked parents forever.
+    const created=[],round=++this.seedRound,tries=Math.min(256,pool.length);
+    const start=Math.floor(hash2(round,this.expSeq,94)*pool.length);
+    for(let i=0;i<tries&&created.length<Math.min(maxNew,budget);i++){
+      const parent=pool[(start+Math.floor(i*pool.length/tries))%pool.length];
+      const ang=hash2(parent.key,round,80+this.expSeq)*Math.PI*2;
+      const dist=2.1+hash2(parent.key,round,90+this.expSeq)*2.1;
       const nx = +(parent.x + Math.cos(ang) * dist).toFixed(1), ny = +(parent.y + Math.sin(ang) * dist).toFixed(1);
       if(!this.allowed(nx,ny))continue;
       const s=parent.s*(.88+.22*hash2(Math.floor(nx),Math.floor(ny),51+this.expSeq));
