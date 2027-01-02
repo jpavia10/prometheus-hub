@@ -52,7 +52,12 @@ test("The live HUD asks for the clearing first, then shows the walk in, and lead
   for (let i = 0; i < 600 && R.opening.phase !== "camp_complete"; i++) {
     R.opening.step(.25);
     ui.renderOpeningHud();
-    const pct = R.opening.summary().campBuildPct;
+    /* fort238: the bar is one monotonic fraction — walk, then unloading —
+       not campBuildPct, which reset when tents started */
+    const op = R.opening;
+    const pct = op.phase === "wagons_pathing"
+      ? Math.round(100 * Math.max(0, Math.min(1, (op.elapsedSec - (op.pathStart || 0)) / Math.max(1, op.walk?.total || 20))))
+      : Math.round(100 * op.wagons.reduce((n, w) => n + w.unloadProgress, 0) / op.wagons.length);
     if (pct > 0 && pct < 100) {
       assert.ok(host.innerHTML.includes('value="' + pct + '"'));
       sawProgress = true;

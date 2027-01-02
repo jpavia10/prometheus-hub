@@ -70,7 +70,14 @@ export function approachWood(land, op) {
     const edge=Math.abs(v)-1.02-.22*Math.sin(u*1.88);
     const width=1-ease((u-14+Math.cos(v*.73)*2)/4); /* fort238: wood flanks the clearing, not 6 tiles west of it */
     const band=width*ease(edge/.82)*(1-ease((Math.abs(v)-6)/5))*ease((u+20)/6);
-    return Math.max(base(x,y),band);
+    /* fort239: the flank must not stand in the camp itself. The suggested
+       clearing is at u=12 and its footprint spans v -2..3.7 (tree check
+       v -2.6..4, |u-12|<2.6); fort238 grew dense trees through that whole
+       rectangle, so every nearby site was red and the camp could not be
+       founded. Carve the clearing out of both woods; timber still stands
+       a few tiles north, south and west of it. */
+    const clear=(1-ease((Math.abs(u-12)-3.4)/1.5))*(1-ease((Math.abs(v-.7)-4)/1.3));
+    return Math.max(base(x,y),band)*(1-clear);
   };
   land.grove=Object.assign(margin,{list:base.list});
   // Unlike the paved highways, this narrow trail has no broad verge.

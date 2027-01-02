@@ -355,7 +355,9 @@ export class OpeningFoundingController {
     const site = evaluateCampSite(this.world, Math.round(cx), Math.round(cy));
     if (!site.valid || !this.journey) return site;
     const trees = this.world?.trees?.(site.x+.5,site.y+.5,9) || [];
-    if (trees.some(t => t.y-site.y>-2.6 && t.y-site.y<4 && Math.abs(t.x-site.x-.5)<2.6)) {
+    /* fort239: brush does not stop a camp — only a real tree standing in
+       the footprint does. A lone shrub in the clearing made it unusable. */
+    if (trees.some(t => t.k !== "shrub" && (t.g ?? 1) * (t.s || 0) > 1.2 && t.y-site.y>-2.6 && t.y-site.y<4 && Math.abs(t.x-site.x-.5)<2.6)) {
       site.valid=false;
       site.reasons.push("Trees stand in the camp.");
       return site;
@@ -394,7 +396,20 @@ export class OpeningFoundingController {
   survey() {
     if (this.phase !== "site_selection" || this.previewSite) return false;
     const center = [Math.round(this.entryPoint[0] + 12), Math.round(this.entryPoint[1])], options = suggestDefaultCampSite(this.world, center);
-    this.previewSite = [options.suggested, ...options.alternatives].map(s => this.checkSite(s.x, s.y)).find(s => s.valid) || this.checkSite(...center);
+    this.previewSite = [options.suggested, ...options.alternatives].map(s => this.checkSite(s.x, s.y)).find(s => s.valid) || null;
+    /* fort239: never open on a red footprint with nowhere to go. If the
+       shortlist all fail the tree/track check, scan outward ring by ring
+       until a clearing that can actually be founded is marked. */
+    if (!this.previewSite) {
+      const offsets = [];
+      for (let dy = -18; dy <= 18; dy += 2) for (let dx = -18; dx <= 18; dx += 2) offsets.push([dx, dy]);
+      offsets.sort((a, b) => Math.hypot(...a) - Math.hypot(...b));
+      for (const [dx, dy] of offsets) {
+        const site = this.checkSite(center[0] + dx, center[1] + dy);
+        if (site.valid) { this.previewSite = site; break; }
+      }
+      this.previewSite ||= this.checkSite(...center);
+    }
     return true;
   }
 

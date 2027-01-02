@@ -181,3 +181,40 @@ test("phone-first founding overlay and legacy archive notice render clean semant
   assert.ok(noticeHtml.includes('data-action="export_archive"'));
   assert.ok(noticeHtml.includes('data-action="start_fresh"'));
 });
+
+/* fort239 regression: fort238's approach wood flanked the clearing so
+   densely that trees stood through the whole camp footprint — the
+   suggested site and every nearby tap were red and the camp could not
+   be founded, with no reason named. The clearing is carved out of the
+   wood, brush alone never blocks, and survey scans until it can mark
+   a site that can actually be founded. */
+test("approach wood leaves the suggested clearing foundable, timber nearby", async () => {
+  const { approachWood } = await import("../../pillars/mythos/fort/js/opening-shot.js");
+  const { groves, treesIn } = await import("../../pillars/mythos/fort/js/woods.js");
+  const entry = [2473, 2483];
+  const land = { grove: groves([2500, 2500]), heightAt: () => 2, plotAt: () => true, tile: () => 0, tRoad: null };
+  land.forestAt = (x, y) => land.grove(x, y);
+  approachWood(land, { journey: {}, established: false, entryPoint: entry });
+  const roadAt = (x, y) => land.trailTrees?.(x, y) ? 4 : 10;
+  const trees = [];
+  for (let cy = 60; cy <= 63; cy++) for (let cx = 60; cx <= 63; cx++) trees.push(...treesIn(land, cx, cy, roadAt).trees);
+  const world = {
+    refugeeStart: true, entryPoint: entry, plot: { x0: 2125, y0: 2125 },
+    wet: () => false, steep: () => false, name: () => 0,
+    trees: (x, y, r) => trees.filter((t) => Math.hypot(t.x - x, t.y - y) <= r).map((t) => ({ ...t, g: 1 })),
+  };
+  const ctrl = new OpeningFoundingController({ world });
+  ctrl.survey();
+  assert.equal(ctrl.previewSite.valid, true, `suggested site must be foundable, got ${ctrl.previewSite.reasons}`);
+  assert.ok(ctrl.previewSite.advantages.some((a) => /timber/i.test(a)), "timber still nearby");
+  assert.equal(ctrl.confirmCampSite(ctrl.previewSite.x, ctrl.previewSite.y).ok, true);
+  /* a site in the wood itself is still refused, with the reason named */
+  const ctrl2 = new OpeningFoundingController({ world });
+  const bad = ctrl2.checkSite(2475, 2483);
+  assert.equal(bad.valid, false);
+  assert.ok(bad.reasons.some((r) => /trees stand/i.test(r)));
+  /* brush alone never blocks a camp */
+  const shrubWorld = { ...world, trees: () => [{ k: "shrub", s: 1.15, g: 1, x: 2485.5, y: 2484.5 }] };
+  const ctrl3 = new OpeningFoundingController({ world: shrubWorld });
+  assert.equal(ctrl3.checkSite(2485, 2483).valid, true);
+});
