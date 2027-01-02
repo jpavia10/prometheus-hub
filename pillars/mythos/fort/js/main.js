@@ -128,10 +128,10 @@ async function open() {
       if (!(TEST && (q.has("x") || q.has("town")))) {
         fly = null; withHim = false;
         if(op.phase !== "site_selection" && !S.handsOn) vel = [0,0];
-        trackOpening(S,op,steady,C.R.acc||0);
+        trackOpening(S,op,steady,(C.R.acc||0)*(op.pace||1));
       }
       const choice=op.phase === "site_selection" ? op.previewSite : null;
-      markClearing(marker,S,choice,Math.max(veil(op,C.R.acc||0),passOver()));
+      markClearing(marker,S,choice,Math.max(veil(op,(C.R.acc||0)*(op.pace||1)),passOver()));
       if (S.hour < 7 || S.hour > 18) { S.hour = 16.5; if (prefs.clock === "slow") prefs.hour = S.hour; }
       S.campAt = op.campCenter(); wake(600);
       liveUI?.renderOpeningHud();

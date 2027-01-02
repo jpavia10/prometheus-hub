@@ -327,6 +327,8 @@ export class OpeningFoundingController {
   }
 
   /* The minute after the wagons have stopped, worked out from what they brought, and the walk before it. Neither is saved: both follow from what is */
+  /* How fast it goes. They walk in as people and horses walk (Joseph, 31 Dec: "they literally raced in"); once they are there and there is something to do everywhere, a third faster, so that it doesn't drag */
+  get pace() { return this.phase === "unloading_and_building" ? 1.35 : 1; }
   get plan() {
     const J = this.journey; if (!J) return null;
     J.loads ||= getProvisional("opening.wagon_templates").slice(0, 3).map((q) => ({ ...q.manifest }));

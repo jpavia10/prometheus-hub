@@ -1104,7 +1104,7 @@ export class Realm {
     if (!founding || !this.opening.journey) this.t += dt;
     if (founding) {
       const prevPhase = this.opening.phase;
-      this.opening.step(dt * 2); /* fort238: founding was ~3min real-time and read as stalled; plan/ledger unchanged */
+      this.opening.step(dt * (this.opening.pace || 1)); /* fort238: founding was ~3min real-time and read as stalled; plan/ledger unchanged. How fast, says opening-founding.js */
       if (this.opening.phase !== prevPhase) {
         this.opening.syncAssignments(this.assignments);
         if (this.opening.phase === "camp_complete") {
