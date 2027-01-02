@@ -22,12 +22,22 @@ with sync_playwright() as p:
     f = q.locator("[data-op-act=follow]")
     if f.count(): f.tap(); q.wait_for_timeout(2500); step("follow along")
     else: print("NO follow button")
-    q.locator("[data-op-act=skip]").tap(); q.wait_for_timeout(2500); step("skip the way"); shot("5-unload")
-    for k, n in (("6-poles", 120), ("7-tents", 160), ("8-canvas", 120), ("9-stock", 250), ("10-shed", 200)): on(n); q.wait_for_timeout(1500); step(k); shot(k)
-    q.locator("[data-op-act=skip]").tap(); q.wait_for_timeout(3000); step("skip ahead"); on(20); q.wait_for_timeout(2000); step("camp"); shot("11-camp")
+    if "pathing" in say()["phase"]: q.locator("[data-op-act=skip]").tap(); q.wait_for_timeout(2500); step("skip the way")
+    shot("5-unload")
+    for k, upto in (("6-poles", 30), ("7-tents", 48), ("8-canvas", 62), ("9-stock", 85), ("10-shed", 100)):
+        n = 0
+        while say()["t"] < upto and say()["phase"] != "camp_complete" and n < 400: on(5); n += 1
+        q.wait_for_timeout(1200); step(k); shot(k)
+    if q.locator("[data-op-act=skip]").count(): q.locator("[data-op-act=skip]").tap(); q.wait_for_timeout(3000); step("skip ahead")
+    for _ in range(60):
+        if say()["phase"] == "camp_complete": break
+        q.wait_for_timeout(500)
+    q.wait_for_timeout(3500); step("camp"); print("camera", q.evaluate("(({ x, y, z, yaw, low }) => ({ x, y, z, yaw, low }))(window.__fort.S.cam)"), q.evaluate("window.__fort.C.R.opening.campCenter()")); shot("11-camp")
+    bt = q.locator(".wagon-offer button"); print("offer", [b.bounding_box() for b in bt.all()], q.locator(".wagon-offer").bounding_box()); q.locator("[data-op-keep]").tap(); q.wait_for_timeout(800); print("put away", q.evaluate("document.querySelector('#fort-opening-host').hidden")); shot("12-clear")
+    at = q.evaluate("async () => { const F = window.__fort, op = F.C.R.opening, c = op.campCenter(), P = (await import('./js/camp-raising.js')).PARK[1], x = c[0] + P.x, y = c[1] + P.y; return F.S.project(x, F.C.R.w.h ? F.C.L?.heightAt?.(x, y) ?? 0 : 0, y); }"); print("wagon at", at); q.touchscreen.tap(at[0], at[1]); q.wait_for_timeout(900); print("back by a tap on it", q.evaluate("!document.querySelector('#fort-opening-host').hidden"))
     d = q.locator("[data-op-dismantle]"); print("dismantle buttons", d.count(), flush=True)
     if d.count():
-        before = q.evaluate("['logs','planks','iron'].map((g) => window.__fort.C.R.res[g])"); d.first.tap(); q.wait_for_timeout(1500); print("toast", q.locator("#toast").inner_text()); on(150); q.wait_for_timeout(1500); step("taking apart"); shot("12-apart"); on(700); q.wait_for_timeout(1500); print("timber", before, q.evaluate("['logs','planks','iron'].map((g) => window.__fort.C.R.res[g])")); shot("13-apart-done")
+        before = q.evaluate("['logs','planks','iron'].map((g) => window.__fort.C.R.res[g])"); d.first.tap(); q.wait_for_timeout(1500); print("toast", q.locator("#toast").inner_text()); on(200); q.wait_for_timeout(1500); step("taking apart"); shot("13-apart"); on(700); q.wait_for_timeout(1500); print("timber", before, q.evaluate("['logs','planks','iron'].map((g) => window.__fort.C.R.res[g])")); shot("14-apart-done")
     # close it and open it again: everything is where it was
-    st = "(() => { const op = window.__fort.C.R.opening; return [op.phase, op.wagons.map((w) => w.state), (op.journey.breaking || []).length, window.__fort.C.R.res.logs]; })()"; was = q.evaluate(st); q.evaluate("window.__fort.C.keep && window.__fort.C.keep()"); q.wait_for_timeout(500); q.reload(wait_until="load"); q.get_by_role("button", name="Load existing fort").wait_for(timeout=150000); q.get_by_role("button", name="Load existing fort").tap(); q.wait_for_function("window.__fort && window.__fort.C && window.__fort.C.R.opening && !document.body.dataset.door", timeout=150000); q.wait_for_timeout(4000); print("reopened", was, q.evaluate(st)); shot("14-reopened")
+    st = "(() => { const op = window.__fort.C.R.opening; return [op.phase, op.wagons.map((w) => w.state), (op.journey.breaking || []).length, window.__fort.C.R.res.logs]; })()"; was = q.evaluate(st); q.evaluate("window.__fort.C.keep && window.__fort.C.keep()"); q.wait_for_timeout(500); q.reload(wait_until="load"); q.get_by_role("button", name="Load existing fort").wait_for(timeout=150000); q.get_by_role("button", name="Load existing fort").tap(); q.wait_for_function("window.__fort && window.__fort.C && window.__fort.C.R.opening && !document.body.dataset.door", timeout=150000); q.wait_for_timeout(4000); print("reopened", was, q.evaluate(st)); shot("15-reopened")
     print("errors", er); b.close()
