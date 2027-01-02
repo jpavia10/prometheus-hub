@@ -80,9 +80,9 @@ export function drawKerbs(B, g, S) {
 export function drawShed(B, g, S) {
   const { x0, x1, y0, y1, back, front } = SHED, H = [back, back, front, front], at = [[x0, y0], [x1, y0], [x0, y1], [x1, y1]], top = (i) => g(...at[i]) + H[i];
   at.forEach(([x, y], i) => {
-    const k = S("post" + i), go = S("drag" + i); if (!S("lay")) return; const [lx, ly] = SHED.lay[i], side = i % 2 ? 1 : -1;
+    const k = S("post" + i), go = S("drag" + i); if (!S("lay") || S.away?.(i)) return; const [lx, ly] = SHED.lay[i], side = i % 2 ? 1 : -1;
     if (k <= 0) { /* it lies, or is drawn along by its end by him who walks before it */ const q = S.trail?.(i), e = soft(go), hx = q ? q[0] : mix(lx + side * POLE / 2, x, e), hy = q ? q[1] : mix(ly, y, e), ux = q ? q[2] : -side, uy = q ? q[3] : 0, up = .11 * Math.min(1, go * 6), L = POLE * .97; B.log([hx, g(hx, hy) + .012 + up, hy], [hx + ux * L, g(hx + ux * L, hy + uy * L) + .012, hy + uy * L], .0108, { c: BARK, end: "#d2a266" }); return; }
-    const up = soft(clamp(k / .42)), deep = soft(clamp((k - .42) / .58)), a = up * PI / 2, L = POLE, out = (L - H[i]) * deep, ux = i % 2 ? 1 : -1; B.log([x, g(x, y) + .012 - out, y], [x + Math.cos(a) * L * ux, g(x, y) + .012 + Math.sin(a) * L - out, y], .0108, { c: BARK, end: "#d2a266" }); if (k < .42) return; B.fine(() => B.box(x, g(x, y) - .004, y, .05, .010, .05, { m: M.SOIL, c: "#6b5238", ao: 1, taper: .014 })); });
+    const up = soft(clamp(k / .42)), deep = soft(clamp((k - .42) / .58)), a = up * PI / 2, L = POLE, out = (L - H[i]) * deep, ux = i % 2 ? -1 : 1; /* up from the side on which it lay, and down again to it */ B.log([x, g(x, y) + .012 - out, y], [x + Math.cos(a) * L * ux, g(x, y) + .012 + Math.sin(a) * L - out, y], .0108, { c: BARK, end: "#d2a266" }); if (k < .42) return; B.fine(() => B.box(x, g(x, y) - .004, y, .05, .010, .05, { m: M.SOIL, c: "#6b5238", ao: 1, taper: .014 })); });
   if (S("roll") && S("pull") <= 0) bolt(B, (x0 + x1) / 2 - .36, (x0 + x1) / 2 + .36, g(0, y0 - .06) + .034, y0 - .06, .030, COVER);
   const d = soft(S("pull")), X0 = x0 - .055, X1 = x1 + .055, L = y1 - y0 + .11;
   if (d > 0) { /* it lies behind the back posts and is drawn up over them to the front */

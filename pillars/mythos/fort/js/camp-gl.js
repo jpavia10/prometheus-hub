@@ -14,6 +14,8 @@ const PARTS = [["tent0", (B, g, S) => drawTent(B, g, S, 0)], ["tent1", (B, g, S)
 /* the pole that is being dragged to its place: its forward end is in the hand of him who walks. [x, y, and which way the rest of it lies behind him] */
 const trailOf = (plan, i, t) => { const w = plan.trail?.[i], q = plan.parts.shed?.["drag" + i]; if (!w || !q || t <= q[0]) return null; const p = w.on(Math.min(t, q[1]) + 0), a = w.on(Math.min(t, q[1]) - .22), d = Math.hypot(a[0] - p[0], a[1] - p[1]); return d > .01 ? [p[0], p[1], (a[0] - p[0]) / d, (a[1] - p[1]) / d] : null; };
 const STAGES = ["roll", "hole0", "hole1", "beams", "logs", "lash", "raise", "unroll", "lines", "pull", "peg0", "peg1", "peg2", "peg3", "peg4", "peg5", "guy0", "guy1", "door0", "door1"];
+/* and of the stockpile, when it is taken away (camp-raising.js, clearing) */
+const OFF = { shed: ["lay", "roll", "lines", "pull", "tie0", "tie1", ...[0, 1, 2, 3].flatMap((i) => ["post" + i, "drag" + i])], kerbs: [0, 1, 2, 3, 4, 5, 6, 7].flatMap((i) => [String(i), "s" + i]) };
 /* above this many of the page's pixels to a tile every rope is drawn */ const FINE = 34;
 export class CampView {
   constructor(S, toGeometry) { Object.assign(this, { S, toGeometry }); this.L = new Map(); this.glow = null; this.at = null; this.shaded = 0; }
@@ -36,7 +38,7 @@ export class CampView {
     this.settle(at, H); this.fresh = false; const lod = this.S.cam.z < FINE ? 1 : 0, g = this.g, seen = new Set(); let busy = false;
     for (const [id, draw, yard] of PARTS) {
       if (yard ? !stock : !tents) continue; seen.add(id);
-      /* a tent that is down, or coming down (camp-life.js) */ const q = down && down[id]; if (q !== undefined && q !== null) { if (!q) { seen.delete(id); continue; } let sig = lod + "down"; for (const k of LEFT[id] || STAGES) { const v = q(k); if (v > 0 && v < 1) busy = true; sig += "," + Math.round(v * 150); } this.part(id, sig, (B) => draw(B, g, q)); continue; }
+      /* a tent that is down, or coming down (camp-life.js) */ const q = down && down[id]; if (q !== undefined && q !== null) { if (!q) { seen.delete(id); continue; } let sig = lod + "down"; for (const k of LEFT[id] || OFF[id] || STAGES) { const v = q(k); if (v > 0 && v < 1) busy = true; sig += "," + Math.round(v * 150); } if (q.sig) sig += q.sig(); this.part(id, sig, (B) => draw(B, g, q)); continue; }
       if (!plan) { this.part(id, "done" + lod, (B) => draw(B, g, DONE)); continue; }
       const keys = plan.parts[id]; let sig = lod + "", begun = false; for (const k in keys) { const v = stage(plan, id, k, t); if (v > 0) begun = true; if (v > 0 && v < 1) busy = true; sig += "," + Math.round(v * 150); } if (!begun) { seen.delete(id); continue; } const S2 = (k) => stage(plan, id, k, t); S2.trail = (i) => trailOf(plan, i, t); this.part(id, sig, (B) => draw(B, g, S2));
     }

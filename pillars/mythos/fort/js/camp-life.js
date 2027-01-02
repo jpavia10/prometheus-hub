@@ -51,7 +51,7 @@ export function campTiles(R) {
   const op = R.opening, J = op?.journey, s = op?.selectedSite; if (!J || !s || op.phase !== "camp_complete") return []; const L = J.life, out = [], over = givenUp(L, R.t), packed = !!L?.packed || over, add = (list) => { for (const [x, y] of list) out.push((s.x + x) + "," + (s.y + y)); };
   if (!packed) { TAKES.tents.forEach((q, k) => { const d = L?.down.find((v) => v.k === k); if (!d || R.t < d.t + strikePlan(op.plan, k).T) add([q]); }); add(TAKES.fire); }
   /* the horses, where they are: beside their wagon, or with the others */ if (!packed || over) { add(CARAVAN); for (const w of [1, 2]) { const k = (L?.herd || []).indexOf(w); if (k >= 0) add(HERDS[k]); if (op.wagons[w] && (k < 0 || !over)) add([TAKES.horses[w]]); } }
-  if (!J.move?.lying || Object.values(J.move.lying).some((n) => n > 0)) add(TAKES.stock);
+  if (!J.move?.lying || J.move.run || Object.values(J.move.lying).some((n) => n > 0)) add(TAKES.stock);
   TAKES.wagons.forEach((q, w) => { if (op.wagons[w] && (op.wagons[w].state !== "dismantled" || w === 2 && !packed || (J.breaking || []).some((b) => b.w === w && !b.done))) add(q); }); return out;
 }
 /* The ground between: the town's people may walk there, but no house is set down on it while those of the camp still have to get through with the handcart or with their arms full. Once a tent is down, or the stockpile has been
@@ -60,7 +60,7 @@ const along = (list) => { const o = new Set(), G = .06; for (const P of list) fo
 let ways = null; const waysOf = () => (ways ||= { last: [[2, 2], [2, 3], [1, 3], [3, 3], [3, 2], [3, 1], [3, 0], [2, 0], [2, -1], [1, 4]], tents: STRIKEWAYS.map(along), stock: along([[CARTSTOP, [-2.02, 1.72], [-1.7, 2.0], [-.9, 2.03], LOADED], OUT.west, OUT.east, OUT.south, ...Object.values(IN), [LOADED, ...TOWARD]]) });
 export function campWays(R) {
   const op = R.opening, J = op?.journey, s = op?.selectedSite; if (!J || !s || op.phase !== "camp_complete" || J.life?.packed && !J.life.kept) return []; const L = J.life, over = givenUp(L, R.t), out = [], add = (list) => { for (const [x, y] of list) out.push((s.x + x) + "," + (s.y + y)); };
-  waysOf(); if (!over) add(ways.last); if (standing(op).length) add(ways.stock); if (!over) ways.tents.forEach((q, k) => { const d = L?.down.find((v) => v.k === k); if (!d || R.t < d.t + strikePlan(op.plan, k).T) add(q); }); if (!J.move?.lying || Object.values(J.move.lying).some((n) => n > 0)) add(ways.stock); return out;
+  waysOf(); if (!over) add(ways.last); if (standing(op).length) add(ways.stock); if (!over) ways.tents.forEach((q, k) => { const d = L?.down.find((v) => v.k === k); if (!d || R.t < d.t + strikePlan(op.plan, k).T) add(q); }); if (!J.move?.lying || J.move.run || Object.values(J.move.lying).some((n) => n > 0)) add(ways.stock); return out;
 }
 /* Does something stand where the camp itself stands? That can only be in a town from before its ground was kept. s: the tile of its fire */
 export const builtOver = (s, blocks) => { const own = new Set([...TAKES.tents, ...TAKES.fire, ...TAKES.stock].map(([x, y]) => (s.x + x) + "," + (s.y + y))); return blocks.some((b) => { const [ox, oy, w, h] = b.foot || [0, 0, 1, 1]; if (Math.abs(b.x - s.x) > 12 || Math.abs(b.y - s.y) > 12) return false; for (let i = 0; i < w; i++) for (let j = 0; j < h; j++) if (own.has((b.x - ox + i) + "," + (b.y - oy + j))) return true; return false; }); };

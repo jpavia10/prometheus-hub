@@ -263,7 +263,7 @@ export class Day {
     this.L[i].push({ t0, t1: t0 + L / v, P, L, f0: this.f[i], act: o.act || GO, gear: o.gear || null, f: o.face }); this.hold(i, t0, t0 + L / v, (t) => w.on(t), o.body); const a = along(P, L - .04); this.f[i] = o.face ?? face(a, to); this.p[i] = to; this.t[i] += L / v; this.out[i] = o.door || null; return this;
   }
   /* the handcart stands in his way there: first round its corners. around: everybody does, wherever he goes */
-  skirt(i, to, o = {}) { const at = [...this.cart.pos, this.cart.yaw], out = this.out[i], R = out ? [this.p[i], ...route(out, to)] : route(this.p[i], to); for (let k = 1; k < R.length; k++) for (const q of roundCart(R[k - 1], R[k], at)) this.go(i, q, { ...o, dwell: .1, corner: 1 }); return this; }
+  skirt(i, to, o = {}) { const at = [...this.cart.pos, this.cart.yaw], out = this.out[i], near = round(...to) ? toFire(...to) : to, R = out ? [this.p[i], ...route(out, near)] : route(this.p[i], near); for (let k = 1; k < R.length; k++) for (const q of roundCart(R[k - 1], R[k], at)) this.go(i, q, { ...o, dwell: .1, corner: 1 }); return this; }
   /* He waits a moment; and if somebody is coming by where he stands, he steps aside for him */
   rest(i, T, o = {}) {
     const [x, y] = this.p[i], t = this.t[i], act = o.act === CARRY ? CARRY : STAND, more = { rate: act === CARRY ? .01 : 2, body: o.body }; if (!this.crowd(i, t, t + T + .6, () => this.p[i], MAN, 1)) return this.act(i, T, act, more);
@@ -561,6 +561,40 @@ export const sheetAt = (k) => [...SHEETS[k][0], .190, PARK[0].yaw + PI / 2];
 /* where the timber of a tent that is down lies on the first wagon: two poles and two posts of each, side by side */
 export const bundle = (k, j) => { const n = DOWN.indexOf(k) * 4 + j; return [...atWagon(0, (n - 5.5) * .0225, -.02), .137, PARK[0].yaw]; };
 
+/* ---------- and the stockpile itself is taken away ---------- */
+/* Two untie the sheet, let it slide to the back and roll it up, pull the poles and drag them to the handcart; the third knocks out the boards that stood between the stacks, two places at a time. cart: where it stands. Returns what is seen of
+   it at a moment: the stages of the sheet and of the boards, what lies on the handcart, and how all of it is carried in */
+const POLE = .45;
+function clearing(D, who, cart) {
+  const t = D.t, { x0, x1, y0, y1 } = SHED, [a, c, b] = who.slice().sort((i, j) => D.p[i][0] - D.p[j][0]), off = { shed: {}, kerbs: {} }, drags = [], rig = [], T0 = Math.min(...who.map((i) => t[i])), on = (u, v) => turn(...cart, u, v), ya = cart[2], go = (i, to, o = {}) => { D.skirt(i, to, o); D.go(i, to, o); };
+  const beside = (i, o = {}) => { const L = [[-.19, .02], [-.19, -.14], [-.19, .17], [.19, .02], [.19, -.14], [.19, .17]].map(([u, v]) => ({ to: on(u, v), f: ya - Math.sign(u) * PI / 2 })); D.skirt(i, L[D.p[i][1] > cart[1] ? 0 : 3].to, o); return D.reach(i, L, { v: LADEN, act: CARRY, dwell: .9, ...o }); };
+  /* the sheet */
+  for (const [m, x, n, e] of [[a, x0, "tie0", 1], [b, x1, "tie1", -1]]) { go(m, [x + e * .1, y1 + .15]); const s = t[m]; D.act(m, .9, HAND, { rate: 4, face: PI }); off.shed[n] = [s, t[m]]; D.go(m, [x + e * .12, y1 + .25], { dwell: 2 }); }
+  /* meanwhile the boards: of the two places that are nearest to each other. Two of them belong to the timber */
+  const load = []; const boards = (m, two) => { two.forEach((k, j) => { const [x, v, X, Y, f] = KERBING[k]; go(m, [X, Y], j ? { v: LADEN, act: CARRY } : {}); const s = t[m]; D.act(m, .9, HAND, { rate: 5, face: f }); const q = D.load([m], "shoulder", "ground", t[m], { g: "planks", n: 2, over: j * 2, lay: [[x, v, .012, 0], [x, v, .034, 0]] }); off.kerbs["s" + k] = [s, t[m] - .05]; off.kerbs[k] = [t[m], t[m]]; D.act(m, .4, TAKE, { once: 1, face: f }); load.push(q); });
+    const P = beside(m), at = t[m] + .28; load.slice(-2).forEach((q, j) => { const r = [0, 1].map((i) => { const n = load.indexOf(q) * 2 + i; return [-.060 + (n % 2) * .034, 0, .156 + (n >> 1) * .0148]; }); D.lands(q, at, r.map(([u, v, h]) => [...on(u, v), h, ya])); rig.push(...r.map((at2) => ({ kit: "ys_plank", at: at2, t0: at, t1: 1e9, n: load.indexOf(q) }))); void j; }); D.act(m, .5, PUT, { once: 1, face: P.f }); };
+  boards(c, [0, 1]);
+  { const s = D.meet([a, b]); for (const m of [a, b]) D.act(m, 2.5, PULL, { rate: 5.2, face: PI }); off.shed.lines = [s, s + 2.5]; off.shed.pull = [s + .1, s + 2.3]; }
+  boards(c, [2, 3]);
+  /* a pole: loosened, pulled and laid down inwards, then dragged by its end to the handcart and laid on it */
+  const pole = (m, k) => { const e = k % 2, j = k >> 1, X = e ? x1 : x0, Y = j ? y1 : y0, f = j ? PI : 0; go(m, [X + (e ? .05 : -.05), Y + (j ? .17 : -.17)]); let s = t[m]; D.act(m, .5, HAND, { rate: 5, face: f }); D.act(m, 1.3, HAND, { rate: 3, face: f }); off.shed["post" + k] = [s + .4, t[m]]; s = t[m]; off.shed["drag" + k] = [s - .01, s]; beside(m, { v: .8 }); drags.push({ k, m, s, e: t[m] }); const q = D.load([], "skid", "ground", t[m] + .1, { by: m, g: "logs", n: 1, was: 1, each: .24, roll: .7, pole: k, rel: [[.030 + (drags.length % 2) * .0215, 0, .156 + ((drags.length - 1) >> 1) * .0205]] }); q.t2 = t[m] + .85; q.t3 = t[m] + .9; q.to = "cart"; drags[drags.length - 1].q = q; D.act(m, .95, HAND, { rate: 3, face: face(D.p[m], cart) }); rig.push({ kit: "ys_log", at: [...q.rel[0]], t0: q.t3, t1: 1e9, pole: 1 }); };
+  pole(b, 3); pole(a, 2); boards(c, [4, 5]); pole(b, 1); pole(a, 0); boards(c, [6, 7]);
+  /* the sheet last, on top of the rest */
+  { const m = t[a] <= t[b] ? a : b; D.till(m, Math.max(...load.map((v) => v.t3)) - 3.2); go(m, [(x0 + x1) / 2 - .05, y0 - .20]); const q = D.load([m], "roll", "ground", t[m] + .5, { roll: "hood", lay: [[(x0 + x1) / 2, y0 - .06, .034, PI / 2]] }); off.shed.roll = [q.t0, q.t0]; D.act(m, .9, TAKE, { once: 1, face: 0 }); const P = beside(m), h = .156 + 8 * .0148 + .032; D.lands(q, t[m] + .3, [[...on(-.02, 0), h, ya]]); rig.push({ kit: "camp_rollhood", at: [-.02, 0, h], t0: q.t3, t1: 1e9, roll: 1 }); D.act(m, .5, PUT, { once: 1, face: P.f }); }
+  /* how each pole lies at every moment while it is dragged: its far end comes after him who has it */
+  const at = new Map(); for (const d of drags) { const L = D.L[d.m], who1 = (u) => personAt({ people: { [d.m]: L } }, d.m, u).p, e = d.k % 2, X = e ? x1 : x0, Y = d.k >> 1 ? y1 : y0; let tail = [X + (e ? -POLE : POLE), Y]; const P = []; for (let u = d.s; ; u += .05) { const w = Math.min(u, d.e), k = Math.min(1, (w - d.s) / .5), p = who1(w), h = [X + (p[0] - X) * k, Y + (p[1] - Y) * k], dx = tail[0] - h[0], dy = tail[1] - h[1], l = hyp(dx, dy) || 1; tail = [h[0] + dx / l * POLE, h[1] + dy / l * POLE]; P.push([...h, dx / l, dy / l]); if (u >= d.e) break; } at.set(d.k, { ...d, P }); const [hx, hy, dx, dy] = P[P.length - 1]; d.q.lay = [[hx + dx * POLE / 2, hy + dy * POLE / 2, .05, Math.atan2(dx, dy)]]; }
+  const stageOf = (id) => (u) => { const f = (n) => { const q = off[id][n]; return !q ? (String(n).startsWith("drag") ? 0 : 1) : 1 - clamp((u - q[0]) / Math.max(1e-6, q[1] - q[0])); }; if (id === "shed") { f.trail = (i) => { const d = at.get(i); if (!d || u < d.s) return null; const q = d.P[Math.min(d.P.length - 1, Math.floor((u - d.s) / .05))]; return q; }; f.away = (i) => { const d = at.get(i); return !!d && u >= d.q.t0; }; f.sig = () => [0, 1, 2, 3].map((i) => (f.away(i) ? "-" : (f.trail(i) || [0]).map((v) => Math.round(v * 100)).join("/"))).join(); } return f; };
+  const ready = D.meet(who);
+  return { t0: T0, t1: ready, shed: stageOf("shed"), kerbs: stageOf("kerbs"), rig,
+    /* and into the store with it: the poles slide off, the rest they carry */
+    home(end, door, yaw) {
+      const into = (i) => { const to = [door[0] + (who.indexOf(i) - 1) * .12 * Math.cos(yaw), door[1] - (who.indexOf(i) - 1) * .12 * Math.sin(yaw)]; D.skirt(i, to, { v: LADEN, act: CARRY }); D.go(i, to, { v: LADEN, act: CARRY }); }, back = (i) => { const to = turn(...end, yaw, ...[[-.32, -.28], [.32, -.28], [.32, .24]][who.indexOf(i)]); D.skirt(i, to); D.go(i, to, { dwell: 1 }); };
+      const fetch = (items, how, more) => { const i = who.reduce((p, q) => (t[q] < t[p] ? q : p)), L = [[.19, .04], [.19, -.14], [-.19, .04], [-.19, -.14]].map(([u, v]) => ({ to: turn(...end, yaw, u, v) })); D.skirt(i, L[0].to); D.reach(i, L, { dwell: .6 }); const s = t[i] + .16, q = D.load([i], how, "cart", s, { ...more, lay: items.map((r) => [...turn(...end, yaw, r.at[0], r.at[1]), r.at[2], yaw]) }); for (const r of items) r.t1 = s; D.act(i, .5, TAKE, { once: 1, face: face(D.p[i], end) }); into(i); D.lands(q, t[i] + .25, items.map(() => [...door, .02, yaw])); D.act(i, .46, PUT, { once: 1 }); back(i); };
+      fetch(rig.filter((r) => r.roll), "roll", { roll: "hood" }); const P = rig.filter((r) => r.kit === "ys_plank").sort((p, q) => q.at[2] - p.at[2]); for (let k = 0; k < P.length; k += 4) fetch(P.slice(k, k + 4), "shoulder", { g: "planks", n: 4 });
+      const s = D.meet(who), logs = rig.filter((r) => r.pole), q = D.load([], "cart", "cart", s + .1, { by: who[0], g: "logs", n: logs.length, each: .24, roll: .7, rel: logs.map((r) => r.at) }); q.t2 = s + .1; q.t3 = s + .1 + (logs.length - 1) * .24 + .75; q.to = logs.map(() => [...door, .02, yaw]); for (const r of logs) r.t1 = q.t0; for (const i of who) D.act(i, q.t3 - s, HAND, { rate: 3, face: yaw });
+    } };
+}
+
 /* ---------- the stockpile is emptied into a store ---------- */
 /* Three people and a handcart. goods: what is to go; way: from the camp to the store, as corners in the camp's measure; door: where it is set down there. They carry to the cart as much as hands hold, take it over, carry it in, and come
    back for more, as often as it takes. Returns what the plans above do, and where the cart is and what lies on it */
@@ -571,7 +605,7 @@ export const LOADED = [.10, 2.03], TOWARD = [[.25, 2.2], [.70, 2.35], [.80, 2.15
 /* way: the corners from the camp to the store; or, given where it leaves the camp, such corners */
 export function movingPlan(...a) { const G = movingSteps(...a); let q = G.next(); while (!q.done) q = G.next(); return q.value; }
 /* the same, a little at a time: it is long, and a game that is being played must not stand still for it (camp-moving.js) */
-export function* movingSteps(goods, way, door, { crew = [0, 1, 2], homes = null, park = 0 } = {}) {
+export function* movingSteps(goods, way, door, { crew = [0, 1, 2], homes = null, park = 0, clear: all = 0 } = {}) {
   let who = crew;
   const D = new Day([]), t = D.t, left = { ...goods }, rolls = []; Object.assign(D.cart, { pos: CARTSTOP.slice(0, 2), yaw: CARTSTOP[2], free: 0 }); for (let i = 0; i < 9; i++) if (!who.includes(i)) { D.p[i] = [99, 99 + i]; t[i] = 1e9; } D.patient = 1; D.muster(who, homes); D.neat = 12; /* who has nothing to do just now stands there for a good while */
   const thing = (g) => BAYS[g]?.one || 1, kinds = Object.keys(goods).filter((g) => BAYS[g] && goods[g] > 0), rear = (x, y, a, u, v) => turn(x, y, a, u, v), from = (e) => (typeof way === "function" ? way(e) : [e, ...way.slice(1)]);
@@ -634,8 +668,10 @@ export function* movingSteps(goods, way, door, { crew = [0, 1, 2], homes = null,
     come = [...R.slice(1, -1).reverse(), R[0], ...IN[side]];
     if (!kinds.some((g) => left[g] > 0)) break;
   }
+  /* and when nothing lies there any more: the sheet, its four poles and the boards between the stacks come down by hand and go into the store as the last load */
+  let bare = null; if (come && all) { yield; roll(LOADED, null, come); yield; bare = clearing(D, who, [...cartPos, cartYaw]); yield; const { R, end } = roadOf(aim), ea = face(along(R, Math.max(0, long(R) - .3)), end); roll(end, ea, [...leave(OUT[aim]), ...R.slice(1, -1)]); yield; bare.home(end, door, ea); come = [...R.slice(1, -1).reverse(), R[0], ...IN[aim]]; }
   /* the handcart goes back to where it belongs, and they to the fire */
-  if (park) roll(PARKED.slice(0, 2), come && come[0][0] > 2 ? -PI / 2 : PARKED[2], parkFrom(come)); else { roll(CARTSTOP.slice(0, 2), CARTSTOP[2], [...come.slice(0, -1), ...(come[come.length - 1][0] < -1 ? [] : [[-.9, 2.03]]), [-2.0, 1.95], [-2.5, 1.55], [-2.55, .85], [-2.32, .42], [-2.05, .48]]); /* he who was between its shafts steps round it, on the side away from the stones */ D.stroll(who[0], [D.p[who[0]], rear(...cartPos, cartYaw, -.24, .40), rear(...cartPos, cartYaw, -.27, -.25)]); } D.dismiss(crew, homes);
+  if (park) roll(PARKED.slice(0, 2), come && come[0][0] > 2 ? -PI / 2 : PARKED[2], parkFrom(come)); else { roll(CARTSTOP.slice(0, 2), CARTSTOP[2], [...(come[come.length - 1][0] < -1 ? come.slice(0, -1) : [...come.slice(0, -1), [.55, 2.0], [.25, 1.90], [-.5, 1.88], [-1.3, 1.90]]), /* where the sheet was there is room now */ [-2.0, 1.95], [-2.5, 1.55], [-2.55, .85], [-2.32, .42], [-2.05, .48]]); /* he who was between its shafts steps round it, on the side away from the stones */ D.stroll(who[0], [D.p[who[0]], rear(...cartPos, cartYaw, -.24, .40), rear(...cartPos, cartYaw, -.27, -.25)]); } D.dismiss(crew, homes);
   const sumAt = (u, at) => { const o = {}; for (const e of Ev) { if (e.t > u) break; if (e.at === at) o[e.g] = (o[e.g] || 0) + e.n; } return o; }, Ev = D.E.sort((a, b) => a.t - b.t);
-  return { T: Math.max(...who.map((i) => t[i])), crew: who, people: D.L, carried: D.C.sort((a, b) => a.t0 - b.t0), loads: [], events: Ev, cartAt, onCart: (u) => sumAt(u, "cart"), gone: (u) => sumAt(u, "yard"), home: (u) => sumAt(u, "store") };
+  return { T: Math.max(...who.map((i) => t[i])), crew: who, people: D.L, carried: D.C.sort((a, b) => a.t0 - b.t0), loads: [], bare, events: Ev, cartAt, onCart: (u) => sumAt(u, "cart"), gone: (u) => sumAt(u, "yard"), home: (u) => sumAt(u, "store") };
 }
