@@ -264,7 +264,8 @@ export function installFortLiveUI({
   let lastMarkup = "";
   let lastOpeningPhase = C.R.opening?.phase || null;
   let lastUnlockedCount = 0;
-  let wagonsDismissed = false; /* fort231: dismantle offer shown once per session */
+  /* PR #40: spare wagon choice persisted on op.spareWagonsChoice (survives reload). He may still tap one of them afterwards, and is asked again that once */
+  let askedAgain = false;
 
   function getR() {
     const cur = C?.R || null;
@@ -380,7 +381,7 @@ export function installFortLiveUI({
       /* fort231: wire Neon PR34 dismantleWagon into the HUD (Claude camp
          lane coordinated via ledger). Secondary wagons only; wagon 1 stays
          the caravan cart. Offer stands until dismissed or none remain. */
-      const spare = (!op?.established && op?.phase === "camp_complete" && !wagonsDismissed)
+      const spare = (!op?.established && op?.phase === "camp_complete" && (!op?.spareWagonsChoice || askedAgain))
         ? (op.wagons || []).filter((w) => w.dismantlable && w.state !== "dismantled" && !Object.values(w.manifest || {}).some((q) => q > 0))
         : [];
       if (!spare.length) { host.hidden = true; lastMarkup = ""; return; }
@@ -397,12 +398,12 @@ export function installFortLiveUI({
           /* two of them take it apart where it stands, and what it gives is booked as they lay it down (camp-breaking.js) */
           const res = breakUp(R, btn.dataset.opDismantle);
           toast?.(!res.ok ? res.reason : res.wait > 4 ? "They'll take it apart as soon as the handcart is free." : "Two of them are taking the wagon apart. Its timber is yours as they stack it.", 4200);
-          if (res.ok) { C.count?.(); C.keep?.(); wake?.(2000); }
+          askedAgain = false; if (res.ok) { C.count?.(); C.keep?.(); wake?.(2000); }
           lastMarkup = ""; renderOpeningHud();
         };
       }
       for (const btn of host.querySelectorAll("[data-op-keep]")) {
-        btn.onclick = () => { wagonsDismissed = true; lastMarkup = ""; renderOpeningHud(); };
+        btn.onclick = () => { askedAgain = false; if (typeof op.keepSpareWagons === "function") op.keepSpareWagons(); else op.spareWagonsChoice = "kept"; C.keep?.(); lastMarkup = ""; renderOpeningHud(); };
       }
       return;
     }
@@ -476,7 +477,7 @@ export function installFortLiveUI({
   function tapWagon(x, y) {
     const R = getR(), op = R?.opening; if (!op?.journey || op.established || op.phase !== "camp_complete") return false;
     const [cx, cy] = op.campCenter(), i = [1, 2].find((k) => Math.hypot(x - cx - PARK[k].x, y - cy - PARK[k].y) < .42); if (!i || !op.wagons[i] || op.wagons[i].state === "dismantled") return false;
-    wagonsDismissed = false; lastMarkup = ""; renderOpeningHud(); return !doc.getElementById("fort-opening-host")?.hidden;
+    askedAgain = true; lastMarkup = ""; renderOpeningHud(); return !doc.getElementById("fort-opening-host")?.hidden;
   }
 
   /* ---------- Town Hall & Development Sheet ---------- */

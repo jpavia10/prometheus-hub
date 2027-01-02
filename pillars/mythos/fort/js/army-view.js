@@ -6,6 +6,8 @@
 import { U, TRAINS } from "./realm.js";
 import { TYPES } from "./pieces.js";
 import { computeDefenseRating } from "./defense-rating.js";
+import { garrisonCounts, GARRISON_LABELS } from "./garrison-counts.js";
+export { garrisonCounts, GARRISON_LABELS };
 
 const RECRUIT_MIN = 16;
 const RECRUIT_MAX = 49;
@@ -51,67 +53,19 @@ export function computeArmyDefenseView(R) {
   const works = (R && R.works) || {};
   const liveBlocks = blocks.filter((b) => b && !works[b.id]);
 
-  /* 1. Garrison strength */
-  const friendly = men.filter((m) => m && !m.side && m.hp > 0);
+  /* 1. Garrison strength — single source of truth via garrisonCounts(R) */
+  const gc = garrisonCounts(R);
   const activeFoes = men.filter((m) => m && m.side === 1 && !m.lair && m.hp > 0).length;
-  const heroes = [];
-  const unitMap = new Map();
-  let totalSoldiers = 0;
-  let readySoldiers = 0;
-  let woundedSoldiers = 0;
-  let inWardCount = 0;
-  let onWallCount = 0;
-  let patrollingCount = 0;
-
-  for (const m of friendly) {
-    const spec = U[m.u] || {};
-    const maxHp = Math.max(1, Number(m.max || spec.hp || 100));
-    const isHurt = Boolean(m.inn || m.hp < maxHp * 0.9);
-    const isHero = Boolean(spec.lord || spec.hero);
-    if (isHero) {
-      const displayName = spec.lord
-        ? "Lord Joseph"
-        : (m.u === "captain" && R.foe && R.foe.name ? R.foe.name : spec.name || m.u);
-      heroes.push({
-        id: m.id,
-        unit: m.u,
-        name: displayName,
-        hp: Math.ceil(m.hp),
-        max: Math.ceil(maxHp),
-        wounded: isHurt,
-        inWard: Boolean(m.inn),
-      });
-      continue;
-    }
-    totalSoldiers++;
-    if (m.inn) inWardCount++;
-    if (isHurt) woundedSoldiers++;
-    else readySoldiers++;
-    if (m.up) onWallCount++;
-    if (m.beat) patrollingCount++;
-
-    const cur = unitMap.get(m.u) || {
-      unit: m.u,
-      name: spec.name || m.u,
-      total: 0,
-      ready: 0,
-      wounded: 0,
-      inWard: 0,
-      onWall: 0,
-      patrolling: 0,
-      ranged: Boolean(spec.shot),
-      healer: Boolean(spec.art),
-    };
-    cur.total++;
-    if (isHurt) cur.wounded++;
-    else cur.ready++;
-    if (m.inn) cur.inWard++;
-    if (m.up) cur.onWall++;
-    if (m.beat) cur.patrolling++;
-    unitMap.set(m.u, cur);
-  }
-
-  const units = [...unitMap.values()].sort((a, b) => b.total - a.total || a.name.localeCompare(b.name));
+  const heroes = gc.heroes;
+  const units = gc.units;
+  const totalSoldiers = gc.totalSoldiers;
+  const readySoldiers = gc.ready;
+  const woundedSoldiers = gc.wounded;
+  const inWardCount = gc.ward;
+  const abroadCount = gc.abroad;
+  const trainingCount = gc.training;
+  const onWallCount = gc.onWall;
+  const patrollingCount = gc.patrolling;
   const kitCounts = R?.kit && typeof R.kit.counts === "function" ? R.kit.counts() : null;
   const equipment = {
     known: Boolean(R?.kit?.known || (kitCounts && (kitCounts.armed > 0 || kitCounts.mailed > 0))),
@@ -311,13 +265,19 @@ export function computeArmyDefenseView(R) {
   }
 
   return {
+    counts: gc,
     garrison: {
       totalSoldiers,
       readySoldiers,
       woundedSoldiers,
       inWardCount,
+      wardCount: inWardCount,
+      abroadCount,
+      trainingCount,
       onWallCount,
       patrollingCount,
+      labels: GARRISON_LABELS,
+      summaryLine: gc.summaryLine,
       heroes,
       units,
       equipment,
@@ -357,7 +317,7 @@ export function renderArmyDefenseSheet(el, data, { onGoTo = null, onOpenArmy = n
     el("div", { class: `av-kpi${garrison.readySoldiers === 0 ? " is-warn" : ""}` },
       el("small", {}, "Garrison"),
       el("b", {}, `${garrison.readySoldiers}/${garrison.totalSoldiers}`),
-      el("em", {}, garrison.woundedSoldiers ? `${garrison.woundedSoldiers} wounded` : garrison.heroes.length ? `+${garrison.heroes.length} hero${garrison.heroes.length === 1 ? "" : "es"}` : "Ready")
+      el("em", {}, garrison.summaryLine || GARRISON_LABELS.ready)
     ),
     el("div", { class: `av-kpi${fortifications.status === "exposed" ? " is-bad" : fortifications.status === "partial" ? " is-warn" : " is-ok"}` },
       el("small", {}, "Perimeter"),
@@ -384,8 +344,10 @@ export function renderArmyDefenseSheet(el, data, { onGoTo = null, onOpenArmy = n
   const unitRows = garrison.units.length
     ? garrison.units.map((u) => {
         const badges = [];
-        if (u.ready > 0) badges.push(`${u.ready} ready`);
-        if (u.wounded > 0) badges.push(`${u.wounded} hurt${u.inWard ? ` (${u.inWard} ward)` : ""}`);
+        if (u.ready > 0) badges.push(`${u.ready} ${GARRISON_LABELS.ready.toLowerCase()}`);
+        if (u.wounded > 0) badges.push(`${u.wounded} ${GARRISON_LABELS.wounded.toLowerCase()}`);
+        if (u.ward > 0) badges.push(`${u.ward} ${GARRISON_LABELS.ward.toLowerCase()}`);
+        if (u.abroad > 0) badges.push(`${u.abroad} ${GARRISON_LABELS.abroad.toLowerCase()}`);
         if (u.onWall > 0) badges.push(`${u.onWall} on wall`);
         if (u.patrolling > 0) badges.push(`${u.patrolling} patrol`);
         return el("div", { class: "av-row", "data-unit": u.unit },

@@ -1,3 +1,14 @@
+## 2027-01-01 — Sebastian · fort240 Neon PR40-42 merged (garrison truth, quarry/camp clearance, black terrain/economy)
+
+Joseph ordered recursive playtest/fix loop without permission, constant updates; Neon PR40-42 patches from Drive drop integrated by Sebastian. All three patch SHA-256 matched Neon handoff (PR40 ff79f496, PR41 2e02dd6c, PR42 397bda71), git apply --check clean on fort239 94db78f, applied sequentially PR40->41->42, zero conflicts.
+
+- Context fort233-239 (same loop, earlier tonight): Continue film/sawmill gate/build default/wagon yields/stripes/save-lock (233), film preload/portrait framing (234), SW cache-first load (235), arrears cap/resources HUD (236), raid re-alert/ETA (237), stone guidance/camera clamp/founding pace/timber/buttons (238), camp founding regression fix (239). Playtest verified fort237 portrait/HUD/yields and fort239 camp valid immediately; founding still ~2.5 min.
+- PR40 items 1+6: garrison-counts.js single source (ready+wounded+ward+abroad=total; training/heroes separate) wired army-view/defense-rating (excl. abroad)/census/raid-report/army badge; spareWagonsChoice persisted, reload never re-offers.
+- PR41 items 2+4: quarry filled 4x4=16 (area pieces), walls keep hollow ring, objective counts built only; camp footprints SAT OBB zero overlaps, handcarts moved clear of bays, CAMP_FOOTPRINTS/campClearanceReport exported.
+- PR42 items 3+5: dedicated non-MSAA soil RT (Adreno black bands), turf drop on Still.drop, 5-min sunBucket cache key, glsl log2(0) guard; arrearsCleared/payday ledger, earlyIncome + declinePath runway/recovery in treasury view.
+- Tests Sebastian rerun: PR40+41+42 new suites 12/12; opening-founding/hud/raids-economy/live-ui/early-game-truth/pr38 36/37 with 1 pre-existing fort239 failure (stale foreman string from fort238) fixed at integration -> rerun below. node --check clean on all edited JS. Neon phone screenshots PART (sandbox localhost blocked); programmatic camp-clearance PNG in Drive drop.
+- Stamp/cache fort239->fort240. Not owner-accepted; Joseph Galaxy close/reopen decides, esp. black terrain on Adreno 750. Astra PR #476 rebase onto fort240, terrain still not approved.
+
 ## 2027-01-01 — Sebastian · fort232 Neon PR36-38 merged (Batch013 final, 2,500/2,500, pool 500, round-2 truth)
 
 Joseph approved processing the fresh fort231 clone and merging Neon PR36-38. All three patch SHA-256 matched Neon handoffs (PR36 0befeb1c, PR37 321aabc1, PR38 v2 1352fcf3), git apply --check clean on fort231 72552c6, applied sequentially.

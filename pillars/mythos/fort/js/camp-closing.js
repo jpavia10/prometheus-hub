@@ -36,7 +36,7 @@ export const horsesAt = (led, u) => led.H.map((h) => { const s = clamp((u - h.t0
 export function closingPlan(o) {
   const D = new Day([], { x: CARTSTOP[0], y: CARTSTOP[1], yaw: CARTSTOP[2] }), t = D.t, [a, b, c] = o.crew, things = [], led = [], out = {}; for (let i = 0; i < 9; i++) if (!o.crew.includes(i)) { D.p[i] = [99, 99 + i]; t[i] = 1e9; }
   /* the handcart stands where it stands */ D.hold("cart", 0, 120, () => CARTSTOP, BARROW);
-  D.muster(o.crew, o.homes.map((h, j) => (o.from?.[j] ? h : null)));
+  D.patient = 1; D.muster(o.crew, o.homes.map((h, j) => (o.from?.[j] ? h : null)));
   const take = (i, list, T = .62, more = {}) => { const t0 = t[i] + .2; list.forEach(([kit, from, to], n) => things.push({ kit, from, to, who: i, n, of: list.length, t0, t1: t0 + (kit === "cb_bed" ? .6 : .36), t2: 1e9, t3: 1e9, ...more })); D.act(i, T, DOES.take, { once: 1, face: more.face }); return things.slice(-list.length); }, lay = (i, L, T = L[0].kit === "cb_bed" ? .95 : .7, f = Y0) => { for (const q of L) { const T2 = q.kit === "cb_bed" ? .6 : .36; q.t2 = t[i] + .18; /* when he has turned to it */ q.t3 = q.t2 + T2; } D.act(i, T, DOES.put, { once: 1, face: f }); };
   /* behind the wagon, where there is room */
   const TAIL = [0, 1, -1].map((k) => ({ to: D.behind(0, k * 1.3) })), stow = (i, L) => { D.reach(i, TAIL, { v: LADEN, act: DOES.carry, dwell: .8 }); lay(i, L); };

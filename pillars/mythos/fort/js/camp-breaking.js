@@ -120,7 +120,7 @@ export function breaking(R, give) {
   const op = R.opening; for (const q of list(op)) {
     if (q.done) continue; const P = planOf(op, q), u = R.t - q.t0;
     while (q.got < P.events.length && P.events[q.got].t <= u) { const e = P.events[q.got++]; op.ledger?.recordTransfer({ commodity: e.g, qty: e.n, fromLocation: { kind: "yard", id: "temp_staging" }, toLocation: { kind: "warehouse", id: "main" }, carrierId: op.refugees[P.crew[0]]?.id, tick: Math.round(op.elapsedSec) }); give(R, { [e.g]: e.n }, { mode: "keep" }); }
-    if (u >= P.T && q.got >= P.events.length) { q.done = 1; if (q.kept?.park && op.journey.life) op.journey.life.parked = 1; }
+    if (u >= P.T && q.got >= P.events.length) { q.done = 1; if (q.kept?.park && op.journey.life) op.journey.life.parked = Math.sin(P.cartAt(P.T).yaw) < 0 ? -1 : 1; }
   }
 }
 /* how far a wagon is. null: it stands whole; { P, u, busy }: they are at it, or done; false: it was broken up before this was kept, and nothing is left of it */
