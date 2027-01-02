@@ -289,7 +289,7 @@ var SHELL = [
   "./pillars/mythos/fort/js/crafted.js", "./pillars/mythos/fort/js/villagers.js", "./pillars/mythos/fort/js/townsfolk.js",
   "./pillars/mythos/fort/js/draw.js", "./pillars/mythos/fort/js/site-worker.js", "./pillars/mythos/fort/js/sites.js",
   "./pillars/mythos/fort/js/errands.js", "./pillars/mythos/fort/js/army-gl.js", "./pillars/mythos/fort/js/people.js",
-  "./pillars/mythos/fort/js/limbs.js", "./pillars/mythos/fort/js/flora.js", "./pillars/mythos/fort/js/furnish.js",
+  "./pillars/mythos/fort/js/limbs.js", "./pillars/mythos/fort/js/flora.js", "./pillars/mythos/fort/js/saplings.js", "./pillars/mythos/fort/js/furnish.js",
   "./pillars/mythos/fort/js/walkplan.js", "./pillars/mythos/fort/js/stairs.js", "./pillars/mythos/fort/js/houseplan.js",
   "./pillars/mythos/fort/js/planrooms.js", "./pillars/mythos/fort/js/smallware.js", "./pillars/mythos/fort/js/ruler.js",
   "./pillars/mythos/fort/js/sky.js", "./pillars/mythos/fort/js/models.js", "./pillars/mythos/fort/js/big.js",

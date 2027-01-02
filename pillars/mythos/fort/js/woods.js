@@ -40,6 +40,7 @@ export class Woods {
     this.land = land; this.at = at; this.roadAt = roadAt; this.cells = new Map(); this.ver = 0; /* squares to be drawn again */ this.news = []; this.cut = new Map(); this.expanded = new Map(); this.expSeq = 0;
     this.orders=new Map();
     this.seedRound=0;
+    this.lastGrowth=now;
     this.cleared=new Set();
     if (typeof save === "string") {
       const [cutPart, expPart, cleared, orders] = save.split("|");
@@ -95,9 +96,17 @@ export class Woods {
   }
   /* the trees with bees in them round a place, for the eye */ hum(x, y) { const o = [], cx = Math.floor(x / WILD), cy = Math.floor(y / WILD); for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) { const c = this.cell(cx + i, cy + j); if (!c.hum) c.hum = c.trees.filter((t) => t.bees); for (const t of c.hum) o.push(t); } return o; }
   /* how far it has grown: 1 is a whole tree, 0 a stump */
-  grown(key, now = Date.now()) { const c = this.cut.get(key); if (c) return this.age(c, now); const e = this.expanded.get(key); if (e) { const v = (now - e.born) / SELF; return v <= 0 ? .18 : v >= 1 ? 1 : .18 + .82 * Math.pow(v, .8); } return 1; }
+  grown(key, now = Date.now()) { const c = this.cut.get(key); if (c) return this.age(c, now); const e = this.expanded.get(key); if (e && e.born) { const v = (now - e.born) / SELF; return v <= 0 ? .18 : v >= 1 ? 1 : .18 + .82 * Math.pow(v, .8); } return 1; }
   age(c, now) { const v = c.p ? (now - c.p) / SET : (now - c.t - STUMP) / SELF; return v < 0 ? 0 : v >= 1 ? 1 : .12 + .88 * Math.pow(v, .8); }
-  tidy(now = Date.now()) { for (const [k, c] of this.cut) if (this.age(c, now) >= 1) this.cut.delete(k); }
+  tidy(now = Date.now()) { for (const [k, c] of this.cut) if (this.age(c, now) >= 1) this.mature(k); }
+  // An expanded tree may be cut, then replanted on the faster forester
+  // clock. Retiring that cut must not put it back on its old seedling clock.
+  mature(key){
+    if(!this.cut.delete(key))return false;
+    const t=this.expanded.get(key);
+    if(t)t.born=0;
+    return true;
+  }
   /* the trees within r of a place, nearest first, each with how far off it is (d) and how grown (g) */
   near(x, y, r, now = Date.now(), all) { const o = []; for (let j = Math.floor((y - r) / WILD); j <= Math.floor((y + r) / WILD); j++) for (let i = Math.floor((x - r) / WILD); i <= Math.floor((x + r) / WILD); i++) for (const t of this.cell(i, j).trees) { const d = hyp(t.x - x, t.y - y); if (d > r) continue; const g = this.grown(t.key, now); if (all || g > 0) o.push({ ...t, d, g }); } return o.sort((a, b) => a.d - b.d); }
   /* worth an axe: grown enough, and not a bush, an old giant or a tree with bees in it. A yew is never large */
@@ -109,7 +118,7 @@ export class Woods {
   fell(key, now = Date.now()) { this.cut.set(key, { t: now, p: 0 }); this.ver++; this.news.push(cellAt(key)); }
   plant(key, now = Date.now()) { const c = this.cut.get(key); if (!c || c.p) return false; c.p = now; this.ver++; this.news.push(cellAt(key)); return true; }
   /* the mages woke it (spells.js): it is a whole tree again, there and then */
-  wake(key) { if (!this.cut.delete(key)) return false; if (this.born) this.born.add(key); this.ver++; this.news.push(cellAt(key)); return true; }
+  wake(key) { if (!this.mature(key)) return false; if (this.born) this.born.add(key); this.ver++; this.news.push(cellAt(key)); return true; }
   /* the nearest stump with nothing set beside it */
   stump(x, y, taken, r = REACH) { let best = null, bd = r; for (const [k, c] of this.cut) { if (c.p || this.orders.has(k) || taken && taken.has(k)) continue; const t = this.tree(k); if (!t) continue; const d = hyp(t.x - x, t.y - y); if (d < bd) { bd = d; best = { ...t, d }; } } return best; }
   tree(key) { const [i, j] = cellAt(key); return this.cell(i, j).trees.find((t) => t.key === key) || null; }
@@ -189,8 +198,27 @@ export class Woods {
     this.news.push([cx,cy]);
     return t;
   }
+  // Keep a long-running session in step with reload. A cached cell only
+  // needs rebuilding when growth crosses a visible size or stump boundary.
+  refreshGrowth(now){
+    const last=this.lastGrowth;
+    if(now<=last)return;
+    this.lastGrowth=now;
+    const dirty=new Set();
+    const check=key=>{
+      const before=this.grown(key,last),after=this.grown(key,now);
+      if(Math.floor(before*100)!==Math.floor(after*100))
+        dirty.add(Math.floor(Math.abs(key)/1000));
+    };
+    for(const key of this.cut.keys())check(key);
+    for(const key of this.expanded.keys())if(!this.cut.has(key))check(key);
+    for(const cell of dirty)this.news.push(cellAt(cell*1000));
+    if(dirty.size)this.ver++;
+    this.tidy(now);
+  }
   /* living forest expansion: mature unharvested trees drop seeds at grove edges that grow into saplings and render in wildWood() */
   expand(now = Date.now(), maxNew = 2, radius = 92) {
+    this.refreshGrowth(now);
     if(!this.at || maxNew<=0)return [];
     // Manual planting never consumes the budget for wild seedlings.
     let budget=320;
@@ -229,7 +257,7 @@ export class Woods {
     for (const [k, c] of [...this.cut].filter(([k]) => !(this.waking && this.waking.has(k))).slice(-2400)) o.push(`${k.toString(36)}.${Math.round(c.t / 6e4).toString(36)}${c.p ? "." + Math.round(c.p / 6e4).toString(36) : ""}`);
     if (!this.expanded.size && !this.cleared.size && !this.orders.size) return o.join(",");
     const ex = [];
-    for (const t of this.expanded.values()) ex.push(`${t.key.toString(36)}.${Math.round(t.x * 10).toString(36)}.${Math.round(t.y * 10).toString(36)}.${Math.round(t.born / 6e4).toString(36)}.${t.k}.${Math.round(t.s * 100).toString(36)}${t.planted?".p":""}`);
+    for (const t of this.expanded.values()) ex.push(`${t.key.toString(36)}.${Math.round(t.x * 10).toString(36)}.${Math.round(t.y * 10).toString(36)}.${Math.round(this.waking?.has(t.key) ? 0 : t.born / 6e4).toString(36)}.${t.k}.${Math.round(t.s * 100).toString(36)}${t.planted?".p":""}`);
     const parts=[o.join(","),ex.join(",")];
     if(this.cleared.size||this.orders.size){
       parts.push([...this.cleared].map(k=>k.toString(36)).join(","));

@@ -78,6 +78,11 @@ async function compare(browser,mobile){
         s.view();__fort.C.T.draw(__fort.C.R,0);s.frame(0);
       };
     });
+    if(tag==="saplings"||tag==="old-saplings"){
+      await growth(p,snap,name,mobile);
+      assert.deepEqual(errors,[]);
+      return;
+    }
     const views=[["woods",2497,2498,mobile?6.9:10.5,.42],
       ["mill",2412,2460,mobile?9:13,-.37],["harbor",2498,2716,mobile?7:10,.63]];
     let measure;
@@ -96,7 +101,7 @@ async function compare(browser,mobile){
         }
         const sorted=times.slice().sort((a,b)=>b-a);
         return {samples:times,worst5:(sorted[0]+sorted[1])/2,p95:sorted[2],
-          heap:performance.memory.usedJSHeapSize,geometry:s.renderer.info.memory,draw:s.renderer.info.render};
+          heap:performance.memory.usedJSHeapSize,geometry:s.renderer.info.memory,draw:{calls:s.stats.calls,triangles:s.stats.tris}};
       },pose);
     }
     const report={viewport,start,millShortcut:!!mill,views,measure,errors,requests};
@@ -180,4 +185,51 @@ async function work(p,snap,button){
     return !w.tree(key)&&w.cleared.size===1&&!w.orders.size&&trees.some(t=>t.planted)&&trees.some(t=>!t.planted);
   },stamp));
   fs.writeFileSync(dir+"/orders-phone.json",JSON.stringify({spot,orders,stamp,result,reloaded:true},null,2));
+}
+// A controlled visual fixture. Same save clock and trees across builds.
+// Left to right: oak, birch, pine. Growth advances down the screen.
+// Actual planting/clearing and reload are exercised separately by "orders".
+async function growth(p,snap,name,mobile){
+  const state=await p.evaluate(async(mobile)=>{
+    const {SELF}=await import("./js/woods.js");
+    const {S,C}=__fort,W=C.R.fellers.W,now=Date.now();
+    const anchor=[2494,2496],kinds=["oak","birch","pine"],ages=[.22,.40,.61,1];
+    const sample=[];
+    for(let j=0;j<ages.length;j++)for(let i=0;i<kinds.length;i++){
+      const x=anchor[0]+(i-1)*2.1,y=anchor[1]+(j-1.5)*4;
+      const born=now-SELF*((ages[j]-.18)/.82)**1.25;
+      const t=W.sprout(x,y,kinds[i],2.7,born,true);
+      sample.push([t.k,t.x,t.y,+W.grown(t.key,now).toFixed(2)]);
+    }
+    S.regrow();
+    const pose=[anchor[0],anchor[1]-1.35,mobile?61:72,0];
+    window.pose(...pose);
+    const a=S.B.tree.list;
+    let juveniles=0;
+    for(let i=0;i<a.n;i++)if(a.B[i*4]>=16)juveniles++;
+    return {sample,pose,juveniles,atlas:S.cards.tCardN.image.width};
+  },mobile);
+  await snap("summer");
+  const measure=await p.evaluate(async pose=>{
+    const s=__fort.S,r=s.renderer,gl=r.getContext(),buf=new Uint8Array(4),times=[];
+    const [x,y,z,yaw]=pose;
+    for(let i=0;i<45;i++){
+      await new Promise(requestAnimationFrame);
+      const t=performance.now();
+      window.pose(x+.25*Math.sin(i*.17),y,z,yaw);
+      gl.readPixels(2,2,1,1,gl.RGBA,gl.UNSIGNED_BYTE,buf);
+      if(i>=5)times.push(performance.now()-t);
+    }
+    const sorted=times.slice().sort((a,b)=>b-a);
+    return {samples:times,worst5:(sorted[0]+sorted[1])/2,p95:sorted[2],
+      heap:performance.memory.usedJSHeapSize,geometry:r.info.memory,draw:{calls:s.stats.calls,triangles:s.stats.tris}};
+  },state.pose);
+  await p.evaluate(pose=>{
+    const s=__fort.S;
+    s.setSeason("winter",true);s.dirty=true;window.pose(...pose);
+  },state.pose);
+  await snap("winter");
+  console.log(name,state.juveniles,measure.worst5,measure.geometry,measure.draw);
+  fs.writeFileSync(dir+"/"+name+"-growth.json",JSON.stringify({state,measure},null,2));
+  if(tag==="saplings")assert.equal(state.juveniles,9);
 }
