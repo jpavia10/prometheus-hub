@@ -3,7 +3,7 @@
    B: a Mesh (build.js). g(x, y): how much higher or lower the ground is there than in the middle of the camp. S(stage): how far that stage is, 0 to 1 */
 import { MAT as M, tone } from "./build.js";
 import { TENTS, PARK, KERBING, SHED, SKID, HITCH, BANNER, TORCHES, RING } from "./camp-raising.js";
-import { PIECES } from "./camp-breaking.js";
+import { PIECES } from "./camp-breaking.js"; import { YARD_KITS } from "./yardkit.js";
 const PI = Math.PI, clamp = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v), soft = (v) => ((v = clamp(v)), v * v * (3 - 2 * v)), mix = (a, b, k) => a + (b - a) * k, h1 = (n) => { const s = Math.sin(n * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); };
 const OAK = { m: M.PLANK, c: "#7a5638", ao: 1 }, DARK = { m: M.PLANK, c: "#5b412b", ao: 1 }, ASH = { m: M.PLANK, c: "#a07a50", ao: 1 }, FRESH = { m: M.BARE, c: "#c79a5e", ao: 1 }, ROPE = { m: M.BARE, c: "#cdb483", ao: 1 }, IRON = { m: M.METAL, c: "#4a4642", ao: 1 }, BARK = "#8a6a4c", UP = [[0, 1, 0], [0, 1, 0], [0, 1, 0], [0, 1, 0]];
 /* ---------- cloth ---------- */
@@ -152,6 +152,8 @@ export const CAMP_KITS = {
   camp_cover: (B) => whole(B, 1), camp_tumbril: (B) => whole(B, 2), ...BITS,
   /* turned by the ground it has covered (the third number of its instance is the angle) */
   millSpinCampWheel(B) { const R = .074, n = B.lod ? 8 : 14, k = { m: M.PLANK, c: "#5b412b" }; B.ring(0, 0, 0, R - .008, .0090, n, { ...k, up: 1 }); for (let i = 0; i < 4; i++) { const a = i * PI / 4; B.bar([Math.cos(a) * (R - .012), Math.sin(a) * (R - .012), 0], [-Math.cos(a) * (R - .012), -Math.sin(a) * (R - .012), 0], .0095, { m: M.PLANK, c: i ? "#6a4c33" : "#94704a" }); } B.box(0, -.013, 0, .026, .026, .036, IRON); },
+  /* a board that can be stood on end, about its middle: the same third number is how far */
+  millSpinBoard: (B) => B.at(0, -.0063, 0, PI / 2, () => YARD_KITS.ys_plank(B)),
   camp_hood: (B) => drawHood(B, 0), camp_fold: (B) => drawHood(B, 1),
   camp_roll0: across((B) => roll(B, 0)), camp_roll1: across((B) => roll(B, 1)), camp_roll2: across((B) => roll(B, 2)), camp_rollhood: across((B) => bolt(B, -.30, .30, 0, 0, .032, COVER)),
   /* ten measures of corn, tied at the neck */
