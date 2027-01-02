@@ -26,6 +26,7 @@ import {
   POPULATION_OUTLET_TYPES,
 } from "./other-lands-influence.js";
 import { OPENING_OBJECTIVE_CHAIN, wagonDismantleYield } from "./opening-founding.js";
+import { breakUp } from "./camp-breaking.js";
 import { createWorldCivicSheets, ensureWorldCivicSystems } from "./fort-world-civic-ui.js";
 
 /* Contract-layer status badges surfaced honestly in UI/audit helpers */
@@ -383,7 +384,7 @@ export function installFortLiveUI({
         ? (op.wagons || []).filter((w) => w.dismantlable && w.state !== "dismantled" && !Object.values(w.manifest || {}).some((q) => q > 0))
         : [];
       if (!spare.length) { host.hidden = true; lastMarkup = ""; return; }
-      const markup = '<div class="arrival-caption"><h2 aria-live="polite">The spare wagons</h2><p>Break one down for camp timber, or keep it parked.</p>' +
+      const markup = '<div class="arrival-caption"><h2 aria-live="polite">The spare wagons</h2><p>Have one taken apart for its timber, or keep it parked.</p>' +
         spare.map((w) => { const y=wagonDismantleYield(w); return '<button type="button" data-op-dismantle="' + w.id + '">Dismantle ' + w.label + ' (' + y.logs + ' logs, ' + y.planks + ' planks, ' + y.iron + ' iron)</button>'; }).join("") +
         '<button type="button" data-op-keep="1">Keep the wagons</button></div>';
       host.hidden = false;
@@ -391,8 +392,9 @@ export function installFortLiveUI({
       lastMarkup = host.innerHTML = markup;
       for (const btn of host.querySelectorAll("[data-op-dismantle]")) {
         btn.onclick = () => {
-          const res = op.dismantleWagon(btn.dataset.opDismantle);
-          toast?.(res.ok ? "Wagon broken down into camp timber and iron." : res.reason, 4200);
+          /* two of them take it apart where it stands, and what it gives is booked as they lay it down (camp-breaking.js) */
+          const res = breakUp(R, btn.dataset.opDismantle);
+          toast?.(!res.ok ? res.reason : res.wait > 4 ? "They'll take it apart as soon as the handcart is free." : "Two of them are taking the wagon apart. Its timber is yours as they stack it.", 4200);
           if (res.ok) { C.count?.(); C.keep?.(); wake?.(2000); }
           lastMarkup = ""; renderOpeningHud();
         };
