@@ -97,7 +97,9 @@ export function approachWood(land, op) {
        founded. Carve the clearing out of both woods; timber still stands
        a few tiles north, south and west of it. */
     const clear=(1-ease((Math.abs(u-12)-3.4)/1.5))*(1-ease((Math.abs(v-.7)-4)/1.3));
-    return Math.max(base(x,y),band)*(1-clear);
+    /* and the side it is seen from is open further out: a tree a few tiles before the camp hides the wagons, the horses and whoever unloads them. The wood stands behind it and along the way in */
+    const open=(1-ease((Math.abs(u-11.5)-6.5)/1.5))*ease((v-1.6)/1)*(1-ease((v-9.5)/1.5));
+    return Math.max(base(x,y),band)*(1-Math.max(clear,open));
   };
   land.grove=Object.assign(margin,{list:base.list});
   // Unlike the paved highways, this narrow trail has no broad verge.
