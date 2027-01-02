@@ -128,6 +128,9 @@ function pace(q, v) {
   const n = Math.max(4, Math.ceil(q.L / .05)), at = [0]; let a = cartHeading(q, 0); for (let i = 1; i <= n; i++) { const b = cartHeading(q, q.L * i / n); at.push(at[i - 1] + Math.max(q.L / n / v, Math.abs(nearA(0, b[0] - a[0], 1)) / TURN, Math.abs(nearA(0, b[1] - a[1], 1)) / TURN)); a = b; }
   const T = at[n]; q.far = (k) => { const t = clamp(k) * T; let lo = 0, hi = n; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (at[m] <= t) lo = m; else hi = m; } return (lo + (at[hi] > at[lo] ? clamp((t - at[lo]) / (at[hi] - at[lo])) : 1)) / n; }; return T;
 }
+/* the sides by which one leaves the camp: that which is nearest to h. j: how many go beside him */
+const GATES = [[-2.55, 1.9], [.45, 4.1], [3.05, 2.9]];
+export const gateTo = (h, j = 0) => { const g = GATES.reduce((m, c) => (hyp(h[0] - c[0], h[1] - c[1]) < hyp(h[0] - m[0], h[1] - m[1]) ? c : m)); return [g[0] + j * .16, g[1] + j * .16]; };
 /* ---------- the minute itself ---------- */
 /* Who works with whom: people of one height carry between them. The last has nobody, and sees to the fire */
 export const PAIRS = [[0, 4], [1, 5], [2, 6], [3, 7]], LONE = 8;
@@ -233,10 +236,10 @@ export class Day {
   put(a, c, to, o = {}) { const T = o.T || .46, t = this.meet(a), at = this.lands(c, t + T * .56, to); for (const i of a) this.act(i, T, PUT, { once: 1, face: o.face, body: c.how === "shoulder" && !this.neat ? BOARDS : undefined }); this.ev(at, to === "yard" ? "yard" : "use", c.g, c.n, a[0], to === "yard" ? "put" : "use"); return at; }
 
   /* ---- a few of them are called to some work in the camp they live in, and go back when it is done: from the fire and to it; or, if they have a bed by now, from their own door. homes: where that is, for each ---- */
-  gate(h, j) { const g = [[-2.55, 1.9], [.45, 4.1], [3.05, 2.9]].reduce((m, c) => (hyp(h[0] - c[0], h[1] - c[1]) < hyp(h[0] - m[0], h[1] - m[1]) ? c : m)); return [g[0] + j * .16, g[1] + j * .16]; }
-  stroll(i, a, b) { const L = hyp(b[0] - a[0], b[1] - a[1]), t0 = this.t[i]; this.L[i].push({ t0, t1: t0 + L / WALK, P: [a, b], L, f0: this.f[i], act: GO }); this.t[i] += L / WALK; this.p[i] = b; this.f[i] = face(a, b); this.out[i] = null; }
-  muster(who, homes) { this.neat = 2.5; /* there is room now: they keep a hand's breadth from every corner */ who.forEach((i, j) => { const h = homes?.[j]; this.L[i] = []; if (h) { const g = this.gate(h, j); this.f[i] = face(h, g); this.stroll(i, h, g); } else { this.p[i] = SEATS[i].slice(0, 2); this.f[i] = SEATS[i][2]; this.out[i] = round(...this.p[i]) ? toFire(...this.p[i]) : null; } }); }
-  dismiss(who, homes) { who.forEach((i, j) => { const h = homes?.[j]; if (h) { this.go(i, this.gate(h, j)); this.stroll(i, this.p[i], h); return; } const [x, y, f, act] = SEATS[i]; this.go(i, [x, y]); this.act(i, .4, act === CALL ? STAND : act, { face: f, rate: 1 }); }); }
+  doorway(h, j) { return typeof h[0] === "number" ? [gateTo(h, j), h] : h; } /* a save from before the ways were kept says only where the door is */
+  stroll(i, P, o = {}) { const L = long(P), v = o.v || WALK, t0 = this.t[i], n = P.length; if (L < 1e-6) return; this.L[i].push({ t0, t1: t0 + L / v, P, L, f0: this.f[i], act: o.act || GO }); this.t[i] += L / v; this.p[i] = P[n - 1]; this.f[i] = face(P[n - 2], P[n - 1]); this.out[i] = null; }
+  muster(who, homes) { this.neat = 2.5; /* there is room now: they keep a hand's breadth from every corner */ who.forEach((i, j) => { const h = homes?.[j]; this.L[i] = []; if (h) { const P = this.doorway(h, j).slice().reverse(); this.f[i] = face(P[0], P[1]); this.stroll(i, P); } else { this.p[i] = SEATS[i].slice(0, 2); this.f[i] = SEATS[i][2]; this.out[i] = round(...this.p[i]) ? toFire(...this.p[i]) : null; } }); }
+  dismiss(who, homes) { who.forEach((i, j) => { const h = homes?.[j]; if (h) { const P = this.doorway(h, j); this.go(i, P[0]); this.stroll(i, P); return; } const [x, y, f, act] = SEATS[i]; this.go(i, [x, y]); this.act(i, .4, act === CALL ? STAND : act, { face: f, rate: 1 }); }); }
 
   /* ---- unloading ---- */
   behind(w, k = 0) { return atWagon(w, k * .105, -PARK[w].len - .13); }

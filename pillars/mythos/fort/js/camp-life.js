@@ -4,9 +4,9 @@ import { tentsFor } from "./camp.js";
 import { DOWN, CREW, CARTSTOP, LOADED, OUT, IN, TOWARD, STRIKEWAYS, strikePlan } from "./camp-raising.js";
 import { breakEnd } from "./camp-breaking.js";
 import { moveEnd } from "./camp-moving.js";
+import { homeFor } from "./camp-home.js";
 /* in which order they leave: those who strike the tents stay until they are down */
 export const LEAVE = [0, 4, 1, 5, 8, 2, 6, 3, 7];
-const HOMES = new Set(["house", "cottage", "townhouse", "roundhouse", "manor", "keep", "inn"]);
 /* R: the realm. Brings it up to what the town counts now, and returns it: { down: [{ k, t }], gone: [{ i, t, to }], packed }. t: the town's own clock */
 export function campLife(R, now = R.t) {
   const op = R.opening, J = op?.journey; if (!J || op.phase !== "camp_complete") return null; const beds = Math.max(0, Math.min(9, R.campBeds || 0)), plan = op.plan, tents = 3 - tentsFor(beds), away = 9 - beds;
@@ -15,10 +15,11 @@ export function campLife(R, now = R.t) {
   const L = J.life, end = (d) => d.t + strikePlan(plan, d.k).T;
   while (L.down.length > tents) L.down.pop(); while (L.down.length < tents) { const k = DOWN[L.down.length], last = L.down[L.down.length - 1]; L.down.push({ k, t: Math.max(now + 1.5, breakEnd(op) + .5, moveEnd(R, op) + .5, last ? end(last) + .5 : 0) }); }
   while (L.gone.length > away) L.gone.pop();
+  const had = new Map(); for (const g of L.gone) if (g.id) had.set(g.id, (had.get(g.id) || 0) + 1);
   while (L.gone.length < away) {
-    const i = LEAVE[L.gone.length], busy = Math.max(0, ...L.down.filter((d) => CREW[d.k].includes(i)).map(end), ...((J.breaking || []).some((q) => q.crew.includes(i)) ? [breakEnd(op)] : []), ...(J.move?.run?.crew?.includes(i) ? [moveEnd(R, op)] : [])), [cx, cy] = op.campCenter(); let to = null, bd = 1e9;
-    for (const b of R.w.town()) { if (!HOMES.has(b.type) || R.works?.[b.id]) continue; const f = b.foot || [0, 0, 1, 1], x = b.x - f[0] + f[2] / 2, y = b.y - f[1] + f[3] / 2, d = Math.hypot(x - cx, y - cy); if (d < bd) { bd = d; to = [x, y, Math.max(f[2], f[3]) / 2]; } }
-    L.gone.push({ i, t: Math.max(now + .6 + (L.gone.length % 3) * .9, busy), to });
+    /* who still has a tent to strike does not go home before it is down */ if (L.down.length < 3 && DOWN.slice(L.down.length).some((k) => CREW[k].includes(LEAVE[L.gone.length]))) break;
+    const i = LEAVE[L.gone.length], busy = Math.max(0, ...L.down.filter((d) => CREW[d.k].includes(i)).map(end), ...((J.breaking || []).some((q) => q.crew.includes(i)) ? [breakEnd(op)] : []), ...(J.move?.run?.crew?.includes(i) ? [moveEnd(R, op)] : [])), h = homeFor(R, op.campCenter(), had); if (h) had.set(h.id, (had.get(h.id) || 0) + 1);
+    L.gone.push({ i, t: Math.max(now + .6 + (L.gone.length % 3) * .9, busy), to: null, ...h });
   }
   if (beds && L.packed) L.packed = 0; return L;
 }

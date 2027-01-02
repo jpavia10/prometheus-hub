@@ -105,8 +105,8 @@ export function breakUp(R, id) {
   const J = op.journey, L = J.breaking ||= [], [cx, cy] = op.campCenter(), now = R.t;
   /* a warehouse: all of it goes there, as the town's own carriers would go */
   let store = null; const house = (R.w?.town?.() || []).find((b) => b.type === "warehouse" && !R.works?.[b.id]); if (house) { const f = house.foot || [0, 0, 1, 1], X = house.x - f[0] + f[2] / 2, Z = house.y - f[1] + f[3] / 2, half = Math.min(f[2], f[3]) / 2, dx = cx - X, dy = cy - Z, d = hyp(dx, dy) || 1, end = [X + dx / d * (half + .75) - cx, Z + dy / d * (half + .75) - cy], side = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "west" : "east") : dy < 0 ? "south" : "west", e = OUT[side][OUT[side].length - 1]; let way = [e, end]; try { const P = R.haul.way([cx + e[0], cy + e[1]], [cx + end[0], cy + end[1]]).P; if (P.length > 1) way = P.map((p) => [p[0] - cx, p[1] - cy]); } catch (_) { /* no way there yet: straight over */ } store = { way, end, side, door: [X + dx / d * (half + .12) - cx, Z + dy / d * (half + .12) - cy] }; }
-  const t0 = Math.max(now + .4, breakEnd(op) + .5, ...(J.life?.down || []).map((d) => d.t + strikePlan(op.plan, d.k).T + .5), moveEnd(R, op) + .5);
-  L.push({ w, t0, ...hands(op, 2), store, slot: L.length, yields: { ...res.yields }, got: 0 }); return { ...res, wait: t0 - now };
+  const H = hands(R, 2), t0 = Math.max(now + .4, H.ready, breakEnd(op) + .5, ...(J.life?.down || []).map((d) => d.t + strikePlan(op.plan, d.k).T + .5), moveEnd(R, op) + .5);
+  L.push({ w, t0, crew: H.crew, homes: H.homes, store, slot: L.length, yields: { ...res.yields }, got: 0 }); return { ...res, wait: t0 - now };
 }
 /* what has been laid down by now is his, and not before (realm.js, step). give: storeGoods */
 export function breaking(R, give) {

@@ -1,7 +1,8 @@
 import { FOLK } from "./camp.js";
-import { BAYS, PARK, MARCH, HITCH, CARTEND, CARTSTOP, SKID, onStack, onWagon, atWagon, goodsAt, personAt, stage, strikePlan, route, along } from "./camp-raising.js";
+import { BAYS, PARK, MARCH, HITCH, CARTEND, CARTSTOP, SKID, onStack, onWagon, atWagon, goodsAt, personAt, stage, strikePlan, along } from "./camp-raising.js";
 import { campLife } from "./camp-life.js";
 import { movingNow } from "./camp-moving.js";
+import { fromSeat, SPEED } from "./camp-home.js";
 import { PIECES, piecesAt, broken } from "./camp-breaking.js";
 import { shownOf } from "./camp-stock.js";
 import { freight } from "./freight.js";
@@ -208,7 +209,7 @@ export function drawOpeningConvoy(crowd,T,size,big,t,put,shown) {
     for(const [i,[x,y,a,act]] of FOLK.entries()) {
       if(!op.refugees[i]||busy.has(i))continue; const g=away.get(i), sd=fr(i*.377+.13); let X=at[0]+x,Y=at[1]+y,yaw=a,c=act,ph=t*2.2+sd*40;
       /* he has a bed at home now, and walks there */
-      if (g&&now0>=g.t) { if (!g.to) continue; const to=[g.to[0]-at[0],g.to[1]-at[1]], W=route([x,y],to); let L=0; for (let j=1;j<W.length;j++) L+=Math.hypot(W[j][0]-W[j-1][0],W[j][1]-W[j-1][1]); const d=(now0-g.t)*1.1; if (d>L-g.to[2]) continue; const p=along(W,d), n=along(W,Math.min(L,d+.05)); X=at[0]+p[0];Y=at[1]+p[1];yaw=Math.atan2(n[0]-p[0],n[1]-p[1]);c=1;ph=d*stride(i); }
+      if (g&&now0>=g.t) { if (!g.to) continue; const W=fromSeat(R,at,g,[x,y]); let L=0; for (let j=1;j<W.length;j++) L+=Math.hypot(W[j][0]-W[j-1][0],W[j][1]-W[j-1][1]); const d=(now0-g.t)*SPEED; if (d>L) continue; const p=along(W,d), n=along(W,Math.min(L,d+.05)); X=at[0]+p[0];Y=at[1]+p[1];yaw=Math.atan2(n[0]-p[0],n[1]-p[1]);c=1;ph=d*stride(i); }
       else if(act===11&&fr(t/6+sd)>=.4)c=0;
       person(i,X,Y,H(X,Y),yaw,c,ph,null,kOf(i));
     }
