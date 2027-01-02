@@ -420,7 +420,13 @@ export function installFortLiveUI({
         : /water/i.test(reason) ? "The ground is wet. Try higher ground."
         : /steep/i.test(reason) ? "Too steep for the wagons. Try flatter ground."
         : /path/i.test(reason) ? "The wagons need a clear path."
-        : "Find open ground inside your land.";
+        /* fort239: a red footprint must say why. Trees/occupied/room/land
+           used to fall through to a generic line that named none of them. */
+        : /tree/i.test(reason) ? "Trees stand in the camp. Tap open ground clear of them."
+        : /occupied/i.test(reason) ? "Something already stands there. Tap open ground."
+        : /expansion|flat/i.test(reason) ? "Not enough flat room for the camp and homes. Try wider ground."
+        : /inside your land/i.test(reason) ? "That is outside your land. Choose ground inside it."
+        : reason || "Find open ground inside your land.";
       action = '<button type="button" data-op-act="confirm"' + (ps?.valid ? "" : " disabled") + '>Make camp</button>';
     } else if (phase === "wagons_pathing") {
       title = "Into the valley";
