@@ -1,10 +1,12 @@
-/* The sun and moon switch under the little map (Joseph, 31 Dec 2026: "One tap day↔night with eclipse transition, real Fort UI, lanterns/guards/
+/* The sun and moon switch (Joseph, 31 Dec 2026: "One tap day↔night with eclipse transition, real Fort UI, lanterns/guards/
    night behavior, no dev-cheat look. Respect clock/speed/pause", and: "pretty much exact to Joseph's reference").
    A tap lets the Moon roll over the Sun while the switch comes up large over the darkening town; the moment it is covered the sparks fly, and under
    them the town's own hour goes to the evening. A second tap takes the Moon off again and it is morning. He can also take the Moon and move it
    himself: everything follows his finger, and it goes on by itself once he has gone far enough. What it looks like is in eclipse.js.
    Only the hour changes, by the same way the slider in "Hour and season" takes: a standing clock stays standing, a passing one passes on from there,
-   and how fast the town lives is left alone. Goes the sun down by itself, the Moon in the little switch slides over by itself. */
+   and how fast the town lives is left alone. Goes the sun down by itself, the Moon in the little switch slides over by itself.
+   It stood under the little map until Joseph, 1 Jan 2027: "Move the sun and moon thing into the settings so it doesnt take up so much space". Now it is on the page
+   that a tap on the hour opens, with the town's speed, the season, the weather and the picture. */
 import { SIZE, NIGHT, DAYBREAK, Ball, moonFrom, atNight, atDay, sparks, drawPage, drawStars, drawSwitch, drawSparks } from "./eclipse.js";
 /* lamps lit and the taverns full, before he and his household go to bed; and a morning with everybody at work */
 export const EVENING = 21.4, MORNING = 8.8;
@@ -20,13 +22,13 @@ export function momentOf(to, p) { const W = WAYS[to]; let a = 0, b = to === "nig
 export function stage(w, h) { const u = Math.min((w - 52) / SIZE.w, (h - 60) / SIZE.h / 1.5, 1.25); return { x: (w - SIZE.w * u) / 2, y: clamp(h * .36 - SIZE.h * u / 2, 20, h - SIZE.h * u - 20), u }; }
 
 export class DayNight {
-  /* o: { el, into: where the button goes, hour(): the hour he sees, turn(h): make it that hour at once, go(h): let the sun go there, calm(): no great movement, cue(to): a sound, veil(on): the town needn't be drawn finely, base } */
+  /* o: { el, hour(): the hour he sees, turn(h): make it that hour at once, go(h): let the sun go there, calm(): no great movement, cue(to): a sound, veil(on): the town needn't be drawn finely, away(): what it stands on can go, nobody sees it, back(): where it goes then, a rectangle on the screen, base }. Whoever wants it puts this.button where he likes (main.js, skySheet) */
   constructor(o) {
     this.o = o; this.night = isNight(o.hour()); this.p = +this.night; this.q = this.rest(this.night); this.run = null; this.glide = null; this.make = (w, h) => { const c = document.createElement("canvas"); c.width = w; c.height = h; return c; };
     this.cv = o.el("canvas", { "aria-hidden": "true" }); this.button = o.el("button", { id: "daynight", type: "button" }, this.cv); this.say(); const b = this.button;
     b.onclick = (e) => { if (this.dragged) { this.dragged = false; return; } e.stopPropagation(); this.toggle(); };
     b.addEventListener("pointerdown", (e) => { if (this.run || e.button) return; this.grip = { id: e.pointerId, x: e.clientX, p: this.p, moved: false }; this.dragged = false; }); b.addEventListener("pointermove", (e) => this.move(e)); for (const k of ["pointerup", "pointercancel"]) b.addEventListener(k, (e) => this.release(e)); b.addEventListener("lostpointercapture", (e) => this.release(e));
-    o.into.append(b); const im = new Image(); im.onload = () => { try { moonFrom(im, this.make); } catch (_) { /* a plain Moon does it too */ } this.small(); }; im.src = o.base + "art/moon.webp"; this.small(); addEventListener("resize", () => this.small());
+    const im = new Image(); im.onload = () => { try { moonFrom(im, this.make); } catch (_) { /* a plain Moon does it too */ } this.small(); }; im.src = o.base + "art/moon.webp"; this.small(); addEventListener("resize", () => this.small());
   }
   /* how it lies there when nothing moves. So small, the ring by night has to be brighter to be seen */ rest(night) { const W = WAYS[night ? "night" : "day"], q = W.at(W.len); return { ...q, total: night ? .78 : q.total, cover: 0, stars: 0, s: 0 }; }
   say() { const t = this.night ? "Let day break" : "Let night fall"; this.button.setAttribute("aria-label", t); this.button.title = t; this.button.dataset.now = this.night ? "night" : "day"; }
@@ -49,13 +51,14 @@ export class DayNight {
   start(to, t) {
     if (this.glide) { cancelAnimationFrame(this.glide); this.glide = null; } const w = innerWidth, h = innerHeight, d = Math.min(2, devicePixelRatio || 1), c = this.o.el("canvas", { id: "eclipse", "aria-hidden": "true" }); c.width = Math.round(w * d); c.height = Math.round(h * d); const g = c.getContext("2d"); if (!g) { this.night = to === "night"; this.say(); this.o.turn(this.night ? EVENING : MORNING); this.slide(this.night); return null; }
     const B = this.button.getBoundingClientRect(), to0 = { x: B.left + this.at.x, y: B.top + this.at.y, u: this.at.u }, big = stage(w, h); c.onpointerdown = (e) => { e.preventDefault(); if (this.run && !this.run.held) this.run.rate = 2.4; };
-    this.run = { to, t, way: 1, rate: 1, held: false, turned: false, cv: c, g, d, w, h, small: to0, big, up: 0, L: sparks(w, h, big.x + SIZE.to * big.u, big.y + SIZE.mid * big.u, big.u), ball: new Ball(this.make, SIZE.moon * big.u * Math.min(d, 1.6)), last: 0 }; document.body.append(c); this.small(); const step = (now) => { const r = this.run; if (!r || r.cv !== c) return; const dt = r.last ? Math.min(.05, (now - r.last) / 1000) : 0; r.last = now; this.step(dt); if (this.run) requestAnimationFrame(step); }; this.step(0); requestAnimationFrame(step); return this.run;
+    /* over the open settings too: a page that is open as they are lies above everything else there is */ c.popover = "manual";
+    this.run = { to, t, way: 1, rate: 1, held: false, turned: false, cv: c, g, d, w, h, small: to0, big, up: 0, L: sparks(w, h, big.x + SIZE.to * big.u, big.y + SIZE.mid * big.u, big.u), ball: new Ball(this.make, SIZE.moon * big.u * Math.min(d, 1.6)), last: 0 }; document.body.append(c); try { c.showPopover(); } catch (_) { /* an older browser: then the settings close first */ this.o.away?.(); } this.small(); const step = (now) => { const r = this.run; if (!r || r.cv !== c) return; const dt = r.last ? Math.min(.05, (now - r.last) / 1000) : 0; r.last = now; this.step(dt); if (this.run) requestAnimationFrame(step); }; this.step(0); requestAnimationFrame(step); return this.run;
   }
   /* one picture further */
   step(dt) {
     const r = this.run, W = WAYS[r.to]; if (r.held) { const a = momentOf(r.to, this.grip ? this.grip.now : 0), full = r.to === "night" ? this.grip.now > .985 : this.grip.now < .02; if (full) { r.held = false; r.t = a; } else r.t += (a - r.t) * Math.min(1, dt * 18); } else r.t += dt * r.way * r.rate;
     r.up = clamp(r.up + (r.way < 0 && r.t < .30 ? -dt / .30 : dt / COME)); if (r.t <= 0 && r.way < 0 && r.up <= 0) { this.end(); return; } r.t = Math.max(0, r.t);
-    if (!r.turned && r.t >= W.turn) { r.turned = true; r.way = 1; this.night = r.to === "night"; this.p = +this.night; this.say(); this.o.turn(this.night ? EVENING : MORNING); } if (!r.sung && r.t >= (r.to === "night" ? 1.26 : .30) && !r.held) { r.sung = true; this.o.cue(r.to); }
+    if (!r.turned && r.t >= W.turn) { r.turned = true; r.way = 1; this.night = r.to === "night"; this.p = +this.night; this.say(); this.o.turn(this.night ? EVENING : MORNING); /* behind the sky the settings close, and it goes home to where the hour is told */ if (this.o.away) { this.o.away(); const b = this.o.back(), u = this.at.u * .3; r.small = { x: b.left + b.width / 2 - SIZE.w * u / 2, y: b.top + b.height / 2 - SIZE.h * u / 2, u }; } } if (!r.sung && r.t >= (r.to === "night" ? 1.26 : .30) && !r.held) { r.sung = true; this.o.cue(r.to); }
     const q = W.at(r.t); this.o.veil(q.cover > .985); this.paint(r, q); if (r.turned && r.t >= W.home + GO + .02) this.end();
   }
   paint(r, q) {
