@@ -443,12 +443,12 @@ export function personAt(plan, i, t) {
    on the wagons. Returns, like the plan above, where the two are and what they carry, and S(t): the stages of the tent at that moment */
 export const DOWN = [2, 0, 1]; /* the founder's is the last */
 export const CREW = [PAIRS[2], PAIRS[3], PAIRS[3]];
-const HURRY = 1.3, struck = new WeakMap(), HOME = [[1.5, 2.75], [1.05, 2.5], [.6, 2.0], [-1.3, 1.98], [-2.1, 1.95], [-2.5, 1.55], [-2.55, .85], [-2.32, .42], [-2.05, .48]]; /* and back from there to where the handcart stands */
+const HURRY = 1.3, struck = new WeakMap(), HOME = [[1.5, 2.75], [1.05, 2.45], [.62, 1.92], [.2, 1.89], [-1.3, 1.90], [-2.1, 1.86], [-2.5, 1.55], [-2.55, .85], [-2.32, .42], [-2.05, .48]]; /* and back from there to where the handcart stands */
 /* the handcart's ways for it: where it stands by each tent, how it gets there, and from there to the tail of the long wagon */
 const FETCH = [
   [[-1.64, -.06, PI + .1], [[-2.10, .85], [-1.95, .25]], [[-1.80, -.42], [-2.06, -.50], [-2.16, -.10], [-2.12, 1.2], [-1.90, 1.85], [-1.2, 1.98], [.6, 2.0], [1.05, 2.5], [1.5, 2.85]]],
   [[-.655, -1.30, PI], [[-2.10, .85], [-1.75, .52], [-1.0, .62], [-.58, .45], [-.545, -.30]], [[-.55, -1.90], [.2, -2.14], [1.1, -1.96], [2.0, -1.45], [2.62, -.5], [2.66, 1.6], [2.45, 2.7], [2.05, 2.9]]],
-  [[1.62, -.46, PI + .12], [[-2.10, .85], [-1.75, .50], [-1.0, .66], [-.2, .74], [.66, .76], [.98, .44], [1.18, .10], [1.44, -.14]], [[1.86, -.98], [2.42, -.98], [2.66, -.3], [2.66, 1.6], [2.45, 2.7], [2.05, 2.9]]],
+  [[1.62, -.46, PI + .12], [[-2.10, .85], [-1.75, .50], [-1.0, .66], [-.2, .74], [.50, .70], [.80, .46], [1.10, .12], [1.44, -.14]], [[1.86, -.98], [2.42, -.98], [2.66, -.3], [2.66, 1.6], [2.45, 2.7], [2.05, 2.9]]],
 ];
 export function strikePlan(plan, k) {
   let all = struck.get(plan); if (!all) struck.set(plan, all = {}); if (all[k]) return all[k];
@@ -457,9 +457,10 @@ export function strikePlan(plan, k) {
   for (const i of [a, b]) { const e = personAt(plan, i, T0 + .01); D.L[i].push({ t0: t[i], t1: t[i] + T, f0: D.f[i], back: { plan, from: T1, to: T0 + .01 } }); D.p[i] = e.p; D.f[i] = e.a; t[i] += T; D.act(i, 1.1, KNEEL, { once: 1, face: turnOf }); } const loose = t[a] - .3;
   /* one takes the sheet to the store wagon; then the two poles of the ridge and the two posts go onto the handcart, and with it to the long wagon */
   const sheet = [...at(s * (q.w / 2 + .27), -l), .03, q.yaw + PI / 2]; D.go(a, at(s * (q.w / 2 + .27), -l - .16)); const c1 = D.load([a], "roll", "ground", t[a] + .2, { roll: k, lay: [sheet] }); D.act(a, .6, TAKE, { once: 1 }); D.go(a, D.behind(1, -.8), { v: LADEN, act: CARRY }); D.lands(c1, t[a] + .3, [[...atWagon(1, 0, -.02), .16 + .09 * DOWN.indexOf(k), PARK[1].yaw]]); D.act(a, .6, PUT, { once: 1, face: PARK[1].yaw });
+  const near = (first) => { const far = (L) => L.reduce((n, i, j) => n + hyp(...turn(D.cart.pos[0], D.cart.pos[1], D.cart.yaw, j ? .09 : -.09, -.36).map((v, e) => v - D.p[i][e])), 0); return first ? (t[a] <= t[b] ? [a, b] : [b, a]) : far([a, b]) <= far([b, a]) ? [a, b] : [b, a]; }; /* each to the handle on his side; the first time, whoever is there first takes the far one */
   const [stop, there, home] = FETCH[k], logs = [-1, 1].map((z) => [...at(-s * (q.h - .006), z * (l - .205)), .022, q.yaw]), beams = [-1, 1].map((z) => [...at(-s * (q.h - .225), z * (l - .02)), .011, q.yaw + PI / 2]);
-  D.pushCart([a, b], stop.slice(0, 2), stop[2], there); const c2 = D.heave([a, b], "logs", logs, [0, 1].map((j) => onBarrow("logs", j))), c3 = D.heave([a, b], "beams", beams, [0, 1].map((j) => onBarrow("beams", j)));
-  D.pushCart([a, b], [1.89, 2.44], PI, home); D.tip([a, b], "logs", [0, 1].map((j) => bundle(k, j)), c2.rel, c2.t3); D.tip([a, b], "beams", [2, 3].map((j) => bundle(k, j)), c3.rel, c3.t3); D.pushCart([a, b], CARTSTOP.slice(0, 2), CARTSTOP[2], HOME);
+  const first = near(1); D.neat = .7; first.forEach((i, j) => D.go(i, turn(D.cart.pos[0], D.cart.pos[1], D.cart.yaw, j ? .09 : -.09, -.36))); D.neat = 0; D.pushCart(first, stop.slice(0, 2), stop[2], there); const c2 = D.heave([a, b], "logs", logs, [0, 1].map((j) => onBarrow("logs", j))), c3 = D.heave([a, b], "beams", beams, [0, 1].map((j) => onBarrow("beams", j)));
+  D.pushCart(near(), [1.89, 2.44], PI, home); D.tip([a, b], "logs", [0, 1].map((j) => bundle(k, j)), c2.rel, c2.t3); D.tip([a, b], "beams", [2, 3].map((j) => bundle(k, j)), c3.rel, c3.t3); D.pushCart(near(), CARTSTOP.slice(0, 2), CARTSTOP[2], HOME);
   for (const i of [a, b]) { const [x, y, f, act] = SEATS[i]; D.go(i, [x, y]); D.act(i, .4, act === CALL ? STAND : act, { face: f, rate: 1 }); }
   const S = (time) => { const at2 = T1 - (clamp(time - back, 0, T)) * HURRY; return (n) => (n === "roll" ? (time < c1.t0 ? 1 : 0) : n === "logs" ? (time < c2.t0 ? 1 : 0) : n === "beams" ? (time < c3.t0 ? 1 : 0) : n === "lash" && time > loose ? 0 : stage(plan, "tent" + k, n, at2)); };
   return (all[k] = { T: Math.max(t[a], t[b]), crew: [a, b], people: D.L, carried: D.C.sort((x, y) => x.t0 - y.t0), loads: plan.loads, S, cartAt: (u) => D.cartAt(u), cartSegs: D.cart.segs });
