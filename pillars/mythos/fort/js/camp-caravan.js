@@ -39,7 +39,7 @@ const AXLE = .55, lies = (W, s) => { const a = on(W, s - AXLE), b = on(W, s + AX
 export function wagonOn(R, trip, now, open) {
   const j = tripOf(R); if (!j) return null; const out = j.direction === "out";
   if (trip.foreign) { /* their maps are drawn smaller than his land is */ const s = trip.s - BEHIND / SMALL; if (s < 0) return null; const a = along(trip.route, Math.max(0, s - .4 / SMALL)), b = along(trip.route, s + .4 / SMALL), [x, y] = along(trip.route, s); return { x, y, yaw: Math.atan2(b[0] - a[0], b[1] - a[1]) + (out ? 0 : PI), led: 0, moving: true, roll: now * 1.3 }; }
-  const W = wayOut(R, j, trip.route, open), t = out ? now - j.at : j.at + j.duration - now, all = W.l.L + trip.s - BEHIND - JOIN, pull = (u) => soft(u / (j.duration * .22)), led = 1 - soft(t / LED); let D, turned = 0;
+  const W = wayOut(R, j, trip.route, open), t = out ? now - j.at : j.at + j.duration - now, all = W.l.L + trip.s - BEHIND - JOIN, pull = (u) => soft(u / (j.duration * .13)), led = 1 - soft(t / LED); let D, turned = 0;
   if (out) D = all * pull(t - WAIT); else { const T = W.turn / BACKING, u = t - WAIT; D = u < T ? W.turn * soft(u / T) : W.turn + Math.max(0, all - W.turn) * pull(u - T - SWING); turned = soft((u - T) / SWING); }
   const [x, y, a] = lies(W, D), yaw = a + PI * turned; return { x, y, yaw, led, moving: led === 0 && t > WAIT, roll: D < 12 ? D : now * 1.3, D };
 }

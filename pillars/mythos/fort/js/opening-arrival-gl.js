@@ -170,9 +170,9 @@ const restOf = (L) => [...DOWN.flatMap((k) => [["camp_roll" + k, sheetAt(k)], ..
 export function drawKeptWagon(R, traffic, T, trip, size, k, abroad) {
   const S = traffic.S, now = R.t + (R.acc || 0), L = R.opening?.journey?.life, H = (x, y) => traffic.deck(x, y); if (!tripOf(R)) return; const q = wagonOn(R, trip, now, (x, y) => !traffic.shut(Math.floor(x), Math.floor(y)) && traffic.L.heightAt(x, y) > -1.1); if (!q) return; if (abroad) [q.x, q.y] = localXY(q.x, q.y);
   const p = S.project(q.x, H(q.x, q.y), q.y), z = S.cam.z; if (S.eye ? Math.hypot(q.x - S.eye.at[0], q.y - S.eye.at[2]) > 64 : p[0] < -16 * z || p[0] > S.w + 16 * z || p[1] < -16 * z || p[1] > S.h + 16 * z) return; traffic.on++; if (q.moving) traffic.rolling++;
-  q.loose = q.led > 0 ? 1 : 0; q.horse = stood(q, 0); const t = now, f = wagon(T, H, 0, q, q.roll, t, size, k), turn = q.yaw - PARK[0].yaw, c = Math.cos(PARK[0].yaw), n = Math.sin(PARK[0].yaw);
+  q.loose = q.led > 0 ? 1 : 0; q.horse = stood(q, 0); const t = now, /* in the steep of a pass its wheels stay on it */ mid = H(q.x, q.y), flat = (x, y) => mid + clamp(H(x, y) - mid, -.08, .08), f = wagon(T, flat, 0, { ...q, noHorse: 1 }, q.roll, t, size, k), turn = q.yaw - PARK[0].yaw, c = Math.cos(PARK[0].yaw), n = Math.sin(PARK[0].yaw);
   for (const [kit, [x, y, h, a]] of restOf(L)) { const dx = x - PARK[0].x, dy = y - PARK[0].y, [X, Y] = f.at((dx * c - dy * n) * k, (dx * n + dy * c) * k); T.push(T.kit(kit), [X, f.h + h * k, Y, a + turn], [0, .4, 0, k]); }
-  const [X, Y] = f.at(-.36 * k, (PARK[0].len - .1) * k); T.push(T.crew("bearded"), [X, H(X, Y), Y, q.yaw], [q.moving ? 1 : 0, q.moving ? q.roll * 26 : t * .8, .6, size], [...CLOTH[4], 0]); T.push(T.under, [X, H(X, Y), Y, .11 * k], [.34, 0, 0, 0]);
+  horses(T, H, 0, q, q.roll, t, size, k); const [X, Y] = f.at(-.36 * k, (PARK[0].len - .1) * k); T.push(T.crew("bearded"), [X, H(X, Y), Y, q.yaw], [q.moving ? 1 : 0, q.moving ? q.roll * 26 : t * .8, .6, size], [...CLOTH[4], 0]); T.push(T.under, [X, H(X, Y), Y, .11 * k], [.34, 0, 0, 0]);
 }
 const handcart = (T, H, at, [x, y, a]) => { const X = at[0] + x, Y = at[1] + y; T.push(T.kit("cart"), [X, H(X, Y), Y, a], [0, .3, 0, 1]); T.push(T.under, [X, H(X, Y), Y, .26], [.42, 0, 0, 0]); };
 
