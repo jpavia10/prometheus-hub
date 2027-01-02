@@ -31,7 +31,7 @@ Joseph, 2 January: "Opening arrival/camp is unplayable: build cinematic refugee 
 
 ## How "no overlap" is measured
 
-`proofs/unit/mythos-fort-camp-clear.test.mjs` goes through the whole timetable and asks at each moment whether any person, load, cart, horse, wagon, pole or canvas lies in another. Fort 232 gives 414 such moments in the same test. The branch gives none: walking in, unloading, taking a wagon apart, moving into the first store, taking the tents down.
+`proofs/unit/mythos-fort-camp-clear.test.mjs` goes through the whole timetable, twenty times for every second of it, and asks whether a person, a horse, a wagon, the handcart, a stack, a tent, or a canvas or pole that lies about is in the place of another. On fort232, people and carts alone were 414 times. The branch gives none: walking in, unloading, taking a wagon apart, moving into the first store, taking the tents down. Not in the test: what people carry on a shoulder. It brushes past somebody five times in the two minutes, for a third of a second at most.
 
 ## Changed on purpose, for Sebastian to know
 
