@@ -2,7 +2,7 @@
 import test from "node:test"; import assert from "node:assert/strict"; import { Villagers, ADULT, YEAR } from "../../pillars/mythos/fort/js/villagers.js"; import { Realm } from "../../pillars/mythos/fort/js/realm.js"; import { FOOT, footFor } from "../../pillars/mythos/fort/js/pieces.js";
 let n = 0; const T0 = Date.UTC(2026, 11, 24), B = (type, x, y, o = {}) => ({ id: "b" + n++, owner: "joseph", type, x, y, rotation: 0, level: 1, ...(FOOT[type] ? { foot: footFor(type, 0) } : {}), ...o });
 const world = (L) => { const w = { list: L, plot: { x0: 2125, y0: 2125 }, town: () => w.list, name: () => "", stack: () => 0, steps: () => 0, get: () => [], h: () => 0, top: () => 0, climb: () => 0, wet: () => false, steep: () => false }; return w; };
-const town = (L, save) => { const w = world(L), r = new Realm(w, save || null, T0); r.people = new Villagers(r, save && save.people, T0); r.census(); return [r, r.people, w]; }, some = () => [B("house", 2500, 2500), B("house", 2502, 2500), B("townhouse", 2504, 2500), B("lumber", 2510, 2500), B("tavern", 2514, 2500), ...Array.from({ length: 24 }, (_, i) => B("farm", 2500 + i % 6, 2510 + (i / 6 | 0)))];
+const town = (L, save, seed) => { const w = world(L), r = new Realm(w, save || null, T0); r.people = new Villagers(r, save && save.people, T0, seed); r.census(); return [r, r.people, w]; }, some = () => [B("house", 2500, 2500), B("house", 2502, 2500), B("townhouse", 2504, 2500), B("lumber", 2510, 2500), B("tavern", 2514, 2500), ...Array.from({ length: 24 }, (_, i) => B("farm", 2500 + i % 6, 2510 + (i / 6 | 0)))];
 test("there are exactly as many people as the town counts, and each has a name, an age, a home and a family that makes sense", () => {
   for (let k = 0; k < 6; k++) { const [r, p] = town([...some(), ...Array.from({ length: k * 3 }, (_, i) => B("house", 2520 + i * 2, 2500 + k))]); p.seed = 77 + k * 1001; p.L = []; p.settle(); assert.equal(p.L.filter((q) => !q.m).length, r.folk); const cap = new Map(r.rooms.map((o) => [o.b.id, o.n])), had = new Map(); for (const q of p.L) { assert.match(p.name(q), /^[A-Z][a-z]+ [A-Z][a-z]+$/); assert.ok(p.age(q) >= 0 && p.age(q) < 90); if (q.h) had.set(q.h, (had.get(q.h) || 0) + 1); if (q.wed) { const w = p.by(q.wed); assert.equal(w.wed, q.id); assert.equal(w.f, q.f); assert.ok(p.age(q) >= 17 && p.age(w) >= 17); } if (q.ma) { const m = p.by(q.ma); if (m) assert.ok(m.b + 14 < q.b, `${p.name(q)} is ${p.age(q)}, the mother ${p.age(m)}`); } if (q.w) assert.ok(p.age(q) >= ADULT, "a child at work"); const L = p.needs(q); assert.ok(L.length >= 7 && L.every((o) => o.v >= 0 && o.v <= 1 && o.t && o.d)); assert.ok(p.happy(q) >= 0 && p.happy(q) <= 1); assert.ok(p.trade(q)); } for (const [h, c] of had) assert.ok(c <= cap.get(h), "a house too full"); assert.equal(new Set(p.L.map((q) => q.id)).size, p.L.length); } });
 test("they stay who they are: through a save, through a new building, and only the ones with no room leave", () => {
@@ -18,7 +18,25 @@ test("nobody stands idle for want of hands while others have too many: first one
   const W = ["bakery", "weaver", "tailor", "brewery", "smithy", "forge", "tannery", "chandler"], L = [...Array.from({ length: 6 }, (_, i) => B("house", 2500 + i * 2, 2500)), ...Array.from({ length: 4 }, (_, i) => B("lumber", 2490 - i * 5, 2520, { level: 4 })), ...W.map((t, i) => B(t, 2500 + i * 6, 2530, { level: 3 }))], [r, v] = town(L); v.settle(); const at = (id) => v.L.filter((p) => p.w === id && !p.m).length, own = L.filter((b) => [...W, "lumber"].includes(b.type)), hands = v.L.filter((p) => p.w && !p.serve && !p.m && p.w !== "crew").length;
   assert.ok(hands >= own.length, `only ${hands} hands for ${own.length} places`); for (const b of own) assert.ok(at(b.id) >= 1, `nobody at the ${b.type}`); assert.ok(own.some((b) => at(b.id) > 1), "nobody left over for a second place");
 });
-test("when everybody has work, one comes over from where the most are to a place that has nobody", () => {
-  const L = [B("house", 2500, 2500), B("house", 2502, 2500), B("lumber", 2490, 2520, { level: 5 }), B("lumber", 2484, 2520, { level: 5 }), B("lumber", 2478, 2520, { level: 5 })], [r, v] = town(L), at = (b) => v.L.filter((p) => p.w === b.id && !p.serve && !p.m).length; v.settle(); const own = L.slice(2), was = own.map(at); assert.ok(Math.max(...was) > 1, was.join()); assert.equal(v.L.filter((p) => !p.w && !p.m && v.age(p) >= ADULT).length, 0, "somebody has nothing to do, so this proves nothing");
-  const b = B("weaver", 2510, 2510); L.push(b); r.census(); for (const p of v.L) if (p.w === b.id) p.w = null; v.settle(); assert.ok(at(b) >= 1, "nobody at the loom"); for (const q of own) assert.ok(at(q) >= 1, `nobody at the ${q.type} now`);
-});
+
+// Two homes can contain different numbers of children. Exercise both the
+// surplus and the shortage, without relying on a lucky household roll.
+for (const [seed, largest] of [[1, 2], [2, 3], [39596, 1]]) {
+  test("a new loom takes a spare hand from the largest lumber crew, never its only worker (crew of " + largest + ")", () => {
+    const camps = [2490, 2484, 2478].map(x => B("lumber", x, 2520, { level: 5 }));
+    const buildings = [B("house", 2500, 2500), B("house", 2502, 2500), ...camps];
+    const [r, v] = town(buildings, null, seed);
+    const staff = b => v.L.filter(p => p.w === b.id && !p.serve && !p.m);
+    const initial = camps.map(b => staff(b).map(p => p.id));
+    assert.deepEqual(initial.map(ids => ids.length), [largest, 1, 1]);
+    assert.equal(v.L.filter(p => !p.w && !p.m && v.age(p) >= ADULT).length, 0);
+
+    const loom = B("weaver", 2510, 2510);
+    buildings.push(loom);
+    r.census();
+    const assigned = staff(loom);
+    assert.equal(assigned.length, largest > 1 ? 1 : 0);
+    if (assigned.length) assert.ok(initial[0].includes(assigned[0].id));
+    assert.deepEqual(camps.map(b => staff(b).length), [Math.max(1, largest - 1), 1, 1]);
+  });
+}

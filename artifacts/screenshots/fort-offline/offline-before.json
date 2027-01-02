@@ -1,0 +1,12 @@
+{
+  "install": {
+    "entries": 325,
+    "garrison": false
+  },
+  "ready": false,
+  "camp": null,
+  "missing": [
+    "garrison-counts.js"
+  ],
+  "faults": []
+}
