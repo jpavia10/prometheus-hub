@@ -155,14 +155,20 @@ export const SMITH_PARTS={
     B.bar([0,.006,0],[0,-.005,.018],.008,steel);
   },
   smithStandMail(B){
+    const mailIron={m:M.METAL,c:"#7a8088",ao:1}, helmIron={m:M.METAL,c:"#8e959d",ao:1};
     B.box(0,0,0,.10,.014,.10,darkOak);
     B.bar([0,0,0],[0,.18,0],.018,oak);
-    B.lathe(0,0,[[.064,.14],[.058,.20],[.045,.255],[.058,.32],[.060,.362],[.026,.388]],B.lod?6:10,steel);
+    B.lathe(0,0,[[.064,.14],[.058,.20],[.045,.255],[.058,.32],[.060,.362],[.026,.388]],B.lod?6:10,mailIron);
     B.mid(()=>{
-      for(const q of [-1,1])B.bar([q*.046,.362,0],[q*.088,.27,.01],.034,steel);
+      for(const q of [-1,1])B.bar([q*.046,.362,0],[q*.088,.27,.01],.034,mailIron);
       B.lathe(0,0,[[.048,.248],[.048,.264]],B.lod?6:10,leather);
     });
-    B.lathe(0,0,[[.035,.395],[.037,.435],[.027,.465],[0,.482]],B.lod?6:10,{m:M.METAL,c:"#9aa2aa",ao:1});
+    B.lathe(0,0,[[.035,.395],[.037,.435],[.027,.465],[0,.482]],B.lod?6:10,helmIron);
+  },
+  smithFlatSword(B){
+    B.bar([0,.008,-.14],[0,.008,.13],.013,steel);
+    B.box(0,.004,.13,.056,.012,.014,copper);
+    B.bar([0,.008,.13],[0,.008,.20],.011,leather);
   },
   smithArrowSheaf(B){
     for(let i=0;i<5;i++){
@@ -295,7 +301,7 @@ function smithSpecs(y){
       place:(i,_n,at)=>{
         if(l>1){
           if(i<6){ const u=-.18+i*.072, a=.1; at("smithRackSword",-.40+u*Math.cos(a),.01,1.18-u*Math.sin(a),a,1); }
-          else { const j=i-6, a=-.05, v=-.045+j*.045; at("smithRackSword",-.98+v*Math.sin(a),.165,.98+v*Math.cos(a),Math.PI/2,1); }
+          else { const j=i-6; at("smithFlatSword",-.98+(j-1)*.003,.148,.935+j*.045,Math.PI/2-.05,.95); }
         } else at("smithRackSword",.72+i*.085,.01,-.96,0,.95);
       } },
     { key:"shoes", count:Math.min(l>1?10:4,whole(g.shoes)),

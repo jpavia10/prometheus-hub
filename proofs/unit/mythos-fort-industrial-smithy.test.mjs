@@ -237,7 +237,8 @@ test("big_smithyyard clears decorative props, keeps .63x.63 pickup bay open, and
   assert.equal(countKit("p_feathers"), 2);
   assert.equal(countKit("fireCoal"), 13);
   assert.equal(countKit("smithBenchTool"), 12);
-  assert.equal(countKit("smithRackSword"), 9);
+  assert.equal(countKit("smithRackSword"), 6);
+  assert.equal(countKit("smithFlatSword"), 3);
   assert.equal(countKit("smithPegShoe"), 10);
   assert.equal(countKit("smithStandMail"), 4);
   assert.equal(countKit("smithArrowSheaf"), 3);

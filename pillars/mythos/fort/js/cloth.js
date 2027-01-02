@@ -406,11 +406,11 @@ function weaverSpecs(y) {
           at("weaverBolt", .50 + (j % 2) * .04, Math.floor(j / 2) * .052, .62 + (j % 2) * .05, .10, .95);
         }
       } },
-    // Finished linen bolts stacked beside the table / porch edge, clear of drying posts and pickup bay.
+    // Finished linen bolts stacked on open west apron (clear of drying post, table, hemp sheaves, and pickup bay).
     { key: "linen", unit: 1, count: Math.min(l >= 3 ? 6 : 4, whole(g.linen)),
       place: (i, _n, at) => {
-        const bx = l >= 3 ? -.73 : .34;
-        at("weaverLinenBolt", bx, Math.floor(i / 2) * .048, .63 + (i % 2) * .052, HP, .95);
+        const bx = l >= 3 ? -1.22 : .34, bz = l >= 3 ? .80 : .63;
+        at("weaverLinenBolt", bx, Math.floor(i / 2) * .048, bz + (i % 2) * .054, l >= 3 ? 0 : HP, .95);
       } },
   ];
 }
