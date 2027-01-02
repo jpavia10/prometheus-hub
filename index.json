@@ -2,6 +2,20 @@
  "about": "Visual review sets (tools/review/shoot.py via .github/workflows/visual-review.yml). Newest first.",
  "sets": [
   {
+   "label": "duet-measure-walk-20270102-0802",
+   "repo": "jpavia10/prometheus-hub",
+   "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/53268847784",
+   "before": {
+    "ref": "main",
+    "commit": "94db78f63edcac76b691d2c5a6485000cca6505b"
+   },
+   "after": {
+    "ref": "duet/measure-walk",
+    "commit": "c673324b8a023af7d47baeddde77f757f1b047fd"
+   },
+   "taken": "2027-01-02T08:06:06Z"
+  },
+  {
    "label": "duet-measure-walk-20270102-0748",
    "repo": "jpavia10/prometheus-hub",
    "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/53267375936",
