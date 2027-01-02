@@ -12,13 +12,13 @@ export const veil = (op, ahead = 0) => { const t = op?.walk && op.phase === "wag
 /* how near it may be: the whole camp across the screen, and above the words at the foot of it */
 function framing(S) {
   const tall = S.w < S.h, sin = S.sp || .62, room = S.h*(tall ? .66 : .72);
-  return { tall, sin, room, camp: Math.min(S.w/(tall ? 3.95 : 5.2), room/(5.6*sin), 190) };
+  return { tall, sin, room, camp: Math.min(S.w/(tall ? 4.75 : 5.2), room/(5.6*sin), 190) };
 }
 /* stands so that (x, y) is in the middle of what the words leave free */
 function over(S, x, y, z, yaw, f) { const d = (S.h-f.room)/2*.86/(z*f.sin); return { x: x+Math.sin(yaw)*d, y: y+Math.cos(yaw)*d, z, yaw }; }
 
 /* the corners of the camp, and so where its middle is on the screen and how wide it is when it is seen from yaw: what the shots below are measured for is the view from the front */
-const EDGE = [[-1.5, -.9], [-.1, -1.75], [1.5, -1], [-1.5, 1.3], [1.6, 1.3], ...PARK.flatMap(q => [-1, 1].map(e => [q.x+Math.sin(q.yaw)*e*(e > 0 ? q.len+.6 : q.len), q.y+Math.cos(q.yaw)*e*(e > 0 ? q.len+.6 : q.len)]))];
+const EDGE = [[-2.15, 1.05], [-2.15, 2.05], [2.05, -.9], [-1.5, -.9], [-.1, -1.75], [1.5, -1], [-1.5, 1.3], [1.6, 1.3], ...PARK.flatMap(q => [-1, 1].map(e => [q.x+Math.sin(q.yaw)*e*(e > 0 ? q.len+.6 : q.len), q.y+Math.cos(q.yaw)*e*(e > 0 ? q.len+.6 : q.len)]))];
 function seen(yaw) { const s = Math.sin(yaw), c = Math.cos(yaw), X = EDGE.map(([x,y]) => x*c-y*s), D = EDGE.map(([x,y]) => x*s+y*c), a = (Math.min(...X)+Math.max(...X))/2, d = (Math.min(...D)+Math.max(...D))/2; return { x: a*c+d*s, y: -a*s+d*c, w: Math.max(...X)-Math.min(...X) }; }
 const FROM = seen(.10), fit = (yaw) => { const q = seen(yaw); return { x: q.x-FROM.x, y: q.y-FROM.y, k: Math.min(1, FROM.w/q.w) }; };
 
@@ -54,7 +54,7 @@ export function trackOpening(S, op, still = false, ahead = 0) {
       /* first the wagons and the stacks, then over to the tents, and back for the whole of it when the fire is lit */
       const P = op.plan, v = Math.min(1, (t-K.total)/P.T), close = still ? 0 : ease(v/.12)*(1-ease((v-.80)/.18)), tents = still ? 0 : ease((v-.20)/.24)*(1-ease((v-.80)/.18));
       const yaw = still ? face : mix(FRONT, face, ease(v/.34)), q = fit(yaw);
-      target = over(S, cx+q.x+close*mix(.10, -.02, tents), cy+q.y+mix(.9, .45, ease(v/.3))+close*mix(.45, -.70, tents), near*q.k*(1+.10*close), yaw, f);
+      target = over(S, cx+q.x+close*mix(.10, -.02, tents), cy+q.y+mix(.9, .45, ease(v/.3))+close*mix(.45, -.70, tents), near*q.k*(1+(f.tall ? 0 : .10)*close), yaw, f);
     }
   }
   Object.assign(c,target); S.lastArrival=op.phase; S.view();

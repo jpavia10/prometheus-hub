@@ -130,7 +130,7 @@ export async function claimTown(locks, page) {
   // Reload can briefly overlap the old page releasing its lock. Retry for
   // a few seconds instead of hanging/false-locking; a real second tab still fails.
   for (let attempt = 0; attempt < 12; attempt++) {
-    const got = await new Promise((resolve, reject) => {
+    const got = await Promise.race([new Promise((resolve) => {
       locks.request("prometheus.mythos.fort.writer", { ifAvailable:true }, lock => {
         if (!lock) { resolve(false); return; }
         return new Promise(release => {
@@ -138,8 +138,8 @@ export async function claimTown(locks, page) {
           page.addEventListener("pageshow", e => { if (e.persisted) page.location.reload(); });
           resolve(true);
         });
-      }).catch(reject);
-    });
+      }).catch(() => resolve(false));
+    }), new Promise(r => setTimeout(() => r(false), 3500))]);
     if (got) return true;
     await new Promise(r => setTimeout(r, 250));
   }
