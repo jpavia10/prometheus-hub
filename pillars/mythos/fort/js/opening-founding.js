@@ -808,10 +808,17 @@ export class OpeningFoundingController {
      middle of unloading, it is done: everything they brought lies on the stockpile, and what the camp costs is taken once */
   regroup() {
     const J = this.journey, s = this.selectedSite, yard = { kind: "yard", id: "temp_staging" }; J.order = 3; if (s) Object.assign(s, campGround(s.x, s.y)); this.wagons.forEach((w, i) => { const q = s?.wagonBays[i]; if (q && this.phase === "camp_complete") w.pos = [q.x, q.y]; if (q && w.targetBay) w.targetBay = { ...q }; });
-    this.campBuildRequiredSec = this.plan.T - this.plan.first; if (this.phase !== "unloading_and_building") return; const tick = Math.round(this.elapsedSec);
-    for (const r of this.refugees) for (const g of Object.keys(this.ledger.locations?.[`carrier:${r.id}`] || {})) { const qty = this.ledger.locationQty({ kind: "carrier", id: r.id }, g); if (qty > 0) this.ledger.recordTransfer({ commodity: g, qty, fromLocation: { kind: "carrier", id: r.id }, toLocation: yard, carrierId: r.id, tick }); }
-    this.emptyWagonsToYard(); for (const [g, need] of Object.entries(getProvisional("opening.camp_build_cost"))) { const qty = Math.min(need - (this.ledger.consumed?.[g] || 0), this.ledger.locationQty(yard, g)); if (qty > 0) this.ledger.recordConsumption({ commodity: g, qty, fromLocation: yard, sink: "construction", sinkRef: { buildingId: "camp_main" }, tick }); }
+    this.campBuildRequiredSec = this.plan.T - this.plan.first; if (this.phase !== "unloading_and_building") return; this.square();
     this.campMaterialsConsumed = true; J.unloadTime = this.plan.T; J.booked = this.plan.events.length; this.settle();
+  }
+
+  /* The unloading is over: whatever the book still has on a wagon or in somebody's hands lies on the stockpile, and what the camp is built of has been taken from there, once. Where it all went its way this changes nothing. The town does it again when the camp is
+     handed over (realm.js, camped): it keeps a book of its own, and that is the one that counts */
+  square() {
+    const yard = { kind: "yard", id: "temp_staging" }, tick = Math.round(this.elapsedSec), L = this.ledger;
+    for (const key of Object.keys(L.locations || {})) { const [kind, id] = key.split(":"); if (!(kind === "carrier" ? this.refugees : kind === "cart" ? this.wagons : []).some((q) => q.id === id)) continue; for (const commodity of Object.keys(L.locations[key])) { const qty = L.locationQty({ kind, id }, commodity); if (qty > 0) L.recordTransfer({ commodity, qty, fromLocation: { kind, id }, toLocation: yard, carrierId: kind === "carrier" ? id : this.refugees[0]?.id, tick }); } }
+    this.emptyWagonsToYard(); for (const [g, need] of Object.entries(getProvisional("opening.camp_build_cost"))) { const qty = Math.min(need - (L.consumed?.[g] || 0), L.locationQty(yard, g)); if (qty > 0) L.recordConsumption({ commodity: g, qty, fromLocation: yard, sink: "construction", sinkRef: { buildingId: "camp_main" }, tick }); }
+    for (const w of this.wagons) for (const g of Object.keys(w.manifest || {})) w.manifest[g] = 0;
   }
 
   /* A founding that was begun before 31 Dec 2026. Nothing of it is lost: what has been chosen stays chosen, and whoever was under way or unloading sets off once more with everything on the wagons */

@@ -1099,6 +1099,19 @@ export class Realm {
   gateway(m, ux, uy) { let q = -1; for (const f of [.3, .6, .9]) { const k = this.q(m.x + ux * f, m.y + uy * f); if (k >= 0 && this.map()[k] === 4 && !(this.forced[k] > this.t)) { q = k; break; } } if (q < 0 || this.map()[this.q(m.x, m.y)] === 4) return false; const g = this.gates[q] = this.gates[q] || { hp: GATE * MORE((this.w.get(this.x0 + q % this.N, this.y0 + (q / this.N | 0)).find((b) => b.type === "gate") || {}).level) }; if (m.cd <= 0) { m.cd = U[m.u].cd; m.sw = 0; m.act = "swing"; g.hp -= U[m.u].dmg; if (g.hp <= 0) { this.forced[q] = this.t + 75; delete this.gates[q]; this.say("forced", { x: this.x0 + q % this.N, y: this.y0 + (q / this.N | 0) }); } } return true; }
   plunder(m, dt) { if (!m.busy) return; m.busy -= dt; if (m.busy > 0) return; m.busy = 0; const took = {}; for (const r of ["food", "gold", "wood"]) { const n = Math.floor(Math.min(this.res[r], Math.floor((Math.floor(this.res[r] * .03) + 6 * fine(r)) * (r === "gold" && this.finery ? this.finery.loses() : 1)))); this.res[r] -= n; took[r] = n; if (this.siege) this.siege.took[r] = (this.siege.took[r] || 0) + n; } if (this.siege && Object.values(took).some((v) => v > 0)) { let near = null, best = 9; for (const b of (this.w.town ? this.w.town() : [])) { const d = hyp(b.x - m.x, b.y - m.y) * (HOLDS[b.type] ? .6 : 1); if (d < best) { best = d; near = b; } } const key = near ? near.id : `${Math.round(m.x)},${Math.round(m.y)}`, list = this.siege.hit = this.siege.hit || []; let rec = list.find((h) => h.id === key); if (!rec) { rec = { id: key, type: near ? near.type : "store", x: near ? near.x : Math.round(m.x), y: near ? near.y : Math.round(m.y), took: {} }; list.push(rec); } for (const r in took) if (took[r] > 0) rec.took[r] = (rec.took[r] || 0) + took[r]; } m.took = took; this.say("robbed", { m, took }); m.leave = 1; this.prowl(m); }
 
+  /* their camp stands: what lies on the stockpile is his to spend */
+  camped() {
+    if (this.opening.journey) this.opening.square(); this.opening.transferStagingToStores(this, storeGoods);
+    if (this.opening.depot()) {
+      this.w.camp = this.opening.depot();
+      const [x,y] = this.opening.campCenter();
+      if (this.hero?.m) Object.assign(this.hero.m, {x:x-.87,y:y+.27,rx:x-.87,ry:y+.27});
+      this.deepEconomy.treasuryGold = this.res.gold;
+    }
+    this.census();
+    this.say("opening_camp_complete", { site: this.opening.selectedSite });
+  }
+
   step(dt) {
     const founding = this.opening && !this.opening.established && this.opening.phase !== "camp_complete";
     if (!founding || !this.opening.journey) this.t += dt;
@@ -1107,21 +1120,12 @@ export class Realm {
       this.opening.step(dt * (this.opening.pace || 1)); /* fort238: founding was ~3min real-time and read as stalled; plan/ledger unchanged. How fast, says opening-founding.js */
       if (this.opening.phase !== prevPhase) {
         this.opening.syncAssignments(this.assignments);
-        if (this.opening.phase === "camp_complete") {
-          this.opening.transferStagingToStores(this, storeGoods);
-          if (this.opening.depot()) {
-            this.w.camp = this.opening.depot();
-            const [x,y] = this.opening.campCenter();
-            if (this.hero?.m) Object.assign(this.hero.m, {x:x-.87,y:y+.27,rx:x-.87,ry:y+.27});
-            this.deepEconomy.treasuryGold = this.res.gold;
-          }
-          this.census();
-          this.say("opening_camp_complete", { site: this.opening.selectedSite });
-        }
+        if (this.opening.phase === "camp_complete") this.camped();
       }
       // A player choosing a site may take as long as they need before the raid clock starts.
       if (this.opening.journey) return;
     }
+    /* an older arrival that was closed in the middle of the unloading opens with the camp standing: what they brought is his all the same */ if (this.opening?.journey && !this.opening.established && this.opening.stagingTransferredToStores === false) this.camped();
     /* a spare wagon is being taken apart: what has been laid down by now is his */ if (this.opening?.journey) { if (this.opening.journey.breaking) breaking(this, storeGoods); if ((this.campLook = (this.campLook || 0) - dt) <= 0) { this.campLook = 1; takeGround(this); } }
     if (this.annals) this.annals.step(dt); if (this.spells) this.spells.step(dt); if (this.hero && !this.hero.m?.abroad) this.hero.step(dt); if (this.trio) this.trio.step(dt); if (this.fires) this.fires.step(dt); this.serve(); for (const m of this.men) { if (m.abroad) continue; if (m.hp <= 0) { m.dead = (m.dead || 0) + dt; continue; } if (m.busy) { this.plunder(m, dt); m.eye -= dt; if (m.eye <= 0) { const e = this.foeOf(m, 2); m.eye = .4; if (e) { m.busy = 0; m.aim = e.id; m.st = "hunt"; } } continue; } this.think(m, dt); } if (this.guns.length) this.battery(dt); this.flights(dt); this.pt = (this.pt || 0) + dt; if (this.pt > .11) { this.pt = 0; this.part(); } this.drill(dt); if (this.haul) this.haul.step(dt); if (this.fellers && !this.instant) this.fellers.step(dt); if (this.trades && !this.instant) this.trades.step(dt); if (this.ward) this.ward.step(dt); if (this.arts) this.arts.step(dt); this.raise(dt); if (this.men.some((m) => m.hp <= 0 && (m.dead > 14 || m.fled))) this.men = this.men.filter((m) => m.hp > 0 || !m.fled && m.dead <= 14); const s = Math.floor(this.t); if (this.fields) { this.ft = (this.ft || 0) + dt; if (this.ft >= .2) { this.fields.step(this.ft); this.ft = 0; } } if (s !== this.sec) { this.sec = s; const liveDay = Math.floor(this.t / 60); if (liveDay > (this._lastLiveDay || 0)) { this._lastLiveDay = liveDay; if (this.otherLands && typeof this.otherLands.advanceDay === "function") { const arrived = this.otherLands.advanceDay(liveDay); for (const ev of arrived) this.say("other_lands_transit", { transitId: ev.id, kind: ev.type, landId: ev.landId, status: ev.status }); } if (this.deepEconomy) { const cadence = getProvisional("economy.payday_interval_days"); if (liveDay - (this.deepEconomy.lastPaydayDay || 0) >= cadence) { syncDeepEconomy(this); if (this.deepEconomy.workers.size > 0) { const storeGold = Math.max(0, Math.round(this.res.gold || 0)); const payRes = this.deepEconomy.runBatchedPayday(liveDay); if (payRes && payRes.executed) { const delta = this.deepEconomy.treasuryGold - storeGold, pay = () => { this.res.gold = Math.max(0, (this.res.gold || 0) + delta); }; if (this.books) this.books.as("wages", pay); else pay(); this.say("batched_payday", { day: liveDay, net: -delta, people: this.deepEconomy.workers.size, wagesPaid: payRes.cyclePaid, backToTreasury: payRes.cycleRents + payRes.cycleTaxes, arrearsCount: payRes.unpaidWorkers.length, cycleUnpaid: payRes.cycleUnpaid }); } } } } } this.gain(1 / 60); this.raids(); this.mendGates(1); if (this.lair) this.lair.second(); if (this.foe) this.foe.second(); if (this.pact) this.pact.second(); if (this.trio) this.trio.second(); if (this.court) this.court.second(); if (this.graves) this.graves.second(); if (this.comforts) this.comforts.second(); if (this.baths) this.baths.second(); if (this.cellars) this.cellars.second(); if (this.finery) this.finery.second(); if (this.timber) this.timber.second(); if (this.hunt) this.hunt.second(); if (this.hearths) this.hearths.second(); if (this.homes) this.homes.second(); if (this.fires) this.fires.second(); if (this.kit) this.kit.second(); if (this.deep) this.deep.second(); if (this.wonder) this.wonder.second(); if (this.traders) this.traders.tick(); if (this.people) { this.people.tick(1, Date.now()); /* someone enlisted, came home or fell */ const n = this.men.reduce((a, m) => a + (!m.side && m.hp > 0 && !U[m.u].own ? m.id * 7 + 1 : 0), 0) + Object.values(this.queue).reduce((a, q) => a + q.length, 0) * 1e6; if (n !== this.muster) { this.muster = n; this.census(); } } /* rest closes a scratch, and no more than that; the rest is the healer's work (ward.js) */ if (this.ward) { for (const m of this.men) if (!m.side && m.hp > 0 && m.hp < m.max * .6 && m.st === "stand") m.hp = Math.min(m.max * .6, m.hp + .12); } else if (this.has.healer) for (const m of this.men) if (!m.side && m.hp > 0 && m.hp < m.max && m.st === "stand") m.hp = Math.min(m.max, m.hp + 1.5 * Math.min(8, this.heals)); } }
   advance(dt) { this.acc += clamp(dt, 0, 1.5); let n = 0; while (this.acc + 1e-9 >= STEP && n < 15) { this.step(STEP); this.acc -= STEP; n++; } this.acc = Math.max(0,this.acc); return this.acc / STEP; }

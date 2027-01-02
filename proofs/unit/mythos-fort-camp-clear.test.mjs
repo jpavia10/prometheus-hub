@@ -80,3 +80,10 @@ test("what the camera remembers of the arrival never takes a name the land's pic
   assert.deepEqual([...mine].filter((n) => theirs.has(n)), [], "a number where the picture keeps a colour stops every frame (\"Follow along\" did)"); assert.match(src("fort-live-ui.js"), /S\.returning = 1/);
   assert.match(src("main.js"), /S\.cam\.low && !S\.directArrival/);
 });
+
+test("an arrival that was closed in the middle of the unloading, in the game as it was until fort239, opens with the camp standing and everything they brought", () => {
+  const none = () => 0, land = () => ({ refugeeStart: true, plot: { x0: 2125, y0: 2125 }, town: () => [], name: none, bigAt: none, stack: none, steps: none, h: none, top: none, wet: none, steep: none }), whole = (r) => Object.fromEntries(["logs", "beams", "planks", "stone", "iron", "food", "gold"].map((g) => [g, Math.round(r.res[g] || 0)]));
+  const go = (r, phase) => { for (let n = 0; n < 3000 && r.opening.phase !== phase; n++) r.step(.1); assert.equal(r.opening.phase, phase); }, r = new Realm(land()); go(r, "site_selection"); assert.ok(r.opening.confirmCampSite(2499, 2494).ok); go(r, "unloading_and_building"); for (let i = 0; i < 300; i++) r.step(.1);
+  const s = JSON.parse(JSON.stringify(r.save())); assert.equal(s.opening.journey.order, 3); s.opening.journey.order = 2; go(r, "camp_complete"); const all = whole(r); assert.ok(all.logs > 100 && all.food > 100);
+  const q = new Realm(land(), s); q.step(.1); assert.equal(q.opening.phase, "camp_complete"); assert.deepEqual(whole(q), all); q.step(.1); assert.deepEqual(whole(q), all, "once"); const again = new Realm(land(), JSON.parse(JSON.stringify(q.save()))); again.step(.1); assert.deepEqual(whole(again), all);
+});
