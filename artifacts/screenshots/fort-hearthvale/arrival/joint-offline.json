@@ -1,0 +1,14 @@
+{
+  "install": {
+    "entries": 331,
+    "garrison": true
+  },
+  "ready": true,
+  "camp": {
+    "phase": "camp_complete",
+    "people": 9,
+    "online": false
+  },
+  "missing": [],
+  "faults": []
+}

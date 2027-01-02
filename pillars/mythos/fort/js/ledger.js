@@ -1,7 +1,23 @@
 /* The parts of his two pages that say why (homework FD-23): under each store where it came from and where it went, how many beds there are for how many people, and the page of everything that is being built. The words come from
    account.js and foreman.js; this only lays them out, and keeps the building works true while the page is open. */
 import { fullSay, holds } from "./account.js"; import { gardenTiles, HOME_GOODS, HOME_ICONS, HOME_LABELS } from "./homestores.js"; import { crew, crewCount, crewSay, carriers, stateOf, beds, bedsLine, bedsSay, many, say, Cap } from "./foreman.js";
-import { SHEET } from "./goodsheet.js"; import { WOOD, CALL } from "./goods.js"; import { allocateStorage } from "./inventory.js"; import { TYPES } from "./pieces.js"; import { DAY } from "./hours.js"; import { seasonAt, untilWinter } from "./winter.js"; import { HOLD, inTime } from "./journeys.js";
+import { SHEET } from "./goodsheet.js"; import { WOOD, CALL } from "./goods.js"; import { allocateStorage, resourceOf } from "./inventory.js"; import { TYPES } from "./pieces.js"; import { DAY } from "./hours.js"; import { seasonAt, untilWinter } from "./winter.js"; import { HOLD, inTime } from "./journeys.js";
+// The town purse stays empty until settlement. While travelling, show
+// the manifest. Once unloading starts only landed, unspent lots count.
+// Use the warehouse's categories, including the separate preserved foods.
+export function foundingStores(opening) {
+  if (!opening || opening.established || opening.phase === "camp_complete") return null;
+  const yard = opening.phase === "unloading_and_building";
+  const view = opening.summary();
+  const goods = yard ? view.stagingTotals : view.remainingOnWagons;
+  const res = { wood: 0, stone: 0, food: 0, iron: 0, gold: 0 };
+  for (const [good, count] of Object.entries(goods)) {
+    const key = resourceOf(good);
+    if (Object.hasOwn(res, key)) res[key] += count;
+  }
+  return { res, people: view.refugees.length, label: yard ? "Camp stockpile" : "On the wagons" };
+}
+
 const big = (n) => Math.abs(Math.round(n)).toLocaleString("en-US");
 const cap1 = (s) => (s ? s[0].toUpperCase() + s.slice(1) : "");
 /* one store: what a minute brings, beside its name */ export const storeRate = (R, r) => { const v = (R.rate && R.rate[r]) || 0; return Math.abs(v) < .05 ? "Nothing coming in" : `About ${v > 0 ? "+" : "−"}${Math.abs(v) < 10 ? Math.abs(v).toFixed(1) : big(v)} a minute`; };

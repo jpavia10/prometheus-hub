@@ -281,6 +281,8 @@ var SHELL = [
   "./pillars/mythos/fort/js/log-haul-physics.js", "./pillars/mythos/fort/js/opening-founding-ui.js", "./pillars/mythos/fort/js/origin-ledger.js",
   "./pillars/mythos/fort/js/assignment-contract.js", "./pillars/mythos/fort/js/opening-founding.js", "./pillars/mythos/fort/js/opening-arrival-gl.js",
   "./pillars/mythos/fort/js/provisional-config.js", "./pillars/mythos/fort/js/routes.js", "./pillars/mythos/fort/js/traffic.js",
+  "./pillars/mythos/fort/js/garrison-counts.js",
+  "./pillars/mythos/fort/data/npc-batch-001-manifest.json",
   "./pillars/mythos/fort/js/army.js", "./pillars/mythos/fort/js/crowd.js", "./pillars/mythos/fort/js/camp.js",
   "./pillars/mythos/fort/js/carry.js", "./pillars/mythos/fort/js/cloud.js", "./pillars/mythos/fort/js/plan.js",
   "./pillars/mythos/fort/js/homes.js", "./pillars/mythos/fort/js/sizing.js", "./pillars/mythos/fort/js/site.js", "./pillars/mythos/fort/js/roadwork.js",
@@ -414,6 +416,9 @@ if (FORT_ONLY) {
       ["./deck/access.js","./deck/entrance.css","./deck/entrance.js"].includes(file);
   });
   CRITICAL = Array.from(new Set(SHELL.filter(function(file) {
+    // The opening roster should work offline, but a dropped response for
+    // these optional biographies must not block installation of the game.
+    if (file.endsWith("/data/npc-batch-001-manifest.json")) return false;
     return !file.includes("/art/") || /\/(surfaces|relief|trees-[cn])\.webp$/.test(file);
   })));
 }

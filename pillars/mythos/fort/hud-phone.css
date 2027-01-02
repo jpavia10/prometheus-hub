@@ -363,3 +363,35 @@ body[data-arrival]:not([data-arrival=site_selection]) .arrival-caption progress 
 .arrival-caption progress::-webkit-progress-value {background:linear-gradient(90deg,#ce8f44,#ffe8a2)}
 body[data-plan] #goal {visibility:hidden}
 #arrival-site {position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+
+/* The map and town buttons are absent until the founders finish unloading.
+   Use their space to explain which supplies are being counted. */
+body[data-arrival] #stores[data-founding] {
+  left: 50%;
+  transform: translateX(-50%);
+  top: calc(10px + var(--safe-t));
+  display: grid;
+  grid-template-columns: repeat(6,minmax(0,1fr));
+  width: min(94vw, 400px);
+  max-width: calc(100vw - 12px - var(--safe-l) - var(--safe-r));
+  gap: 0;
+  padding: 6px 6px 1px;
+  border-radius: 16px;
+  pointer-events: none;
+}
+body[data-arrival] #stores[data-founding]::before {
+  content: attr(data-founding);
+  grid-column: 1 / -1;
+  color: #f4d390;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  font: 600 10px/14px Outfit, sans-serif;
+}
+body[data-arrival] #stores[data-founding] button {
+  min-width: 0;
+  justify-content: center;
+  opacity: 1;
+  color: #fff7e6;
+  cursor: default;
+}

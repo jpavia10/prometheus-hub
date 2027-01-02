@@ -4,7 +4,7 @@
    Nothing here draws (opening-arrival-gl.js, camp-gl.js) and nothing here owns goods (opening-founding.js books every event of this plan in its ledger).
    Places are in tiles from the middle of the camp, x to the east and y to the south; a yaw of 0 looks south. */
 import { PERSON } from "./ruler.js";
-import { HAND_CAP } from "./carry-caps.js";
+import { HAND_CAP, handCap } from "./carry-caps.js";
 import { getProvisional } from "./provisional-config.js";
 const CART = getProvisional("opening.camp_cart"), PACE = getProvisional("opening.camp_pace");
 const hyp = Math.hypot, PI = Math.PI, clamp = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
@@ -32,22 +32,25 @@ export const DEPOT = [(ROW.x0 + ROW.x1) / 2, 1.86];
 const BACK = 1.19, FORE = 1.42;
 export const BAYS = {
   logs: { x: 1.185, y: .835, c: 20, r: 1, u: .0215, v: .45, h: .0205, kit: "ys_log" }, beams: { x: 1.185, y: 1.375, c: 20, r: 1, u: .0215, v: .45, h: .0206, kit: "ys_beam" },
-  planks: { x: 1.185, y: 1.915, c: 10, r: 1, u: .0325, v: .45, h: .0148, kit: "ys_plank", at: 2.29 }, firewood: { x: .60, c: 5, r: 2, u: .0305, v: .215, h: .0262, kit: "ys_billet" },
+  planks: { x: 1.185, y: 1.915, c: 10, r: 1, u: .0325, v: .45, h: .0148, kit: "ys_plank", at: 2.29 }, firewood: { x: -1.125, c: 5, r: 2, u: .0305, v: .215, h: .0262, kit: "ys_billet" },
   /* a varied table (Joseph, 1 Jan 2027): bread, eggs, cooked beans, apples, honey, meat, cheese and smoked fish, all ready to eat, no unrefined grain; spare clothes and cloth for blankets, enough for twelve and more. Each is what it looks like: under the sheet */
   food: { x: -.57, y: BACK, c: 2, r: 1, u: .116, v: .12, h: .078, kit: "camp_sack", one: 10, deep: 1 }, fruit: { x: -.35, y: BACK, c: 2, r: 1, u: .081, v: .08, h: .052, kit: "p_fruit", one: 10, deep: 1 }, beans: { x: -.17, y: BACK, c: 2, r: 1, u: .081, v: .08, h: .046, kit: "p_pods", one: 10, deep: 1 },
   eggs: { x: .01, y: BACK, c: 2, r: 1, u: .081, v: .08, h: .052, kit: "p_basket", one: 10, deep: 1 }, honey: { x: .18, y: BACK, c: 3, r: 1, u: .050, v: .05, h: .048, kit: "p_honey", one: 5, deep: 1 }, cheese: { x: .345, y: BACK, c: 3, r: 1, u: .056, v: .05, h: .028, kit: "p_cheeses", one: 6, deep: 1 },
   /* smokeleaf with the food, where it keeps dry (Joseph, 1 Jan 2027: the founders bring a generous supply) */
   leaf: { x: -.60, y: FORE, c: 3, r: 2, u: .052, v: .054, h: .056, kit: "p_leaf", one: 10 }, smoked: { x: -.40, y: FORE, c: 2, r: 1, u: .108, v: .07, h: .055, kit: "p_smoked", one: 6 }, meat: { x: -.22, y: FORE, c: 2, r: 1, u: .055, v: .07, h: .024, kit: "p_hams", one: 10 },
   clothes: { x: -.05, y: FORE, c: 3, r: 1, u: .066, v: .06, h: .042, kit: "p_clothes", one: 2 }, cloth: { x: .16, y: FORE, c: 5, r: 1, u: .036, v: .10, h: .033, kit: "p_cloth", one: 2 }, tools: { x: .35, y: FORE, c: 2, r: 1, u: .070, v: .12, h: .020, kit: "p_tools", one: 2 },
-  stone: { x: -1.465, y: 1.40, c: 7, r: 3, u: .070, v: .088, h: .046, kit: "p_stone" }, iron: { x: -1.125, y: 1.42, c: 4, r: 2, u: .037, v: .078, h: .021, kit: "p_iron" }, gold: { x: -1.125, y: 1.20, c: 1, r: 1, u: .09, v: .14, h: .052, kit: "p_coffer", one: 25, deep: 1 },
-  /* nobody brought any, but a town without a warehouse may come to have some */
-  brick: { x: -2.18, y: 1.25, c: 4, r: 8, u: .037, v: .055, h: .0176, kit: "ys_brick" }, ashlar: { x: -2.39, y: 1.25, c: 4, r: 6, u: .052, v: .078, h: .029, kit: "yard_ashlar" },
+  stone: { x: -1.465, y: 1.40, c: 7, r: 3, u: .070, v: .088, h: .046, kit: "p_stone" }, iron: { x: .59, y: 1.42, c: 4, r: 2, u: .037, v: .078, h: .021, kit: "p_iron" }, gold: { x: .59, y: 1.20, c: 1, r: 1, u: .09, v: .14, h: .052, kit: "p_coffer", one: 25, deep: 1 },
+  /* nobody brought any, but a town without a warehouse may come to have some: across the lane, one on either side of the two small wagons, because where they lay before stands the handcart (PR #41) */
+  brick: { x: .65, y: 2.95, at: 3.30, c: 4, r: 8, u: .037, v: .055, h: .0176, kit: "ys_brick" }, ashlar: { x: -1.85, y: 2.80, at: 3.16, c: 4, r: 6, u: .052, v: .078, h: .029, kit: "yard_ashlar" },
 };
 /* the boards on edge between them, two high: sixteen of the planks they brought. The last two stop what is rolled. x, y; and where he stands who knocks them in */
-const STOPPED = .948, KERB = (x) => [x, 1.30, x, 1.68, PI]; export const KERBS = [KERB(-1.735), KERB(-1.212), KERB(-1.038), KERB(-.717), KERB(.495), KERB(.692), [STOPPED, .835, STOPPED - .13, .835, PI / 2], [STOPPED, 1.375, STOPPED - .13, 1.375, PI / 2]];
+const STOPPED = .948, KERB = (x) => [x, 1.30, x, 1.68, PI]; export const KERBING = [KERB(-1.735), KERB(-1.212), KERB(-1.038), KERB(-.717), KERB(.495), KERB(.692), [STOPPED, .835, STOPPED - .13, .835, PI / 2], [STOPPED, 1.375, STOPPED - .13, 1.375, PI / 2]];
+export const KERBS = KERBING.map((k) => k[0]);
 /* the sheet over the food and the clothes: front posts and back posts. lay: where the four poles for it are put down first */
-export const SHED = { x0: -.70, x1: .47, y0: 1.045, y1: 1.565, back: 1.03 * PERSON, front: 1.24 * PERSON, lay: [0, 1, 2, 3].map((i) => [-.50, .955 - i * .0225]) };
+export const SHED = { x0: -.70, x1: .70, y0: 1.045, y1: 1.565, back: 1.03 * PERSON, front: 1.24 * PERSON, lay: [0, 1, 2, 3].map((i) => [-.50, .955 - i * .0225]) };
 /* where the timber comes down: the side of the long wagon, and the near edge of the stacks. Two poles lean from the one to the other before each */
+/* where the handcart stands, and where it is unloaded behind the long wagon */
+export const CART_PARKS = [CARTSTOP, [1.89, 2.44, PI]];
 export const SKID = { from: 1.715, to: 1.408, at: { logs: [.70, .97], beams: [1.24, 1.51] } };
 /* where everybody is once it is done: x, y, which way he looks, what he does, and who the figure is */
 const sit = (a, who, act = 10) => [Math.sin(a) * .47, Math.cos(a) * .47, a + PI, act, who];
@@ -93,6 +96,56 @@ const rect = (x0, x1, y0, y1) => box((x0 + x1) / 2, (y0 + y1) / 2, 0, x1 - x0, y
 const SOLID = [...TENTS.map((t) => box(t.x, t.y, t.yaw, t.w, t.l)), rect(ROW.pass[1], .70, 1.05, 1.56), rect(ROW.x0 - .02, ROW.pass[0], 1.05, 1.56), rect(.935, 1.42, .59, 2.16), rect(1.42, 1.70, .60, 1.62), box(0, 0, 0, 1, 1) /* the fire, and those who sit round it */,
   ...PARK.map((p) => box(p.x, p.y, p.yaw, p.wide * 2, p.len * 2)),
   /* the shafts, and its horses there and where they graze */ ...PARK.map((p) => { const l = HITCH.v + .26 + Math.max(0, p.graze[1]), u = p.graze[0] / 2, v = p.len + l / 2; return box(p.x + Math.cos(p.yaw) * u + Math.sin(p.yaw) * v, p.y - Math.sin(p.yaw) * u + Math.cos(p.yaw) * v, p.yaw, .40 + Math.abs(p.graze[0]), l); })];
+/* PR #41 (Neon): explicit footprint collision spots & SAT OBB clearance validator, for the camp as it is laid out here. The two places of the handcart: by the stockpile, where it stands, and behind the long wagon, where it is unloaded */
+const span = (x0, x1, y0, y1) => ({ x: (x0 + x1) / 2, y: (y0 + y1) / 2, yaw: 0, w: x1 - x0, l: y1 - y0 });
+export const CAMP_FOOTPRINTS = [
+  ...TENTS.map((t, i) => ({ id: `tent_${i}`, kind: "tent", x: t.x, y: t.y, yaw: t.yaw, w: t.w, l: t.l })),
+  { id: "shed_canopy", kind: "canopy", x: (SHED.x0 + SHED.x1) / 2, y: (SHED.y0 + SHED.y1) / 2, yaw: 0, w: SHED.x1 - SHED.x0, l: SHED.y1 - SHED.y0 },
+  { id: "stockpile_east", kind: "stockpile", ...span(ROW.pass[1], .70, 1.05, 1.56) },
+  { id: "stockpile_west", kind: "stockpile", ...span(ROW.x0 - .02, ROW.pass[0], 1.05, 1.56) },
+  { id: "timber", kind: "stockpile", ...span(.935, 1.42, .59, 2.16) },
+  { id: "campfire", kind: "campfire", x: 0, y: 0, yaw: 0, w: .36, l: .36 },
+  ...PARK.map((p, i) => ({ id: `wagon_${i + 1}`, kind: "wagon", x: p.x + Math.sin(p.yaw) * (HITCH.v + .26) / 2, y: p.y + Math.cos(p.yaw) * (HITCH.v + .26) / 2, yaw: p.yaw, w: p.wide * 2, l: p.len * 2 + HITCH.v + .26 })), /* with its shafts */
+  ...CART_PARKS.map(([x, y, yaw], i) => ({ id: `handcart_${i}`, kind: "cart", x, y, yaw, w: .30, l: .44 })),
+];
+function obbCorners(f) { const c = Math.cos(f.yaw), s = Math.sin(f.yaw), hw = f.w / 2, hl = f.l / 2; return [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([u, v]) => [f.x + u * hw * c + v * hl * s, f.y - u * hw * s + v * hl * c]); }
+function satGap(a, b) {
+  const ca = obbCorners(a), cb = obbCorners(b), axes = [];
+  for (const pts of [ca, cb]) for (let i = 0; i < 2; i++) { const dx = pts[i + 1][0] - pts[i][0], dy = pts[i + 1][1] - pts[i][1], L = Math.hypot(dx, dy) || 1; axes.push([-dy / L, dx / L]); }
+  let best = -1e9;
+  for (const [ax, ay] of axes) {
+    const pa = ca.map((p) => p[0] * ax + p[1] * ay), pb = cb.map((p) => p[0] * ax + p[1] * ay);
+    const sep = Math.max(Math.min(...pb) - Math.max(...pa), Math.min(...pa) - Math.max(...pb));
+    if (sep > best) best = sep;
+  }
+  return best;
+}
+export function campClearanceReport() {
+  const overlaps = [];
+  let minGap = Infinity;
+  for (let i = 0; i < CAMP_FOOTPRINTS.length; i++) {
+    for (let j = i + 1; j < CAMP_FOOTPRINTS.length; j++) {
+      const a = CAMP_FOOTPRINTS[i], b = CAMP_FOOTPRINTS[j];
+      /* The shed canopy intentionally shelters the east stockpile food/tools zone */
+      if ((a.id === "shed_canopy" && b.id === "stockpile_east") || (b.id === "shed_canopy" && a.id === "stockpile_east")) continue;
+      const gap = satGap(a, b);
+      if (gap < minGap) minGap = gap;
+      if (gap < 0) overlaps.push({ a: a.id, b: b.id, gap: +gap.toFixed(4) });
+    }
+  }
+  const bayList = Object.entries(BAYS).map(([k, b]) => ({ id: `bay_${k}`, kind: "bay", x: b.x, y: b.y ?? ROW.y, yaw: 0, w: b.c * b.u, l: b.r * b.v }));
+  for (let i = 0; i < bayList.length; i++) {
+    for (let j = i + 1; j < bayList.length; j++) {
+      const gap = satGap(bayList[i], bayList[j]);
+      if (gap < 0) overlaps.push({ a: bayList[i].id, b: bayList[j].id, gap: +gap.toFixed(4) });
+    }
+    for (const c of CAMP_FOOTPRINTS.filter((f) => f.kind === "cart" || f.kind === "tent" || f.kind === "wagon")) {
+      const gap = satGap(bayList[i], c);
+      if (gap < 0) overlaps.push({ a: bayList[i].id, b: c.id, gap: +gap.toFixed(4) });
+    }
+  }
+  return { ok: overlaps.length === 0, overlaps, minGap: +minGap.toFixed(4), footprints: CAMP_FOOTPRINTS };
+}
 /* does the straight way from a to b go through it, or nearer to it than half a man is wide. Where he starts or stops at it, only through it */
 const BODY = .05, inside = (q, p, m) => { const x = p[0] - q.x, y = p[1] - q.y; return Math.abs(x * q.c - y * q.s) < q.w + m && Math.abs(x * q.s + y * q.c) < q.l + m; };
 const hits = (q, a, b, m) => {
@@ -284,7 +337,7 @@ function smoothWay(P) { if (P.length < 3) return P; let Q = [P[0]]; for (let i =
 
 /* How much is taken at a time, and how it is held: Joseph's hand caps (carry-caps.js) hold here too. Two stones, four boards, a sack;
    logs and beams never by hand at all: they roll down the skids from the wagon and ride on the handcart. Nothing is taken from under something else */
-export const LOTS = { logs: CART.lotLogs, beams: CART.lotBeams, planks: 4, stone: 2, food: 1, firewood: 6, iron: 2, gold: 1, leaf: 1, eggs: 1, beans: 1, fruit: 1, honey: 1, meat: 1, cheese: 1, smoked: 1, clothes: 1, cloth: 1, tools: 1 }; const HOW = { logs: "cart", beams: "cart", stone: "arms", planks: "shoulder", food: "sack", firewood: "arms", iron: "arms", gold: "arms", leaf: "arms", eggs: "arms", beans: "arms", fruit: "arms", honey: "arms", meat: "arms", cheese: "arms", smoked: "arms", clothes: "arms", cloth: "arms", tools: "arms" };
+export const LOTS = { logs: CART.lotLogs, beams: CART.lotBeams, planks: 4, stone: 2, food: 1, firewood: 6, iron: 2, gold: 1, brick: 6, ashlar: 2, leaf: 1, eggs: 1, beans: 1, fruit: 1, honey: 1, meat: 1, cheese: 1, smoked: 1, clothes: 1, cloth: 1, tools: 1 }; const HOW = { logs: "cart", beams: "cart", stone: "arms", planks: "shoulder", food: "sack", firewood: "arms", iron: "arms", gold: "arms", leaf: "arms", eggs: "arms", beans: "arms", fruit: "arms", honey: "arms", meat: "arms", cheese: "arms", smoked: "arms", clothes: "arms", cloth: "arms", tools: "arms", brick: "arms", ashlar: "arms" };
 /* in which order a wagon is emptied: what goes to the back of the row first, and the boards before all, because they are what the kerbs are made of */
 const UNIT = (g) => BAYS[g].one || 1, EACH = [[0, "planks"], [1, "fruit"], [1, "beans"], [1, "eggs"], [1, "honey"], [1, "cheese"], [1, "food"], [1, "firewood"], [1, "meat"], [1, "smoked"], [1, "clothes"], [1, "cloth"], [1, "tools"], [1, "leaf"], [2, "gold"], [2, "stone"], [2, "iron"]];
 /* where the two men at the ends of the timber stand, and he between the two stacks who steadies both; the way in to him, before anything rolls */
@@ -363,7 +416,7 @@ export function raisingPlan(loads) {
   /* ---- the boards that divide the stacks: four at a time, and two are knocked in at each place ---- */
   const boards = (m, two) => {
     const n = Math.min(4, left[0]?.planks || 0); if (n < 4) return; left[0].planks -= 4; const A = D.best(m, D.tails(0).map(([to, f]) => ({ to, f })), { dwell: .75 }); D.go(m, A.q.to, { plan: A.w }); const c = D.take([m], 0, "planks", 4, "shoulder", { face: A.q.f }); c.drops = [];
-    two.forEach((i, j) => { const [, , x, y, f] = KERBS[i]; D.go(m, [x, y], { v: LADEN, act: CARRY, body: BOARDS, dwell: 1.6 }); const t0 = t[m], at = t0 + .35; D.act(m, .62, PUT, { once: 1, face: f }); D.ev(at, "use", "planks", 2, m, "use"); D.part("kerbs", i, at); c.drops.push(at, at); D.act(m, .9, TAP, { rate: 2 * PI / .45, face: f, gear: ["hammer"] }); D.part("kerbs", "s" + i, t0 + .7, t[m]); }); D.lands(c, c.drops[3], "built");
+    two.forEach((i, j) => { const [, , x, y, f] = KERBING[i]; D.go(m, [x, y], { v: LADEN, act: CARRY, body: BOARDS, dwell: 1.6 }); const t0 = t[m], at = t0 + .35; D.act(m, .62, PUT, { once: 1, face: f }); D.ev(at, "use", "planks", 2, m, "use"); D.part("kerbs", i, at); c.drops.push(at, at); D.act(m, .9, TAP, { rate: 2 * PI / .45, face: f, gear: ["hammer"] }); D.part("kerbs", "s" + i, t0 + .7, t[m]); }); D.lands(c, c.drops[3], "built");
   };
   /* ---- the sheet over the food and the clothes: the wagon's own cover ---- */
   const hood = ([a, b]) => { D.go(a, atWagon(1, -.27, -.20)); D.go(b, atWagon(1, .27, -.20)); const T0 = D.meet([a, b]); for (const [m, e] of [[a, -1], [b, 1]]) D.lean(m, D.p[m], atWagon(1, e * .27, .20), 2, PARK[1].yaw - e * PI / 2); D.part("hood", "back", T0 + .1, T0 + 1.9); };
@@ -513,7 +566,7 @@ export function* movingSteps(goods, way, door, { crew = [0, 1, 2], homes = null 
     roll(LOADED, null, come || [[-2.02, 1.72], [-1.7, 2.0], [-.9, 2.03]]);
     /* hand goods carried to the cart where it stands */
     while (room > 0) {
-      yield; const g = kinds.find((k) => left[k] > 0 && HAND_CAP[k] > 0); if (!g) break;
+      yield; const g = kinds.find((k) => left[k] > 0 && handCap(k) > 0); if (!g) break;
       const n = Math.min(left[g], LOTS[g] * thing(g)), i = who.reduce((a, b) => (t[b] < t[a] ? b : a)); left[g] -= n; on[g] = (on[g] || 0) + n; room -= thing(g) > 1 ? 4 : n;
       D.reach(i, D.fronts(g), { dwell: BAYS[g].deep ? 1.9 : .7 }); D.take([i], "yard", g, n, HOW[g], { face: PI }); const c = D.C[D.C.length - 1]; c.was = total[g]; total[g] -= n;
       const B = D.reach(i, [[.19, .02], [.19, -.14], [.19, .17], [-.19, .02], [-.19, -.14], [-.19, .17]].map(([u, v]) => ({ to: rear(cartPos[0], cartPos[1], cartYaw, u, v), f: cartYaw - Math.sign(u) * PI / 2 })), { v: LADEN, act: CARRY, dwell: .7 });
@@ -553,58 +606,7 @@ export function* movingSteps(goods, way, door, { crew = [0, 1, 2], homes = null 
     if (!kinds.some((g) => left[g] > 0)) break;
   }
   /* the handcart goes back to where it belongs, and they to the fire */
-  roll(CARTSTOP.slice(0, 2), CARTSTOP[2], [...come.slice(0, -1), ...(come[come.length - 1][0] < -1 ? [] : [[-.9, 2.03]]), [-2.0, 1.95], [-2.5, 1.55], [-2.55, .85], [-2.32, .42], [-2.05, .48]]); D.dismiss(crew, homes);
+  roll(CARTSTOP.slice(0, 2), CARTSTOP[2], [...come.slice(0, -1), ...(come[come.length - 1][0] < -1 ? [] : [[-.9, 2.03]]), [-2.0, 1.95], [-2.5, 1.55], [-2.55, .85], [-2.32, .42], [-2.05, .48]]); /* he who was between its shafts steps round it, on the side away from the stones */ for (const [u, v] of [[-.24, .40], [-.27, -.25]]) D.stroll(who[0], D.p[who[0]], rear(...cartPos, cartYaw, u, v)); D.dismiss(crew, homes);
   const sumAt = (u, at) => { const o = {}; for (const e of Ev) { if (e.t > u) break; if (e.at === at) o[e.g] = (o[e.g] || 0) + e.n; } return o; }, Ev = D.E.sort((a, b) => a.t - b.t);
   return { T: Math.max(...who.map((i) => t[i])), crew: who, people: D.L, carried: D.C.sort((a, b) => a.t0 - b.t0), loads: [], events: Ev, cartAt, onCart: (u) => sumAt(u, "cart"), gone: (u) => sumAt(u, "yard"), home: (u) => sumAt(u, "store") };
-}
-
-// The clearance report follows the one travelling cart to its real stop.
-// The shed covers the dry bays. Timber stands on a separate set of skids.
-export const CART_PARKS = [CARTSTOP.slice(0,2)];
-export const CAMP_FOOTPRINTS = [
-  ...TENTS.map((t, i) => ({ id: `tent_${i}`, kind: "tent", x: t.x, y: t.y, yaw: t.yaw, w: t.w, l: t.l })),
-  { id: "shed_canopy", kind: "canopy", x: (SHED.x0 + SHED.x1) / 2, y: (SHED.y0 + SHED.y1) / 2, yaw: 0, w: SHED.x1 - SHED.x0, l: SHED.y1 - SHED.y0 },
-  { id: "stockpile_east", kind: "stockpile", x: (.70 + ROW.pass[1]) / 2, y: ROW.y, yaw: 0, w: .70 - ROW.pass[1], l: .56 },
-  { id: "stockpile_west", kind: "stockpile", x: (ROW.x0 + ROW.pass[0]) / 2, y: ROW.y, yaw: 0, w: ROW.pass[0] - ROW.x0, l: .56 },
-  { id: "campfire", kind: "campfire", x: 0, y: 0, yaw: 0, w: .36, l: .36 },
-  ...PARK.map((p, i) => ({ id: `wagon_${i + 1}`, kind: "wagon", x: p.x, y: p.y, yaw: p.yaw, w: 2*p.wide, l: p.len * 2 })),
-  ...CART_PARKS.map(([x, y], i) => ({ id: `handcart_${i}`, kind: "cart", x, y, yaw: CARTSTOP[2], w: .18, l: .50 })),
-];
-function obbCorners(f) { const c = Math.cos(f.yaw), s = Math.sin(f.yaw), hw = f.w / 2, hl = f.l / 2; return [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([u, v]) => [f.x + u * hw * c + v * hl * s, f.y - u * hw * s + v * hl * c]); }
-function satGap(a, b) {
-  const ca = obbCorners(a), cb = obbCorners(b), axes = [];
-  for (const pts of [ca, cb]) for (let i = 0; i < 2; i++) { const dx = pts[i + 1][0] - pts[i][0], dy = pts[i + 1][1] - pts[i][1], L = Math.hypot(dx, dy) || 1; axes.push([-dy / L, dx / L]); }
-  let best = -1e9;
-  for (const [ax, ay] of axes) {
-    const pa = ca.map((p) => p[0] * ax + p[1] * ay), pb = cb.map((p) => p[0] * ax + p[1] * ay);
-    const sep = Math.max(Math.min(...pb) - Math.max(...pa), Math.min(...pa) - Math.max(...pb));
-    if (sep > best) best = sep;
-  }
-  return best;
-}
-export function campClearanceReport() {
-  const overlaps = [];
-  let minGap = Infinity;
-  for (let i = 0; i < CAMP_FOOTPRINTS.length; i++) {
-    for (let j = i + 1; j < CAMP_FOOTPRINTS.length; j++) {
-      const a = CAMP_FOOTPRINTS[i], b = CAMP_FOOTPRINTS[j];
-      /* The shed canopy intentionally shelters the east stockpile food/tools zone */
-      if ((a.id === "shed_canopy" && b.id === "stockpile_east") || (b.id === "shed_canopy" && a.id === "stockpile_east")) continue;
-      const gap = satGap(a, b);
-      if (gap < minGap) minGap = gap;
-      if (gap < 0) overlaps.push({ a: a.id, b: b.id, gap: +gap.toFixed(4) });
-    }
-  }
-  const bayList = Object.entries(BAYS).map(([k, b]) => ({ id: `bay_${k}`, kind: "bay", x: b.x, y: b.y ?? ROW.y, yaw: 0, w: b.c * b.u, l: b.r * b.v }));
-  for (let i = 0; i < bayList.length; i++) {
-    for (let j = i + 1; j < bayList.length; j++) {
-      const gap = satGap(bayList[i], bayList[j]);
-      if (gap < 0) overlaps.push({ a: bayList[i].id, b: bayList[j].id, gap: +gap.toFixed(4) });
-    }
-    for (const c of CAMP_FOOTPRINTS.filter((f) => f.kind === "cart" || f.kind === "tent" || f.kind === "wagon")) {
-      const gap = satGap(bayList[i], c);
-      if (gap < 0) overlaps.push({ a: bayList[i].id, b: c.id, gap: +gap.toFixed(4) });
-    }
-  }
-  return { ok: overlaps.length === 0, overlaps, minGap: +minGap.toFixed(4), footprints: CAMP_FOOTPRINTS };
 }

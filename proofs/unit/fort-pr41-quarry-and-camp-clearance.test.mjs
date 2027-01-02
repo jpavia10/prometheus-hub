@@ -10,7 +10,7 @@ import {
   BAYS,
   SHED,
   KERBS,
-  CART_PARKS, CARTSTOP,
+  CART_PARKS,
   campClearanceReport,
 } from "../../pillars/mythos/fort/js/camp-raising.js";
 
@@ -78,27 +78,16 @@ test("PR41 Item 2: founding camp footprints have zero canopy/tent/cart/wagon/sto
   assert.ok(report.minGap > 0.05, `Expected positive minGap > 0.05 tiles, got ${report.minGap}`);
 
   /* Every under-shed dry-goods bay fits strictly inside SHED [x0, x1] */
-  for (const key of ["leaf", "tools", "honey", "eggs", "beans", "meat", "cheese", "smoked", "clothes", "cloth", "fruit", "food"]) {
+  for (const key of ["leaf", "iron", "tools", "gold", "honey", "eggs", "beans", "meat", "cheese", "smoked", "clothes", "cloth", "fruit", "food"]) {
     const b = BAYS[key];
     const halfW = (b.c * b.u) / 2;
     assert.ok(b.x - halfW >= SHED.x0 - 1e-6, `${key} clips left SHED post`);
     assert.ok(b.x + halfW <= SHED.x1 + 1e-6, `${key} clips right SHED post (${b.x + halfW} > ${SHED.x1})`);
   }
 
-  // Iron and the coffer now unload in the stone yard, west of the passage.
-  for (const key of ["iron", "gold"]) {
-    const b=BAYS[key];
-    assert.ok(b.x+b.c*b.u/2 < -1.02 && b.x-b.c*b.u/2 > -1.72);
-  }
-  // The founders bring one real handcart and park it west of the passage.
+  /* Handcarts are included in CAMP_FOOTPRINTS and clear of west stockpile bays */
   const carts = CAMP_FOOTPRINTS.filter((f) => f.kind === "cart");
-  assert.equal(carts.length, 1);
-  assert.deepEqual(CART_PARKS, [CARTSTOP.slice(0,2)]);
-  assert.deepEqual([carts[0].x,carts[0].y,carts[0].yaw], CARTSTOP);
-  for (const key of ["brick", "ashlar"]) {
-    const b=BAYS[key];
-    assert.ok(b.x-b.c*b.u/2>=-2.5 && b.x+b.c*b.u/2<CARTSTOP[0]-carts[0].w/2);
-    assert.ok(b.y-b.r*b.v/2>=.5 && b.y+b.r*b.v/2<=1.5);
-  }
-  assert.ok(KERBS.every((k) => k.length === 5 && k.every(Number.isFinite)));
+  assert.equal(carts.length, 2);
+  assert.equal(CART_PARKS.length, 2);
+  assert.ok(KERBS.every((k) => Number.isFinite(k)));
 });
