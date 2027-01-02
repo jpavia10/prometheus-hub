@@ -2,6 +2,7 @@
    game's own angle into a small atlas (normals + shade), then drawn as one lit card per tree: a wood of thousands costs little. */
 import * as THREE from "../../../../kit/vendor/three/build/three.module.min.js";
 import { COMMON, LEAF_VERT, LEAF_FRAG } from "./glsl.js";
+import { saplings } from "./saplings.js";
 import { hash2 } from "./land.js"; import { treesIn } from "./woods.js";
 /* per-cell trunk base vUv.y in scanned art/trees-n.webp so ash, willow, and bare winter cells sit on the ground (fort122) */
 export const TREE_FOOT_PH = [.20, .20, .285, .20, .206, .20, .214, .20, .20, .20, .20, .262, .262, .287, .20, .20];
@@ -33,13 +34,50 @@ function grow(kind, seed) {
 }
 const PLAN = ["oak", "oak", "ash", "pine", "pine", "birch", "willow", "blossom", "apple", "shrub", "poplar", "bare", "bare", "barebirch", "barewillow", "pine"];
 
+// The photographed stand uses a separate, smaller atlas for juvenile forms.
+// Each evergreen cell keeps its needles. The other six also have bare copies.
+export function saplingCell(kind,g){
+  if(g>=.76)return -1;
+  if(kind==="pine"||kind==="cedar")return 12+(g<.27?0:g<.43?1:g<.59?2:3);
+  const i=g<.31?0:g<.51?1:2;
+  if(kind==="oak"||kind==="beech")return i;
+  if(kind==="birch"||kind==="ash")return i+3;
+  return -1;
+}
+function nurseryTree(cell) {
+  const bare=cell>=6&&cell<12,pine=cell>=12;
+  const shape=pine?cell-6:cell%6;
+  const g=new Grower(3931+shape*901),raw=atob(saplings[shape]);
+  const shade=[0,.47,0,.41],clusters=[];
+  // One byte for the segment count, then four per point (x, y, z, girth).
+  // Both seasons use precisely the same skeleton.
+  let offset=0;
+  const read=()=>raw.charCodeAt(offset++);
+  while(offset<raw.length){
+    const segments=read(),leader=!clusters.length;
+    let a,r;
+    for(let j=0;j<=segments;j++){
+      const b=[(read()-128)/240,read()/240,(read()-128)/240];
+      const s=Math.max(read()/4200*(leader?1.5:1.9),leader ? .006 : .0026);
+      if(j)g.limb(a,b,r,s);
+      a=b;r=s;
+    }
+    clusters.push(a);
+  }
+  if(!bare)for(const tip of clusters){
+    const u=g.r(),radius=(pine ? .061 : .048)+u*.045;
+    g.clump(tip,radius,22,pine ? .025 : .024,shade,g.r(),{sq:pine ? .58 : .89});
+  }
+  return g;
+}
+
 /* photograph every tree into a 4x4 atlas at pitch radians */
-export function bakeTrees(renderer, pitch, size = 1024) {
+export function bakeTrees(renderer, pitch, size = 1024, nursery = false) {
   const rt = () => { const t = new THREE.WebGLRenderTarget(size, size, { format: THREE.RGBAFormat, type: THREE.UnsignedByteType, depthBuffer: true, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter }); t.texture.colorSpace = THREE.NoColorSpace; return t; };
   const A = rt(), B = rt(), cam = new THREE.OrthographicCamera(-.5, .5, .8, -.2, .1, 10); cam.position.set(0, Math.sin(pitch) * 4, Math.cos(pitch) * 4); cam.up.set(0, 1, 0); cam.lookAt(0, 0, 0); cam.updateMatrixWorld();
   const mat = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: "precision highp float;" + LEAF_VERT, fragmentShader: "precision highp float;" + LEAF_FRAG, uniforms: { uMode: { value: 0 } }, side: THREE.DoubleSide }); const scene = new THREE.Scene(); const old = renderer.getRenderTarget(), ac = renderer.autoClear; renderer.autoClear = false; const cc = new THREE.Color(); renderer.getClearColor(cc); const ca = renderer.getClearAlpha(); renderer.setClearColor(0x000000, 0);
   for (const t of [A, B]) { renderer.setRenderTarget(t); renderer.setScissorTest(false); renderer.setViewport(0, 0, size, size); renderer.clear(true, true, true); }
-  const s = size / 4; PLAN.forEach((k, i) => { const g = grow(k, 1009 + i * 7919), geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.Float32BufferAttribute(g.p, 3)); geo.setAttribute("nrm", new THREE.Float32BufferAttribute(g.n, 3)); geo.setAttribute("uv", new THREE.Float32BufferAttribute(g.u, 2)); geo.setAttribute("col", new THREE.Float32BufferAttribute(g.c, 4)); geo.setIndex(g.i); const m = new THREE.Mesh(geo, mat); m.frustumCulled = false; scene.add(m); for (const [t, mode] of [[A, 0], [B, 1]]) { mat.uniforms.uMode.value = mode; t.viewport.set((i % 4) * s, Math.floor(i / 4) * s, s, s); renderer.setRenderTarget(t); renderer.render(scene, cam); } scene.remove(m); geo.dispose(); });
+  const s = size / 4; PLAN.forEach((k, i) => { const g = nursery ? nurseryTree(i) : grow(k, 1009 + i * 7919), geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.Float32BufferAttribute(g.p, 3)); geo.setAttribute("nrm", new THREE.Float32BufferAttribute(g.n, 3)); geo.setAttribute("uv", new THREE.Float32BufferAttribute(g.u, 2)); geo.setAttribute("col", new THREE.Float32BufferAttribute(g.c, 4)); geo.setIndex(g.i); const m = new THREE.Mesh(geo, mat); m.frustumCulled = false; scene.add(m); for (const [t, mode] of [[A, 0], [B, 1]]) { mat.uniforms.uMode.value = mode; t.viewport.set((i % 4) * s, Math.floor(i / 4) * s, s, s); renderer.setRenderTarget(t); renderer.render(scene, cam); } scene.remove(m); geo.dispose(); });
   renderer.setRenderTarget(old); renderer.autoClear = ac; renderer.setClearColor(cc, ca); mat.dispose(); return { tCardN: A.texture, tCardC: B.texture };
 }
 /* the small-plant atlas: 0 grass 1 wheat 2 young crop 3 cabbage 4 wildflowers 5 tall green 6 lavender 7 long grass */
@@ -59,8 +97,26 @@ export function tuftTexture() {
 }
 /* the woods of one 40 x 40 square (woods.js says what stands there), sorted so that a prefix is an even thinning. woods: what has been felled and is growing again */
 export { WILD } from "./woods.js";
-export function wildWood(land, cx, cy, roadAt, woods) {
-  const { trees, rocks } = woods ? woods.cell(cx, cy) : treesIn(land, cx, cy, roadAt), now = Date.now(), out = [], stumps = []; for (const t of trees) { const k = t.k === "yew" ? "wildyew" : t.k, hasDyn = woods && (woods.cut.size || (woods.expanded && woods.expanded.size)), g = hasDyn ? woods.grown(t.key, now) : 1; if (g < .5 && !t.born) stumps.push([t.x, t.h + .03, t.y, t.sd * 6.28, t.s * .31]); if (g > 0) out.push([t.x, t.h, t.y, t.s * g, cellOf(k, t.a), /* one that a spell is waking says so with two more: the shader makes it come up */ t.sd + (woods && woods.born && woods.born.has(t.key) ? 2 : 0), bareOf(k, t.b), KIND[k]]); }
-  const A = new Float32Array(out.length * 4), B = new Float32Array(out.length * 4); out.forEach((t, i) => { A.set(t.slice(0, 4), i * 4); B.set(t.slice(4), i * 4); }); return { A, B, n: out.length, rocks, stumps };
+export function wildWood(land, cx, cy, roadAt, woods, nursery=false, now=Date.now()) {
+  const {trees,rocks}=woods?woods.cell(cx,cy):treesIn(land,cx,cy,roadAt);
+  const A=new Float32Array(trees.length*4),B=new Float32Array(A.length),stumps=[];
+  const changed=woods&&(woods.cut.size||woods.expanded?.size);
+  let n=0;
+  for(const t of trees){
+    const g=changed?woods.grown(t.key,now):1;
+    if(g<.5&&(!t.born||woods.cut.has(t.key)))
+      stumps.push([t.x,t.h+.03,t.y,t.sd*6.28,t.s*.31]);
+    if(!g)continue;
+    const k=t.k==="yew"?"wildyew":t.k;
+    const juvenile=nursery&&g<1?saplingCell(k,g):-1;
+    const i=4*n++;
+    A[i]=t.x; A[i+1]=t.h; A[i+2]=t.y; A[i+3]=t.s*g;
+    // Cells 16..31 share the existing instance format and shadow pass.
+    B[i]=juvenile<0?cellOf(k,t.a):16+juvenile;
+    B[i+1]=t.sd+(woods?.born?.has(t.key)?2:0);
+    B[i+2]=juvenile<0?bareOf(k,t.b):16+juvenile+(juvenile<6?6:0);
+    B[i+3]=KIND[k];
+  }
+  return {A:n===trees.length?A:A.subarray(0,n*4),B:n===trees.length?B:B.subarray(0,n*4),n,rocks,stumps};
 }
 void COMMON;

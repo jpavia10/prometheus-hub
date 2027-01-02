@@ -40,7 +40,9 @@ export function trackOpening(S, op, still = false, ahead = 0) {
   if (op.phase === "site_selection") {
     // After this shot the player owns the camera until confirmation.
     if (S.lastArrival === op.phase) return;
-    target = over(S, cx, cy+.6, Math.min(f.camp*.74, 84), .42, f);
+    // Show the edge of the wood and the approach before choosing a camp.
+    const survey = Math.min(S.w/23, f.room/(21*f.sin), 36);
+    target = over(S, cx, cy+.6, survey, .42, f);
   } else {
     const K = op.walk; if (!K) return;
     const t = op.elapsedSec-op.pathStart+ahead, walking = op.phase === "wagons_pathing";

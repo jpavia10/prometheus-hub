@@ -247,6 +247,7 @@ var SHELL = [
   "./pillars/mythos/fort/js/kingdom-council.js",
   "./pillars/mythos/fort/js/kingdom-trade.js",
   "./pillars/mythos/fort/js/kingdom-land.js",
+  "./pillars/mythos/fort/js/hearthvale.js",
   "./pillars/mythos/fort/js/health-view.js",
   "./pillars/mythos/fort/js/morale-view.js",
   "./pillars/mythos/fort/js/roads-view.js", "./pillars/mythos/fort/js/talk.js", "./pillars/mythos/fort/book.css",
@@ -280,15 +281,17 @@ var SHELL = [
   "./pillars/mythos/fort/js/log-haul-physics.js", "./pillars/mythos/fort/js/opening-founding-ui.js", "./pillars/mythos/fort/js/origin-ledger.js",
   "./pillars/mythos/fort/js/assignment-contract.js", "./pillars/mythos/fort/js/opening-founding.js", "./pillars/mythos/fort/js/opening-arrival-gl.js",
   "./pillars/mythos/fort/js/provisional-config.js", "./pillars/mythos/fort/js/routes.js", "./pillars/mythos/fort/js/traffic.js",
+  "./pillars/mythos/fort/js/garrison-counts.js",
+  "./pillars/mythos/fort/data/npc-batch-001-manifest.json",
   "./pillars/mythos/fort/js/army.js", "./pillars/mythos/fort/js/crowd.js", "./pillars/mythos/fort/js/camp.js",
   "./pillars/mythos/fort/js/carry.js", "./pillars/mythos/fort/js/cloud.js", "./pillars/mythos/fort/js/plan.js",
-  "./pillars/mythos/fort/js/homes.js", "./pillars/mythos/fort/js/sizing.js", "./pillars/mythos/fort/js/site.js",
+  "./pillars/mythos/fort/js/homes.js", "./pillars/mythos/fort/js/sizing.js", "./pillars/mythos/fort/js/site.js", "./pillars/mythos/fort/js/roadwork.js",
   "./pillars/mythos/fort/js/sitekit.js", "./pillars/mythos/fort/js/gangs.js", "./pillars/mythos/fort/js/cruck.js",
   "./pillars/mythos/fort/js/front-door.js", "./pillars/mythos/fort/js/made.js", "./pillars/mythos/fort/js/thatch.js",
   "./pillars/mythos/fort/js/crafted.js", "./pillars/mythos/fort/js/villagers.js", "./pillars/mythos/fort/js/townsfolk.js",
   "./pillars/mythos/fort/js/draw.js", "./pillars/mythos/fort/js/site-worker.js", "./pillars/mythos/fort/js/sites.js",
   "./pillars/mythos/fort/js/errands.js", "./pillars/mythos/fort/js/army-gl.js", "./pillars/mythos/fort/js/people.js",
-  "./pillars/mythos/fort/js/limbs.js", "./pillars/mythos/fort/js/flora.js", "./pillars/mythos/fort/js/furnish.js",
+  "./pillars/mythos/fort/js/limbs.js", "./pillars/mythos/fort/js/flora.js", "./pillars/mythos/fort/js/saplings.js", "./pillars/mythos/fort/js/furnish.js",
   "./pillars/mythos/fort/js/walkplan.js", "./pillars/mythos/fort/js/stairs.js", "./pillars/mythos/fort/js/houseplan.js",
   "./pillars/mythos/fort/js/planrooms.js", "./pillars/mythos/fort/js/smallware.js", "./pillars/mythos/fort/js/ruler.js",
   "./pillars/mythos/fort/js/sky.js", "./pillars/mythos/fort/js/models.js", "./pillars/mythos/fort/js/big.js",
@@ -413,6 +416,9 @@ if (FORT_ONLY) {
       ["./deck/access.js","./deck/entrance.css","./deck/entrance.js"].includes(file);
   });
   CRITICAL = Array.from(new Set(SHELL.filter(function(file) {
+    // The opening roster should work offline, but a dropped response for
+    // these optional biographies must not block installation of the game.
+    if (file.endsWith("/data/npc-batch-001-manifest.json")) return false;
     return !file.includes("/art/") || /\/(surfaces|relief|trees-[cn])\.webp$/.test(file);
   })));
 }

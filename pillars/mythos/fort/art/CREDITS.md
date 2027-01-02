@@ -46,3 +46,17 @@ Every surface and tree here comes from [Poly Haven](https://polyhaven.com) and i
 | [Tree Small 02](https://polyhaven.com/a/tree_small_02) | Rico Cilliers |
 | [Fir Sapling Medium](https://polyhaven.com/a/fir_sapling_medium) | Rob Tuytel, Rico Cilliers |
 | [Searsia Lucida](https://polyhaven.com/a/searsia_lucida) | James Ray Cock, Jenelle van Heerden |
+
+### Young woodland trees
+
+The branch samples in [saplings.js](../js/saplings.js) were generated offline
+with [SeedThree by SkyeShark](https://github.com/SkyeShark/SeedThree/tree/9724261220eea1030db78ad8dcce3031335a1015)
+at revision `9724261220eea1030db78ad8dcce3031335a1015` under the
+[MIT license](SeedThree-LICENSE.txt). The generator uses the skeleton, growth
+and random functions plus the English oak, paper birch and pine parameters.
+Fort supplies its own leaves, lighting and seasonal appearance.
+
+To reproduce the branch samples from a local checkout containing that revision,
+run `node tools/fort/grow-saplings.mjs /path/to/SeedThree` from the repository
+root. No upstream app, textures, WebGPU runtime or network requests are needed
+to play.

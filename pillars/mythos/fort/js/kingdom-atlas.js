@@ -1,6 +1,7 @@
 import { crossing } from "./crossing.js";
 import { DAY, SIDE } from "./kingdom-council.js";
 import { chart, jobs, chartPoint } from "./kingdom-chart.js";
+import { MILL_BANK } from "./hearthvale.js";
 import { LANDING } from "./kingdom-land.js";
 import { Eye } from "./eye.js";
 import { track, drawTravellers, deliveryAt, merchantAt } from "./kingdom-trade.js";
@@ -100,7 +101,7 @@ export function installAtlas({W,C,mine,toast,goTo,liveUI,townSheet,setMode,choos
     const restore=lookout();
     if(!restore) return;
     const sky=node("dialog"); sky.id="westhaven";sky.ariaLabel="Westhaven at sunset";
-    const eye=C.S.eye=new Eye(C.S);
+    const eye=C.S.eye=new Eye(C.S,{horizon:124});
     eye.at=[2502,1.22,2717]; eye.yaw=2.44; eye.pitch=.012; eye.fov=54;
     C.S.dirty=C.S.shadowDirty=true;
     sky.append(node("strong","Westhaven"),button("Return to the map",()=>sky.close()));
@@ -169,9 +170,11 @@ export function installAtlas({W,C,mine,toast,goTo,liveUI,townSheet,setMode,choos
     chart(canvas,W.land,selected); actions.replaceChildren();readout.textContent="";
     if(!selected){
       canvas.ariaLabel="Hearthvale. Tap a location to go there.";
-      content.replaceChildren(node("small","Joseph’s territory"),node("h3","From the peaks to Westhaven"),
-        node("p","Tap the map to travel. The northern pass and eastern road lead inland. The dotted channel marks the sea approach."));
-      actions.append(button("Settlement",()=>jump(2500,2500,26),true),button("Harbour",()=>jump(...LANDING,8)),
+      content.replaceChildren(node("small","Home territory"),node("h3","From the peaks to Westhaven"),
+        node("p","Tap to travel. Follow the Birchwater past the mill bank to Westhaven. The dotted line leads out to sea."));
+      const focus=R.opening?.selectedSite&&C.S.camp?R.opening.campCenter():W.land.plots[0].heart||[2500,2500];
+      actions.append(button("Settlement",()=>jump(...focus,26),true),button("Harbour",()=>jump(...LANDING,8)),
+        button("Mill bank",()=>jump(...MILL_BANK,14)),button("Woodland",()=>jump(2497,2498,6.9)),
         button("Southwest dusk",dusk),button("Town news",()=>{dialog.close();townSheet();}));
     }else{
       const {land,map,c}=selected;

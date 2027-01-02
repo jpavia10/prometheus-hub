@@ -2,6 +2,7 @@
    Realm still owns simulation saves. Both live inside the same revision.
    No cloud credentials, prototype keys or six-town saves are modified. */
 import { KEY, decode } from "./store.js";
+import { HEARTHVALE } from "./hearthvale.js";
 import { SAVE } from "./realm.js";
 import { DEFAULT_NEIGHBOR_LANDS } from "./other-lands-influence.js";
 
@@ -90,7 +91,7 @@ function validateRealm(realm,slot) {
 }
 export function newState(sandbox=false){
   return {version:VERSION,active:HOME,sandbox,journey:null,chronicle:[],blueprints:[],
-    home:{id:HOME,geography:"hearthvale-1",culture:"Refugees",ruler:"lord",camera:null},
+    home:{id:HOME,geography:HEARTHVALE,culture:"Refugees",ruler:"lord",camera:null},
     visits:{},migratedFrom:null};
 }
 // Explicit import only. Preserve the source, refuse to strand a caravan or

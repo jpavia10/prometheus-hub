@@ -7,7 +7,7 @@ import { lighter, levelAt, blocks, CELLS, BLOCKS } from "./lighter.js"; import {
 import { Fields } from "./fields.js"; import { goodsOf, CALL, WOOD, WARE, WARES } from "./goods.js"; import * as THREE from "../../../../kit/vendor/three/build/three.module.min.js";
 import { FOLK, GEAR, BEASTS } from "./wardrobe.js"; import { Peace, ATTACK, cartAt } from "./peace.js"; import { MASTERS } from "./masters.js"; import { Annals } from "./annals.js"; import { Villagers, RECRUIT_MIN, RECRUIT_MAX } from "./villagers.js"; import { Haul } from "./haul.js"; import { Arts, ARTS, KNOWS, FULL } from "./arts.js"; import { Glow } from "./glow.js"; import { story } from "./dispatch.js"; import { titled, rankNotice } from "./veterans.js"; import { Lair, toward } from "./lair.js"; import { whichBandit } from "./bandits.js"; import { game } from "./wild.js"; import { Woods } from "./woods.js"; import { Fellers } from "./fellers.js"; import { Trades } from "./trades.js"; import { Hearths } from "./winter.js"; import { HomeStores } from "./homestores.js"; import { Fires, name as called } from "./fires.js"; import { Comforts, SMOKE, CALLS, DICE, DRINK, DRINKS } from "./comforts.js"; import { Baths } from "./baths.js"; import { Hunt } from "./hunt.js"; import { Cellars } from "./cellars.js"; import { Finery } from "./finery.js"; import { Timber } from "./timber.js"; import { Deep } from "./deep.js"; import { Wonder, STAGES, LAST } from "./wonder.js"; import { Traders } from "./traders.js"; import { Guests, LOOK } from "./guests.js"; import { Hero } from "./hero.js"; import { Peek } from "./peek.js"; import { Kit, GRADE, bladeOf } from "./kit.js"; import { asCost, sum } from "./goods.js"; import { Ward, BEDS as WARD, MEND, LAME } from "./ward.js"; import { AT } from "./camp.js"; import { MAN_VERT, MAN_FRAG, FOOT_VERT, FOOT_FRAG } from "./army-gl.js"; import { COMMON, LIGHT } from "./glsl.js"; import { toGeometry, geometryOf } from "./scene.js"; import { Traffic, rig } from "./traffic.js"; import { Crowd } from "./crowd.js";
 import { resumeBattle, battleOf } from "./campaign-border.js";
-import { Spells } from "./spells.js"; import { Realm, loftOf, RES, U, TRAINS, SAVE, costOf, MAKES, BEDS, HOLDS } from "./realm.js"; import { TYPES, isSurface } from "./pieces.js"; import { rank } from "./grades.js"; import { HN, CELL, PLOT } from "./land.js"; import { Account } from "./account.js"; import { worksLine } from "./foreman.js"; import { supplyAdvice, storeRate, storeWhy, storeBreakdown, renderStorePop, subResourceIcon, bedsRow, homesRow, crewLine } from "./ledger.js"; import { markAt, raidOutcome } from "./warn.js"; import { computeCarrierView } from "./carrier-view.js"; import { paydaySay } from "./treasury-view.js";
+import { Spells } from "./spells.js"; import { Realm, loftOf, RES, U, TRAINS, SAVE, costOf, MAKES, BEDS, HOLDS } from "./realm.js"; import { TYPES, isSurface } from "./pieces.js"; import { rank } from "./grades.js"; import { HN, CELL, PLOT } from "./land.js"; import { Account } from "./account.js"; import { worksLine } from "./foreman.js"; import { supplyAdvice, storeRate, storeWhy, storeBreakdown, foundingStores, renderStorePop, subResourceIcon, bedsRow, homesRow, crewLine } from "./ledger.js"; import { markAt, raidOutcome } from "./warn.js"; import { computeCarrierView } from "./carrier-view.js"; import { paydaySay } from "./treasury-view.js";
 import { recordTradeHistory } from "./trade-view.js";
 import { garrisonCounts } from "./garrison-counts.js";
 /* true to the doors up close; a touch larger from high up, so a man is still a man and not a speck */
@@ -270,7 +270,38 @@ export class Command {
   building() { const t = worksLine(this.R); if (this.wt === t) return; this.wt = t; this.jobs.hidden = !t; this.jobs.textContent = t; this.jobs.setAttribute("aria-label", `${t}. See everything that is being built`); }
   goal() { const g = this.R.free ? null : this.R.goal(), active = g && this.goalJob?.(g), t = active ? "Check the "+TYPES[active.type].label.toLowerCase() : g ? `${g.say}${g.n ? ` · ${g.now} of ${g.n}` : ""}` : ""; if (this.gt !== t) { this.gt = t; this.aim.hidden = !t; this.aim.textContent = t; } }
   words(o) { return words(o); }
-  count() { const R = this.R, f = (n) => n >= 10000 ? Math.floor(n / 1000) + "k" : innerWidth < 760 ? String(Math.floor(n)) : Math.floor(n).toLocaleString("en-US"); this.bar.hidden = R.free; for (const r of RES) { const s = this.cell[r], t = f(R.res[r]); if (s.t !== t) { s.t = t; s.querySelector("b").textContent = t; } /* the number alone; its colour says how near the store is to full, and the limit shows on hover or in Your stores (Joseph, 23 Dec) */ const tip = storeBreakdown(R, r).text; if (s.c !== tip) { s.c = tip; s.dataset.tip = tip; s.setAttribute("aria-label", tip.replace(/\n/g, ". ")); } s.classList.toggle("near", R.res[r] >= R.cap[r] * .8 && R.res[r] < R.cap[r]); s.classList.toggle("full", R.res[r] >= R.cap[r]); s.classList.toggle("low", R.rate[r] < 0 && R.res[r] < 60); } if (this.popBtn) { const popN = R.people && R.people.L.length ? R.people.L.length : Math.round((R.folk || 0) + (R.army || 0)); const popT = f(popN); if (this.popBtn.t !== popT) { this.popBtn.t = popT; this.popBtn.querySelector("b").textContent = popT; } const bedCap = R.beds || 0; this.popBtn.classList.toggle("warn", popN > bedCap); const onRoad = R.people && R.people.pending ? R.people.pending : 0; this.popBtn.setAttribute("aria-label", `Town census: ${popN} people, ${bedCap} beds${onRoad ? `, ${onRoad} settlers on the road` : ""}`); this.popBtn.title = onRoad ? `${onRoad} settlers on the road` : ""; } if (this.pop && !this.pop.hidden) this.paintStorePop(); this.goal(); this.building(); const gc = garrisonCounts(R), n = gc.badge; if (this.an !== n || this.anTitle !== gc.badgeTitle) { this.an = n; this.anTitle = gc.badgeTitle; const e = this.$("#army-n"); if (e) { e.textContent = n || ""; e.hidden = !n; e.title = gc.badgeTitle; e.setAttribute("aria-label", `Garrison: ${gc.badgeTitle}`); } this.chips(); } }
+  count() { const R = this.R, f = (n) => n >= 10000 ? Math.floor(n / 1000) + "k" : innerWidth < 760 ? String(Math.floor(n)) : Math.floor(n).toLocaleString("en-US"); this.bar.hidden = R.free;
+    const camp = !R.free && foundingStores(R.opening);
+    const res = camp ? camp.res : R.res;
+    if (camp && this.bar.dataset.founding !== camp.label) {
+      this.bar.dataset.founding = camp.label;
+      this.bar.setAttribute("aria-label",camp.label);
+      for (const control of this.bar.children) control.disabled = true;
+    } else if (!camp && this.bar.dataset.founding) {
+      delete this.bar.dataset.founding;
+      this.bar.setAttribute("aria-label","Your stores");
+      for (const control of this.bar.children) control.disabled = false;
+    }
+    for (const r of RES) {
+      const s = this.cell[r], t = f(res[r]);
+      if (s.t !== t) { s.t = t; s.querySelector("b").textContent = t; }
+      const tip = camp ? camp.label + " · " + t + " " + r : storeBreakdown(R, r).text;
+      if (s.c !== tip) { s.c = tip; s.dataset.tip = tip; s.setAttribute("aria-label",tip.replace(/\n/g,". ")); }
+      s.classList.toggle("near",!camp && res[r] >= R.cap[r] * .8 && res[r] < R.cap[r]);
+      s.classList.toggle("full",!camp && res[r] >= R.cap[r]);
+      s.classList.toggle("low",!camp && R.rate[r] < 0 && res[r] < 60);
+    }
+    if (this.popBtn) {
+      const popN = camp ? camp.people : R.people?.L.length || Math.round((R.folk || 0) + (R.army || 0));
+      const popT = f(popN);
+      if (this.popBtn.t !== popT) { this.popBtn.t = popT; this.popBtn.querySelector("b").textContent = popT; }
+      const bedCap = R.beds || 0, onRoad = !camp && R.people?.pending || 0;
+      this.popBtn.classList.toggle("warn", !camp && popN > bedCap);
+      this.popBtn.setAttribute("aria-label",camp ? popN + " founders" :
+        `Town census: ${popN} people, ${bedCap} beds${onRoad ? `, ${onRoad} settlers on the road` : ""}`);
+      this.popBtn.title = onRoad ? `${onRoad} settlers on the road` : "";
+    }
+    if (this.pop && !this.pop.hidden) this.paintStorePop(); this.goal(); this.building(); const gc = garrisonCounts(R), n = gc.badge; if (this.an !== n || this.anTitle !== gc.badgeTitle) { this.an = n; this.anTitle = gc.badgeTitle; const e = this.$("#army-n"); if (e) { e.textContent = n || ""; e.hidden = !n; e.title = gc.badgeTitle; e.setAttribute("aria-label", `Garrison: ${gc.badgeTitle}`); } this.chips(); } }
   goodButton(g, icon) {
     return this.el("button",{type:"button",class:"inspect-good","data-stock":g,
       "aria-label":"Inspect "+(CALL[g] || g),onclick:()=>this.inspectGood(g)},icon);

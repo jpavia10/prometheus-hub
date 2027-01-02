@@ -7,7 +7,8 @@ import { matchBill, platesFor, yardFrame, openBays, orderFrame, yardLift, timeFr
 import { spans, staging, onStacks, drawBay, drawTrodden, drawTrestles, drawBanker, drawTrough, drawReady, goodAt, fits, wet, armful, benchOf, HEAVY, waysOf } from "./sitekit.js";
 import { madeOf } from "./made.js"; import { turns, breathe, WALK, HANDLE, STAY, brisk } from "./gangs.js"; import { Mesh, MAT as M, tone } from "./build.js"; import { home, STAGES, FLOOR } from "./homes.js"; import { Crafted } from "./crafted.js"; import { rising, works, aloft, upway } from "./rising.js"; import { model, placed } from "./draw.js"; import { piecesOf } from "./estate.js"; import { readPlan, cellsOf, doorIn, D4, sizeOf, yardOf } from "./plan.js";
 const PI = Math.PI, HP = PI / 2, clamp = (v, a, b) => v < a ? a : v > b ? b : v, hyp = Math.hypot, fr = (v) => v - Math.floor(v), ease = (k) => 1 - (1 - k) ** 3;
-const ST = Object.fromEntries(STAGES.map((s, i) => [s, i])), HOW = { sink: 0, drop: 1, lower: 2, tilt: 3, lift: 4, swing: 5, daub: 6, slide: 7, set: 8, lay: 9, cob: 10, weave: 11, tackle: 12, sling: 13 };
+import { layRoad } from "./roadwork.js";
+const ST = Object.fromEntries(STAGES.map((s, i) => [s, i])), HOW = { sink: 0, drop: 1, lower: 2, tilt: 3, lift: 4, swing: 5, daub: 6, slide: 7, set: 8, lay: 9, cob: 10, weave: 11, tackle: 12, sling: 13, grade: 14 };
 /* how fast a load goes up on the rope, in tiles a second */ const HAUL = .45;
 /* small work that goes with the one before it */ const WITH = { [ST.ridge]: ST.roof, [ST.dressing]: ST.joinery, [ST.wattle]: ST.stakes };
 /* how long each kind of work takes, one against another */
@@ -18,6 +19,16 @@ class Kit extends Mesh { constructor() { super(0); this.parts = []; this.now = n
 /* a house as parts: spec { plan, face, level, x0, y0 } with its corner on the land */
 /* the Beacon stands under their hands for weeks: how it goes up, and where they stand, is in rising.js */ const isGreat = (q) => !!(q && q.plain) && /^big_beacon/.test(q.plain.key || "");
 function partsOf(q, other) {
+  if(q.plain?.road){
+    const B=new Kit(),p=readPlan(q.plan),ox=q.x0+p.w/2,oz=q.y0+p.d/2;
+    layRoad(B,q.plain.road,ST);
+    for(const t of B.parts){
+      middle(B,t,ox,oz);
+      t.wing=0;
+      t.strip=t.key;
+    }
+    return {B,ox,oz,parts:B.parts,q,p};
+  }
   /* a building that says itself how it is put up (made.js) */
   const own = q.plain && !q.plain.draw && !q.plain.list && madeOf(q.plain.key); if (own) { const B = new Kit(), p = readPlan(q.plan), ox = q.x0 + p.w / 2, oz = q.y0 + p.d / 2, yaw = q.plain.yaw || 0, c = Math.cos(yaw), s = Math.sin(yaw), turn = (x, z) => [x * c + z * s, -x * s + z * c]; B.at(0, 0, 0, yaw, () => own.draw(B, own.level, true), q.plain.k); q.made = 1; q.straw = own.straw ? own.straw(own.level) : false; for (const t of B.parts) { if (t.at) { const [x, z] = turn(...t.at); t.at = [x + ox, z + oz]; } if (t.ang !== undefined) t.ang += yaw; middle(B, t, ox, oz); t.wing = Math.floor(t.key / 100); } const feet = own.feet(own.level).map((e, i) => { const [x, z] = turn(e.x, e.z), [a, b] = turn(e.a, e.b).map(Math.round); return { x: x + ox, z: z + oz, a, b, tx: Math.abs(b), tz: Math.abs(a), len: e.len, k: "f" + i }; }); return { B, ox, oz, parts: B.parts, q, p, feet }; }
   /* the other buildings are drawn as they always are, and crafted.js breaks what is drawn into stones, boards and courses. plain: { key, yaw, k } says which one, how it is turned and how large; or { draw } */
@@ -53,6 +64,7 @@ export function plot(now, was, secs, free = () => true, o = {}) {
   // starting the next storey. A long L must not have a roof over an undug return.
   // Keep the model-specific order from Crafted for mills, keeps and workshops.
   const order = t => {
+    if(t.strip!==undefined)return [t.stage,t.row,t.strip];
     const stage = t.stage, storey = Math.floor(t.key % 100 / 10);
     const floor = stage >= ST.sill && stage <= ST.floor;
     const rank = stage === ST.chimney ? ST.rafters - .5 : floor ? ST.sill : stage;
@@ -110,7 +122,7 @@ export function plot(now, was, secs, free = () => true, o = {}) {
   const near = new Map(), edgeAt = (x, z, nx = 0, nz = 0) => { const key = Math.round(x * 5) + "," + Math.round(z * 5) + "," + Math.round(nx * 3) + "," + Math.round(nz * 3), on = (e) => { const m = Math.max(.02, e.len / 2 - .1), v = clamp((x - e.x) * e.tx + (z - e.z) * e.tz, -m, m); return { ...e, u: v, px: e.x + e.tx * v, pz: e.z + e.tz * v }; }; let best = near.get(key); if (!best) { let bd = 1e9; for (const e of feet) { const m = Math.max(.02, e.len / 2 - .1), v = clamp((x - e.x) * e.tx + (z - e.z) * e.tz, -m, m), d = hyp(x - e.x - e.tx * v, z - e.z - e.tz * v) - (nx * e.a + nz * e.b) * .3; if (d < bd) { bd = d; best = e; } } near.set(key, best); } return on(best); };
 
   /* ---- the work cut into turns (gangs.js): which stretch of it is one man's, and when he is at it ---- */
-  const men = o.crew || crewFor(secs), pace = o.pace || 1, arc = (t) => { const e = edgeAt(t.x, t.z, t.nx / 127, t.nz / 127); const far = hyp(t.x - e.px, t.z - e.pz) > .6, x = far ? t.x : e.px, z = far ? t.z : e.pz; return { x, z, arc: Math.atan2(x - ox, z - oz) }; };
+  const men = o.crew || crewFor(secs), pace = o.pace || 1, arc = (t) => { if(t.strip!==undefined)return {x:t.x,z:t.z,arc:t.strip}; const e = edgeAt(t.x, t.z, t.nx / 127, t.nz / 127); const far = hyp(t.x - e.px, t.z - e.pz) > .6, x = far ? t.x : e.px, z = far ? t.z : e.pz; return { x, z, arc: Math.atan2(x - ox, z - oz) }; };
   const ROUND = 1.75, trip = (x, z, y) => 2 * (hyp(x - yard.x, z - yard.z) * ROUND + (y > .385 ? y : 0)) / (WALK * pace) + /* and up: handed up to the platform, or on the rope, hand over hand */ (!stage || y <= .385 ? 0 : y > FLOOR * .9 ? 2.2 + y / HAUL : 1.3), common = { /* the ridge is laid by who tiles the roof, and who hangs the doors finishes the house */ spell: (t) => (t.tier === undefined ? t.spell ?? WITH[t.stage] ?? t.stage : "all"), course: (t) => (t.tier !== undefined ? t.tier : WITH[t.stage] !== undefined ? 1e6 + t.stage : t.how === "lay" || t.how === "cob" || t.stage === ST.roof ? t.row : t.lift), name: (t) => STAGES[t.stage], toil: work, side: arc, trip, take: long, secs, men };
   const phases = [], gear = []; let gangs = [], floors = [];
   if (great && now) {
@@ -183,7 +195,25 @@ export function plot(now, was, secs, free = () => true, o = {}) {
   }
   /* marking out: a peg at every corner, string between them */
   const L = (x, z) => [x - ox, z - oz], grow = up.length > 0, first = up.find((t) => box.plain ? t.stage !== ST.ground : t.stage > ST.footing), strung = first ? first.in0 : .1;
-  if (grow) for (const e of edges) { if (!(N && N.p.at(e.i - now.x0, e.j - now.y0))) continue; const tx = Math.abs(e.b), tz = Math.abs(e.a), o = .52, A = L(e.i + .5 + e.a * o - tx * .5, e.j + .5 + e.b * o - tz * .5), Q = L(e.i + .5 + e.a * o + tx * .5, e.j + .5 + e.b * o + tz * .5); thing(-1, strung, "drop", 0, (B) => { for (const [x, z] of [A, Q]) B.box(x, 0, z, .018, .10, .018, { ...POLE, taper: .003 }); B.bar([A[0], .075, A[1]], [Q[0], .075, Q[1]], .005, ROPE); }); }
+  if(grow&&box.plain?.road){
+    const rows=box.plain.road,release=new Map();
+    for(const t of up){
+      const row=rows[t.row];
+      if(row&&t.stage===(row.stone?ST.footing:ST.ground))
+        release.set(t.row,Math.max(t.in1,release.get(t.row)||0));
+    }
+    // Pull the grade line as the last stone on each strip is seated.
+    for(const side of [0,2]){
+      for(let i=0;i<rows.length;i++){
+        const row=rows[i],a=row.start[side],b=row.end[side];
+        thing(-1,release.get(i)??.94,"sink",0,B=>{
+          if(row.first)B.box(a[0],a[1]-.02,a[2],.024,.156,.024,{...POLE,taper:.004});
+          if(row.last)B.box(b[0],b[1]-.02,b[2],.024,.156,.024,{...POLE,taper:.004});
+          B.bar([a[0],a[1]+.10,a[2]],[b[0],b[1]+.10,b[2]],.006,ROPE);
+        });
+      }
+    }
+  }else if (grow) for (const e of edges) { if (!(N && N.p.at(e.i - now.x0, e.j - now.y0))) continue; const tx = Math.abs(e.b), tz = Math.abs(e.a), o = .52, A = L(e.i + .5 + e.a * o - tx * .5, e.j + .5 + e.b * o - tz * .5), Q = L(e.i + .5 + e.a * o + tx * .5, e.j + .5 + e.b * o + tz * .5); thing(-1, strung, "drop", 0, (B) => { for (const [x, z] of [A, Q]) B.box(x, 0, z, .018, .10, .018, { ...POLE, taper: .003 }); B.bar([A[0], .075, A[1]], [Q[0], .075, Q[1]], .005, ROPE); }); }
   /* the yard: where the stuff lies. On open ground beside the door if there is some. */
   const ground = [Math.min(...edges.map((e) => e.i)), Math.min(...edges.map((e) => e.j)), Math.max(...edges.map((e) => e.i)) + 1, Math.max(...edges.map((e) => e.j)) + 1], near2 = []; if (box.carried) for (let z = Math.min(ground[1], Math.floor(rank.y)) - 2; z < Math.max(ground[3], rank.y) + 2; z++) for (let x = Math.min(ground[0], Math.floor(rank.x)) - 2; x < Math.max(ground[2], rank.x) + 2; x++) if (!cells.has(x + "," + z) && !free(x, z)) near2.push(x + "," + z);
   /* scaffolding, only where and while there is work above a man's reach. It climbs as the wall climbs: another lift of it when they need one */
