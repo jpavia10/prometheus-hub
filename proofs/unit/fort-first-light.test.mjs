@@ -26,10 +26,10 @@ test('A new town owns only what came off its wagons, including after a reload', 
   until(r, 'unloading_and_building');
   for(let i=0;i<5;i++)r.advance(1);
   const yard = {kind:'yard', id:'temp_staging'};
-  // A cart has to reach the pile before any of its logs count as staged.
+  // A log has to roll down the skids and onto the pile before it counts as staged; the boards that hold the pile are knocked in first.
   assert.equal(r.opening.ledger.locationQty(yard,'logs'),0);
   assert.equal(r.opening.campBuildProgressSec,0);
-  for(let i=0;i<150&&!r.opening.ledger.locationQty(yard,'logs');i++)r.step(.1);
+  for(let i=0;i<300&&!r.opening.ledger.locationQty(yard,'logs');i++)r.step(.1);
   const staged = r.opening.ledger.locationQty(yard,'logs');
   assert.ok(staged > 0 && staged < 164);
   const progress=r.opening.campBuildProgressSec;
@@ -45,9 +45,9 @@ test('A new town owns only what came off its wagons, including after a reload', 
   assert.ok(Object.values(r.res).every(n=>n===0));
   until(r,'camp_complete');
   assert.equal(r.folk,9);
-  /* the carriers' depot is the middle of the stockpile, and that lies in the camp */
+  /* the carriers' depot is the lane before the stockpile, and that lies in the camp: nobody walks into the stacks to fetch from them */
   assert.deepEqual(r.w.camp,r.opening.depot());
-  assert.ok(Math.hypot(r.w.camp[0]-2499.5,r.w.camp[1]-2494.5)<1.5);
+  assert.ok(Math.hypot(r.w.camp[0]-2499.5,r.w.camp[1]-2494.5)<2); assert.ok(r.w.camp[1]-2494.5>1.56, 'before the stacks, not in them');
   assert.equal(r.goal().id,'wood');
   assert.equal(r.res.food,130) /* Joseph 1 Jan 2027: a varied table — bread45 + eggs15 + cooked beans15 + apples20 + honey15 + fish/meat20, no unrefined grain */;
   assert.equal(r.res.cheese,18); assert.equal(r.res.smoked,18);

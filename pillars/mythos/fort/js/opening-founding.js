@@ -21,7 +21,7 @@
 
 import { getProvisional, PROVISIONAL_STATUS } from "./provisional-config.js";
 import { OriginLedger } from "./origin-ledger.js";
-import { PARK, ROW, raisingPlan } from "./camp-raising.js";
+import { PARK, ROW, DEPOT, raisingPlan } from "./camp-raising.js";
 import { trek, wagonAt, findTrack } from "./camp-walkin.js";
 
 export const OPENING_SCHEMA_VERSION = 2;
@@ -123,7 +123,7 @@ export function evaluateCampSite(world, cx, cy, { minRadius = getProvisional("op
       const occ = nameAt(tx, ty);
       if (isWet || isSteep || occ) {
         blockedTiles++;
-        if (Math.abs(dx) <= 2 && dy >= -2 && dy <= 3) {
+        if (Math.abs(dx) <= 2 && dy >= -2 && dy <= 4) {
           if (isWet) reasons.push(`Water tile inside core camp footprint at (${tx}, ${ty}).`);
           else if (isSteep) reasons.push(`Steep terrain inside core camp footprint at (${tx}, ${ty}).`);
           else reasons.push(`Occupied tile (${occ}) inside core camp footprint at (${tx}, ${ty}).`);
@@ -230,7 +230,7 @@ export class OpeningFoundingController {
     // Only a fresh playable settlement starts with the manifest economy.
     // Legacy mid-founding saves already own their purse. Never grant or erase it.
     this.journey = world?.refugeeStart && !established
-      ? { ...getProvisional("opening.journey"), order: 2, unloadTime: 0 } : null;
+      ? { ...getProvisional("opening.journey"), order: 3, unloadTime: 0 } : null;
 
     /* Phase sequence: site_selection -> wagons_pathing -> unloading_and_building -> camp_complete.
        (convoy_arriving was the first until 31 Dec 2026: they came before he had chosen. A save from then goes on as site_selection.) */
@@ -328,6 +328,8 @@ export class OpeningFoundingController {
   }
 
   /* The minute after the wagons have stopped, worked out from what they brought, and the walk before it. Neither is saved: both follow from what is */
+  /* How fast it goes. They walk in as people and horses walk (Joseph, 31 Dec: "they literally raced in"); once they are there and there is something to do everywhere, a third faster, so that it doesn't drag */
+  get pace() { return this.phase === "unloading_and_building" ? 1.35 : 1; }
   get plan() {
     const J = this.journey; if (!J) return null;
     J.loads ||= getProvisional("opening.wagon_templates").slice(0, 3).map((q) => ({ ...q.manifest }));
@@ -348,7 +350,7 @@ export class OpeningFoundingController {
 
   depot() {
     const area = this.selectedSite?.stagingArea;
-    return this.journey && area ? [area.x0 + area.w / 2, area.y0 + area.h / 2] : null;
+    if (!this.journey || !area) return null; const [x, y] = this.campCenter(); return [x + DEPOT[0], y + DEPOT[1]];
   }
 
   // The route and the clearing must both be usable. No teleporting across rivers.
@@ -358,7 +360,7 @@ export class OpeningFoundingController {
     const trees = this.world?.trees?.(site.x+.5,site.y+.5,9) || [];
     /* fort239: brush does not stop a camp — only a real tree standing in
        the footprint does. A lone shrub in the clearing made it unusable. */
-    if (trees.some(t => t.k !== "shrub" && (t.g ?? 1) * (t.s || 0) > 1.2 && t.y-site.y>-2.6 && t.y-site.y<4 && Math.abs(t.x-site.x-.5)<2.6)) {
+    if (trees.some(t => t.k !== "shrub" && (t.g ?? 1) * (t.s || 0) > 1.2 && t.y-site.y>-2.6 && t.y-site.y<4.5 && Math.abs(t.x-site.x-.5)<2.6)) {
       site.valid=false;
       site.reasons.push("Trees stand in the camp.");
       return site;
@@ -683,6 +685,8 @@ export class OpeningFoundingController {
     this.campBuildProgressSec = Math.max(0, Math.min(this.campBuildRequiredSec, this.journey.unloadTime - P.first));
     if (this.journey.unloadTime >= P.T) this.settle();
   }
+  /* For whoever has seen it: on to where they have drawn up, or to where the fire is lit. The same steps are taken, only at once */
+  hurry() { if (!this.journey || !this.walk || this.pathStart === undefined) return false; const t = this.elapsedSec - this.pathStart, K = this.walk, to = this.phase === "wagons_pathing" ? K.total : this.phase === "unloading_and_building" ? K.total + this.plan.T - 3.5 : 0; if (to <= t) return false; this.step(to - t); return true; }
   /* Every piece that has been taken or set down by now goes into the ledger, once: off the wagon into his hands, out of them onto the stack, and into what is built of it */
   book(P, until) {
     const J = this.journey, yard = { kind: "yard", id: "temp_staging" }; J.booked ??= 0;
@@ -812,13 +816,30 @@ export class OpeningFoundingController {
       ? raw.spareWagonsChoice
       : (ctrl.established ? "kept" : (!anyLeft && ctrl.wagons.some((w) => w.dismantlable) ? "dismantled" : null));
     if (ctrl.phase === "convoy_arriving") ctrl.phase = "site_selection";
-    if (ctrl.journey && ctrl.journey.order !== 2) ctrl.reorder();
+    if (ctrl.journey && ctrl.journey.order === 2) ctrl.regroup(); else if (ctrl.journey && ctrl.journey.order !== 3) ctrl.reorder();
     return ctrl;
+  }
+
+  /* A founding of 31 Dec 2026 to 1 Jan 2027: the ground of the camp is laid out anew since then, and the order in which it is unloaded. A camp that stands is moved to its new places; people who are still on their way just come on; and where they were in the
+     middle of unloading, it is done: everything they brought lies on the stockpile, and what the camp costs is taken once */
+  regroup() {
+    const J = this.journey, s = this.selectedSite, yard = { kind: "yard", id: "temp_staging" }; J.order = 3; if (s) Object.assign(s, campGround(s.x, s.y)); this.wagons.forEach((w, i) => { const q = s?.wagonBays[i]; if (q && this.phase === "camp_complete") w.pos = [q.x, q.y]; if (q && w.targetBay) w.targetBay = { ...q }; });
+    this.campBuildRequiredSec = this.plan.T - this.plan.first; if (this.phase !== "unloading_and_building") return; this.square();
+    this.campMaterialsConsumed = true; J.unloadTime = this.plan.T; J.booked = this.plan.events.length; this.settle();
+  }
+
+  /* The unloading is over: whatever the book still has on a wagon or in somebody's hands lies on the stockpile, and what the camp is built of has been taken from there, once. Where it all went its way this changes nothing. The town does it again when the camp is
+     handed over (realm.js, camped): it keeps a book of its own, and that is the one that counts */
+  square() {
+    const yard = { kind: "yard", id: "temp_staging" }, tick = Math.round(this.elapsedSec), L = this.ledger;
+    for (const key of Object.keys(L.locations || {})) { const [kind, id] = key.split(":"); if (!(kind === "carrier" ? this.refugees : kind === "cart" ? this.wagons : []).some((q) => q.id === id)) continue; for (const commodity of Object.keys(L.locations[key])) { const qty = L.locationQty({ kind, id }, commodity); if (qty > 0) L.recordTransfer({ commodity, qty, fromLocation: { kind, id }, toLocation: yard, carrierId: kind === "carrier" ? id : this.refugees[0]?.id, tick }); } }
+    this.emptyWagonsToYard(); for (const [g, need] of Object.entries(getProvisional("opening.camp_build_cost"))) { const qty = Math.min(need - (L.consumed?.[g] || 0), L.locationQty(yard, g)); if (qty > 0) L.recordConsumption({ commodity: g, qty, fromLocation: yard, sink: "construction", sinkRef: { buildingId: "camp_main" }, tick }); }
+    for (const w of this.wagons) for (const g of Object.keys(w.manifest || {})) w.manifest[g] = 0;
   }
 
   /* A founding that was begun before 31 Dec 2026. Nothing of it is lost: what has been chosen stays chosen, and whoever was under way or unloading sets off once more with everything on the wagons */
   reorder() {
-    const J = this.journey, yard = { kind: "yard", id: "temp_staging" }, s = this.selectedSite, templates = getProvisional("opening.wagon_templates"); J.order = 2; J.unloadTime = 0; J.booked = 0; delete J.approach; delete J.distance; delete J.unload;
+    const J = this.journey, yard = { kind: "yard", id: "temp_staging" }, s = this.selectedSite, templates = getProvisional("opening.wagon_templates"); J.order = 3; J.unloadTime = 0; J.booked = 0; delete J.approach; delete J.distance; delete J.unload;
     Object.assign(J, { speed: getProvisional("opening.journey").speed }); if (s) Object.assign(s, campGround(s.x, s.y)); this.previewSite = null;
     if (this.phase === "camp_complete") { this.emptyWagonsToYard(); this.wagons.forEach((w, i) => { const q = s?.wagonBays[i]; if (q) w.pos = [q.x, q.y]; }); return; }
     if (this.phase === "unloading_and_building" && this.campMaterialsConsumed) { /* camp cost already consumed from the stockpile: what is still on the wagons joins it there, never stranded, and the cost is not taken twice */ this.emptyWagonsToYard(); J.unloadTime = this.plan.T; J.booked = this.plan.events.length; this.settle(); return; }
