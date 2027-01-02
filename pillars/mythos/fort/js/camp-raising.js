@@ -350,8 +350,8 @@ export function raisingPlan(loads) {
     /* and round the camp with it. Two beams and two logs for each tent, the top ones first, four logs for the sheet */
     let b = B0, l = L0; const part = (g, n) => { const hi = g === "beams" ? b : l, k = Math.min(n, hi); if (g === "beams") b -= k; else l -= k; return S(k).map((j) => onBarrow(g, hi - 1 - j)); };
     const drop = (k) => { const R = part("beams", 2), Q = part("logs", 2); if (Q.length) D.part("tent" + k, "logs", D.tip(C, "logs", ridge(k).slice(0, Q.length), Q, lt, { what: "use", by: T[0] }).t3); if (R.length) D.part("tent" + k, "beams", D.tip(C, "beams", posts(k).slice(0, R.length), R, bt, { what: "use", by: T[2] }).t3); };
-    D.pushCart(C, [1.62, -.46], PI + .12, [[1.17, .40], [1.20, .10], [1.44, -.12]]); drop(2);
-    D.pushCart(C, [-.655, -1.30], .03, [[1.90, -1.0], [1.72, -1.62], [1.0, -1.98], [.2, -2.16], [-.45, -2.06], [-.655, -1.72]]); drop(1);
+    D.pushCart(C, [1.70, -.40], PI + .12, [[1.17, .40], [1.20, .10], [1.44, -.12]]); drop(2);
+    D.pushCart(C, [-.655, -1.30], .03, [[1.84, -.66], [1.92, -1.02], [1.72, -1.62], [1.0, -1.98], [.2, -2.16], [-.45, -2.06], [-.655, -1.72]]); drop(1);
     D.pushCart(C, [-.70, .68], -PI / 2 + .1, [[-.60, -.72], [-.545, -.30], [-.50, .28], [-.56, .58]]); { const Q = part("logs", 4); if (Q.length) D.part("shed", "lay", D.tip(C, "logs", SHED.lay.slice(0, Q.length).map(([x, y]) => [x, y, .020, PI / 2]), Q, lt, { what: "use", by: T[0] }).t3); }
     D.pushCart(C, [-1.64, -.06], PI + .1, [[-1.15, .68], [-1.50, .50], [-1.66, .24]]); drop(0);
     D.pushCart(C, CARTSTOP.slice(0, 2), CARTSTOP[2], [[-1.74, -.42], [-1.98, -.52], [-2.12, -.20], [-2.06, .40]]);
@@ -462,7 +462,7 @@ const HURRY = 1.3, struck = new WeakMap(), HOME = [[1.5, 2.75], [1.05, 2.45], [.
 const FETCH = [
   [[-1.64, -.06, PI + .1], [[-2.10, .85], [-1.95, .25]], [[-1.80, -.42], [-2.06, -.50], [-2.16, -.10], [-2.12, 1.2], [-1.90, 1.85], [-1.2, 1.98], [.6, 2.0], [1.05, 2.5], [1.5, 2.85]]],
   [[-.655, -1.30, PI], [[-2.10, .85], [-1.75, .52], [-1.0, .62], [-.58, .45], [-.545, -.30]], [[-.55, -1.90], [.2, -2.14], [1.1, -1.96], [2.0, -1.45], [2.62, -.5], [2.66, 1.6], [2.45, 2.7], [2.05, 2.9]]],
-  [[1.62, -.46, PI + .12], [[-2.10, .85], [-1.75, .50], [-1.0, .66], [-.2, .74], [.50, .70], [.80, .46], [1.10, .12], [1.44, -.14]], [[1.86, -.98], [2.42, -.98], [2.66, -.3], [2.66, 1.6], [2.45, 2.7], [2.05, 2.9]]],
+  [[1.70, -.40, PI + .12], [[-2.10, .85], [-1.75, .50], [-1.0, .66], [-.2, .74], [.50, .70], [.80, .46], [1.10, .12], [1.52, -.02]], [[1.90, -.96], [2.42, -.98], [2.66, -.3], [2.66, 1.6], [2.45, 2.7], [2.05, 2.9]]],
 ];
 export function strikePlan(plan, k) {
   let all = struck.get(plan); if (!all) struck.set(plan, all = {}); if (all[k]) return all[k];
