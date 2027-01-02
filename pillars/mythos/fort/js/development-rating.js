@@ -133,7 +133,7 @@ export const DEFAULT_UNLOCK_CATALOG = Object.freeze([
   Object.freeze({ id: "house", category: "building", label: "Settler Houses", requiredTownHallLevel: 0, prerequisites: ["sawmill"] }),
   Object.freeze({ id: "townhall", category: "civic", label: "Town Hall (Central Gate)", requiredTownHallLevel: 0, prerequisites: ["lumber", "sawmill", "house"] }),
   Object.freeze({ id: "granary", category: "building", label: "Granary", requiredTownHallLevel: 1, prerequisites: ["townhall"] }),
-  Object.freeze({ id: "quarry", category: "building", label: "Stone Quarry", requiredTownHallLevel: 1, prerequisites: ["townhall", "lumber"] }),
+  Object.freeze({ id: "quarry", category: "building", label: "Stone Quarry", requiredTownHallLevel: 0, prerequisites: ["lumber"] }),
   Object.freeze({ id: "market", category: "building", label: "Market", requiredTownHallLevel: 1, prerequisites: ["townhall", "granary"] }),
   Object.freeze({ id: "barracks", category: "building", label: "Barracks", requiredTownHallLevel: 2, prerequisites: ["townhall", "quarry"] }),
   Object.freeze({ id: "keep", category: "building", label: "Stone Keep", requiredTownHallLevel: 2, prerequisites: ["townhall", "barracks"] }),

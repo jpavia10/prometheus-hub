@@ -189,7 +189,7 @@ export class Command {
     if (!shortage) return false;
     const r=shortage.r, capacity=R.cap?.[r];
     const tip = capacity < c[r] ? "Increase storage capacity first."
-      : R.rate?.[r]>0 ? "" : supplyAdvice(R,r);
+      : supplyAdvice(R,r); /* fort238: a 1.2/min trickle is not a plan; toast agrees with menu pinch */
     this.toast([`You need ${R.lack(c)}.`,tip].filter(Boolean).join(" "),6000,
       "Check "+r,()=>{ this.hideStore(); this.toggleStore(r); },true);
     this.flash(r);

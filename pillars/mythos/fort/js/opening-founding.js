@@ -360,7 +360,7 @@ export class OpeningFoundingController {
       site.reasons.push("Trees stand in the camp.");
       return site;
     }
-    if(trees.length) site.advantages.push("Timber nearby");
+    const fellable = trees.filter(t => t.k !== "shrub" && (t.g ?? 1) * (t.s || 0) > 1.7); if (fellable.length >= 6) site.advantages.push("Timber nearby"); /* fort238: one shrub 9 tiles off is not timber nearby */
     /* The way in, as they will walk it: dry, not steep, nothing built on it, and between the trees (camp-walkin.js) */
     site.track = findTrack(this.world, [site.x+.5, site.y+.5]);
     if (!site.track) { site.valid = false; site.reasons.push("The wagons need a clear path."); }
