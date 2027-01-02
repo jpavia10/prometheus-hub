@@ -2,6 +2,20 @@
  "about": "Visual review sets (tools/review/shoot.py via .github/workflows/visual-review.yml). Newest first.",
  "sets": [
   {
+   "label": "duet-fort-arrival-20270102-0500",
+   "repo": "jpavia10/prometheus-hub",
+   "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/53251345464",
+   "before": {
+    "ref": "main",
+    "commit": "489291a0637ca7e4e518da7e847482a10bad66e9"
+   },
+   "after": {
+    "ref": "duet/fort-arrival",
+    "commit": "3de70780119cdccb96407e4fcc3a1a38098ce8a3"
+   },
+   "taken": "2027-01-02T05:05:06Z"
+  },
+  {
    "label": "astra-fort-hearthvale-geography-20270102-0254",
    "repo": "jpavia10/prometheus-hub",
    "run": "https://github.com/jpavia10/prometheus-hub/actions/runs/53238035342",
